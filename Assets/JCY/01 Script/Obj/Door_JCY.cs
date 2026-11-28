@@ -46,6 +46,10 @@ public class Door_JCY : MonoBehaviour , IObject_JCY
 
         
         player.transform.position = _endDoor._doorTfm.position;
+        Helper butlerHelper = FindFirstObjectByType<Helper>();
+        if (butlerHelper != null && butlerHelper.enabled)
+            butlerHelper.transform.position = _endDoor._doorTfm.position;
+
         if (questStepOnUse != null && QuestManager.instance != null)
             QuestManager.instance.ReportSignal(questStepOnUse);
         TryShowUseDialogue();

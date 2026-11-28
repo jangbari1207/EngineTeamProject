@@ -1,34 +1,30 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class ItemGiver : MonoBehaviour
+public class ItemGiver : MonoBehaviour , IObject_JCY
 {
     [SerializeField] private ItemSO itemData;      
     [SerializeField] private int quantity = 1;
-    [SerializeField] private Sprite openedSprite;  
-    private bool isPlayerInRange = false;
+    [SerializeField] private Sprite openedSprite;
+    private SpriteRenderer SpriteRenderer;
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void Awake()
     {
-        if (collision.CompareTag("Player"))
-            isPlayerInRange = true;
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player"))
-            isPlayerInRange = false;
-    }
-    private void Update()
-    {
-        if (Time.timeScale == 0 || quantity <= 0) return;  
-
-        if (isPlayerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (openedSprite != null)
         {
-            quantity = InventoryManager.instance.AddItem(itemData, quantity);
+            SpriteRenderer = GetComponent<SpriteRenderer>();
+        }
+    }
 
-            if (quantity <= 0 && openedSprite != null)
-                GetComponent<SpriteRenderer>().sprite = openedSprite;
+    public void Interaction(PlayerInterecttion_JCY player, FadePanel_JCY fadePanelJcy = null)
+    {
+        Debug.Log("ㅇㅇ");
+        quantity = InventoryManager.instance.AddItem(itemData, quantity);
+
+        if (quantity <= 0 && openedSprite != null)
+        {
+            SpriteRenderer.sprite = openedSprite;
         }
     }
 }

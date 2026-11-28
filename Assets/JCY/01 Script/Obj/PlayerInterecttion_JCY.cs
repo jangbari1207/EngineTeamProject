@@ -28,6 +28,9 @@ public class PlayerInterecttion_JCY : MonoBehaviour
 
         if (Keyboard.current[interactKey].wasPressedThisFrame && col.TryGetComponent(out IObject_JCY obj))
         {
+            QuestMaidDarknessSequence_JCY maidSequence = FindFirstObjectByType<QuestMaidDarknessSequence_JCY>();
+            maidSequence?.TryHandleDeskInteraction(col.gameObject);
+
             obj.Interaction(this, _fade);
         }
 

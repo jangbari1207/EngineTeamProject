@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Reflection;
 using UnityEngine;
 
 public class FirstFloorButlerIntro_JCY : MonoBehaviour
@@ -32,6 +33,7 @@ public class FirstFloorButlerIntro_JCY : MonoBehaviour
         Transform doorTransform = receptionExitDoor.transform;
         Vector3 butlerDestination = receptionExitDoor._doorTfm.position;
         GameObject butler = Instantiate(butlerPrefab, doorTransform.position, Quaternion.identity);
+        butler.name = "Butler";
         Rigidbody2D butlerBody = butler.GetComponent<Rigidbody2D>();
         if (butlerBody != null)
             butlerBody.simulated = false;
@@ -82,7 +84,44 @@ public class FirstFloorButlerIntro_JCY : MonoBehaviour
 
         receptionExitDoor.SetLocked(false);
 
-        if (QuestManager.instance != null)
-            QuestManager.instance.ReportSignal(firstQuest);
+        if (QuestManager.instance != null && QuestManager.instance.ReportSignal(firstQuest))
+            StartFollowingPlayer(butlerTransform);
+    }
+
+    private void StartFollowingPlayer(Transform butlerTransform)
+    {
+        Helper helper = butlerTransform.GetComponent<Helper>();
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (helper == null || player == null)
+        {
+            Debug.LogWarning("집사 프리팹의 Helper 또는 Player 참조를 찾지 못했습니다.", this);
+            return;
+        }
+
+        Rigidbody2D body = butlerTransform.GetComponent<Rigidbody2D>();
+        if (body != null)
+            body.simulated = true;
+
+        Collider2D[] butlerColliders = butlerTransform.GetComponentsInChildren<Collider2D>(true);
+        Collider2D[] playerColliders = player.GetComponentsInChildren<Collider2D>(true);
+        foreach (Collider2D butlerCollider in butlerColliders)
+        {
+            butlerCollider.enabled = true;
+            foreach (Collider2D playerCollider in playerColliders)
+            {
+                if (playerCollider != null)
+                    Physics2D.IgnoreCollision(butlerCollider, playerCollider, true);
+            }
+        }
+
+        FieldInfo targetField = typeof(Helper).GetField("_target", BindingFlags.Instance | BindingFlags.NonPublic);
+        if (targetField == null)
+        {
+            Debug.LogWarning("Helper의 _target 필드를 찾지 못했습니다.", helper);
+            return;
+        }
+
+        targetField.SetValue(helper, player.transform);
+        helper.enabled = true;
     }
 }

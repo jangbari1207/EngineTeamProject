@@ -16,20 +16,42 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
     [SerializeField, Min(0f)] private float finalLineHoldDuration = 1.5f;
 
     private bool hasStarted;
+    private bool canTakeLamp;
+    private bool lampTaken;
 
-    private void OnTriggerStay2D(Collider2D other)
+    public bool TryHandleDeskInteraction(GameObject target)
     {
-        if (hasStarted || !other.CompareTag("Player"))
-            return;
+        if (target == null)
+            return false;
 
         QuestManager manager = QuestManager.instance;
-        if (manager == null || questStep4 == null || manager.steps == null ||
+        if (manager == null || manager.steps == null ||
             manager.currentStep < 0 || manager.currentStep >= manager.steps.Count ||
-            manager.steps[manager.currentStep] != questStep4)
-            return;
+            manager.steps[manager.currentStep] == null)
+            return false;
 
-        hasStarted = true;
-        StartCoroutine(PlaySequence(manager));
+        if (target.name == "CleanerDesk")
+        {
+            if (hasStarted || questStep4 == null || manager.steps[manager.currentStep] != questStep4)
+                return false;
+
+            hasStarted = true;
+            Helper butlerHelper = FindFirstObjectByType<Helper>();
+            if (butlerHelper != null)
+                butlerHelper.gameObject.SetActive(false);
+
+            StartCoroutine(PlaySequence(manager));
+            return true;
+        }
+
+        if (target.name == "LampDesk" && canTakeLamp && !lampTaken &&
+            questStep5 != null && manager.steps[manager.currentStep] == questStep5)
+        {
+            lampTaken = manager.ReportSignal(questStep5);
+            return true;
+        }
+
+        return false;
     }
 
     private IEnumerator PlaySequence(QuestManager manager)
@@ -41,6 +63,10 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
             yield break;
 
         float darknessStartedAt = Time.time;
+        Helper butlerHelper = FindFirstObjectByType<Helper>();
+        if (butlerHelper != null)
+            butlerHelper.enabled = false;
+
         if (playerEye != null)
             playerEye.OverrideStoryLightRadius(darknessRadius);
 
@@ -53,8 +79,10 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
         if (playerEye != null)
             playerEye.RestoreStoryLightRadius();
 
-        if (!manager.ReportSignal(questStep5))
-            yield break;
+        canTakeLamp = true;
+
+        while (!lampTaken)
+            yield return null;
 
         yield return PlayLine(talkManager, restoredLightLine);
         yield return new WaitForSeconds(delayBeforeLeaveQuest);
@@ -73,6 +101,7 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
 
     private void OnDisable()
     {
+        canTakeLamp = false;
         if (playerEye != null)
             playerEye.RestoreStoryLightRadius();
     }
