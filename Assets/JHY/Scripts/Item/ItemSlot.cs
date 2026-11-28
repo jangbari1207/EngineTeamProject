@@ -109,6 +109,17 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         ClearDescription();
         InventoryManager.instance.RefreshFilter();
     }
+    // 새 슬롯을 복제할 때 빈 상태로 되돌리는 용도
+    public void ResetSlot()
+    {
+        itemData = null;
+        quantity = 0;
+        isFull = false;
+        thisItemSelected = false;
+        if (quantityText != null) quantityText.enabled = false;
+        if (itemImage != null) itemImage.sprite = empty;
+        if (selectedShader != null) selectedShader.SetActive(false);
+    }
     public void ClearDescription()
     {
         ItemDescriptionNameText.text = "";

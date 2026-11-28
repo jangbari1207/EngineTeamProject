@@ -23,14 +23,13 @@ public class DoorForKey : MonoBehaviour
         if (isPlayerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             if (InventoryManager.instance.HasItem(requiredKey))
-            {
-                //2층 이동 로직
-                gameObject.SetActive(false);
-            }
+                ItemUseUI.instance.Open(requiredKey, OpenDoor);
             else
-            {
-                Debug.Log("열쇠가 필요하다.");   
-            }
+                Debug.Log("열쇠가 필요하다.");
         }
+    }
+    private void OpenDoor()
+    {
+        gameObject.SetActive(false);
     }
 }
