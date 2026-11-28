@@ -15,7 +15,7 @@ public class InventoryManager : MonoBehaviour
     private void Update()
     {
         if (Keyboard.current == null) return;
-        if (ViewObject.IsOpen) return;
+        if (ViewObject.IsOpen || DoorKnob.IsOpen || ItemUseUI.IsOpen) return;
         if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
             menuActivated = !menuActivated;
@@ -25,6 +25,18 @@ public class InventoryManager : MonoBehaviour
     }
     public int AddItem(ItemSO itemData, int quantity)
     {
+        quantity = FillSlots(itemData, quantity);
+
+        while (quantity > 0)    // 빈 슬롯이 없으면 슬롯을 새로 만들어서 계속 넣음
+        {
+            CreateSlot();
+            quantity = FillSlots(itemData, quantity);
+        }
+        RefreshFilter();
+        return quantity;
+    }
+    private int FillSlots(ItemSO itemData, int quantity)
+    {
         for (int i = 0; i < itemSlot.Length && quantity > 0; i++)
         {
             if (!itemSlot[i].isFull && (itemSlot[i].itemData == itemData || itemSlot[i].quantity == 0))
@@ -32,8 +44,15 @@ public class InventoryManager : MonoBehaviour
                 quantity = itemSlot[i].AddItem(itemData, quantity);
             }
         }
-        RefreshFilter();
         return quantity;
+    }
+    private void CreateSlot()
+    {
+        ItemSlot newSlot = Instantiate(itemSlot[0], itemSlot[0].transform.parent);  // 첫 번째 슬롯을 복제
+        newSlot.ResetSlot();
+
+        System.Array.Resize(ref itemSlot, itemSlot.Length + 1);
+        itemSlot[itemSlot.Length - 1] = newSlot;
     }
     public bool HasItem(ItemSO item)
     {
@@ -49,7 +68,10 @@ public class InventoryManager : MonoBehaviour
         for(int i = 0;i<itemSlot.Length;i++)
         {
             if (itemSlot[i].itemData == item && itemSlot[i].quantity > 0)
+            {
                 itemSlot[i].RemoveOne();
+                return;
+            }
         }
     }
     public void FilterSlots(int categoryIndex)  
