@@ -1,11 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class DoorFor2F : MonoBehaviour
+public class CutRoadForLadder : MonoBehaviour
 {
     [SerializeField] private ItemSO requiredKey;
     private bool isPlayerInRange = false;
-
+    [SerializeField] private GameObject ladder;
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
@@ -24,12 +24,14 @@ public class DoorFor2F : MonoBehaviour
         {
             if (InventoryManager.instance.HasItem(requiredKey))
             {
-                //2층 이동 로직
+                //사다리 생겨남
+                ladder.SetActive(true);
+                InventoryManager.instance.UseItem(requiredKey);
                 gameObject.SetActive(false);
             }
             else
             {
-                Debug.Log("열쇠가 필요하다.");   
+                Debug.Log("사다리 필요.");
             }
         }
     }

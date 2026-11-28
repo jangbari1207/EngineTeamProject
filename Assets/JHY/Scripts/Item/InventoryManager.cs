@@ -15,7 +15,7 @@ public class InventoryManager : MonoBehaviour
     private void Update()
     {
         if (Keyboard.current == null) return;
-
+        if (ViewObject.IsOpen) return;
         if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
             menuActivated = !menuActivated;

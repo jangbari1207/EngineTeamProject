@@ -15,7 +15,7 @@ public class Door_JCY : MonoBehaviour , IObject_JCY
     [SerializeField] private TalkTextSO talkTextOnUse;
     [SerializeField] private QuestStepData minimumQuestForTalk;
     private bool hasPlayedUseDialogue;
-
+    [SerializeField] private DoorKnob _knob;
     public void SetLocked(bool locked)
     {
         _isKey = locked;
@@ -27,13 +27,14 @@ public class Door_JCY : MonoBehaviour , IObject_JCY
         {
             return;
         }
-        
+
         if (_isKey)
         {
-            Debug.Log("열쇠필요");   
+            if (_knob != null) _knob.Open();
+            else Debug.Log("열쇠필요");
             return;
         }
-        
+
         if (_endDoor._collider2D != null && _camera != null)
         {
             _camera.BoundingShape2D = _endDoor._collider2D;
