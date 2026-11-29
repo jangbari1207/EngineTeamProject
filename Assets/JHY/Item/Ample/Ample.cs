@@ -5,10 +5,10 @@ public class Ample : MonoBehaviour
 {
     public static bool IsOpen { get; private set; }
 
-    [SerializeField] private ItemSO match;          // 성냥
-    [SerializeField] private ItemSO keyReward;      // 얻는 열쇠
-    [SerializeField] private GameObject choicePanel; // 앰플 선택창
-    [SerializeField] private GameObject matchButton; // "성냥 사용" 버튼
+    [SerializeField] private ItemSO match;         
+    [SerializeField] private ItemSO keyReward;      
+    [SerializeField] private GameObject choicePanel;
+    [SerializeField] private GameObject matchButton; 
     private bool isPlayerInRange = false;
     private bool opened = false;
 

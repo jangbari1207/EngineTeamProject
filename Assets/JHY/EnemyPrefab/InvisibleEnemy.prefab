@@ -135,12 +135,10 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
   patrolSpeed: 3
   detectRange: 2.06
   revealTime: 3
   showTime: 0.5
-  attackRange: 1.56
   attackCooldown: 1
   damage: 1
   footstepSound: {fileID: 0}
