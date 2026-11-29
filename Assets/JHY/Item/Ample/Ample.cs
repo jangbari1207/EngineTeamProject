@@ -1,20 +1,39 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class Ample : MonoBehaviour
 {
     public static bool IsOpen { get; private set; }
 
-    [SerializeField] private ItemSO match;         
-    [SerializeField] private ItemSO keyReward;      
+    [SerializeField] private ItemSO match;
+    [SerializeField] private ItemSO keyReward;
     [SerializeField] private GameObject choicePanel;
-    [SerializeField] private GameObject matchButton; 
+    [SerializeField] private GameObject matchButton;   // 이제 숨기지 않는다 (기존 연결 유지용)
+
+    [Header("그림 (선택)")]
+    [SerializeField] private Image displayImage;       // choicePanel 안의 Image
+    [SerializeField] private Sprite beforeSprite;      // 열기 전 앰플
+    [SerializeField] private Sprite afterPlainSprite;  // 그냥 열었을 때
+    [SerializeField] private Sprite afterMatchSprite;  // 성냥을 사용했을 때
+    [SerializeField, Min(0f)] private float afterHoldTime = 0.8f;
+
+    [Header("안내 문구 (선택)")]
+    [SerializeField] private TMP_Text noticeText;      // choicePanel 안의 Text
+    [SerializeField] private string needMatchMessage = "성냥이 필요하다.";
+    [SerializeField, Min(0f)] private float noticeTime = 1.5f;
+
     private bool isPlayerInRange = false;
     private bool opened = false;
+    private bool busy = false;
+    private Coroutine noticeRoutine;
 
     private void Awake()
     {
         choicePanel.SetActive(false);
+        SetNotice("");
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -30,28 +49,98 @@ public class Ample : MonoBehaviour
 
         if (isPlayerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
-            matchButton.SetActive(InventoryManager.instance.HasItem(match));  
+            if (matchButton != null) matchButton.SetActive(true);   // 성냥이 없어도 보인다
+            busy = false;
+            SetImage(beforeSprite);
+            SetNotice("");
             IsOpen = true;
             choicePanel.SetActive(true);
         }
     }
-    public void OpenWithMatch()  
+
+    // 버튼: "도구를 사용한다"
+    public void OpenWithMatch()
     {
-        ClosePanel();
-        opened = true;
-        InventoryManager.instance.UseItem(match);
-        InventoryManager.instance.AddItem(keyReward, 1);
-        gameObject.SetActive(false);
+        if (busy) return;
+
+        if (!InventoryManager.instance.HasItem(match))
+        {
+            ShowNotice(needMatchMessage);
+            return;
+        }
+
+        StartCoroutine(ResolveRoutine(afterMatchSprite, () =>
+        {
+            opened = true;
+            InventoryManager.instance.UseItem(match);
+            InventoryManager.instance.AddItem(keyReward, 1);
+            gameObject.SetActive(false);
+        }));
     }
-    public void OpenPlain()       
+
+    // 버튼: "연다"
+    public void OpenPlain()
     {
-        ClosePanel();
-        Debug.Log("Die");
-        //PlayerHealth.instance.TakeDamage(PlayerHealth.instance.maxHealth);
+        if (busy) return;
+
+        StartCoroutine(ResolveRoutine(afterPlainSprite, () =>
+        {
+            Debug.Log("Die");
+            //PlayerHealth.instance.TakeDamage(PlayerHealth.instance.maxHealth);
+        }));
     }
-    public void ClosePanel()      
+
+    // 버튼: 닫기 / 취소
+    public void ClosePanel()
     {
+        if (busy) return;
         IsOpen = false;
         choicePanel.SetActive(false);
+        SetNotice("");
+    }
+
+    // 그림을 바꿔 잠깐 보여 준 뒤 패널을 닫고 결과를 실행한다
+    private IEnumerator ResolveRoutine(Sprite afterSprite, System.Action result)
+    {
+        busy = true;
+        SetNotice("");
+        if (afterSprite != null)
+        {
+            SetImage(afterSprite);
+            yield return new WaitForSecondsRealtime(afterHoldTime);
+        }
+        busy = false;
+
+        ClosePanel();
+        result?.Invoke();
+    }
+
+    private void ShowNotice(string message)
+    {
+        Debug.Log(message);
+        if (noticeText == null) return;
+
+        if (noticeRoutine != null) StopCoroutine(noticeRoutine);
+        noticeRoutine = StartCoroutine(NoticeRoutine(message));
+    }
+
+    private IEnumerator NoticeRoutine(string message)
+    {
+        SetNotice(message);
+        yield return new WaitForSecondsRealtime(noticeTime);
+        SetNotice("");
+        noticeRoutine = null;
+    }
+
+    private void SetNotice(string message)
+    {
+        if (noticeText != null) noticeText.text = message;
+    }
+
+    private void SetImage(Sprite sprite)
+    {
+        if (displayImage == null) return;
+        displayImage.sprite = sprite;
+        displayImage.enabled = sprite != null;
     }
 }
