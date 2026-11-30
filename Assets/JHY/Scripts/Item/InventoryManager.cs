@@ -11,6 +11,14 @@ public class InventoryManager : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        menuActivated = false;
+        if (InventoryMenu != null) InventoryMenu.SetActive(false);
+
+        if (itemSlot == null) return;
+        for (int i = 0; i < itemSlot.Length; i++)
+        {
+            if (itemSlot[i] != null) itemSlot[i].ResetSlot();
+        }
     }
     private void Update()
     {
@@ -20,19 +28,17 @@ public class InventoryManager : MonoBehaviour
         {
             menuActivated = !menuActivated;
             Time.timeScale = menuActivated ? 0 : 1;
-            InventoryMenu.SetActive(menuActivated);
+            if (InventoryMenu != null) InventoryMenu.SetActive(menuActivated);
         }
     }
     public int AddItem(ItemSO itemData, int quantity)
     {
-        quantity = FillSlots(itemData, quantity);
+        if (itemData == null || quantity <= 0 || itemSlot == null)
+            return quantity;
 
-        while (quantity > 0)    // 빈 슬롯이 없으면 슬롯을 새로 만들어서 계속 넣음
-        {
-            CreateSlot();
-            quantity = FillSlots(itemData, quantity);
-        }
+        quantity = FillSlots(itemData, quantity);
         RefreshFilter();
+        // 12칸을 초과한 수량은 호출한 아이템 오브젝트가 처리하도록 남은 수량으로 반환합니다.
         return quantity;
     }
     private int FillSlots(ItemSO itemData, int quantity)
@@ -45,14 +51,6 @@ public class InventoryManager : MonoBehaviour
             }
         }
         return quantity;
-    }
-    private void CreateSlot()
-    {
-        ItemSlot newSlot = Instantiate(itemSlot[0], itemSlot[0].transform.parent);  // 첫 번째 슬롯을 복제
-        newSlot.ResetSlot();
-
-        System.Array.Resize(ref itemSlot, itemSlot.Length + 1);
-        itemSlot[itemSlot.Length - 1] = newSlot;
     }
     public bool HasItem(ItemSO item)
     {
@@ -102,9 +100,11 @@ public class InventoryManager : MonoBehaviour
     }
     public void DeselectAllSlots()
     {
+        if (itemSlot == null) return;
         for (int i = 0; i < itemSlot.Length; i++)
         {
-            itemSlot[i].selectedShader.SetActive(false);
+            if (itemSlot[i] == null) continue;
+            if (itemSlot[i].selectedShader != null) itemSlot[i].selectedShader.SetActive(false);
             itemSlot[i].thisItemSelected = false;
         }
     }
