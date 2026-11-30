@@ -2248,11 +2248,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   _speed: 4.5
-  maxStamina: 100
-  staminaDrainPerSecond: 10
-  staminaRecoveryPerSecond: 7.5
-  dashSpeedMultiplier: 1.2
-  leg: {fileID: 0}
 --- !u!114 &176234312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142292,11 +142287,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b01f974a12f3bf43ba007812e56dfbc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Leg_JCY
+  maxStamina: 100
+  drainDegree: 3
+  drainPerSecond: 1
+  recoverHealthyPerSecond: 1
+  recoverDeformedPerSecond: 0.5
+  stamina: 0
   movement: {fileID: 0}
   degree: 0
   damageBoostMultiplier: 1.5
   fullBoostDuration: 5
   fadeDuration: 5
+  minDashDistance: 1
+  maxDashDistance: 3
+  chargeTime: 1.2
+  chargeMoveMultiplier: 0.4
+  dashDuration: 0.15
+  dashesPerStage: 2
+  ringColor: {r: 0.65, g: 0.35, b: 1, a: 0.9}
+  ringPixelsPerUnit: 20
+  boneBreakSound: {fileID: 0}
+  boneBreakVolume: 1
+  bottomRedColor: {r: 0.5, g: 0, b: 0, a: 1}
+  bottomRedHeightByDegree:
+  - 0.15
+  - 0.3
+  - 0.5
+  bottomRedIntensityByDegree:
+  - 0.4
+  - 0.55
+  - 0.7
+  bottomRedChangeSpeed: 0.5
 --- !u!114 &709430387
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184909,6 +184930,7 @@ MonoBehaviour:
   _hart: {fileID: 1639639390}
   _eye: {fileID: 1535711372}
   _leg: {fileID: 709430386}
+  showStaminaDebug: 1
 --- !u!4 &1509601683
 Transform:
   m_ObjectHideFlags: 0
@@ -185278,19 +185300,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aeedf8dd14a2b94e9bcf4e9d41df615, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Eye_JCY
+  maxStamina: 100
+  drainDegree: 3
+  drainPerSecond: 1
+  recoverHealthyPerSecond: 1
+  recoverDeformedPerSecond: 0.5
+  stamina: 0
   light: {fileID: 931873137}
   degree: 0
   currentLight: 25
   damageValue: 140000000f0000000a000000
   healthValue: 19000000140000000f000000
-  usesPerDeformation: 1
-  revealRange: 7
-  user: {fileID: 0}
-  waveColor: {r: 0.35, g: 0.65, b: 1, a: 1}
-  waveExpandTime: 1
-  waveFadeTime: 1.5
-  waveRingWidth: 0.12
-  waveRingMaterial: {fileID: 0}
 --- !u!114 &1535711373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186509,6 +186529,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba30c63791a2d604dafe55d828debf14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hart
+  maxStamina: 100
+  drainDegree: 3
+  drainPerSecond: 1
+  recoverHealthyPerSecond: 1
+  recoverDeformedPerSecond: 0.5
+  stamina: 0
   currentDeformation: 0
   maxDeformation: 10
 --- !u!114 &1639639391
