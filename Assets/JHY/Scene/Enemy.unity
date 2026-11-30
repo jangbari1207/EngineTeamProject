@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 7872196}
   - component: {fileID: 7872195}
   - component: {fileID: 7872194}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: "\uB9DD\uC6D0\uACBD"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -285,7 +285,7 @@ GameObject:
   - component: {fileID: 8725327}
   - component: {fileID: 8725326}
   - component: {fileID: 8725325}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: "\uAE30\uB85D\uC9C0"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1208,7 +1208,7 @@ GameObject:
   m_Component:
   - component: {fileID: 85264730}
   - component: {fileID: 85264731}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: ladder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1633,7 +1633,7 @@ GameObject:
   m_Component:
   - component: {fileID: 117229770}
   - component: {fileID: 117229771}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: s
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2367,7 +2367,7 @@ GameObject:
   m_Component:
   - component: {fileID: 211946130}
   - component: {fileID: 211946131}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: s
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3173,7 +3173,7 @@ GameObject:
   - component: {fileID: 349111150}
   - component: {fileID: 349111149}
   - component: {fileID: 349111148}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LampDesk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3959,7 +3959,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 400937010}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: "\uC0C1\uD638\uC791\uC6A9"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4753,7 +4753,7 @@ GameObject:
   m_Component:
   - component: {fileID: 493191171}
   - component: {fileID: 493191172}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: s
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -139951,7 +139951,7 @@ GameObject:
   - component: {fileID: 549809787}
   - component: {fileID: 549809786}
   - component: {fileID: 549809785}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: CleanerDesk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -141180,7 +141180,7 @@ GameObject:
   - component: {fileID: 669933553}
   - component: {fileID: 669933552}
   - component: {fileID: 669933551}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Ladder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -141616,7 +141616,7 @@ GameObject:
   - component: {fileID: 736172021}
   - component: {fileID: 736172020}
   - component: {fileID: 736172019}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LockDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -142156,7 +142156,7 @@ GameObject:
   m_Component:
   - component: {fileID: 779572158}
   - component: {fileID: 779572159}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: panja
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -175948,7 +175948,7 @@ GameObject:
   - component: {fileID: 884399014}
   - component: {fileID: 884399015}
   - component: {fileID: 884399016}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: CutRoadForLadder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180340,7 +180340,7 @@ GameObject:
   - component: {fileID: 1362869282}
   - component: {fileID: 1362869281}
   - component: {fileID: 1362869280}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: DoorFor2F
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180568,7 +180568,7 @@ GameObject:
   - component: {fileID: 1374606314}
   - component: {fileID: 1374606313}
   - component: {fileID: 1374606312}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Key2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180719,7 +180719,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1384162775}
   - component: {fileID: 1384162776}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: s
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182327,7 +182327,7 @@ GameObject:
   - component: {fileID: 1529979838}
   - component: {fileID: 1529979837}
   - component: {fileID: 1529979836}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Match
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182509,7 +182509,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1536066443}
   - component: {fileID: 1536066444}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: s
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182699,7 +182699,7 @@ GameObject:
   - component: {fileID: 1543985199}
   - component: {fileID: 1543985201}
   - component: {fileID: 1543985200}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Dumy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -183652,7 +183652,7 @@ GameObject:
   - component: {fileID: 1639986793}
   - component: {fileID: 1639986792}
   - component: {fileID: 1639986791}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Pandent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -183942,7 +183942,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1677215139}
   - component: {fileID: 1677215140}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: s
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184541,7 +184541,7 @@ GameObject:
   - component: {fileID: 1781960240}
   - component: {fileID: 1781960238}
   - component: {fileID: 1781960241}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Picture
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184902,7 +184902,7 @@ GameObject:
   - component: {fileID: 1826513906}
   - component: {fileID: 1826513908}
   - component: {fileID: 1826513907}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: CutRoadForPanja
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -185581,7 +185581,7 @@ GameObject:
   - component: {fileID: 1897113093}
   - component: {fileID: 1897113092}
   - component: {fileID: 1897113091}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Panja
   m_TagString: Untagged
   m_Icon: {fileID: 0}
