@@ -5,6 +5,8 @@ public class Hart_JCY : IOrgansEffects_JCY
     public int currentDeformation; 
     [SerializeField , Min(1)] private int maxDeformation;
 
+    public override int CurrentDegree => currentDeformation;
+
     public override void Awake()
     {
         base.Awake();

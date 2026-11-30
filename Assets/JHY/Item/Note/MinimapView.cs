@@ -1,66 +1,86 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// 미니맵 패널(RawImage)에 붙인다. 층 전체가 보이도록 미니맵 카메라를 자동 배치하고,
-// 플레이어 위치에 맞춰 마커(UI)를 움직인다.
 public class MinimapView : MonoBehaviour
 {
-    [SerializeField] private Camera minimapCamera;        // 미니맵 전용 카메라
-    [SerializeField] private RawImage mapImage;           // 지도 표시용 RawImage
-    [SerializeField] private RectTransform marker;        // mapImage의 자식, 앵커 중앙
-    [SerializeField] private Transform player;
-    [SerializeField] private Renderer[] floorRenderers;   // 층 전체를 덮는 TilemapRenderer들
-    [SerializeField] private int textureSize = 512;
-    [SerializeField] private float padding = 1f;
+    public RawImage mapImage;     
+    public RectTransform marker;   
+    public Transform player;
 
-    private RenderTexture rt;
-    private Vector2 center;
-    private float halfSize;   // 카메라가 보는 정사각형 한 변의 절반(월드 단위)
+    const float imageW = 1018;
+    const float imageH = 862;
 
-    private void Awake()
+    const float originX = -25;
+    const float originY = 2;
+    const float tileSize = 13;
+    const float margin = 28;
+
+    string[] roomNames =
     {
-        rt = new RenderTexture(textureSize, textureSize, 16);
-        minimapCamera.targetTexture = rt;
-        minimapCamera.orthographic = true;
-        mapImage.texture = rt;
-        FitCamera();
-    }
-
-    private void OnEnable()  { if (minimapCamera != null) minimapCamera.enabled = true; }
-    private void OnDisable() { if (minimapCamera != null) minimapCamera.enabled = false; }
-
-    private void OnDestroy()
+        "Boundery_Way (1)", "Boundery_Way", "Boundery_Guest (1)", "Boundery_Guest", "Boundery_Cafe",
+        "Boundery_Hoal", "Boundery_Way_3", "Boundery_Book", "Boundery_Garden"
+    };
+    string[] imageNames = { "Way1", "Way", "Guest2", "Guest", "Cafe", "Hall", "Way3", "Way3", "Garden" };
+    Vector2[] offsets =
     {
-        if (rt != null) rt.Release();
-    }
+        new Vector2(0, 0), new Vector2(0, 9), new Vector2(-9, -12), new Vector2(29, 1), new Vector2(19, 12),
+        new Vector2(-1, 6), new Vector2(-20, 14), new Vector2(-20, 14), new Vector2(-19, 26)
+    };
 
-    private void FitCamera()
+    GameObject[] roomImages;
+    int current = -1;   
+
+    void Start()
     {
-        Bounds b = default;
-        bool has = false;
-        foreach (Renderer r in floorRenderers)
+        mapImage.enabled = false;  
+
+        roomImages = new GameObject[roomNames.Length];
+        for (int i = 0; i < roomNames.Length; i++)
         {
-            if (r == null) continue;
-            if (!has) { b = r.bounds; has = true; }
-            else b.Encapsulate(r.bounds);
-        }
-        if (!has)
-        {
-            Debug.LogWarning("MinimapView: floorRenderers가 비어 있습니다.", this);
-            return;
-        }
+            GameObject obj = new GameObject(imageNames[i], typeof(RawImage));
+            obj.transform.SetParent(mapImage.transform, false);
 
-        center = b.center;
-        halfSize = Mathf.Max(b.size.x, b.size.y) * 0.5f + padding;
-        minimapCamera.orthographicSize = halfSize;
-        minimapCamera.transform.position = new Vector3(center.x, center.y, minimapCamera.transform.position.z);
+            RectTransform rt = obj.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+
+            obj.GetComponent<RawImage>().texture = Resources.Load<Texture2D>("Minimap/Room_" + imageNames[i]);
+            obj.transform.SetAsFirstSibling();   
+            obj.SetActive(false);
+            roomImages[i] = obj;
+        }
     }
 
-    private void LateUpdate()
+    void LateUpdate()
     {
-        if (player == null || marker == null || halfSize <= 0f) return;
+        Room room = Room.Find(player.position);
+        if (room != null)
+        {
+            for (int i = 0; i < roomNames.Length; i++)
+            {
+                if (room.name == roomNames[i]) current = i;
+            }
+        }
+        if (current == -1) return;
 
-        Vector2 n = ((Vector2)player.position - center) / (halfSize * 2f);   // -0.5 ~ 0.5
-        marker.anchoredPosition = n * mapImage.rectTransform.rect.size;
+        roomImages[current].SetActive(true);
+
+        Vector2 pos = player.position;
+        if (roomNames[current] == "Boundery_Way") pos.x = ShortenWayX(pos.x);
+        float x = (pos.x + offsets[current].x - originX) * tileSize + margin;
+        float y = (pos.y + offsets[current].y - originY) * tileSize + margin;
+
+        Vector2 size = mapImage.rectTransform.rect.size;
+        marker.anchoredPosition = new Vector2((x / imageW - 0.5f) * size.x, (y / imageH - 0.5f) * size.y);
+    }
+
+    float ShortenWayX(float x)
+    {
+        x = Mathf.Clamp(x, -11, 18);
+        if (x < 2) return Mathf.Lerp(-5, 2, Mathf.InverseLerp(-11, 2, x));
+        if (x > 4) return Mathf.Lerp(4, 11, Mathf.InverseLerp(4, 18, x));
+        return x;
     }
 }
