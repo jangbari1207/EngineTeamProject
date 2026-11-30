@@ -21,27 +21,72 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
     public TMP_Text ItemDescriptionText;
     public GameObject selectedShader;
     public bool thisItemSelected;
+
+    private void Awake()
+    {
+        if (itemData == null)
+        {
+            slotSet(null);
+            ClearDescription();
+        }
+    }
+
     public int AddItem(ItemSO itemData, int quantity)
     {
-        if (isFull)
+        if (itemData == null || quantity <= 0 || isFull)
             return quantity;
 
-        this.itemData = itemData;
-        itemImage.sprite = itemData.sprite;
+        slotSet(itemData);
         this.quantity += quantity;
-        quantityText.enabled = true;
+        if (quantityText != null) quantityText.enabled = true;
 
         if (this.quantity >= maxNumberOfItems)
         {
             int extraItems = this.quantity - maxNumberOfItems;
             this.quantity = maxNumberOfItems;
-            quantityText.text = this.quantity.ToString();
+            if (quantityText != null) quantityText.text = this.quantity.ToString();
             isFull = true;
             return extraItems;
         }
 
-        quantityText.text = this.quantity.ToString();
+        if (quantityText != null) quantityText.text = this.quantity.ToString();
         return 0;
+    }
+
+    // ItemSO를 슬롯에 연결하고 슬롯 아이콘을 표시합니다.
+    public void slotSet(ItemSO data)
+    {
+        itemData = data;
+        if (itemImage != null)
+        {
+            itemImage.sprite = data != null ? data.sprite : empty;
+            SetImageVisible(itemImage, data != null && data.sprite != null);
+        }
+
+        if (data == null)
+        {
+            ClearDescription();
+            return;
+        }
+
+        if (ItemDescriptionNameText != null)
+        {
+            ItemDescriptionNameText.text = data.itemName;
+            ItemDescriptionNameText.gameObject.SetActive(true);
+            SetTextVisible(ItemDescriptionNameText, true);
+        }
+        if (ItemDescriptionText != null)
+        {
+            ItemDescriptionText.text = data.itemDescription;
+            ItemDescriptionText.gameObject.SetActive(true);
+            SetTextVisible(ItemDescriptionText, true);
+        }
+        if (itemDescriptionImage != null)
+        {
+            itemDescriptionImage.sprite = data.sprite;
+            itemDescriptionImage.gameObject.SetActive(data.sprite != null);
+            SetImageVisible(itemDescriptionImage, data.sprite != null);
+        }
     }
     public void OnPointerClick(PointerEventData eventData)
     {
@@ -78,7 +123,7 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         }
 
         InventoryManager.instance.DeselectAllSlots();
-        selectedShader.SetActive(true);
+        if (selectedShader != null) selectedShader.SetActive(true);
         thisItemSelected = true;
 
         if (itemData == null)
@@ -87,9 +132,7 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
             return;
         }
 
-        ItemDescriptionNameText.text = itemData.itemName;
-        ItemDescriptionText.text = itemData.itemDescription;
-        itemDescriptionImage.sprite = itemData.sprite;
+        slotSet(itemData);
     }
     public void RemoveOne()
     {
@@ -97,33 +140,57 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         isFull = false;
         if (quantity <= 0)
             EmptySlot();
-        else
+        else if (quantityText != null)
             quantityText.text = quantity.ToString();
     }
     private void EmptySlot()
     {
-        itemData = null;
+        slotSet(null);
         quantity = 0;
-        quantityText.enabled = false;
-        itemImage.sprite = empty;
+        if (quantityText != null) quantityText.enabled = false;
         ClearDescription();
         InventoryManager.instance.RefreshFilter();
     }
-    // 새 슬롯을 복제할 때 빈 상태로 되돌리는 용도
+    // 슬롯을 빈 상태로 초기화할 때 사용합니다.
     public void ResetSlot()
     {
-        itemData = null;
+        slotSet(null);
         quantity = 0;
         isFull = false;
         thisItemSelected = false;
         if (quantityText != null) quantityText.enabled = false;
-        if (itemImage != null) itemImage.sprite = empty;
         if (selectedShader != null) selectedShader.SetActive(false);
+        ClearDescription();
     }
     public void ClearDescription()
     {
-        ItemDescriptionNameText.text = "";
-        ItemDescriptionText.text = "";
-        itemDescriptionImage.sprite = empty;
+        if (ItemDescriptionNameText != null) ItemDescriptionNameText.text = "";
+        if (ItemDescriptionText != null) ItemDescriptionText.text = "";
+        if (itemDescriptionImage != null)
+        {
+            itemDescriptionImage.sprite = empty;
+            itemDescriptionImage.gameObject.SetActive(false);
+            SetImageVisible(itemDescriptionImage, false);
+        }
+        if (ItemDescriptionNameText != null) ItemDescriptionNameText.gameObject.SetActive(false);
+        if (ItemDescriptionText != null) ItemDescriptionText.gameObject.SetActive(false);
+        SetTextVisible(ItemDescriptionNameText, false);
+        SetTextVisible(ItemDescriptionText, false);
+    }
+
+    private static void SetImageVisible(Image image, bool visible)
+    {
+        if (image == null) return;
+        Color color = image.color;
+        color.a = visible ? 1f : 0f;
+        image.color = color;
+    }
+
+    private static void SetTextVisible(TMP_Text text, bool visible)
+    {
+        if (text == null) return;
+        Color color = text.color;
+        color.a = visible ? 1f : 0f;
+        text.color = color;
     }
 }

@@ -48,9 +48,13 @@ public class OragansManager_JCY : MonoBehaviour
             _eye.Deformation(1);
         }
         
-        if (Keyboard.current.eKey.wasPressedThisFrame)
-        { 
-            _eye.Deformation(-1);
+        if (Keyboard.current.yKey.wasPressedThisFrame)
+        {
+            Debug.Log("[OragansManager_JCY] Y 키 입력: 눈 치유 요청");
+            if (_eye != null)
+                _eye.Deformation(-1);
+            else
+                Debug.LogWarning("[OragansManager_JCY] Eye_JCY가 연결되지 않아 눈을 치유할 수 없습니다.", this);
         }
     }
 
