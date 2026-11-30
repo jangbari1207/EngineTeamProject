@@ -1,66 +1,95 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 미니맵 패널(RawImage)에 붙인다. 층 전체가 보이도록 미니맵 카메라를 자동 배치하고,
-// 플레이어 위치에 맞춰 마커(UI)를 움직인다.
 public class MinimapView : MonoBehaviour
 {
-    [SerializeField] private Camera minimapCamera;        // 미니맵 전용 카메라
-    [SerializeField] private RawImage mapImage;           // 지도 표시용 RawImage
-    [SerializeField] private RectTransform marker;        // mapImage의 자식, 앵커 중앙
+    [SerializeField] private RawImage mapImage;       
+    [SerializeField] private Texture mapTexture;    
+    [SerializeField] private RectTransform marker;    
     [SerializeField] private Transform player;
-    [SerializeField] private Renderer[] floorRenderers;   // 층 전체를 덮는 TilemapRenderer들
-    [SerializeField] private int textureSize = 512;
-    [SerializeField] private float padding = 1f;
 
-    private RenderTexture rt;
-    private Vector2 center;
-    private float halfSize;   // 카메라가 보는 정사각형 한 변의 절반(월드 단위)
+    private const float ImageWidth = 1018;
+    private const float ImageHeight = 862;
+    private const float PixelsPerUnit = 13;    
+    private const float OriginX = -25;             
+    private const float OriginY = 2;             
+    private const float MarginX = 28;            
+    private const float MarginBottom = 28;        
+
+    private struct RoomEntry
+    {
+        public string objectName;      
+        public Vector2 offset;        
+        public Vector2 min, max;       
+
+        public RoomEntry(string name, float ox, float oy, float x0, float y0, float x1, float y1)
+        {
+            objectName = name;
+            offset = new Vector2(ox, oy);
+            min = new Vector2(x0, y0);
+            max = new Vector2(x1, y1);
+        }
+    }
+
+    private static readonly RoomEntry[] Rooms =
+    {
+        new RoomEntry("Boundery_Way (1)", 0, 0, -25, 37, 49, 64),  
+        new RoomEntry("Boundery_Way", 0, 9, -5, 21, 11, 33),  
+        new RoomEntry("Boundery_Guest (1)", -9, -12, 9, 67, 20, 74),  
+        new RoomEntry("Boundery_Guest", 29, 1, -51, 54, -44, 61),  
+        new RoomEntry("Boundery_Cafe", 19, 12, -33, -4, -24, 21),  
+        new RoomEntry("Boundery_Hoal", -1, 6, -4, -4, 13, 13),  
+        new RoomEntry("Boundery_Way_3", -20, 14, 31, 6, 34, 19), 
+        new RoomEntry("Boundery_Book", -20, 14, 31, 6, 34, 19), 
+        new RoomEntry("Boundery_Garden", -19, 26, 29, -24, 39, -6),  
+    };
+
+    private Dictionary<string, RoomEntry> roomByName;
+    private bool hasLast;
+    private RoomEntry lastRoom;
+
+    private const string WayName = "Boundery_Way";
+    private static float RemapWayX(float x)
+    {
+        x = Mathf.Clamp(x, -11f, 18f);
+        if (x < 2f) return Mathf.Lerp(-5f, 2f, Mathf.InverseLerp(-11f, 2f, x));
+        if (x > 4f) return Mathf.Lerp(4f, 11f, Mathf.InverseLerp(4f, 18f, x));
+        return x;
+    }
 
     private void Awake()
     {
-        rt = new RenderTexture(textureSize, textureSize, 16);
-        minimapCamera.targetTexture = rt;
-        minimapCamera.orthographic = true;
-        mapImage.texture = rt;
-        FitCamera();
-    }
+        roomByName = new Dictionary<string, RoomEntry>();
+        foreach (RoomEntry r in Rooms) roomByName[r.objectName] = r;
 
-    private void OnEnable()  { if (minimapCamera != null) minimapCamera.enabled = true; }
-    private void OnDisable() { if (minimapCamera != null) minimapCamera.enabled = false; }
-
-    private void OnDestroy()
-    {
-        if (rt != null) rt.Release();
-    }
-
-    private void FitCamera()
-    {
-        Bounds b = default;
-        bool has = false;
-        foreach (Renderer r in floorRenderers)
-        {
-            if (r == null) continue;
-            if (!has) { b = r.bounds; has = true; }
-            else b.Encapsulate(r.bounds);
-        }
-        if (!has)
-        {
-            Debug.LogWarning("MinimapView: floorRenderers가 비어 있습니다.", this);
-            return;
-        }
-
-        center = b.center;
-        halfSize = Mathf.Max(b.size.x, b.size.y) * 0.5f + padding;
-        minimapCamera.orthographicSize = halfSize;
-        minimapCamera.transform.position = new Vector3(center.x, center.y, minimapCamera.transform.position.z);
+        if (mapTexture != null && mapImage != null) mapImage.texture = mapTexture;
     }
 
     private void LateUpdate()
     {
-        if (player == null || marker == null || halfSize <= 0f) return;
+        if (player == null || marker == null || mapImage == null) return;
 
-        Vector2 n = ((Vector2)player.position - center) / (halfSize * 2f);   // -0.5 ~ 0.5
-        marker.anchoredPosition = n * mapImage.rectTransform.rect.size;
+        Vector2 pos = player.position;
+
+        Room room = Room.Find(pos);
+        if (room != null && roomByName.TryGetValue(room.gameObject.name, out RoomEntry found))
+        {
+            lastRoom = found;
+            hasLast = true;
+        }
+        if (!hasLast) return;
+
+        if (lastRoom.objectName == WayName) pos.x = RemapWayX(pos.x);
+
+        pos.x = Mathf.Clamp(pos.x, lastRoom.min.x, lastRoom.max.x);
+        pos.y = Mathf.Clamp(pos.y, lastRoom.min.y, lastRoom.max.y);
+
+        float pxX = MarginX + (pos.x + lastRoom.offset.x - OriginX) * PixelsPerUnit;
+        float pxY = MarginBottom + (pos.y + lastRoom.offset.y - OriginY) * PixelsPerUnit;
+
+        Vector2 size = mapImage.rectTransform.rect.size;
+        marker.anchoredPosition = new Vector2((pxX / ImageWidth - 0.5f) * size.x,
+                                              (pxY / ImageHeight - 0.5f) * size.y);
     }
 }
