@@ -19,5 +19,7 @@ MonoBehaviour:
   transformationNote: ""
   npcDialogue: "미술관 창고를 둘러보자."
   requiredItem: {fileID: 0}
-  turnOnIds: []
+  turnOnIds:
+  - Panja
+  - Ladder
   turnOffIds: []

@@ -49,7 +49,7 @@ public class TalkManager : MonoSingleton<TalkManager>
 
     private void Update()
     {
-        if (!_isDisplay || !_isDialogue || Keyboard.current == null ||
+        if (!_isDisplay || Keyboard.current == null ||
             !Keyboard.current.spaceKey.wasPressedThisFrame)
             return;
 
@@ -57,7 +57,7 @@ public class TalkManager : MonoSingleton<TalkManager>
             _skipTypingRequested = true;
         else if (_closeOnAdvance)
             CloseTalk();
-        else
+        else if (_isDialogue)
             _advanceRequested = true;
     }
 
@@ -85,13 +85,40 @@ public class TalkManager : MonoSingleton<TalkManager>
 
     public void ShowObjectInfo(string title, string description)
     {
+        StartCoroutine(ShowObjectInfoRoutine(title, description));
+    }
+
+    private IEnumerator ShowObjectInfoRoutine(string title, string description)
+    {
         _isDialogue = false;
+        _isTyping = true;
+        _closeOnAdvance = true;
+        _skipTypingRequested = false;
+        _advanceRequested = false;
+
         talkPanel.DOKill();
-        titleTxt.text = title;
-        descTxt.text = description;
+        titleTxt.text = title ?? string.Empty;
+        descTxt.text = string.Empty;
         descTxt.maxVisibleCharacters = int.MaxValue;
+        if (!_isDisplay)
+            talkPanel.localScale = Vector3.zero;
+
         _isDisplay = true;
         talkPanel.DOScale(1, duration).SetEase(Ease.OutQuart);
+
+        yield return TextTypewriter.Instance.TypeText(
+            descTxt,
+            description,
+            0.06f,
+            () => CurrentSpeedMultiplier,
+            () => _skipTypingRequested);
+
+        _isTyping = false;
+        _skipTypingRequested = false;
+
+        yield return WaitForNextLine(1.5f);
+        if (_isDisplay)
+            CloseTalk();
     }
 
     public void ShowTalk(string speakerName, string dialogue)

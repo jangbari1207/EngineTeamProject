@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 
-public class Door_JCY : MonoBehaviour , IObject_JCY
+public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
 {
     [SerializeField] private Door_JCY _endDoor;
     [SerializeField] private CinemachineConfiner2D _camera;
@@ -16,6 +16,7 @@ public class Door_JCY : MonoBehaviour , IObject_JCY
     [SerializeField] private QuestStepData minimumQuestForTalk;
     private bool hasPlayedUseDialogue;
     [SerializeField] private DoorKnob _knob;
+    [SerializeField] private ObjectDescriptionSO objectInfo;
     public void SetLocked(bool locked)
     {
         _isKey = locked;
@@ -85,5 +86,10 @@ public class Door_JCY : MonoBehaviour , IObject_JCY
 
         hasPlayedUseDialogue = true;
         talkManager.ShowTalk(talkTextOnUse);
+    }
+
+    public void ShowDescription()
+    {
+        TalkManager.Instance.ShowObjectInfo(objectInfo.objectName, objectInfo.description);
     }
 }
