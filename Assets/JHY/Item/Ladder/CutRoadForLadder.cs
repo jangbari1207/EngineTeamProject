@@ -23,16 +23,15 @@ public class CutRoadForLadder : MonoBehaviour
         if (isPlayerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             if (InventoryManager.instance.HasItem(requiredKey))
-            {
-                //사다리 생겨남
-                ladder.SetActive(true);
-                InventoryManager.instance.UseItem(requiredKey);
-                gameObject.SetActive(false);
-            }
+                ItemUseUI.instance.Open(requiredKey, PlaceLadder);
             else
-            {
                 Debug.Log("사다리 필요.");
-            }
         }
+    }
+    private void PlaceLadder()
+    {
+        ladder.SetActive(true);
+        InventoryManager.instance.UseItem(requiredKey);
+        gameObject.SetActive(false);
     }
 }

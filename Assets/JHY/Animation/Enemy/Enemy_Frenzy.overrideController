@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Enemy_Frenzy
+  m_Controller: {fileID: 9100000, guid: 06062db658668504493292f17341b75c, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: a79dce45ffe589849baa55abebd7d634, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: a02726384da480b4094890a4fe551657, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 39e885cd9e7549a4a81176beb1a7aa32, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 7b0e45472f1e385419bc3563e7e885ea, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: adb673e3082eb5d4da1401a4caf5f3d3, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 99cfb60dd400489989ad7797ffa19852, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: a18031890bd3424bb6e96c24b19bc78d, type: 2}
+    m_OverrideClip: {fileID: 0}

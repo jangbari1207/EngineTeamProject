@@ -19,7 +19,7 @@ public class ItemGiver : MonoBehaviour , IObject_JCY
 
     public void Interaction(PlayerInterecttion_JCY player, FadePanel_JCY fadePanelJcy = null)
     {
-        Debug.Log("ㅇㅇ");
+        Debug.Log("ㅇㅇ");    
         quantity = InventoryManager.instance.AddItem(itemData, quantity);
 
         if (quantity <= 0 && openedSprite != null)
