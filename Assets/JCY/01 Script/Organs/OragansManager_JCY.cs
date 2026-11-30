@@ -45,10 +45,10 @@ public class OragansManager_JCY : MonoBehaviour
         
         if (Keyboard.current.qKey.wasPressedThisFrame)
         { 
-            _eye.Use();
+            _eye.Deformation(1);
         }
         
-        if (Keyboard.current.yKey.wasPressedThisFrame)
+        if (Keyboard.current.eKey.wasPressedThisFrame)
         { 
             _eye.Deformation(-1);
         }
