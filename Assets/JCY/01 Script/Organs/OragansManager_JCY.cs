@@ -11,8 +11,15 @@ public class OragansManager_JCY : MonoBehaviour
     private float _lastShiftTime = float.NegativeInfinity;
     private const float DoubleShiftWindow = 1f;
 
+    [Header("디버그")]
+    [SerializeField] private bool showStaminaDebug = true;
+
     private void Update()
     {
+        TickOrgan(_hart);
+        TickOrgan(_eye);
+        TickOrgan(_leg);
+
         if (Keyboard.current != null &&
             (Keyboard.current.leftShiftKey.wasPressedThisFrame || Keyboard.current.rightShiftKey.wasPressedThisFrame))
         {
@@ -31,7 +38,6 @@ public class OragansManager_JCY : MonoBehaviour
         if (Keyboard.current == null)
             return;
 
-        //테스트 하는 구문 , 빌드시 삭제
         if (Keyboard.current.tKey.wasPressedThisFrame)
         {
             _hart.Deformation(1);
@@ -39,12 +45,34 @@ public class OragansManager_JCY : MonoBehaviour
         
         if (Keyboard.current.qKey.wasPressedThisFrame)
         { 
-            _eye.Deformation(1);
+            _eye.Use();
         }
         
-        if (Keyboard.current.eKey.wasPressedThisFrame)
+        if (Keyboard.current.yKey.wasPressedThisFrame)
         { 
             _eye.Deformation(-1);
         }
+    }
+
+    private void TickOrgan(IOrgansEffects_JCY organ)
+    {
+        if (organ != null)
+            organ.TickStamina(Time.deltaTime);
+    }
+
+    private void OnGUI() //테스트용 UI
+    {
+        if (!showStaminaDebug)
+            return;
+
+        GUI.Label(new Rect(10, 10, 400, 22), Line("눈", _eye));
+        GUI.Label(new Rect(10, 30, 400, 22), Line("다리", _leg));
+        GUI.Label(new Rect(10, 50, 400, 22), Line("심장", _hart));
+    }
+
+    private string Line(string label, IOrgansEffects_JCY organ)
+    {
+        if (organ == null) return label + ": 없음";
+        return $"{label}  변형 {organ.CurrentDegree}단계  기력 {organ.Stamina:0.0}/{organ.MaxStamina:0}";
     }
 }

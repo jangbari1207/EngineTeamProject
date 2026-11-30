@@ -1,95 +1,86 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class MinimapView : MonoBehaviour
 {
-    [SerializeField] private RawImage mapImage;       
-    [SerializeField] private Texture mapTexture;    
-    [SerializeField] private RectTransform marker;    
-    [SerializeField] private Transform player;
+    public RawImage mapImage;     
+    public RectTransform marker;   
+    public Transform player;
 
-    private const float ImageWidth = 1018;
-    private const float ImageHeight = 862;
-    private const float PixelsPerUnit = 13;    
-    private const float OriginX = -25;             
-    private const float OriginY = 2;             
-    private const float MarginX = 28;            
-    private const float MarginBottom = 28;        
+    const float imageW = 1018;
+    const float imageH = 862;
 
-    private struct RoomEntry
+    const float originX = -25;
+    const float originY = 2;
+    const float tileSize = 13;
+    const float margin = 28;
+
+    string[] roomNames =
     {
-        public string objectName;      
-        public Vector2 offset;        
-        public Vector2 min, max;       
-
-        public RoomEntry(string name, float ox, float oy, float x0, float y0, float x1, float y1)
-        {
-            objectName = name;
-            offset = new Vector2(ox, oy);
-            min = new Vector2(x0, y0);
-            max = new Vector2(x1, y1);
-        }
-    }
-
-    private static readonly RoomEntry[] Rooms =
+        "Boundery_Way (1)", "Boundery_Way", "Boundery_Guest (1)", "Boundery_Guest", "Boundery_Cafe",
+        "Boundery_Hoal", "Boundery_Way_3", "Boundery_Book", "Boundery_Garden"
+    };
+    string[] imageNames = { "Way1", "Way", "Guest2", "Guest", "Cafe", "Hall", "Way3", "Way3", "Garden" };
+    Vector2[] offsets =
     {
-        new RoomEntry("Boundery_Way (1)", 0, 0, -25, 37, 49, 64),  
-        new RoomEntry("Boundery_Way", 0, 9, -5, 21, 11, 33),  
-        new RoomEntry("Boundery_Guest (1)", -9, -12, 9, 67, 20, 74),  
-        new RoomEntry("Boundery_Guest", 29, 1, -51, 54, -44, 61),  
-        new RoomEntry("Boundery_Cafe", 19, 12, -33, -4, -24, 21),  
-        new RoomEntry("Boundery_Hoal", -1, 6, -4, -4, 13, 13),  
-        new RoomEntry("Boundery_Way_3", -20, 14, 31, 6, 34, 19), 
-        new RoomEntry("Boundery_Book", -20, 14, 31, 6, 34, 19), 
-        new RoomEntry("Boundery_Garden", -19, 26, 29, -24, 39, -6),  
+        new Vector2(0, 0), new Vector2(0, 9), new Vector2(-9, -12), new Vector2(29, 1), new Vector2(19, 12),
+        new Vector2(-1, 6), new Vector2(-20, 14), new Vector2(-20, 14), new Vector2(-19, 26)
     };
 
-    private Dictionary<string, RoomEntry> roomByName;
-    private bool hasLast;
-    private RoomEntry lastRoom;
+    GameObject[] roomImages;
+    int current = -1;   
 
-    private const string WayName = "Boundery_Way";
-    private static float RemapWayX(float x)
+    void Start()
     {
-        x = Mathf.Clamp(x, -11f, 18f);
-        if (x < 2f) return Mathf.Lerp(-5f, 2f, Mathf.InverseLerp(-11f, 2f, x));
-        if (x > 4f) return Mathf.Lerp(4f, 11f, Mathf.InverseLerp(4f, 18f, x));
-        return x;
+        mapImage.enabled = false;  
+
+        roomImages = new GameObject[roomNames.Length];
+        for (int i = 0; i < roomNames.Length; i++)
+        {
+            GameObject obj = new GameObject(imageNames[i], typeof(RawImage));
+            obj.transform.SetParent(mapImage.transform, false);
+
+            RectTransform rt = obj.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+
+            obj.GetComponent<RawImage>().texture = Resources.Load<Texture2D>("Minimap/Room_" + imageNames[i]);
+            obj.transform.SetAsFirstSibling();   
+            obj.SetActive(false);
+            roomImages[i] = obj;
+        }
     }
 
-    private void Awake()
+    void LateUpdate()
     {
-        roomByName = new Dictionary<string, RoomEntry>();
-        foreach (RoomEntry r in Rooms) roomByName[r.objectName] = r;
+        Room room = Room.Find(player.position);
+        if (room != null)
+        {
+            for (int i = 0; i < roomNames.Length; i++)
+            {
+                if (room.name == roomNames[i]) current = i;
+            }
+        }
+        if (current == -1) return;
 
-        if (mapTexture != null && mapImage != null) mapImage.texture = mapTexture;
-    }
-
-    private void LateUpdate()
-    {
-        if (player == null || marker == null || mapImage == null) return;
+        roomImages[current].SetActive(true);
 
         Vector2 pos = player.position;
-
-        Room room = Room.Find(pos);
-        if (room != null && roomByName.TryGetValue(room.gameObject.name, out RoomEntry found))
-        {
-            lastRoom = found;
-            hasLast = true;
-        }
-        if (!hasLast) return;
-
-        if (lastRoom.objectName == WayName) pos.x = RemapWayX(pos.x);
-
-        pos.x = Mathf.Clamp(pos.x, lastRoom.min.x, lastRoom.max.x);
-        pos.y = Mathf.Clamp(pos.y, lastRoom.min.y, lastRoom.max.y);
-
-        float pxX = MarginX + (pos.x + lastRoom.offset.x - OriginX) * PixelsPerUnit;
-        float pxY = MarginBottom + (pos.y + lastRoom.offset.y - OriginY) * PixelsPerUnit;
+        if (roomNames[current] == "Boundery_Way") pos.x = ShortenWayX(pos.x);
+        float x = (pos.x + offsets[current].x - originX) * tileSize + margin;
+        float y = (pos.y + offsets[current].y - originY) * tileSize + margin;
 
         Vector2 size = mapImage.rectTransform.rect.size;
-        marker.anchoredPosition = new Vector2((pxX / ImageWidth - 0.5f) * size.x,
-                                              (pxY / ImageHeight - 0.5f) * size.y);
+        marker.anchoredPosition = new Vector2((x / imageW - 0.5f) * size.x, (y / imageH - 0.5f) * size.y);
+    }
+
+    float ShortenWayX(float x)
+    {
+        x = Mathf.Clamp(x, -11, 18);
+        if (x < 2) return Mathf.Lerp(-5, 2, Mathf.InverseLerp(-11, 2, x));
+        if (x > 4) return Mathf.Lerp(4, 11, Mathf.InverseLerp(4, 18, x));
+        return x;
     }
 }

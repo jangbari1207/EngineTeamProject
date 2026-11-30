@@ -14,6 +14,7 @@ public class Leg_JCY : IOrgansEffects_JCY
     private bool _damageBoostActive;
 
     public bool IsDamageBoostActive => _damageBoostActive;
+    public override int CurrentDegree => degree;
 
     private void Start()
     {
@@ -46,7 +47,6 @@ public class Leg_JCY : IOrgansEffects_JCY
     {
         if (amount > 0)
         {
-            // 속도 효과가 진행되는 동안에는 Shift로 추가 변형을 발동하지 않는다.
             if (_damageBoostActive)
                 return;
 
