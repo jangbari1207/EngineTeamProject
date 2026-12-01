@@ -12,6 +12,7 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
     [SerializeField] private TalkTextSO restoredLightLine;
     [SerializeField, Min(0f)] private float darknessRadius = 7f;
     [SerializeField, Min(0f)] private float darknessDuration = 5f;
+    [SerializeField] private bool waitForLampBeforeRestoringLight;
     [SerializeField, Min(0f)] private float delayBeforeLeaveQuest = 5f;
     [SerializeField, Min(0f)] private float finalLineHoldDuration = 1.5f;
 
@@ -62,7 +63,6 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
         if (!manager.ReportSignal(questStep4))
             yield break;
 
-        float darknessStartedAt = Time.time;
         Helper butlerHelper = FindFirstObjectByType<Helper>();
         if (butlerHelper != null)
             butlerHelper.enabled = false;
@@ -70,19 +70,25 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
         if (playerEye != null)
             playerEye.OverrideStoryLightRadius(darknessRadius);
 
+        float darknessStartedAt = Time.time;
         yield return PlayLine(talkManager, darknessLine);
 
-        float remainingDarkness = darknessDuration - (Time.time - darknessStartedAt);
-        if (remainingDarkness > 0f)
-            yield return new WaitForSeconds(remainingDarkness);
+        if (!waitForLampBeforeRestoringLight)
+        {
+            float remainingDarkness = darknessDuration - (Time.time - darknessStartedAt);
+            if (remainingDarkness > 0f)
+                yield return new WaitForSeconds(remainingDarkness);
 
-        if (playerEye != null)
-            playerEye.RestoreStoryLightRadius();
+            if (playerEye != null)
+                playerEye.RestoreStoryLightRadius();
+        }
 
         canTakeLamp = true;
-
         while (!lampTaken)
             yield return null;
+
+        if (waitForLampBeforeRestoringLight && playerEye != null)
+            playerEye.RestoreStoryLightRadius();
 
         yield return PlayLine(talkManager, restoredLightLine);
         yield return new WaitForSeconds(delayBeforeLeaveQuest);
