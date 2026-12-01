@@ -12,7 +12,6 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
     public bool isFull;
     public Sprite empty;
     [Header("Item Slot")]
-    [SerializeField] private TMP_Text quantityText;
     [SerializeField] private Image itemImage;
     [SerializeField] private int maxNumberOfItems;
     [Header("Item Description")]
@@ -31,6 +30,22 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         }
     }
 
+    private void OnEnable()
+    {
+        RefreshVisual();
+    }
+
+    // 슬롯 아이콘만 현재 데이터에 맞게 다시 그린다 (설명창은 건드리지 않음)
+    public void RefreshVisual()
+    {
+        bool hasItem = itemData != null && quantity > 0;
+        if (itemImage != null)
+        {
+            itemImage.sprite = hasItem ? itemData.sprite : empty;
+            SetImageVisible(itemImage, hasItem && itemData.sprite != null);
+        }
+    }
+
     public int AddItem(ItemSO itemData, int quantity)
     {
         if (itemData == null || quantity <= 0 || isFull)
@@ -38,18 +53,15 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
 
         slotSet(itemData);
         this.quantity += quantity;
-        if (quantityText != null) quantityText.enabled = true;
 
         if (this.quantity >= maxNumberOfItems)
         {
             int extraItems = this.quantity - maxNumberOfItems;
             this.quantity = maxNumberOfItems;
-            if (quantityText != null) quantityText.text = this.quantity.ToString();
             isFull = true;
             return extraItems;
         }
 
-        if (quantityText != null) quantityText.text = this.quantity.ToString();
         return 0;
     }
 
@@ -143,16 +155,12 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         isFull = false;
         if (quantity <= 0)
             EmptySlot();
-        else if (quantityText != null)
-            quantityText.text = quantity.ToString();
     }
     private void EmptySlot()
     {
         slotSet(null);
         quantity = 0;
-        if (quantityText != null) quantityText.enabled = false;
         ClearDescription();
-        InventoryManager.instance.RefreshFilter();
         InventoryManager.instance.UpdateUseButton();
     }
     // 슬롯을 빈 상태로 초기화할 때 사용합니다.
@@ -162,7 +170,6 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         quantity = 0;
         isFull = false;
         thisItemSelected = false;
-        if (quantityText != null) quantityText.enabled = false;
         if (selectedShader != null) selectedShader.SetActive(false);
         ClearDescription();
     }

@@ -4,7 +4,6 @@ public class ItemSO : ScriptableObject
 {
     public string itemName;
     public StatToChange statToChange;
-    public ItemCategory category;
     public int amountToChangeStat;
     public Sprite sprite;
     [TextArea] public string itemDescription;
@@ -29,11 +28,5 @@ public class ItemSO : ScriptableObject
         health,
         mana,
         stamina
-    }
-    public enum ItemCategory    //분류 용도
-    {
-        tool,
-        recovery,
-        clue
     }
 }
