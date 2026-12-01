@@ -6,19 +6,10 @@ public class Leg_JCY : IOrgansEffects_JCY
     [SerializeField] private PlayerMovement movement;
     [SerializeField] private int degree;
 
-    [Header("차지 대시 (Shift 누르고 있다가 떼기)")]
-    [SerializeField, Min(0f)] private float minDashDistance = 1f;
-    [SerializeField, Min(0f)] private float maxDashDistance = 5f;
-    [Tooltip("최대 거리까지 차지되는 시간")]
-    [SerializeField, Min(0.01f)] private float chargeTime = 1.2f;
-    [Tooltip("차지 중 이동속도 배율")]
-    [SerializeField, Range(0f, 1f)] private float chargeMoveMultiplier = 0.4f;
-    [SerializeField, Min(0.01f)] private float dashDuration = 0.15f;
-    [Tooltip("몇 번 대시할 때마다 변형이 1단계 진행되는지")]
-    [SerializeField, Min(1)] private int dashesPerStage = 2;
-    [SerializeField] private Color ringColor = new Color(0.65f, 0.35f, 1f, 0.9f);
-    [Tooltip("게임 스프라이트의 Pixels Per Unit (픽셀 크기 맞춤)")]
-    [SerializeField, Min(1f)] private float ringPixelsPerUnit = 20f;
+    [Header("속도 증가 (Shift 누르면 잠깐 빨라짐)")]
+    [SerializeField] private float boostMultiplier = 1.8f;  // 몇 배 빨라질지
+    [SerializeField] private float boostDuration = 4f;      // 몇 초 동안 빨라질지
+    [SerializeField] private int usesPerStage = 2;          // 몇 번 쓰면 변형 1단계 올라갈지
 
     [Header("변형 발현 (화면 아래 붉어짐 + 효과음)")]
     [SerializeField] private AudioClip boneBreakSound;
@@ -30,13 +21,11 @@ public class Leg_JCY : IOrgansEffects_JCY
     [SerializeField] private float[] bottomRedIntensityByDegree = { 0.4f, 0.55f, 0.7f };
     [SerializeField, Min(0.01f)] private float bottomRedChangeSpeed = 0.5f;
 
-    private bool _charging;
-    private float _chargeTimer;
-    private int _dashCount;
-    private PixelRing_JCY _ring;
+    private float _boostTimer;   // 남은 속도 증가 시간
+    private int _useCount;       // 지금까지 쓴 횟수
     private AudioSource _audio;
 
-    public bool IsCharging => _charging;
+    public bool IsBoosting => _boostTimer > 0f;
     public override int CurrentDegree => degree;
 
     public override void Awake()
@@ -52,71 +41,42 @@ public class Leg_JCY : IOrgansEffects_JCY
         if (movement == null)
             movement = FindFirstObjectByType<PlayerMovement>();
         ApplySpeedMultiplier();
-        CreateRing();
     }
 
     private void Update()
     {
-        UpdateCharge();
-    }
-
-
-    private void UpdateCharge()
-    {
         if (movement == null || Keyboard.current == null)
             return;
 
-        bool shift = Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed;
-
-        if (!_charging)
+        // Shift를 누른 순간 + 이미 사용 중이 아닐 때만 사용 (사용 중엔 다시 못 씀)
+        bool shiftDown = Keyboard.current.leftShiftKey.wasPressedThisFrame || Keyboard.current.rightShiftKey.wasPressedThisFrame;
+        if (shiftDown && IsBoosting == false)
         {
-            if (shift && !movement.IsDashing)
+            StartBoost();
+        }
+
+        // 속도 증가 시간 줄이기
+        if (IsBoosting)
+        {
+            _boostTimer -= Time.deltaTime;
+            if (_boostTimer <= 0f)
             {
-                _charging = true;
-                _chargeTimer = 0f;
-                movement.SetChargeMultiplier(chargeMoveMultiplier);
-                _ring.gameObject.SetActive(true);
-                _ring.SetRadius(minDashDistance);
+                movement.SetChargeMultiplier(1f);   // 원래 속도로
             }
-            return;
         }
-
-        if (shift)
-        {
-            _chargeTimer += Time.deltaTime;
-            _ring.SetRadius(CurrentDashDistance());
-            return;
-        }
-
-        _charging = false;
-        _ring.gameObject.SetActive(false);
-        movement.SetChargeMultiplier(1f);
-        movement.Dash(movement.FacingDir, CurrentDashDistance(), dashDuration);
-        OnDashUsed();
     }
 
-    private float CurrentDashDistance()
+    private void StartBoost()
     {
-        return Mathf.Lerp(minDashDistance, maxDashDistance, _chargeTimer / chargeTime);
-    }
+        _boostTimer = boostDuration;
+        movement.SetChargeMultiplier(boostMultiplier);
 
-    private void OnDashUsed()
-    {
-        _dashCount++;
-        if (_dashCount >= dashesPerStage)
+        _useCount++;
+        if (_useCount >= usesPerStage)
         {
-            _dashCount = 0;
+            _useCount = 0;
             OragonDamage();
         }
-    }
-
-    private void CreateRing()
-    {
-        if (movement == null)
-            return;
-
-        _ring = PixelRing_JCY.Create(movement.transform, ringColor, ringPixelsPerUnit);
-        _ring.gameObject.SetActive(false);
     }
 
     public override void Deformation(int amount)
@@ -146,7 +106,7 @@ public class Leg_JCY : IOrgansEffects_JCY
             return;
 
         degree--;
-        _dashCount = 0;
+        _useCount = 0;
         ApplySpeedMultiplier();
         ApplyBottomRed();
     }
@@ -173,9 +133,9 @@ public class Leg_JCY : IOrgansEffects_JCY
     {
         switch (degree)
         {
-            case 1: return 0.9f;
-            case 2: return 0.75f;
-            case 3: return 0.5f;
+            case 1: return 0.8f;
+            case 2: return 0.6f;
+            case 3: return 0.4f;
             default: return 1f;
         }
     }
