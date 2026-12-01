@@ -1,55 +1,36 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
     public Rigidbody2D RbCompo { get; private set; }
     [SerializeField] private float _speed = 5f;
 
-    [Header("Dash stamina")]
-    [SerializeField, Min(0f)] private float maxStamina = 100f;
-    [SerializeField, Min(0f)] private float staminaDrainPerSecond = 10f;
-    [SerializeField, Min(0f)] private float staminaRecoveryPerSecond = 7.5f;
-    [SerializeField, Min(0f)] private float dashSpeedMultiplier = 1.2f;
-    [SerializeField] private Leg_JCY leg;
-
-    public float CurrentStamina { get; private set; }
-    public float MaxStamina => maxStamina;
-    public bool IsDashing { get; private set; }
     public float BaseSpeed => _speed;
+    public bool IsDashing => _dashTimer > 0f;
+    public Vector2 FacingDir { get; private set; } = Vector2.down;   // 마지막으로 움직인 방향
 
     private Vector2 _moveDir;
-    private float _organSpeedMultiplier = 1f;
+    private float _organSpeedMultiplier = 1f;   // 다리 변형에 따른 속도
+    private float _chargeMultiplier = 1f;       // 대시 차지 중 감속
+
+    private Vector2 _dashVelocity;
+    private float _dashTimer;
 
     private void Awake()
     {
         RbCompo = GetComponent<Rigidbody2D>();
-        CurrentStamina = maxStamina;
-        if (leg == null)
-            leg = FindFirstObjectByType<Leg_JCY>();
-    }
-
-    private void Update()
-    {
-        bool shiftHeld = Keyboard.current != null &&
-                         (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed);
-        IsDashing = shiftHeld && CurrentStamina > 0f;
-
-        if (IsDashing)
-            CurrentStamina = Mathf.Max(0f, CurrentStamina - staminaDrainPerSecond * Time.deltaTime);
-        else
-            CurrentStamina = Mathf.Min(maxStamina, CurrentStamina + staminaRecoveryPerSecond * Time.deltaTime);
     }
 
     private void FixedUpdate()
     {
-        Move();
-    }
+        if (_dashTimer > 0f)
+        {
+            RbCompo.linearVelocity = _dashVelocity;
+            _dashTimer -= Time.fixedDeltaTime;
+            return;
+        }
 
-    private void Move()
-    {
-        float dashMultiplier = IsDashing ? dashSpeedMultiplier : 1f;
-        RbCompo.linearVelocity = _moveDir * _speed * _organSpeedMultiplier * dashMultiplier;
+        RbCompo.linearVelocity = _moveDir * _speed * _organSpeedMultiplier * _chargeMultiplier;
     }
 
     public void SetOrganSpeedMultiplier(float multiplier)
@@ -57,8 +38,23 @@ public class PlayerMovement : MonoBehaviour
         _organSpeedMultiplier = Mathf.Max(0f, multiplier);
     }
 
+    public void SetChargeMultiplier(float multiplier)
+    {
+        _chargeMultiplier = Mathf.Max(0f, multiplier);
+    }
+
     public void SetDir(Vector2 inputVector)
     {
         _moveDir = inputVector;
+        if (inputVector != Vector2.zero)
+            FacingDir = inputVector.normalized;
+    }
+
+    // dir 방향으로 distance만큼 duration초 동안 이동 (벽에 막히면 멈춤)
+    public void Dash(Vector2 dir, float distance, float duration)
+    {
+        duration = Mathf.Max(0.01f, duration);
+        _dashVelocity = dir.normalized * (distance / duration);
+        _dashTimer = duration;
     }
 }

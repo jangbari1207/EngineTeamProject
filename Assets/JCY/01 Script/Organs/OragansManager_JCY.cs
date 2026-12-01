@@ -8,9 +8,6 @@ public class OragansManager_JCY : MonoBehaviour
     public Eye_JCY _eye;
     [SerializeField] private Leg_JCY _leg;
 
-    private float _lastShiftTime = float.NegativeInfinity;
-    private const float DoubleShiftWindow = 1f;
-
     [Header("디버그")]
     [SerializeField] private bool showStaminaDebug = true;
 
@@ -19,21 +16,6 @@ public class OragansManager_JCY : MonoBehaviour
         TickOrgan(_hart);
         TickOrgan(_eye);
         TickOrgan(_leg);
-
-        if (Keyboard.current != null &&
-            (Keyboard.current.leftShiftKey.wasPressedThisFrame || Keyboard.current.rightShiftKey.wasPressedThisFrame))
-        {
-            if (Time.time - _lastShiftTime <= DoubleShiftWindow)
-            {
-                if (_leg != null)
-                    _leg.Deformation(1);
-                _lastShiftTime = float.NegativeInfinity;
-            }
-            else
-            {
-                _lastShiftTime = Time.time;
-            }
-        }
 
         if (Keyboard.current == null)
             return;

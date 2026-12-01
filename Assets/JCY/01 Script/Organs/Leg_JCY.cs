@@ -1,20 +1,40 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Leg_JCY : IOrgansEffects_JCY
 {
     [SerializeField] private PlayerMovement movement;
     [SerializeField] private int degree;
 
-    [Header("Damage speed boost")]
-    [SerializeField, Min(1f)] private float damageBoostMultiplier = 1.5f;
-    [SerializeField, Min(0f)] private float fullBoostDuration = 5f;
-    [SerializeField, Min(0f)] private float fadeDuration = 5f;
+    [Header("속도 증가 (Shift 누르면 잠깐 빨라짐)")]
+    [SerializeField] private float boostMultiplier = 1.8f;  // 몇 배 빨라질지
+    [SerializeField] private float boostDuration = 4f;      // 몇 초 동안 빨라질지
+    [SerializeField] private int usesPerStage = 2;          // 몇 번 쓰면 변형 1단계 올라갈지
 
-    private float _damageBoostElapsed;
-    private bool _damageBoostActive;
+    [Header("변형 발현 (화면 아래 붉어짐 + 효과음)")]
+    [SerializeField] private AudioClip boneBreakSound;
+    [SerializeField, Range(0f, 1f)] private float boneBreakVolume = 1f;
+    [SerializeField] private Color bottomRedColor = new Color(0.5f, 0f, 0f, 1f);
+    [Tooltip("변형 1, 2, 3단계일 때 붉은 영역 높이 (화면 높이 대비 0~1)")]
+    [SerializeField] private float[] bottomRedHeightByDegree = { 0.15f, 0.3f, 0.5f };
+    [Tooltip("변형 1, 2, 3단계일 때 진하기 (0~1)")]
+    [SerializeField] private float[] bottomRedIntensityByDegree = { 0.4f, 0.55f, 0.7f };
+    [SerializeField, Min(0.01f)] private float bottomRedChangeSpeed = 0.5f;
 
-    public bool IsDamageBoostActive => _damageBoostActive;
+    private float _boostTimer;   // 남은 속도 증가 시간
+    private int _useCount;       // 지금까지 쓴 횟수
+    private AudioSource _audio;
+
+    public bool IsBoosting => _boostTimer > 0f;
     public override int CurrentDegree => degree;
+
+    public override void Awake()
+    {
+        base.Awake();
+        _audio = gameObject.AddComponent<AudioSource>();
+        _audio.playOnAwake = false;
+        _audio.spatialBlend = 0f;
+    }
 
     private void Start()
     {
@@ -25,43 +45,46 @@ public class Leg_JCY : IOrgansEffects_JCY
 
     private void Update()
     {
-        if (!_damageBoostActive)
+        if (movement == null || Keyboard.current == null)
             return;
 
-        _damageBoostElapsed += Time.deltaTime;
-        if (_damageBoostElapsed >= fullBoostDuration + fadeDuration)
+        // Shift를 누른 순간 + 이미 사용 중이 아닐 때만 사용 (사용 중엔 다시 못 씀)
+        bool shiftDown = Keyboard.current.leftShiftKey.wasPressedThisFrame || Keyboard.current.rightShiftKey.wasPressedThisFrame;
+        if (shiftDown && IsBoosting == false)
         {
-            _damageBoostActive = false;
-            ApplySpeedMultiplier();
-            return;
+            StartBoost();
         }
 
-        float boostMultiplier = _damageBoostElapsed <= fullBoostDuration
-            ? damageBoostMultiplier
-            : Mathf.Lerp(1.1f, 1f,
-                ( _damageBoostElapsed - fullBoostDuration) / Mathf.Max(fadeDuration, 0.001f));
-        movement?.SetOrganSpeedMultiplier(boostMultiplier);
+        // 속도 증가 시간 줄이기
+        if (IsBoosting)
+        {
+            _boostTimer -= Time.deltaTime;
+            if (_boostTimer <= 0f)
+            {
+                movement.SetChargeMultiplier(1f);   // 원래 속도로
+            }
+        }
     }
-    
+
+    private void StartBoost()
+    {
+        _boostTimer = boostDuration;
+        movement.SetChargeMultiplier(boostMultiplier);
+
+        _useCount++;
+        if (_useCount >= usesPerStage)
+        {
+            _useCount = 0;
+            OragonDamage();
+        }
+    }
+
     public override void Deformation(int amount)
     {
         if (amount > 0)
-        {
-            if (_damageBoostActive)
-                return;
-
-            if(degree >= 3)
-                return;
-
             OragonDamage();
-        }
-        else if(amount < 0)
-        {
-            if(degree <= 0)
-                return;
-
+        else if (amount < 0)
             OragonHealth();
-        }
     }
 
     public override void OragonDamage()
@@ -70,10 +93,11 @@ public class Leg_JCY : IOrgansEffects_JCY
             return;
 
         degree++;
-        _damageBoostElapsed = 0f;
-        _damageBoostActive = true;
-        Debug.Log("Leg 손상 효과 발동: 이동속도 1.5배", this);
         ApplySpeedMultiplier();
+
+        if (boneBreakSound != null)
+            _audio.PlayOneShot(boneBreakSound, boneBreakVolume);
+        ApplyBottomRed();
     }
 
     public override void OragonHealth()
@@ -82,34 +106,37 @@ public class Leg_JCY : IOrgansEffects_JCY
             return;
 
         degree--;
+        _useCount = 0;
         ApplySpeedMultiplier();
+        ApplyBottomRed();
     }
 
-    private float GetDeformationMultiplier()
+    private void ApplyBottomRed()
     {
-        switch (degree)
+        float height = 0f;
+        float intensity = 0f;
+        if (degree > 0)
         {
-            case 1: return 0.9f;
-            case 2: return 0.75f;
-            case 3: return 0.5f;
-            default: return 1f;
+            height = bottomRedHeightByDegree[degree - 1];
+            intensity = bottomRedIntensityByDegree[degree - 1];
         }
+        BottomRedEdge_JCY.Set(bottomRedColor, intensity, height, bottomRedChangeSpeed);
     }
 
     private void ApplySpeedMultiplier()
     {
-        if (movement == null)
-            return;
+        if (movement != null)
+            movement.SetOrganSpeedMultiplier(GetSpeedMultiplier());
+    }
 
-        float multiplier = _damageBoostActive
-            ? (_damageBoostElapsed <= fullBoostDuration
-                ? damageBoostMultiplier
-                : Mathf.Lerp(1.1f, 1f,
-                    Mathf.Clamp01((_damageBoostElapsed - fullBoostDuration) / Mathf.Max(fadeDuration, 0.001f))))
-            : GetDeformationMultiplier();
-        movement.SetOrganSpeedMultiplier(multiplier);
-
-        if (!_damageBoostActive && degree > 0)
-            Debug.Log($"Leg 변형도 {degree}: 이동속도 {multiplier:0.##}배로 감소", this);
+    private float GetSpeedMultiplier()
+    {
+        switch (degree)
+        {
+            case 1: return 0.8f;
+            case 2: return 0.6f;
+            case 3: return 0.4f;
+            default: return 1f;
+        }
     }
 }
