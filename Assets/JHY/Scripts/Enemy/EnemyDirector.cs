@@ -127,6 +127,7 @@ public class EnemyDirector : MonoBehaviour
         IsChasing = false;
         timer.Stop();
         roller.MarkChaseEnded(tracker.Steps);
+        if (enemy.IsVisibleNow) enemy.LeavePuddle();   // 보이는 상태에서 사라질 때만 자취를 남김
         enemy.Hide();
     }
 

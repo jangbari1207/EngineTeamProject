@@ -2299,7 +2299,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1215147439
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7152930139536384079, guid: 6a71bf446b2f0254cbe1a5a7fdf64bdd, type: 3}
@@ -2409,7 +2409,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &183695052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3355,7 +3355,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1215147439
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6654287948269072259, guid: e801f7713dc54154392cd64597e8028b, type: 3}
@@ -6944,7 +6944,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 519656649
-  m_SortingLayer: -2
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -140814,9 +140814,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &547820639
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -140909,7 +140914,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -142676,7 +142681,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: c92b4d45feea0f84c91fb1c335af0eb7, type: 3}
@@ -143594,7 +143599,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1564845855
-  m_SortingLayer: -3
+  m_SortingLayer: -2
   m_SortingOrder: -100
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -178231,9 +178236,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &908020201
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -178326,7 +178336,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -179340,9 +179350,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &938575067
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -179435,7 +179450,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -179768,9 +179783,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &963061988
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -179863,7 +179883,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -180574,7 +180594,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1485373025
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3119114190357680807, guid: 4ad955c74c8a73044839ce2c8c529935, type: 3}
@@ -180962,9 +180982,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &1067655338
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -181057,7 +181082,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -183104,6 +183129,10 @@ PrefabInstance:
       propertyPath: wallMap
       value: 
       objectReference: {fileID: 547540271}
+    - target: {fileID: 7843620633035748213, guid: fdec21e461edb2448a60dd9e765e320c, type: 3}
+      propertyPath: puddlePrefab
+      value: 
+      objectReference: {fileID: 9072186827822171652, guid: 4bbe17278d60a6343831c1b6f862b5fe, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -183194,9 +183223,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &1238923968
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -183289,7 +183323,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -184793,9 +184827,14 @@ MonoBehaviour:
   _isKey: 1
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 1348587834}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &1348587831
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -184888,7 +184927,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -186488,9 +186527,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &1434088932
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -186583,7 +186627,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -186791,7 +186835,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -187974,9 +188018,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &1504443703
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -188069,7 +188118,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -188849,7 +188898,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: c92b4d45feea0f84c91fb1c335af0eb7, type: 3}
@@ -196134,9 +196183,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &1717443610
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -196229,7 +196283,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -196358,9 +196412,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &1766265710
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -196453,7 +196512,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -199001,9 +199060,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &1953854649
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -199096,7 +199160,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -200485,9 +200549,14 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
+  lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
   objectInfo: {fileID: 0}
+  two_Way: 0
+  x: 0
+  _offset: 5
 --- !u!61 &2101135453
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -200580,7 +200649,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -201280,6 +201349,18 @@ PrefabInstance:
       value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.19
       objectReference: {fileID: 0}
@@ -201327,6 +201408,10 @@ PrefabInstance:
       propertyPath: wallMap
       value: 
       objectReference: {fileID: 547540271}
+    - target: {fileID: 3192650056205129782, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: puddlePrefab
+      value: 
+      objectReference: {fileID: 9072186827822171652, guid: 4bbe17278d60a6343831c1b6f862b5fe, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

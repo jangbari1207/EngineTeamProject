@@ -26,9 +26,9 @@ public class SearchState : EnemyState
             return;
         }
 
-        // 못 찾으면 순찰로 돌아간다
+        // 못 찾으면 추적 실패 → 사라진다 (쿨타임 뒤 RoomAppear가 다시 소환)
         _timer += Time.deltaTime;
         if (_timer >= _frenzy.searchTime)
-            _stateMachine.ChangeState(EnemyType.Patrol);
+            _frenzy.Vanish();
     }
 }
