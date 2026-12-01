@@ -201345,6 +201345,18 @@ PrefabInstance:
       value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.19
       objectReference: {fileID: 0}
