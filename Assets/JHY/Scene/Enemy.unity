@@ -2409,7 +2409,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &183695052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183129,6 +183129,10 @@ PrefabInstance:
       propertyPath: wallMap
       value: 
       objectReference: {fileID: 547540271}
+    - target: {fileID: 7843620633035748213, guid: fdec21e461edb2448a60dd9e765e320c, type: 3}
+      propertyPath: puddlePrefab
+      value: 
+      objectReference: {fileID: 9072186827822171652, guid: 4bbe17278d60a6343831c1b6f862b5fe, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -201404,6 +201408,10 @@ PrefabInstance:
       propertyPath: wallMap
       value: 
       objectReference: {fileID: 547540271}
+    - target: {fileID: 3192650056205129782, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: puddlePrefab
+      value: 
+      objectReference: {fileID: 9072186827822171652, guid: 4bbe17278d60a6343831c1b6f862b5fe, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

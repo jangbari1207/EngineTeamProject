@@ -15,6 +15,10 @@ public class Enemy : AbstractEnemy
     private float _appearDelay;
     private bool _waitingAppear;
     public float loseTime = 5f;
+
+    [Header("자취")]
+    public BlackPuddle puddlePrefab;        // 사라질 때 남기는 검은 웅덩이 (비워두면 안 남김)
+
     protected override void Awake()
     {
         base.Awake();
@@ -45,6 +49,16 @@ public class Enemy : AbstractEnemy
         GaveUp = false;
         stateMachine.ChangeState(EnemyType.Inactive);
     }
+    // 지금 화면에 보이는 상태인가 (숨어서 나타날 때를 기다리는 중이면 false)
+    public bool IsVisibleNow { get { return !(stateMachine.CurrentState is InactiveState); } }
+
+    // 지금 서 있는 자리에 검은 웅덩이를 남긴다
+    public void LeavePuddle()
+    {
+        if (puddlePrefab == null) return;
+        Instantiate(puddlePrefab, transform.position, Quaternion.identity);
+    }
+
     public void LosePlayer(Vector2 pos)
     {
         LostPos = pos;

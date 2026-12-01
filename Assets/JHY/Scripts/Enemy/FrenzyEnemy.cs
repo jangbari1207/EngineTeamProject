@@ -22,6 +22,11 @@ public class FrenzyEnemy : Enemy
     public float turnSlow = 0.5f;           // 코너를 돌 때 속도가 이 비율로 줄어듦
     public float catchDistance = 0.8f;
     public float searchTime = 2.5f;         // 마지막 위치에서 두리번거리는 시간
+    [Header("사라짐")]
+    public float respawnCooldown = 15f;     // 추적 실패로 사라진 뒤 다시 나타나기까지의 시간(초)
+    public bool OnCooldown { get { return Time.time < _respawnTime; } }
+    public event System.Action Vanished;    // 추적 실패로 사라졌을 때 (RoomAppear가 구독)
+    private float _respawnTime;
     [Header("식별 신호")]
     public AudioSource screamSound;         // 발견 비명
     public AudioSource footstepSound;       // 발소리 (loop 체크)
@@ -131,6 +136,16 @@ public class FrenzyEnemy : Enemy
     public bool LostPlayer()
     {
         return _burstTimer <= 0f && !KeepsSight() && HasArrived(_lastSeenPos);
+    }
+
+    // SearchState가 호출: 끝내 못 찾으면 자취를 남기고 사라진 뒤 쿨타임 시작
+    public void Vanish()
+    {
+        StopFootstep();
+        LeavePuddle();
+        Hide();
+        _respawnTime = Time.time + respawnCooldown;
+        if (Vanished != null) Vanished();
     }
 
     public void StopFootstep()
