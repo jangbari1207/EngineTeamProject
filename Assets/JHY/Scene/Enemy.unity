@@ -1981,7 +1981,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 15, y: 70.2, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 179447337}
@@ -190753,7 +190753,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1672628845
 RectTransform:
   m_ObjectHideFlags: 0
@@ -201411,8 +201411,8 @@ SceneRoots:
   - {fileID: 1221217732}
   - {fileID: 914758896}
   - {fileID: 724774590}
-  - {fileID: 2089221962}
   - {fileID: 1639639398}
+  - {fileID: 2089221962}
   - {fileID: 897592219}
   - {fileID: 1519382421}
   - {fileID: 425564565}
