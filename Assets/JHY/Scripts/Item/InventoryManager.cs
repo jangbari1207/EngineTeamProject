@@ -1,5 +1,8 @@
+using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class InventoryManager : MonoBehaviour
 {
@@ -7,38 +10,160 @@ public class InventoryManager : MonoBehaviour
     public GameObject InventoryMenu;
     public ItemSlot[] itemSlot;
     private bool menuActivated;
-    private int currentFilter = -1;
+
+    [Header("오브젝트에 아이템 사용 (선택)")]
+    [SerializeField] private Button useButton;              
+    [SerializeField] private TMP_Text requestMessageText;  
+    [SerializeField] private string selectItemMessage = "사용할 아이템을 고르세요.";
+    [SerializeField] private string wrongItemMessage = "여기에는 쓸 수 없는 것 같다.";
+
+    private ItemSO requestedItem;
+    private Action onRequestSuccess;
+    private Action onRequestCancel;
+
+    public bool IsRequesting => requestedItem != null;
+
     private void Awake()
     {
         instance = this;
         menuActivated = false;
         if (InventoryMenu != null) InventoryMenu.SetActive(false);
 
+        SetupUseButton();
+        SetRequestMessage("");
+
         if (itemSlot == null) return;
         for (int i = 0; i < itemSlot.Length; i++)
         {
-            if (itemSlot[i] != null) itemSlot[i].ResetSlot();
+            if (itemSlot[i] == null) continue;
+            itemSlot[i].gameObject.SetActive(true);  
+            itemSlot[i].ResetSlot();
         }
     }
     private void Update()
     {
         if (Keyboard.current == null) return;
-        if (ViewObject.IsOpen || DoorKnob.IsOpen || ItemUseUI.IsOpen) return;
+
+        if (IsRequesting)
+        {
+            if (Keyboard.current.tabKey.wasPressedThisFrame || Keyboard.current.escapeKey.wasPressedThisFrame)
+                CancelItemRequest();
+            return;
+        }
+
+        if (ViewObject.IsOpen || DoorKnob.IsOpen || ItemUseUI.IsOpen || Ample.IsOpen) return;
         if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
             menuActivated = !menuActivated;
             Time.timeScale = menuActivated ? 0 : 1;
             if (InventoryMenu != null) InventoryMenu.SetActive(menuActivated);
+            if (menuActivated) RefreshSlotVisuals();
+            else DeselectAllSlots();
+            UpdateUseButton();
         }
     }
+
+    public void BeginItemRequest(ItemSO required, Action onSuccess, Action onCancel = null)
+    {
+        if (required == null) return;
+
+        requestedItem = required;
+        onRequestSuccess = onSuccess;
+        onRequestCancel = onCancel;
+
+        menuActivated = true;
+        Time.timeScale = 0;
+        if (InventoryMenu != null) InventoryMenu.SetActive(true);
+
+        DeselectAllSlots();
+        if (itemSlot != null && itemSlot.Length > 0 && itemSlot[0] != null) itemSlot[0].ClearDescription();
+        RefreshSlotVisuals();
+
+        SetRequestMessage(selectItemMessage);
+        UpdateUseButton();
+    }
+
+    public void OnUseButtonClicked()
+    {
+        if (!IsRequesting) return;
+
+        ItemSlot slot = GetSelectedSlot();
+        if (slot == null || slot.itemData == null || slot.quantity <= 0) return;
+
+        if (slot.itemData != requestedItem)
+        {
+            SetRequestMessage(wrongItemMessage);
+            Debug.Log(wrongItemMessage);
+            return;
+        }
+
+        Action success = onRequestSuccess;
+        EndItemRequest();
+        success?.Invoke();
+    }
+
+    public void CancelItemRequest()
+    {
+        if (!IsRequesting) return;
+        Action cancel = onRequestCancel;
+        EndItemRequest();
+        cancel?.Invoke();
+    }
+
+    private void EndItemRequest()
+    {
+        requestedItem = null;
+        onRequestSuccess = null;
+        onRequestCancel = null;
+
+        menuActivated = false;
+        if (InventoryMenu != null) InventoryMenu.SetActive(false);
+        Time.timeScale = 1;
+
+        DeselectAllSlots();
+        SetRequestMessage("");
+        UpdateUseButton();
+    }
+
+    public void UpdateUseButton()
+    {
+        if (useButton == null) return;
+        ItemSlot slot = GetSelectedSlot();
+        bool show = IsRequesting && slot != null && slot.itemData != null && slot.quantity > 0;
+        useButton.gameObject.SetActive(show);
+    }
+
+    private ItemSlot GetSelectedSlot()
+    {
+        if (itemSlot == null) return null;
+        for (int i = 0; i < itemSlot.Length; i++)
+        {
+            if (itemSlot[i] != null && itemSlot[i].thisItemSelected)
+                return itemSlot[i];
+        }
+        return null;
+    }
+
+    private void SetRequestMessage(string message)
+    {
+        if (requestMessageText != null) requestMessageText.text = message;
+    }
+
+    private void SetupUseButton()
+    {
+        if (useButton == null) return;
+        useButton.onClick.RemoveListener(OnUseButtonClicked);
+        useButton.onClick.AddListener(OnUseButtonClicked);
+        useButton.gameObject.SetActive(false);
+    }
+
+
     public int AddItem(ItemSO itemData, int quantity)
     {
         if (itemData == null || quantity <= 0 || itemSlot == null)
             return quantity;
 
         quantity = FillSlots(itemData, quantity);
-        RefreshFilter();
-        // 12칸을 초과한 수량은 호출한 아이템 오브젝트가 처리하도록 남은 수량으로 반환합니다.
         return quantity;
     }
     private int FillSlots(ItemSO itemData, int quantity)
@@ -72,32 +197,13 @@ public class InventoryManager : MonoBehaviour
             }
         }
     }
-    public void FilterSlots(int categoryIndex)  
+    public void RefreshSlotVisuals()
     {
-        currentFilter = categoryIndex;  
-        DeselectAllSlots();            
-        itemSlot[0].ClearDescription();  
-        RefreshFilter();
+        if (itemSlot == null) return;
+        for (int i = 0; i < itemSlot.Length; i++)
+            if (itemSlot[i] != null) itemSlot[i].RefreshVisual();
     }
 
-    public void RefreshFilter()
-    {
-        for (int i = 0; i < itemSlot.Length; i++)   
-        {
-            if (currentFilter == -1)
-            {
-                itemSlot[i].gameObject.SetActive(true);
-            }
-            else if (itemSlot[i].itemData != null && (int)itemSlot[i].itemData.category == currentFilter)
-            {
-                itemSlot[i].gameObject.SetActive(true);
-            }
-            else
-            {
-                itemSlot[i].gameObject.SetActive(false);
-            }
-        }
-    }
     public void DeselectAllSlots()
     {
         if (itemSlot == null) return;

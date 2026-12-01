@@ -58,17 +58,18 @@ public class Ample : MonoBehaviour
         }
     }
 
-    // 버튼: "도구를 사용한다"
+    // 버튼: "도구를 사용한다" → 인벤토리를 열고 플레이어가 직접 성냥을 고른다
     public void OpenWithMatch()
     {
         if (busy) return;
 
-        if (!InventoryManager.instance.HasItem(match))
-        {
-            ShowNotice(needMatchMessage);
-            return;
-        }
+        choicePanel.SetActive(false);   // IsOpen 은 유지
+        InventoryManager.instance.BeginItemRequest(match, OnMatchSelected, OnMatchRequestCanceled);
+    }
 
+    private void OnMatchSelected()
+    {
+        choicePanel.SetActive(true);
         StartCoroutine(ResolveRoutine(afterMatchSprite, () =>
         {
             opened = true;
@@ -76,6 +77,12 @@ public class Ample : MonoBehaviour
             InventoryManager.instance.AddItem(keyReward, 1);
             gameObject.SetActive(false);
         }));
+    }
+
+    // 인벤토리를 그냥 닫으면 앰플 선택창으로 돌아온다
+    private void OnMatchRequestCanceled()
+    {
+        choicePanel.SetActive(true);
     }
 
     // 버튼: "연다"

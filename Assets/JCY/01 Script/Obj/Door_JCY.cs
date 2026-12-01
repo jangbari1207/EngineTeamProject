@@ -13,10 +13,16 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
     public bool _isKey = false;
     [SerializeField] private QuestStepData questStepOnUse;
     [SerializeField] private TalkTextSO talkTextOnUse;
+    [SerializeField] private TalkTextSO followupTalkTextOnUse;
     [SerializeField] private QuestStepData minimumQuestForTalk;
+    [SerializeField] private TalkTextSO lockedTalkText;
     private bool hasPlayedUseDialogue;
+    private bool isPlayingUnlockDialogue;
     [SerializeField] private DoorKnob _knob;
     [SerializeField] private ObjectDescriptionSO objectInfo;
+    [SerializeField] private bool two_Way;
+    [SerializeField] private bool x;
+    [SerializeField] private float _offset = 5f; 
     public void SetLocked(bool locked)
     {
         _isKey = locked;
@@ -31,26 +37,77 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
 
         if (_isKey)
         {
-            if (_knob != null) _knob.Open();
-            else Debug.Log("열쇠필요");
-            return;
-        }
+            if (isPlayingUnlockDialogue)
+                return;
 
-        if (_endDoor._collider2D != null && _camera != null)
-        {
-            _camera.BoundingShape2D = _endDoor._collider2D;
+            if (CanUnlockForCurrentQuest() && talkTextOnUse != null && TalkManager.Instance != null)
+            {
+                isPlayingUnlockDialogue = true;
+                hasPlayedUseDialogue = true;
+                StartCoroutine(ShowUnlockDialogueThenOpen(player, fadePanelJcy));
+                return;
+            }
+            else if (CanUnlockForCurrentQuest())
+            {
+                _isKey = false;
+            }
+            else
+            {
+                if (lockedTalkText != null && TalkManager.Instance != null)
+                    TalkManager.Instance.ShowTalk(lockedTalkText);
+                else if (_knob != null)
+                    _knob.Open();
+                else
+                    Debug.Log("열쇠필요");
+
+                return;
+            }
         }
 
         if (fadePanelJcy != null)
         {
             fadePanelJcy.Fade();
         }
+        
+        if (two_Way)
+        {
+            Transform doorTfm = gameObject.transform;
+            Transform pivot = doorTfm.parent != null ? doorTfm.parent : doorTfm;   // 부모가 없으면 문 자신을 기준으로
+            Vector3 doorPos = pivot.position;
+            Vector3 playerPos = player.transform.position;
+
+            if (x)
+            {
+                // 좌우: 플레이어가 기준의 오른쪽이면 왼쪽으로, 왼쪽이면 오른쪽으로
+                float side = playerPos.x > doorPos.x ? -1f : 1f;
+                player.transform.position = new Vector3(doorPos.x + side * _offset, doorPos.y, playerPos.z);
+            }
+            else
+            {
+                // 상하: 플레이어가 기준의 위쪽이면 아래로, 아래쪽이면 위로
+                float side = playerPos.y > doorPos.y ? -1f : 1f;
+                player.transform.position = new Vector3(doorPos.x, doorPos.y + side * _offset, playerPos.z);
+                
+                Helper butlerHelper = FindFirstObjectByType<Helper>();
+                if (butlerHelper != null && butlerHelper.enabled)
+                    butlerHelper.transform.position = player.transform.position;
+            }
+        }
+        else
+        {
+            player.transform.position = _endDoor._doorTfm.position;
+            if (_endDoor._collider2D != null && _camera != null)
+            {
+                _camera.BoundingShape2D = _endDoor._collider2D;
+            }
+            Helper butlerHelper = FindFirstObjectByType<Helper>();
+            if (butlerHelper != null && butlerHelper.enabled)
+                butlerHelper.transform.position = _endDoor._doorTfm.position;
+        }
 
         
-        player.transform.position = _endDoor._doorTfm.position;
-        Helper butlerHelper = FindFirstObjectByType<Helper>();
-        if (butlerHelper != null && butlerHelper.enabled)
-            butlerHelper.transform.position = _endDoor._doorTfm.position;
+       
+      
 
         if (questStepOnUse != null && QuestManager.instance != null)
             QuestManager.instance.ReportSignal(questStepOnUse);
@@ -58,7 +115,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
         //문 열리는 사운드 출력
         //이동
        
-        
         if (GameManager.Instance._enemyManager._isChase)
         {
             _time = Time.time + 3f;
@@ -86,6 +142,40 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
 
         hasPlayedUseDialogue = true;
         talkManager.ShowTalk(talkTextOnUse);
+    }
+
+    private bool CanUnlockForCurrentQuest()
+    {
+        if (minimumQuestForTalk == null || QuestManager.instance == null ||
+            QuestManager.instance.steps == null)
+            return false;
+
+        int unlockQuestIndex = QuestManager.instance.steps.IndexOf(minimumQuestForTalk);
+        return unlockQuestIndex >= 0 && QuestManager.instance.currentStep >= unlockQuestIndex;
+    }
+
+    private IEnumerator ShowUnlockDialogueThenOpen(PlayerInterecttion_JCY player, FadePanel_JCY fadePanelJcy)
+    {
+        TalkManager talkManager = TalkManager.Instance;
+        if (talkManager != null && talkTextOnUse != null)
+        {
+            yield return PlayUseDialogueLine(talkManager, talkTextOnUse);
+            yield return PlayUseDialogueLine(talkManager, followupTalkTextOnUse);
+        }
+
+        _isKey = false;
+        isPlayingUnlockDialogue = false;
+        Interaction(player, fadePanelJcy);
+    }
+
+    private IEnumerator PlayUseDialogueLine(TalkManager talkManager, TalkTextSO dialogueLine)
+    {
+        if (talkManager == null || dialogueLine == null)
+            yield break;
+
+        yield return talkManager.ShowTalkRoutine(dialogueLine);
+        yield return talkManager.WaitForNextLine(1.5f);
+        talkManager.CloseTalk();
     }
 
     public void ShowDescription()

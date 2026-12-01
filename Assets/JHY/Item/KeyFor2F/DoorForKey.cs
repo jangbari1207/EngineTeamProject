@@ -18,15 +18,11 @@ public class DoorForKey : MonoBehaviour
     }
     private void Update()
     {
-        if (Time.timeScale == 0) return;
+        if (Time.timeScale == 0 || ItemUseUI.IsOpen) return;
 
+        // 보유 여부와 상관없이 선택창을 띄우고, 플레이어가 인벤토리에서 직접 열쇠를 고른다
         if (isPlayerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            if (InventoryManager.instance.HasItem(requiredKey))
-                ItemUseUI.instance.Open(requiredKey, OpenDoor);
-            else
-                Debug.Log("열쇠가 필요하다.");
-        }
+            ItemUseUI.instance.Open(requiredKey, OpenDoor);
     }
     private void OpenDoor()
     {
