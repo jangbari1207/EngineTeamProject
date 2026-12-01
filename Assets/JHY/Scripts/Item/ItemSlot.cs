@@ -98,6 +98,7 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
     private void OnRightClick()
     {
         if (itemData == null) return;
+        if (InventoryManager.instance != null && InventoryManager.instance.IsRequesting) return;   // 요청 중엔 버리기 금지
 
         GameObject itemToDrop = new GameObject(itemData.itemName);
         itemToDrop.AddComponent<Item>().Initialize(itemData, 1);
@@ -115,7 +116,10 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
     }
     public void OnLeftClick()
     {
-        if (thisItemSelected && itemData != null)
+        bool requesting = InventoryManager.instance != null && InventoryManager.instance.IsRequesting;
+
+        // 오브젝트 요청 중에는 두 번 클릭해도 회복 아이템 등을 소모하지 않는다 ([사용] 버튼으로만 사용)
+        if (!requesting && thisItemSelected && itemData != null)
         {
             if (itemData.UseItem())
                 RemoveOne();
@@ -127,12 +131,11 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         thisItemSelected = true;
 
         if (itemData == null)
-        {
             ClearDescription();
-            return;
-        }
+        else
+            slotSet(itemData);
 
-        slotSet(itemData);
+        InventoryManager.instance.UpdateUseButton();
     }
     public void RemoveOne()
     {
@@ -150,6 +153,7 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         if (quantityText != null) quantityText.enabled = false;
         ClearDescription();
         InventoryManager.instance.RefreshFilter();
+        InventoryManager.instance.UpdateUseButton();
     }
     // 슬롯을 빈 상태로 초기화할 때 사용합니다.
     public void ResetSlot()

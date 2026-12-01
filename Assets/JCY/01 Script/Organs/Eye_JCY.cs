@@ -31,6 +31,8 @@ public class Eye_JCY : IOrgansEffects_JCY
     private Tween redOverlayTween;
     private int deformationCount;
 
+    public override int CurrentDegree => degree;
+
     private void Update()
     {
         if (isStoryLightRadiusOverridden || light == null) return;

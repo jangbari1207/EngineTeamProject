@@ -26,10 +26,8 @@ public class PendantBox : MonoBehaviour
         if (opened || Time.timeScale == 0 || ItemUseUI.IsOpen) return;
         if (!isPlayerInRange || Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame) return;
 
-        if (InventoryManager.instance.HasItem(requiredPendant))
-            ItemUseUI.instance.Open(requiredPendant, OpenBox, choiceVisual);
-        else
-            Debug.Log("목함에 맞는 무언가가 필요하다.");   
+        // 보유 여부와 상관없이 선택창을 띄우고, 플레이어가 인벤토리에서 직접 펜던트를 고른다
+        ItemUseUI.instance.Open(requiredPendant, OpenBox, choiceVisual);
     }
 
     private void OpenBox()

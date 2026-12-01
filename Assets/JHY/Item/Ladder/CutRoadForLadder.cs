@@ -18,15 +18,11 @@ public class CutRoadForLadder : MonoBehaviour
     }
     private void Update()
     {
-        if (Time.timeScale == 0) return;
+        if (Time.timeScale == 0 || ItemUseUI.IsOpen) return;
 
+        // 보유 여부와 상관없이 선택창을 띄우고, 플레이어가 인벤토리에서 직접 사다리를 고른다
         if (isPlayerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            if (InventoryManager.instance.HasItem(requiredKey))
-                ItemUseUI.instance.Open(requiredKey, PlaceLadder);
-            else
-                Debug.Log("사다리 필요.");
-        }
+            ItemUseUI.instance.Open(requiredKey, PlaceLadder);
     }
     private void PlaceLadder()
     {
