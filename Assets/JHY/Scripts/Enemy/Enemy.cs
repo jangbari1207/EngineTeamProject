@@ -17,7 +17,8 @@ public class Enemy : AbstractEnemy
     public float loseTime = 5f;
 
     [Header("자취")]
-    public BlackPuddle puddlePrefab;        // 사라질 때 남기는 검은 웅덩이 (비워두면 안 남김)
+    public BlackPuddle puddlePrefab;
+    public Transform puddleTrans;
 
     protected override void Awake()
     {
@@ -33,7 +34,6 @@ public class Enemy : AbstractEnemy
         stateMachine.CurrentState.UpdateState();
     }
 
-    // Director가 호출: delay초 뒤에 pos에서 나타나서 추적 시작
     public void Appear(Vector2 pos, float delay, bool addDelay = false)
     {
         _appearPos = pos;
@@ -42,21 +42,18 @@ public class Enemy : AbstractEnemy
         stateMachine.ChangeState(EnemyType.Inactive);
     }
 
-    // Director가 호출: 추적이 끝나서 사라짐
     public void Hide()
     {
         _waitingAppear = false;
         GaveUp = false;
         stateMachine.ChangeState(EnemyType.Inactive);
     }
-    // 지금 화면에 보이는 상태인가 (숨어서 나타날 때를 기다리는 중이면 false)
     public bool IsVisibleNow { get { return !(stateMachine.CurrentState is InactiveState); } }
 
-    // 지금 서 있는 자리에 검은 웅덩이를 남긴다
     public void LeavePuddle()
     {
         if (puddlePrefab == null) return;
-        Instantiate(puddlePrefab, transform.position, Quaternion.identity);
+        Instantiate(puddlePrefab, puddleTrans.position, Quaternion.identity);
     }
 
     public void LosePlayer(Vector2 pos)
@@ -74,7 +71,6 @@ public class Enemy : AbstractEnemy
     {
         GaveUp = true;
     }
-    // InactiveState가 매 프레임 호출. 나타날 시간이 되면 순간이동하고 true
     public bool TickAppear(float dt)
     {
         if (!_waitingAppear) return false;
@@ -87,7 +83,6 @@ public class Enemy : AbstractEnemy
         return true;
     }
 
-    // ChaseState가 매 프레임 호출
     public void ChaseTarget()
     {
         MoveTo(tracker.PPosition, chaseSpeed, tracker.Facing);
