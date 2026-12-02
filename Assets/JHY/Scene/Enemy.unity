@@ -141665,7 +141665,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomCameraController
   cam: {fileID: 24238232}
   player: {fileID: 176234308}
-  slideTime: 0.8
+  slideTime: 0.6
 --- !u!4 &592598006
 Transform:
   m_ObjectHideFlags: 0
@@ -142032,6 +142032,10 @@ PrefabInstance:
     - target: {fileID: 446867035697922866, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
       propertyPath: m_Name
       value: Boundery_Garden
+      objectReference: {fileID: 0}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: chaseTime
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
       propertyPath: 'appearPoints.Array.data[0]'
@@ -143394,8 +143398,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 656deab4b8db3c64ea5fb42ed0b4167c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChaseTimer
-  defaultTime: 15
-  timePerRoom: 3
+  defaultTime: 13
+  timePerRoom: 2
 --- !u!114 &724774592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143832,7 +143836,7 @@ MonoBehaviour:
   isSafeRoom: 0
   frenzyChance: 50
   encountChance: 100
-  chaseTime: 15
+  chaseTime: 13
   spawnDelay: 3
   noEncount: 0
 --- !u!4 &748300537
@@ -144126,7 +144130,7 @@ MonoBehaviour:
   isSafeRoom: 0
   frenzyChance: 50
   encountChance: 10
-  chaseTime: 15
+  chaseTime: 13
   spawnDelay: 3
   noEncount: 0
 --- !u!4 &780320161
@@ -184826,7 +184830,7 @@ MonoBehaviour:
   isSafeRoom: 1
   frenzyChance: 50
   encountChance: 10
-  chaseTime: 15
+  chaseTime: 13
   spawnDelay: 3
   noEncount: 0
 --- !u!4 &1266984465
@@ -187915,7 +187919,7 @@ MonoBehaviour:
   isSafeRoom: 0
   frenzyChance: 50
   encountChance: 10
-  chaseTime: 15
+  chaseTime: 13
   spawnDelay: 3
   noEncount: 0
 --- !u!61 &1440889104
@@ -188316,7 +188320,7 @@ MonoBehaviour:
   isSafeRoom: 0
   frenzyChance: 50
   encountChance: 10
-  chaseTime: 15
+  chaseTime: 13
   spawnDelay: 3
   noEncount: 0
 --- !u!4 &1458632891
@@ -190475,7 +190479,7 @@ MonoBehaviour:
   isSafeRoom: 0
   frenzyChance: 50
   encountChance: 10
-  chaseTime: 15
+  chaseTime: 13
   spawnDelay: 3
   noEncount: 0
 --- !u!4 &1540564435
@@ -199522,7 +199526,7 @@ MonoBehaviour:
   isSafeRoom: 0
   frenzyChance: 50
   encountChance: 10
-  chaseTime: 15
+  chaseTime: 13
   spawnDelay: 3
   noEncount: 0
 --- !u!4 &1902700332
