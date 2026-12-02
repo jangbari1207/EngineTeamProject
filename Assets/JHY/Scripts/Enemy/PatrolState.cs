@@ -17,12 +17,17 @@ public class PatrolState : EnemyState
     {
         base.UpdateState();
 
-        // 발견하면 바로 돌진
         if (_frenzy.SeesPlayer())
         {
             _stateMachine.ChangeState(EnemyType.Charge);
             return;
         }
+        if (_frenzy.LostTrack && !_frenzy.PlayerInDetectRange())
+        {
+            _frenzy.Vanish();
+            return;
+        }
+
         _frenzy.Patrol();
     }
 }

@@ -56,7 +56,8 @@ public class EnemyDirector : MonoBehaviour
 
         timer.Tick();
 
-        if (timer.IsOver && !enemy.IsChasing)
+        // 두리번거리는(Lose) 중에는 추적 시간이 다 돼도 loseTime이 끝날 때까지 기다린다
+        if (timer.IsOver && !enemy.IsChasing && !enemy.IsLosing)
         {
             EndChase();
             return;
@@ -108,7 +109,6 @@ public class EnemyDirector : MonoBehaviour
         enemy.Appear(room.GetRandomPosition(), room.spawnDelay);
     }
 
-    // 추적 중 플레이어가 방을 옮김 → 적이 사라졌다가 지연 후 새 방에 나타남
     private void FollowToRoom(Room room, Vector2 exitPos, Vector2 oldEntryPos)
     {
         bool waiting = enemy.WaitingAppear;
@@ -127,11 +127,10 @@ public class EnemyDirector : MonoBehaviour
         IsChasing = false;
         timer.Stop();
         roller.MarkChaseEnded(tracker.Steps);
-        if (enemy.IsVisibleNow) enemy.LeavePuddle();   // 보이는 상태에서 사라질 때만 자취를 남김
+        if (enemy.IsVisibleNow) enemy.LeavePuddle();   
         enemy.Hide();
     }
 
-    // 옷장 등에 숨었을 때 호출
     public void OnPlayerHide()
     {
         tracker.IsHidden = true;
