@@ -178,4 +178,16 @@ public class FrenzyEnemy : Enemy
             EnemyDirector.NotifyCaught();
         }
     }
+
+    // isTrigger 이므로 플레이어와 닿으면 즉사 (밀어내지 않음)
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (_caught || tracker.IsSafe) return;
+        if (other.GetComponentInParent<Player>() == null) return;
+
+        _caught = true;
+        Debug.Log("잡힘! (광란형 접촉)");
+        StopMove();
+        EnemyDirector.NotifyCaught();
+    }
 }
