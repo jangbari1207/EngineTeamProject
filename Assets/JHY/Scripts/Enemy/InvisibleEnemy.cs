@@ -127,4 +127,14 @@ public class InvisibleEnemy : Enemy
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(transform.position, detectRange);
     }
+
+    // 닿으면 즉사가 아니라 HP를 깎는다 (쿨타임 적용)
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (Time.time < _nextAttackTime) return;
+        if (collision.collider.GetComponentInParent<Player>() == null) return;
+
+        TryHit();
+        StartCooldown();
+    }
 }
