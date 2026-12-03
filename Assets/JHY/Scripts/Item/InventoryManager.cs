@@ -76,7 +76,6 @@ public class InventoryManager : MonoBehaviour
         if (InventoryMenu != null) InventoryMenu.SetActive(true);
 
         DeselectAllSlots();
-        if (itemSlot != null && itemSlot.Length > 0 && itemSlot[0] != null) itemSlot[0].ClearDescription();
         RefreshSlotVisuals();
 
         SetRequestMessage(selectItemMessage);
@@ -129,8 +128,9 @@ public class InventoryManager : MonoBehaviour
     {
         if (useButton == null) return;
         ItemSlot slot = GetSelectedSlot();
-        bool show = IsRequesting && slot != null && slot.itemData != null && slot.quantity > 0;
-        useButton.gameObject.SetActive(show);
+        bool canUseSelectedItem = slot != null && slot.itemData != null && slot.quantity > 0;
+        useButton.gameObject.SetActive(IsRequesting);
+        useButton.interactable = IsRequesting && canUseSelectedItem;
     }
 
     private ItemSlot GetSelectedSlot()
@@ -179,9 +179,24 @@ public class InventoryManager : MonoBehaviour
     }
     public bool HasItem(ItemSO item)
     {
+        if (item == null || itemSlot == null) return false;
+
         for (int i = 0; i < itemSlot.Length; i++)
         {
-            if (itemSlot[i].itemData == item && itemSlot[i].quantity > 0)
+            if (itemSlot[i] != null && itemSlot[i].itemData == item && itemSlot[i].quantity > 0)
+                return true;
+        }
+        return false;
+    }
+    public bool HasItem(string itemName)
+    {
+        if (string.IsNullOrWhiteSpace(itemName) || itemSlot == null) return false;
+
+        for (int i = 0; i < itemSlot.Length; i++)
+        {
+            ItemSlot slot = itemSlot[i];
+            if (slot != null && slot.itemData != null && slot.quantity > 0 &&
+                string.Equals(slot.itemData.itemName, itemName, StringComparison.OrdinalIgnoreCase))
                 return true;
         }
         return false;

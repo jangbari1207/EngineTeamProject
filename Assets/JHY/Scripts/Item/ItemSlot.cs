@@ -41,8 +41,40 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         bool hasItem = itemData != null && quantity > 0;
         if (itemImage != null)
         {
+            itemImage.gameObject.SetActive(true);
             itemImage.sprite = hasItem ? itemData.sprite : empty;
             SetImageVisible(itemImage, hasItem && itemData.sprite != null);
+        }
+
+        if (hasItem)
+        {
+            if (ItemDescriptionNameText != null)
+            {
+                ItemDescriptionNameText.text = itemData.itemName;
+                ItemDescriptionNameText.gameObject.SetActive(true);
+                SetTextVisible(ItemDescriptionNameText, true);
+            }
+
+            if (ItemDescriptionText != null)
+            {
+                ItemDescriptionText.text = itemData.itemDescription;
+                ItemDescriptionText.gameObject.SetActive(true);
+                SetTextVisible(ItemDescriptionText, true);
+            }
+        }
+        else
+        {
+            if (ItemDescriptionNameText != null)
+            {
+                ItemDescriptionNameText.gameObject.SetActive(false);
+                SetTextVisible(ItemDescriptionNameText, false);
+            }
+
+            if (ItemDescriptionText != null)
+            {
+                ItemDescriptionText.gameObject.SetActive(false);
+                SetTextVisible(ItemDescriptionText, false);
+            }
         }
     }
 
@@ -71,6 +103,7 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         itemData = data;
         if (itemImage != null)
         {
+            itemImage.gameObject.SetActive(true);
             itemImage.sprite = data != null ? data.sprite : empty;
             SetImageVisible(itemImage, data != null && data.sprite != null);
         }
@@ -179,9 +212,14 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         if (ItemDescriptionText != null) ItemDescriptionText.text = "";
         if (itemDescriptionImage != null)
         {
-            itemDescriptionImage.sprite = empty;
-            itemDescriptionImage.gameObject.SetActive(false);
-            SetImageVisible(itemDescriptionImage, false);
+            // Some scene slots reuse the slot icon as the description image.
+            // Clearing the description must not hide the inventory icon itself.
+            if (itemDescriptionImage != itemImage)
+            {
+                itemDescriptionImage.sprite = empty;
+                itemDescriptionImage.gameObject.SetActive(false);
+                SetImageVisible(itemDescriptionImage, false);
+            }
         }
         if (ItemDescriptionNameText != null) ItemDescriptionNameText.gameObject.SetActive(false);
         if (ItemDescriptionText != null) ItemDescriptionText.gameObject.SetActive(false);

@@ -18,6 +18,6 @@ MonoBehaviour:
   goal: "가짜 초상화를 찾아낸다."
   transformationNote: ""
   npcDialogue: "미술관에서 가짜 초상화를 찾아내자"
-  requiredItem: {fileID: 0}
+  requiredItem: {fileID: 11400000, guid: 7be25ac71f8178b479f3c71aecca3118, type: 2}
   turnOnIds: []
   turnOffIds: []

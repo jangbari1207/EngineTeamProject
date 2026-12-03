@@ -252,6 +252,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -545,6 +546,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -2187,6 +2189,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -3273,6 +3276,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -4377,6 +4381,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -5753,9 +5758,21 @@ MonoBehaviour:
   stamina: 0
   movement: {fileID: 0}
   degree: 0
-  damageBoostMultiplier: 1.5
-  fullBoostDuration: 5
-  fadeDuration: 5
+  boostMultiplier: 1.8
+  boostDuration: 4
+  usesPerStage: 2
+  boneBreakSound: {fileID: 0}
+  boneBreakVolume: 1
+  bottomRedColor: {r: 0.5, g: 0, b: 0, a: 1}
+  bottomRedHeightByDegree:
+  - 0.15
+  - 0.3
+  - 0.5
+  bottomRedIntensityByDegree:
+  - 0.4
+  - 0.55
+  - 0.7
+  bottomRedChangeSpeed: 0.5
 --- !u!114 &709430387
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6271,6 +6288,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -7920,11 +7938,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   _speed: 5
-  maxStamina: 100
-  staminaDrainPerSecond: 10
-  staminaRecoveryPerSecond: 7.5
-  dashSpeedMultiplier: 1.2
-  leg: {fileID: 0}
 --- !u!114 &922363111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8099,6 +8112,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -8388,6 +8402,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -8531,17 +8546,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186992988}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1006037688 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2374021779289127093, guid: 9fdf89e4953befc4badd5e560f3b4d18, type: 3}
-  m_PrefabInstance: {fileID: 5907220475682961299}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
 --- !u!61 &1042872259 stripped
 BoxCollider2D:
   m_CorrespondingSourceObject: {fileID: 3764348223807414693, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
@@ -9030,6 +9034,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -9730,6 +9735,7 @@ MonoBehaviour:
   _isKey: 1
   questStepOnUse: {fileID: 11400000, guid: c0e5d5fed8a24948a541677f4b827325, type: 2}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -10079,6 +10085,10 @@ MonoBehaviour:
   - {fileID: 407960188}
   - {fileID: 527498711}
   - {fileID: 1169639307}
+  useButton: {fileID: 0}
+  requestMessageText: {fileID: 0}
+  selectItemMessage: "\uC0AC\uC6A9\uD560 \uC544\uC774\uD15C\uC744 \uACE0\uB974\uC138\uC694."
+  wrongItemMessage: "\uC5EC\uAE30\uC5D0\uB294 \uC4F8 \uC218 \uC5C6\uB294 \uAC83 \uAC19\uB2E4."
 --- !u!114 &1216926606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59088,6 +59098,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -59551,6 +59562,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -60629,6 +60641,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -63667,6 +63680,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -63798,6 +63812,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -65253,6 +65268,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -65419,6 +65435,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -65901,6 +65918,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -66230,6 +66248,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}
@@ -241676,6 +241695,7 @@ MonoBehaviour:
   _isKey: 0
   questStepOnUse: {fileID: 0}
   talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 0}
   lockedTalkText: {fileID: 0}
   _knob: {fileID: 0}

@@ -5,24 +5,50 @@ using UnityEngine;
 
 public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
 {
+    [Header("이동 (도착 문 / 카메라)")]
     [SerializeField] private Door_JCY _endDoor;
-    [SerializeField] private CinemachineConfiner2D _camera;
-    public BoxCollider2D _collider2D;
     public Transform _doorTfm;
-    public static float _time;
+    public BoxCollider2D _collider2D;
+    [SerializeField] private CinemachineConfiner2D _camera;
+
+    [Header("양방향 문")]
+    [SerializeField] private bool two_Way;
+    [Tooltip("체크: 좌우 이동 / 해제: 상하 이동")]
+    [SerializeField] private bool x;
+    [SerializeField] private float _offset = 5f;
+
+    [Header("잠금")]
     public bool _isKey = false;
+    [SerializeField] private DoorKnob _knob;
+
+    [Header("열쇠 아이템 (넣으면 열쇠가 있어야 열림)")]
+    [Tooltip("인벤토리에 이 아이템이 있으면 1개 소모하고 문이 열린다")]
+    [SerializeField] private ItemSO _keyItem;
+    [Tooltip("비워두면 기본 대사(주인공 - 이 문은 잠겨있는 것 같아)가 나온다")]
+    [SerializeField] private TalkTextSO noKeyTalkText;
+    private bool _keyUnlocked;
+    private const string LockedSpeakerName = "주인공";
+    private const string LockedDialogue = "이 문은 잠겨있는 것 같아";
+
+    [Header("비밀번호")]
+    [SerializeField] private bool _isPassword;
+    [SerializeField] private bool _passwordUnlocked;
+    [SerializeField] private PasswordDoorUI passwordDoorUI;
+
+    [Header("퀘스트 / 대화")]
     [SerializeField] private QuestStepData questStepOnUse;
+    [SerializeField] private QuestStepData minimumQuestForTalk;
     [SerializeField] private TalkTextSO talkTextOnUse;
     [SerializeField] private TalkTextSO followupTalkTextOnUse;
-    [SerializeField] private QuestStepData minimumQuestForTalk;
     [SerializeField] private TalkTextSO lockedTalkText;
+
+    [Header("설명")]
+    [SerializeField] private ObjectDescriptionSO objectInfo;
+
+    public static float _time;
     private bool hasPlayedUseDialogue;
     private bool isPlayingUnlockDialogue;
-    [SerializeField] private DoorKnob _knob;
-    [SerializeField] private ObjectDescriptionSO objectInfo;
-    [SerializeField] private bool two_Way;
-    [SerializeField] private bool x;
-    [SerializeField] private float _offset = 5f; 
+
     public void SetLocked(bool locked)
     {
         _isKey = locked;
@@ -32,6 +58,18 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
     {
         if (Time.time < _time)
         {
+            return;
+        }
+
+        if (_keyItem != null && !_keyUnlocked && !TryUnlockWithKeyItem())
+            return;
+
+        if (_isPassword && !_passwordUnlocked)
+        {
+            if (passwordDoorUI != null)
+                passwordDoorUI.Open(this, player, fadePanelJcy);
+            else
+                Debug.LogError($"{name}: 비밀번호 UI가 연결되지 않았습니다.", this);
             return;
         }
 
@@ -57,6 +95,8 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
                     TalkManager.Instance.ShowTalk(lockedTalkText);
                 else if (_knob != null)
                     _knob.Open();
+                else if (TalkManager.Instance != null)
+                    TalkManager.Instance.ShowTalk(LockedSpeakerName, LockedDialogue);
                 else
                     Debug.Log("열쇠필요");
 
@@ -95,14 +135,20 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
         }
         else
         {
-            player.transform.position = _endDoor._doorTfm.position;
-            if (_endDoor._collider2D != null && _camera != null)
+            Transform exitTransform = _endDoor != null ? _endDoor._doorTfm : _doorTfm;
+            if (exitTransform == null)
             {
-                _camera.BoundingShape2D = _endDoor._collider2D;
+                Debug.LogError($"{name}: 이동할 문 위치(endPos)가 연결되지 않았습니다.", this);
+                return;
             }
+
+            player.transform.position = exitTransform.position;
+            if (_endDoor != null && _endDoor._collider2D != null && _camera != null)
+                _camera.BoundingShape2D = _endDoor._collider2D;
+
             Helper butlerHelper = FindFirstObjectByType<Helper>();
             if (butlerHelper != null && butlerHelper.enabled)
-                butlerHelper.transform.position = _endDoor._doorTfm.position;
+                butlerHelper.transform.position = exitTransform.position;
         }
 
         
@@ -118,12 +164,56 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
         if (GameManager.Instance._enemyManager._isChase)
         {
             _time = Time.time + 3f;
-            GameManager.Instance._enemyManager.PlayerMove(_endDoor._doorTfm);
+            Transform chaseDestination = _endDoor != null ? _endDoor._doorTfm : _doorTfm;
+            if (chaseDestination != null)
+                GameManager.Instance._enemyManager.PlayerMove(chaseDestination);
         }
         else
         {
              _time = Time.time + 0.5f;
         }
+    }
+
+    public void UnlockWithPassword(PlayerInterecttion_JCY player, FadePanel_JCY fadePanelJcy = null)
+    {
+        _passwordUnlocked = true;
+        _isKey = false;
+        Interaction(player, fadePanelJcy);
+    }
+
+    // 인벤토리에 열쇠가 있으면 1개 소모하고 잠금 해제. 없으면 false.
+    private bool TryUnlockWithKeyItem()
+    {
+        InventoryManager inventory = InventoryManager.instance;
+        if (inventory == null || !inventory.HasItem(_keyItem))
+        {
+            if (TalkManager.Instance == null)
+            {
+                Debug.Log($"{name}: 열쇠({_keyItem.itemName})가 필요합니다.", this);
+                return false;
+            }
+
+            if (noKeyTalkText != null)
+                TalkManager.Instance.ShowTalk(noKeyTalkText);
+            else
+                TalkManager.Instance.ShowTalk(LockedSpeakerName, LockedDialogue);
+            return false;
+        }
+
+        inventory.UseItem(_keyItem);
+        UnlockByKey();
+
+        // 연결된 도착 문이 같은 열쇠를 쓰면 함께 열어서 열쇠가 두 번 소모되지 않게 한다
+        if (_endDoor != null && _endDoor._keyItem == _keyItem)
+            _endDoor.UnlockByKey();
+
+        return true;
+    }
+
+    private void UnlockByKey()
+    {
+        _keyUnlocked = true;
+        _isKey = false;
     }
 
     private void TryShowUseDialogue()
