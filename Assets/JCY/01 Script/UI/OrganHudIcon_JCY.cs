@@ -134,6 +134,25 @@ public class OrganHudIcon_JCY : MonoBehaviour
     // 컴포넌트를 처음 붙이거나 Reset 하면 eye-0, eye-1, eye-2 스프라이트를 자동으로 채운다
     private void Reset() => AutoFillSprites();
 
+    /// <summary>OrganHudPanel_JCY 가 HUD 만들 때 사용: 단계 하나짜리 프레임 애니메이션으로 설정</summary>
+    public void SetFramesEditor(Sprite[] frames, float[] durations)
+    {
+        UnityEditor.Undo.RecordObject(this, "Set Organ HUD Frames");
+        stages = new[] { new Stage { frames = frames } };
+        if (durations != null && durations.Length > 0)
+            frameDurations = durations;
+        UnityEditor.EditorUtility.SetDirty(this);
+
+        Image img = GetComponent<Image>();
+        if (img != null && frames != null && frames.Length > 0)
+        {
+            UnityEditor.Undo.RecordObject(img, "Set Organ HUD Sprite");
+            img.sprite = frames[0];
+            img.preserveAspect = true;
+            UnityEditor.EditorUtility.SetDirty(img);
+        }
+    }
+
     [ContextMenu("스프라이트 자동 채우기")]
     public void AutoFillSprites()
     {

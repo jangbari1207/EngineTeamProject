@@ -43,11 +43,12 @@ public interface ISaveable_JCY
 
 /// <summary>
 /// 복원 순서. 앞 단계가 먼저 적용되고, 뒤 단계가 그 결과를 덮어쓸 수 있다.
-/// 인벤토리 → 퀘스트(오브젝트 켜고 끄기 재적용) → 개별 오브젝트(문, 주운 아이템 등)
+/// 인벤토리 → 퀘스트(오브젝트 켜고 끄기 재적용) → 개별 오브젝트(문, 주운 아이템 등) → 플레이어 위치
 /// </summary>
 public static class SaveOrder_JCY
 {
     public const int Inventory = -100;
     public const int Quest = 0;
     public const int WorldObject = 100;
+    public const int Player = 200;
 }

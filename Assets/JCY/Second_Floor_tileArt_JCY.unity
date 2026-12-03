@@ -21327,6 +21327,9 @@ MonoBehaviour:
   waveRadius: 7
   waveDuration: 1.2
   waveColor: {r: 0.25, g: 0.8, b: 1, a: 0.55}
+  waveThickness: 0.045
+  waveSortingLayer: 
+  waveSortingOrder: 1000
   bloodTearEffect: {fileID: 0}
   finalRedOverlayAlpha: 0.3
   redReturnBaseDuration: 3
@@ -308645,7 +308648,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1668684452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -364788,7 +364791,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2109169970
 MonoBehaviour:
   m_ObjectHideFlags: 0

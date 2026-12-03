@@ -25,6 +25,13 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
              "끄면 현재 씬 그대로 값만 덮어씀 (퀘스트로 켜고 끈 오브젝트가 꼬일 수 있음)")]
     [SerializeField] private bool reloadSceneOnLoad = true;
 
+    [Header("자동 저장 / 이어하기")]
+    [Tooltip("게임(플레이)을 끌 때 현재 씬 번호 + 플레이어 위치 등을 자동 저장. 플레이어가 없는 씬(타이틀/사망 화면)에서는 저장 안 함")]
+    [SerializeField] private bool autoSaveOnQuit = true;
+    [Tooltip("게임을 켤 때 자동 저장 파일이 있으면 저장된 씬으로 이동 후 끄기 전 상태로 복원")]
+    [SerializeField] private bool autoLoadOnStart = true;
+    [SerializeField, Min(0)] private int autoSaveSlot = 0;
+
     [Header("디버그 (F5 저장 / F9 불러오기)")]
     [SerializeField] private bool debugHotkeys = true;
     [SerializeField, Min(0)] private int debugSlot = 0;
@@ -39,11 +46,63 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
     public static event Action<int> OnSaved;  // 저장 완료 (slot)
     public static event Action<int> OnLoaded; // 불러오기 + 복원 완료 (slot)
 
+    // 게임 실행 후 자동 불러오기는 한 번만 (불러오기로 씬을 다시 로드해도 반복 안 되게)
+    private static bool startupLoadHandled;
+
+    // Enter Play Mode 옵션으로 도메인 리로드를 꺼도 플레이마다 초기화되게
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        startupLoadHandled = false;
+    }
+
     protected override void Awake()
     {
         // 씬 이동 후에도 복원해야 하므로 항상 유지
         isDontDestroy = true;
         base.Awake();
+    }
+
+    private void Start()
+    {
+        if (startupLoadHandled)
+            return;
+        startupLoadHandled = true;
+
+        if (autoLoadOnStart && HasSave(autoSaveSlot))
+        {
+            Debug.Log($"[SaveManager_JCY] 자동 이어하기 (slot {autoSaveSlot})");
+            // 방금 켠 씬은 이미 처음 상태라서, 저장된 씬과 같으면 다시 로드하지 않고 바로 복원
+            Load(autoSaveSlot, false);
+        }
+    }
+
+    protected override void OnApplicationQuit()
+    {
+        if (autoSaveOnQuit)
+            AutoSave("종료");
+        base.OnApplicationQuit();
+    }
+
+#if !UNITY_EDITOR
+    // 모바일에서 홈 버튼으로 나가면 OnApplicationQuit 이 안 불릴 수 있어서
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused && autoSaveOnQuit)
+            AutoSave("일시정지");
+    }
+#endif
+
+    private void AutoSave(string reason)
+    {
+        if (GameObject.FindGameObjectWithTag("Player") == null)
+        {
+            Debug.Log($"[SaveManager_JCY] {reason} 자동 저장 건너뜀: 현재 씬에 플레이어가 없음");
+            return;
+        }
+
+        Debug.Log($"[SaveManager_JCY] {reason} 자동 저장");
+        Save(autoSaveSlot);
     }
 
     private void Update()
@@ -74,10 +133,12 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
         CaptureSceneToCache();
 
         // 2) 루트 구조체 만들기
+        Scene activeScene = SceneManager.GetActiveScene();
         SaveData_JCY data = new SaveData_JCY
         {
             version = SaveVersion,
-            sceneName = SceneManager.GetActiveScene().name,
+            sceneIndex = activeScene.buildIndex,
+            sceneName = activeScene.name,
             savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
             playTime = playTime,
             entries = new List<SaveEntry_JCY>(cachedStates.Count)
@@ -146,11 +207,29 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
 
     public bool Load(int slot = 0)
     {
+        return Load(slot, reloadSceneOnLoad);
+    }
+
+    /// <param name="reloadSameScene">저장된 씬이 지금 씬과 같을 때도 다시 로드할지</param>
+    public bool Load(int slot, bool reloadSameScene)
+    {
         if (!TryReadSaveFile(slot, out SaveData_JCY data))
             return false;
 
         if (data.version != SaveVersion)
             Debug.LogWarning($"[SaveManager_JCY] 세이브 버전이 다름 (파일 {data.version} / 현재 {SaveVersion})");
+
+        // 어느 씬으로 갈지 먼저 결정 (갈 수 없으면 아무것도 바꾸지 않고 중단)
+        Scene activeScene = SceneManager.GetActiveScene();
+        bool sameScene = string.IsNullOrEmpty(data.sceneName) || data.sceneName == activeScene.name;
+        bool canLoadScene = TryGetSceneToLoad(data, out int loadIndex, out string loadName);
+
+        if (!sameScene && !canLoadScene)
+        {
+            Debug.LogWarning($"[SaveManager_JCY] 저장된 씬 '{data.sceneName}'(번호 {data.sceneIndex}) 이 Build Settings 에 없어 불러올 수 없습니다. " +
+                             "File > Build Profiles 의 Scene List 에 추가해 주세요.");
+            return false;
+        }
 
         cachedStates.Clear();
         if (data.entries != null)
@@ -166,23 +245,43 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
         // 인벤토리 / UI 가 열린 채로 불러오면 timeScale 0 이 남을 수 있음
         Time.timeScale = 1f;
 
-        if (reloadSceneOnLoad)
+        bool needLoad = !sameScene || (reloadSameScene && canLoadScene);
+        if (needLoad)
         {
-            string sceneToLoad = string.IsNullOrEmpty(data.sceneName) ? SceneManager.GetActiveScene().name : data.sceneName;
-            if (Application.CanStreamedLevelBeLoaded(sceneToLoad))
-            {
-                pendingLoadSlot = slot;
-                SceneManager.sceneLoaded -= HandleSceneLoadedForLoad;
-                SceneManager.sceneLoaded += HandleSceneLoadedForLoad;
-                SceneManager.LoadScene(sceneToLoad);
-                return true;
-            }
-
-            Debug.LogWarning($"[SaveManager_JCY] 씬 '{sceneToLoad}' 이 Build Settings 에 없어 현재 씬에 바로 적용합니다.");
+            pendingLoadSlot = slot;
+            SceneManager.sceneLoaded -= HandleSceneLoadedForLoad;
+            SceneManager.sceneLoaded += HandleSceneLoadedForLoad;
+            if (loadIndex >= 0)
+                SceneManager.LoadScene(loadIndex);
+            else
+                SceneManager.LoadScene(loadName);
+            return true;
         }
+
+        if (reloadSameScene && !canLoadScene)
+            Debug.LogWarning($"[SaveManager_JCY] 씬 '{activeScene.name}' 이 Build Settings 에 없어 다시 로드하지 않고 현재 씬에 바로 적용합니다.");
 
         StartApply(slot);
         return true;
+    }
+
+    // 씬 번호로 먼저 찾고, 씬 순서가 바뀌어서 번호의 씬 이름이 다르면 이름으로 찾는다
+    private static bool TryGetSceneToLoad(SaveData_JCY data, out int index, out string sceneName)
+    {
+        index = -1;
+        sceneName = data.sceneName;
+
+        if (data.sceneIndex >= 0 && data.sceneIndex < SceneManager.sceneCountInBuildSettings)
+        {
+            string path = SceneUtility.GetScenePathByBuildIndex(data.sceneIndex);
+            if (string.IsNullOrEmpty(data.sceneName) || Path.GetFileNameWithoutExtension(path) == data.sceneName)
+            {
+                index = data.sceneIndex;
+                return true;
+            }
+        }
+
+        return !string.IsNullOrEmpty(sceneName) && Application.CanStreamedLevelBeLoaded(sceneName);
     }
 
     private int pendingLoadSlot;
@@ -327,6 +426,11 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
 
     private static List<ISaveable_JCY> FindSaveables()
     {
+        // 플레이어 위치 저장 컴포넌트는 씬마다 직접 붙이지 않아도 되게 자동으로 붙인다
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null && !player.TryGetComponent(out PlayerSaveable_JCY _))
+            player.AddComponent<PlayerSaveable_JCY>();
+
         List<ISaveable_JCY> result = new List<ISaveable_JCY>();
         MonoBehaviour[] behaviours = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         foreach (MonoBehaviour behaviour in behaviours)

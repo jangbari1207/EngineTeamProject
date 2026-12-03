@@ -16,7 +16,8 @@ using UnityEngine;
 public struct SaveData_JCY
 {
     public int version;          // 세이브 포맷 버전 (구조 바뀌면 올리기)
-    public string sceneName;     // 저장한 씬
+    public int sceneIndex;       // 저장한 씬의 Build Settings 번호 (Build Settings 에 없는 씬이면 -1)
+    public string sceneName;     // 저장한 씬 이름 (씬 순서가 바뀌었을 때 확인용)
     public string savedAt;       // 저장 시각 (DateTime은 직렬화가 안 돼서 문자열)
     public float playTime;       // 누적 플레이 시간(초)
     public List<SaveEntry_JCY> entries; // ISaveable_JCY 하나당 한 줄
@@ -46,12 +47,12 @@ public struct TransformSaveData_JCY
     public bool active;
 }
 
-/// <summary>플레이어</summary>
+/// <summary>플레이어 (PlayerSaveable_JCY 에서 사용)</summary>
 [Serializable]
 public struct PlayerSaveData_JCY
 {
     public Vector3 position;
-    public bool facingRight;
+    public string cameraBoundsPath; // 카메라 Confiner 가 쓰던 방 콜라이더의 하이어라키 경로 (문 지나갈 때 바뀜)
 }
 
 /// <summary>장기 하나 (눈 / 다리 / 심장)</summary>
