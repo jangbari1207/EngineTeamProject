@@ -145,17 +145,8 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         if (itemData == null) return;
         if (InventoryManager.instance != null && InventoryManager.instance.IsRequesting) return;   // 요청 중엔 버리기 금지
 
-        GameObject itemToDrop = new GameObject(itemData.itemName);
-        itemToDrop.AddComponent<Item>().Initialize(itemData, 1);
-
-        SpriteRenderer sr = itemToDrop.AddComponent<SpriteRenderer>();
-        sr.sprite = itemData.sprite;
-        sr.sortingOrder = 5;
-        sr.sortingLayerName = "Ground";
-
-        itemToDrop.AddComponent<BoxCollider2D>().isTrigger = true;
-        itemToDrop.transform.position = PlayerHealth.instance.transform.position;
-        //itemToDrop.transform.localScale = new Vector3(0.1282434f, 0.1059094f, 0.5054f);
+        // 생성 코드는 세이브 불러오기에서도 같이 쓰도록 Item.SpawnDropped 로 옮김
+        Item.SpawnDropped(itemData, 1, PlayerHealth.instance.transform.position);
 
         RemoveOne();
     }

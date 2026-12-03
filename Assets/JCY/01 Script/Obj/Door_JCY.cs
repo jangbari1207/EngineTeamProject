@@ -3,8 +3,12 @@ using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 
-public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
+public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , ISaveable_JCY
 {
+    [Header("세이브")]
+    [Tooltip("문마다 다른 ID (비어 있으면 자동 생성)")]
+    [SerializeField] private string saveId;
+
     [Header("이동 (도착 문 / 카메라)")]
     [SerializeField] private Door_JCY _endDoor;
     public Transform _doorTfm;
@@ -272,4 +276,36 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY
     {
         TalkManager.Instance.ShowObjectInfo(objectInfo.objectName, objectInfo.description);
     }
+
+    // ───────── 세이브 ─────────
+    public string SaveId => saveId;
+    public int RestoreOrder => SaveOrder_JCY.WorldObject;
+
+    public string CaptureState()
+    {
+        return JsonUtility.ToJson(new DoorSaveData_JCY
+        {
+            isLocked = _isKey,
+            keyUnlocked = _keyUnlocked,
+            passwordUnlocked = _passwordUnlocked,
+            hasPlayedUseDialogue = hasPlayedUseDialogue
+        });
+    }
+
+    public void RestoreState(string json)
+    {
+        DoorSaveData_JCY data = JsonUtility.FromJson<DoorSaveData_JCY>(json);
+        _isKey = data.isLocked;
+        _keyUnlocked = data.keyUnlocked;
+        _passwordUnlocked = data.passwordUnlocked;
+        hasPlayedUseDialogue = data.hasPlayedUseDialogue;
+        isPlayingUnlockDialogue = false;
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        SaveIdUtility_JCY.EnsureId(this, ref saveId);
+    }
+#endif
 }
