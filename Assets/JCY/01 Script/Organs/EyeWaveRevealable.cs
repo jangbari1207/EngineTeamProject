@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>Attach to a trace or transparent creature that should appear when an eye wave reaches it.</summary>
-[RequireComponent(typeof(SpriteRenderer))]
 public sealed class EyeWaveRevealable : MonoBehaviour
 {
     [SerializeField] private Color revealedColor = new Color(0.55f, 0.9f, 1f, 1f);
@@ -26,7 +25,7 @@ public sealed class EyeWaveRevealable : MonoBehaviour
 
     private void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
         restingColor = spriteRenderer.color;
         if (hideUntilDetected)
             restingColor.a = 0f;

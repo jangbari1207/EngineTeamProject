@@ -3306,7 +3306,7 @@ GameObject:
   m_Component:
   - component: {fileID: 267068923}
   m_Layer: 0
-  m_Name: invisiblePoints_8
+  m_Name: invisiblePoints_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3999,7 +3999,7 @@ GameObject:
   m_Component:
   - component: {fileID: 339090782}
   m_Layer: 0
-  m_Name: invisiblePoints_6
+  m_Name: invisiblePoints_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4159,6 +4159,7 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: 01da37c8a0cf7c34f8e46a9351153dfe, type: 2}
   quantity: 1
   openedSprite: {fileID: 0}
+  saveId: Enemy_LampDesk_191e5d9f
 --- !u!4 &349111151
 Transform:
   m_ObjectHideFlags: 0
@@ -4687,7 +4688,7 @@ GameObject:
   m_Component:
   - component: {fileID: 383292374}
   m_Layer: 0
-  m_Name: invisiblePoints_5
+  m_Name: invisiblePoints_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -141239,6 +141240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Door_Garden (2)_f8e2ecff
   _endDoor: {fileID: 1067655337}
   _doorTfm: {fileID: 1531872579}
   _collider2D: {fileID: 648713562}
@@ -141503,6 +141505,7 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: cab341b0a08436a47b66eb040cf2253b, type: 2}
   quantity: 1
   openedSprite: {fileID: 0}
+  saveId: Enemy_CleanerDesk_2cbdc367
 --- !u!4 &549809788
 Transform:
   m_ObjectHideFlags: 0
@@ -142234,6 +142237,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: 062f9a6761bf3a847938262a571e5c82, type: 2}
   quantity: 1
+  saveId: Enemy_Ladder_319694e0
 --- !u!61 &669933553
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -144191,7 +144195,7 @@ GameObject:
   m_Component:
   - component: {fileID: 787149811}
   m_Layer: 0
-  m_Name: invisiblePoints_1
+  m_Name: invisiblePoints_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -178954,6 +178958,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Door_Way_3_521216c5
   _endDoor: {fileID: 1434088931}
   _doorTfm: {fileID: 1430403968}
   _collider2D: {fileID: 780320159}
@@ -179213,9 +179218,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 421892625016681837, guid: 9e2df481e817f0b4daf307de080d5153, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 914758899}
-    - targetCorrespondingSourceObject: {fileID: 421892625016681837, guid: 9e2df481e817f0b4daf307de080d5153, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 914758898}
     - targetCorrespondingSourceObject: {fileID: 421892625016681837, guid: 9e2df481e817f0b4daf307de080d5153, type: 3}
       insertIndex: -1
@@ -179245,65 +179247,6 @@ MonoBehaviour:
   hideUntilDetected: 1
   requiresPhenolphthalein: 0
   childText: {fileID: 0}
---- !u!212 &914758899
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 914758897}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 3.23, y: 3.3}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
-  m_SpriteSortPoint: 0
 --- !u!114 &914758904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180299,6 +180242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Door_Cafe2 (3)_0d4e93a6
   _endDoor: {fileID: 1504443702}
   _doorTfm: {fileID: 1711319670}
   _collider2D: {fileID: 1540564433}
@@ -180742,6 +180686,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Hoal_Door_2_804b7ede
   _endDoor: {fileID: 1766265709}
   _doorTfm: {fileID: 29969521}
   _collider2D: {fileID: 1458632889}
@@ -181683,6 +181628,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: afa3cd136b0e3c845b347e70663caf86, type: 2}
   quantity: 1
+  saveId: Enemy_Key1_0504333a
 --- !u!1 &1059395816
 GameObject:
   m_ObjectHideFlags: 0
@@ -182067,6 +182013,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Door_Way_3 (1)_ccfd01ae
   _endDoor: {fileID: 547820638}
   _doorTfm: {fileID: 80723143}
   _collider2D: {fileID: 780320159}
@@ -182287,6 +182234,7 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: d1f63f4e615a311419961d88a34b9553, type: 2}
   quantity: 1
   openedSprite: {fileID: 0}
+  saveId: Enemy_PandentDumy_53ee734b
 --- !u!212 &1069167168
 SpriteRenderer:
   serializedVersion: 2
@@ -183717,7 +183665,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1152472251}
   m_Layer: 0
-  m_Name: invisiblePoints_7
+  m_Name: invisiblePoints_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -184475,6 +184423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Door_Way_36c272f3
   _endDoor: {fileID: 2101135452}
   _doorTfm: {fileID: 919216717}
   _collider2D: {fileID: 748300535}
@@ -185496,7 +185445,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1294592164}
   m_Layer: 0
-  m_Name: invisiblePoints_2
+  m_Name: invisiblePoints_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -186220,6 +186169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Door_Cafe2 (1)_2e3defa6
   _endDoor: {fileID: 1717443609}
   _doorTfm: {fileID: 463533020}
   _collider2D: {fileID: 1540564433}
@@ -187374,6 +187324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: 513fb8c22b969234b91eae715bdb51df, type: 2}
   quantity: 1
+  saveId: Enemy_Key2_e100dfb4
 --- !u!61 &1374606314
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -187508,7 +187459,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1399878910}
   m_Layer: 0
-  m_Name: invisiblePoints_3
+  m_Name: invisiblePoints_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -187970,6 +187921,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Door_Way (1)_803750a4
   _endDoor: {fileID: 908020200}
   _doorTfm: {fileID: 1736135334}
   _collider2D: {fileID: 748300535}
@@ -189365,6 +189317,7 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: 2f6c1b1c0c21890448c86153279ee826, type: 2}
   quantity: 1
   openedSprite: {fileID: 0}
+  saveId: Enemy_Made_6568c52b
 --- !u!212 &1504097030
 SpriteRenderer:
   serializedVersion: 2
@@ -189471,6 +189424,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Door_Cafe2 (4)_71b72937
   _endDoor: {fileID: 938575066}
   _doorTfm: {fileID: 1325661800}
   _collider2D: {fileID: 1440889104}
@@ -190034,6 +189988,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: 84191475d0d618c4285ac447571aeeeb, type: 2}
   quantity: 1
+  saveId: Enemy_Match_f61e30d8
 --- !u!61 &1529979838
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -190176,6 +190131,9 @@ MonoBehaviour:
   waveRadius: 7
   waveDuration: 1.2
   waveColor: {r: 0.25, g: 0.8, b: 1, a: 0.55}
+  waveThickness: 0.045
+  waveSortingLayer: 
+  waveSortingOrder: 1000
   bloodTearEffect: {fileID: 1714112673}
   finalRedOverlayAlpha: 0.3
   redReturnBaseDuration: 3
@@ -190697,16 +190655,16 @@ MonoBehaviour:
   - {fileID: 509895076}
   - {fileID: 2131353488}
   invisiblePoints:
-  - {fileID: 1865053764}
-  - {fileID: 787149811}
-  - {fileID: 1294592164}
-  - {fileID: 1399878910}
-  - {fileID: 1876203711}
-  - {fileID: 383292374}
-  - {fileID: 339090782}
-  - {fileID: 1152472251}
-  - {fileID: 267068923}
   - {fileID: 1577015786}
+  - {fileID: 267068923}
+  - {fileID: 1152472251}
+  - {fileID: 339090782}
+  - {fileID: 383292374}
+  - {fileID: 1876203711}
+  - {fileID: 1399878910}
+  - {fileID: 1294592164}
+  - {fileID: 787149811}
+  - {fileID: 1865053764}
   isSafeRoom: 0
   frenzyChance: 50
   encountChance: 10
@@ -190908,6 +190866,7 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: 5003e26eef5d3694b96ac0cdaf7a48bc, type: 2}
   quantity: 1
   openedSprite: {fileID: 0}
+  saveId: Enemy_Dumy_cd759d5e
 --- !u!1 &1546747335
 GameObject:
   m_ObjectHideFlags: 0
@@ -191445,7 +191404,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1577015786}
   m_Layer: 0
-  m_Name: invisiblePoints_9
+  m_Name: invisiblePoints_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -197800,6 +197759,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Door_Cafe2 (2)_92e68a87
   _endDoor: {fileID: 1348587830}
   _doorTfm: {fileID: 1354360967}
   _collider2D: {fileID: 1266984463}
@@ -198034,6 +197994,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Doo_Cafe_360a1452
   _endDoor: {fileID: 963061987}
   _doorTfm: {fileID: 2008762756}
   _collider2D: {fileID: 1902700330}
@@ -199038,7 +198999,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1865053764}
   m_Layer: 0
-  m_Name: invisiblePoints_0
+  m_Name: invisiblePoints_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -199069,7 +199030,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1876203711}
   m_Layer: 0
-  m_Name: invisiblePoints_4
+  m_Name: invisiblePoints_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -199534,6 +199495,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: faa38ab21990d524d82dfa2cde4a9eec, type: 2}
   quantity: 1
+  saveId: Enemy_Panja_9312ed57
 --- !u!61 &1897113093
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -200803,6 +200765,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Door_Geust_2 (1)_14174a95
   _endDoor: {fileID: 227464439}
   _doorTfm: {fileID: 399449783}
   _collider2D: {fileID: 1540564433}
@@ -202491,6 +202454,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: Enemy_Door_Cafe2_fbdc1609
   _endDoor: {fileID: 1238923967}
   _doorTfm: {fileID: 383217662}
   _collider2D: {fileID: 1902700330}
