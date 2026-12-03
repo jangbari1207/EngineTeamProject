@@ -1,32 +1,39 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class CutRoadForLadder : MonoBehaviour
+public class CutRoadForLadder : MonoBehaviour, IObject_JCY
 {
     [SerializeField] private ItemSO requiredKey;
-    private bool isPlayerInRange = false;
     [SerializeField] private GameObject ladder;
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player"))
-            isPlayerInRange = true;
-    }
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player"))
-            isPlayerInRange = false;
-    }
-    private void Update()
-    {
-        if (Time.timeScale == 0 || ItemUseUI.IsOpen) return;
+    [SerializeField] private Collider2D cliffCollider;
 
-        // 보유 여부와 상관없이 선택창을 띄우고, 플레이어가 인벤토리에서 직접 사다리를 고른다
-        if (isPlayerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-            ItemUseUI.instance.Open(requiredKey, PlaceLadder);
+    public void Interaction(PlayerInterecttion_JCY player, FadePanel_JCY fadePanelJcy = null)
+    {
+        if (Time.timeScale == 0 || InventoryManager.instance == null ||
+            InventoryManager.instance.IsRequesting || requiredKey == null ||
+            !InventoryManager.instance.HasItem(requiredKey))
+            return;
+
+        InventoryManager.instance.BeginItemRequest(requiredKey, PlaceLadder);
     }
     private void PlaceLadder()
     {
+        if (ladder == null || InventoryManager.instance == null || requiredKey == null ||
+            !InventoryManager.instance.HasItem(requiredKey))
+            return;
+
+        ladder.transform.position = transform.position;
+        Item ladderPickup = ladder.GetComponent<Item>();
+        if (ladderPickup != null)
+            ladderPickup.enabled = false;
+
+        Collider2D[] ladderColliders = ladder.GetComponents<Collider2D>();
+        foreach (Collider2D ladderCollider in ladderColliders)
+            ladderCollider.enabled = false;
+
         ladder.SetActive(true);
+        if (cliffCollider != null)
+            cliffCollider.enabled = false;
+
         InventoryManager.instance.UseItem(requiredKey);
         gameObject.SetActive(false);
     }

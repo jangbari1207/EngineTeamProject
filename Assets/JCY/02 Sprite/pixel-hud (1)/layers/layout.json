@@ -1,0 +1,36 @@
+{
+  "canvas": [
+    160,
+    216
+  ],
+  "origin": "top-left",
+  "frame": [
+    0,
+    0
+  ],
+  "eyeRect": [
+    20,
+    23,
+    120,
+    120
+  ],
+  "status": [
+    12,
+    170
+  ],
+  "diamonds": [
+    [
+      52,
+      175
+    ],
+    [
+      88,
+      175
+    ]
+  ],
+  "staminaFill": [
+    28,
+    203
+  ],
+  "previewStamina": 1
+}

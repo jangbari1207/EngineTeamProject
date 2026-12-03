@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemName: Phenolphthalein
   statToChange: 0
-  category: 0
   amountToChangeStat: 0
-  sprite: {fileID: 5512229777280450303, guid: 8dae5a167e02bd94393d1984597be43c, type: 3}
-  itemDescription: "\uC8FC\uBCC0\uC744 \uBC1D\uD600\uC904 \uCD1B\uBD88\uC774\uB2E4."
+  sprite: {fileID: 7509860518518112746, guid: 7d6690c714f5e4e458d8f4245b9a2751, type: 3}
+  itemDescription: "\uD398\uB178\uD504\uD0C8\uB808\uC778 \uC6A9\uC561\uC774\uB2E4."
