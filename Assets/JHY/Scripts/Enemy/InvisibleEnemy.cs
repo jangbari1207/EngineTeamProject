@@ -100,11 +100,24 @@ public class InvisibleEnemy : Enemy
     {
         _nextAttackTime = Time.time + attackCooldown;
     }
+    public void SetRoutePoints(Transform[] points)
+    {
+        routePoints = points != null ? points : new Transform[0];
+        _routeIndex = 0;
+    }
+
     public void FollowRoute()
     {
-        if (routePoints.Length == 0) return;
+        if (routePoints == null || routePoints.Length == 0) return;
 
-        Vector2 dest = routePoints[_routeIndex].position;
+        Transform target = routePoints[_routeIndex];
+        if (target == null)
+        {
+            _routeIndex = (_routeIndex + 1) % routePoints.Length;
+            return;
+        }
+
+        Vector2 dest = target.position;
 
         if (HasArrived(dest))
             _routeIndex = (_routeIndex + 1) % routePoints.Length;
