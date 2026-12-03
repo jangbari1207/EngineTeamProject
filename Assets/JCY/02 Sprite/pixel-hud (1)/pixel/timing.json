@@ -1,0 +1,50 @@
+[
+  {
+    "stage": 0,
+    "file": "eye-0.png",
+    "frameSize": [
+      30,
+      30
+    ],
+    "order": "left-to-right",
+    "durationMs": [
+      2760,
+      60,
+      100,
+      80
+    ],
+    "loop": true
+  },
+  {
+    "stage": 1,
+    "file": "eye-1.png",
+    "frameSize": [
+      30,
+      30
+    ],
+    "order": "left-to-right",
+    "durationMs": [
+      2760,
+      60,
+      100,
+      80
+    ],
+    "loop": true
+  },
+  {
+    "stage": 2,
+    "file": "eye-2.png",
+    "frameSize": [
+      30,
+      30
+    ],
+    "order": "left-to-right",
+    "durationMs": [
+      2760,
+      60,
+      100,
+      80
+    ],
+    "loop": true
+  }
+]

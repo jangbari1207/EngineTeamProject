@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class QuestManager : MonoBehaviour
+public class QuestManager : MonoBehaviour, ISaveable_JCY
 {
     public static QuestManager instance;
     public List<QuestStepData> steps;
@@ -47,6 +47,7 @@ public class QuestManager : MonoBehaviour
     }
     private void SetActiveByIds(string[] ids, bool active)
     {
+        if (ids == null) return;
         foreach(string id in ids)
         {
             if (targets.ContainsKey(id))
@@ -86,5 +87,34 @@ public class QuestManager : MonoBehaviour
     {
         if (currentStep >= steps.Count) return "더 이상 할 일이 없다.";
         return steps[currentStep].npcDialogue;
+    }
+
+    // ───────── 세이브 ─────────
+    public string SaveId => "Quest";
+    public int RestoreOrder => SaveOrder_JCY.Quest;
+
+    public string CaptureState()
+    {
+        return JsonUtility.ToJson(new QuestSaveData_JCY { currentStep = currentStep });
+    }
+
+    public void RestoreState(string json)
+    {
+        QuestSaveData_JCY data = JsonUtility.FromJson<QuestSaveData_JCY>(json);
+        int stepCount = steps != null ? steps.Count : 0;
+        int target = Mathf.Clamp(data.currentStep, 0, stepCount);
+
+        // 단계마다 켜고 끈 오브젝트는 누적되므로, 0단계부터 저장된 단계까지 순서대로 다시 적용한다
+        // (대사 출력 같은 연출은 하지 않음)
+        for (int i = 0; i <= target && i < stepCount; i++)
+        {
+            QuestStepData step = steps[i];
+            if (step == null) continue;
+            SetActiveByIds(step.turnOnIds, true);
+            SetActiveByIds(step.turnOffIds, false);
+        }
+
+        currentStep = target;
+        OnQuestChanged?.Invoke();
     }
 }

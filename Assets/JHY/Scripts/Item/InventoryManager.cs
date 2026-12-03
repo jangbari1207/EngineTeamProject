@@ -1,10 +1,11 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class InventoryManager : MonoBehaviour
+public class InventoryManager : MonoBehaviour, ISaveable_JCY
 {
     public static InventoryManager instance;
     public GameObject InventoryMenu;
@@ -76,7 +77,6 @@ public class InventoryManager : MonoBehaviour
         if (InventoryMenu != null) InventoryMenu.SetActive(true);
 
         DeselectAllSlots();
-        if (itemSlot != null && itemSlot.Length > 0 && itemSlot[0] != null) itemSlot[0].ClearDescription();
         RefreshSlotVisuals();
 
         SetRequestMessage(selectItemMessage);
@@ -129,8 +129,9 @@ public class InventoryManager : MonoBehaviour
     {
         if (useButton == null) return;
         ItemSlot slot = GetSelectedSlot();
-        bool show = IsRequesting && slot != null && slot.itemData != null && slot.quantity > 0;
-        useButton.gameObject.SetActive(show);
+        bool canUseSelectedItem = slot != null && slot.itemData != null && slot.quantity > 0;
+        useButton.gameObject.SetActive(IsRequesting);
+        useButton.interactable = IsRequesting && canUseSelectedItem;
     }
 
     private ItemSlot GetSelectedSlot()
@@ -179,9 +180,24 @@ public class InventoryManager : MonoBehaviour
     }
     public bool HasItem(ItemSO item)
     {
+        if (item == null || itemSlot == null) return false;
+
         for (int i = 0; i < itemSlot.Length; i++)
         {
-            if (itemSlot[i].itemData == item && itemSlot[i].quantity > 0)
+            if (itemSlot[i] != null && itemSlot[i].itemData == item && itemSlot[i].quantity > 0)
+                return true;
+        }
+        return false;
+    }
+    public bool HasItem(string itemName)
+    {
+        if (string.IsNullOrWhiteSpace(itemName) || itemSlot == null) return false;
+
+        for (int i = 0; i < itemSlot.Length; i++)
+        {
+            ItemSlot slot = itemSlot[i];
+            if (slot != null && slot.itemData != null && slot.quantity > 0 &&
+                string.Equals(slot.itemData.itemName, itemName, StringComparison.OrdinalIgnoreCase))
                 return true;
         }
         return false;
@@ -213,5 +229,94 @@ public class InventoryManager : MonoBehaviour
             if (itemSlot[i].selectedShader != null) itemSlot[i].selectedShader.SetActive(false);
             itemSlot[i].thisItemSelected = false;
         }
+    }
+
+    // ───────── 세이브 ─────────
+    public string SaveId => "Inventory";
+    public int RestoreOrder => SaveOrder_JCY.Inventory;
+
+    public string CaptureState()
+    {
+        InventorySaveData_JCY data = new InventorySaveData_JCY
+        {
+            items = new List<ItemStackSaveData_JCY>(),
+            droppedItems = new List<DroppedItemSaveData_JCY>()
+        };
+
+        // 슬롯 아이템
+        if (itemSlot != null)
+        {
+            for (int i = 0; i < itemSlot.Length; i++)
+            {
+                ItemSlot slot = itemSlot[i];
+                if (slot == null || slot.itemData == null || slot.quantity <= 0) continue;
+
+                data.items.Add(new ItemStackSaveData_JCY
+                {
+                    slotIndex = i,
+                    itemId = ItemDatabase_JCY.GetId(slot.itemData),
+                    count = slot.quantity
+                });
+            }
+        }
+
+        // 인벤토리에서 버려서 바닥에 있는 아이템
+        Item[] worldItems = FindObjectsByType<Item>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        foreach (Item item in worldItems)
+        {
+            if (!item.IsRuntimeSpawned || item.ItemData == null || item.Quantity <= 0) continue;
+
+            data.droppedItems.Add(new DroppedItemSaveData_JCY
+            {
+                itemId = ItemDatabase_JCY.GetId(item.ItemData),
+                count = item.Quantity,
+                position = item.transform.position
+            });
+        }
+
+        return JsonUtility.ToJson(data);
+    }
+
+    public void RestoreState(string json)
+    {
+        InventorySaveData_JCY data = JsonUtility.FromJson<InventorySaveData_JCY>(json);
+
+        if (itemSlot != null)
+        {
+            for (int i = 0; i < itemSlot.Length; i++)
+                if (itemSlot[i] != null) itemSlot[i].ResetSlot();
+        }
+
+        if (data.items != null)
+        {
+            foreach (ItemStackSaveData_JCY stack in data.items)
+            {
+                ItemSO item = ItemDatabase_JCY.Find(stack.itemId);
+                if (item == null || stack.count <= 0) continue;
+
+                int left = stack.count;
+                // 저장했던 슬롯 자리에 그대로 넣고, 슬롯 수가 바뀌었으면 빈 칸에 채운다
+                if (itemSlot != null && stack.slotIndex >= 0 && stack.slotIndex < itemSlot.Length &&
+                    itemSlot[stack.slotIndex] != null && itemSlot[stack.slotIndex].quantity == 0)
+                    left = itemSlot[stack.slotIndex].AddItem(item, left);
+                if (left > 0)
+                    left = AddItem(item, left);
+                if (left > 0)
+                    Debug.LogWarning($"[InventoryManager] 불러오기: 인벤토리가 가득 차서 '{stack.itemId}' {left}개를 넣지 못함");
+            }
+        }
+
+        if (data.droppedItems != null)
+        {
+            foreach (DroppedItemSaveData_JCY dropped in data.droppedItems)
+            {
+                ItemSO item = ItemDatabase_JCY.Find(dropped.itemId);
+                if (item != null && dropped.count > 0)
+                    Item.SpawnDropped(item, dropped.count, dropped.position);
+            }
+        }
+
+        RefreshSlotVisuals();
+        UpdateUseButton();
     }
 }

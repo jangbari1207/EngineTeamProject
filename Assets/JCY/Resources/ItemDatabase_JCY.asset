@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 836260e3e1e94b54bb9091dea673455c, type: 3}
+  m_Name: ItemDatabase_JCY
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDatabase_JCY
+  items:
+  - {fileID: 11400000, guid: fdafdf268a483234087444cd08b73848, type: 2}
+  - {fileID: 11400000, guid: 15563d1ce230aad4ea22fd3b2b871384, type: 2}
+  - {fileID: 11400000, guid: 7be25ac71f8178b479f3c71aecca3118, type: 2}
+  - {fileID: 11400000, guid: 4fe1351dd4f3f9a4fbe686532c5b2e0c, type: 2}
+  - {fileID: 11400000, guid: cab341b0a08436a47b66eb040cf2253b, type: 2}
+  - {fileID: 11400000, guid: 52ed7746d86db5f479b8278de7389683, type: 2}
+  - {fileID: 11400000, guid: afa3cd136b0e3c845b347e70663caf86, type: 2}
+  - {fileID: 11400000, guid: 513fb8c22b969234b91eae715bdb51df, type: 2}
+  - {fileID: 11400000, guid: 5003e26eef5d3694b96ac0cdaf7a48bc, type: 2}
+  - {fileID: 11400000, guid: 062f9a6761bf3a847938262a571e5c82, type: 2}
+  - {fileID: 11400000, guid: 84191475d0d618c4285ac447571aeeeb, type: 2}
+  - {fileID: 11400000, guid: 35b597b0b40e31544acc7b0b7818ea9a, type: 2}
+  - {fileID: 11400000, guid: 2f6c1b1c0c21890448c86153279ee826, type: 2}
+  - {fileID: 11400000, guid: d1f63f4e615a311419961d88a34b9553, type: 2}
+  - {fileID: 11400000, guid: faa38ab21990d524d82dfa2cde4a9eec, type: 2}
+  - {fileID: 11400000, guid: 74e2b783c15234c4aa801bf36c615362, type: 2}
+  - {fileID: 11400000, guid: 3583e77af62705240b59bb6b8ff2e4fb, type: 2}
+  - {fileID: 11400000, guid: 6514a4280f03cdb49935b36a8c45c233, type: 2}
+  - {fileID: 11400000, guid: dfc6a1c790625bc4991345e5db23ef75, type: 2}
+  - {fileID: 11400000, guid: 01da37c8a0cf7c34f8e46a9351153dfe, type: 2}

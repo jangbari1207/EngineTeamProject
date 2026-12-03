@@ -16,6 +16,12 @@ public class Eye_JCY : IOrgansEffects_JCY
     [SerializeField, Min(0.1f)] private float waveRadius = 7f;
     [SerializeField, Min(0.1f)] private float waveDuration = 1.2f;
     [SerializeField] private Color waveColor = new Color(0.25f, 0.8f, 1f, 0.55f);
+    [Tooltip("파동 선 두께 (월드 단위). 플레이 중에 바꿔도 바로 적용")]
+    [SerializeField, Min(0.001f)] private float waveThickness = 0.045f;
+    [Tooltip("비워두면 가장 위 Sorting Layer 를 자동으로 사용")]
+    [SerializeField] private string waveSortingLayer = "";
+    [Tooltip("같은 Sorting Layer 안에서의 순서 (클수록 위)")]
+    [SerializeField] private int waveSortingOrder = 1000;
     [Header("피눈물 연출 (선택)")]
     [SerializeField] private ParticleSystem bloodTearEffect;
     [Header("변형 화면 효과")]
@@ -49,10 +55,7 @@ public class Eye_JCY : IOrgansEffects_JCY
         }
         CreateRedOverlay();
 
-        wavePulse = GetComponent<EyeWavePulse>();
-        if (wavePulse == null)
-            wavePulse = gameObject.AddComponent<EyeWavePulse>();
-        wavePulse.Configure(waveRadius, waveDuration, waveColor);
+        SetupWavePulse();
 
         if (bloodTearEffect != null)
             bloodTearPuddle = bloodTearEffect.GetComponent<BloodTearPuddle>();
@@ -100,15 +103,28 @@ public class Eye_JCY : IOrgansEffects_JCY
     public void EmitWave()
     {
         if (wavePulse == null)
+            SetupWavePulse();
+
+        Debug.Log("[Eye_JCY] 파장 발사", this);
+        wavePulse.Emit();
+    }
+
+    private void SetupWavePulse()
+    {
+        if (wavePulse == null)
         {
             wavePulse = GetComponent<EyeWavePulse>();
             if (wavePulse == null)
                 wavePulse = gameObject.AddComponent<EyeWavePulse>();
-            wavePulse.Configure(waveRadius, waveDuration, waveColor);
         }
+        wavePulse.Configure(waveRadius, waveDuration, waveColor, waveThickness, waveSortingLayer, waveSortingOrder);
+    }
 
-        Debug.Log("[Eye_JCY] 파장 발사", this);
-        wavePulse.Emit();
+    // 플레이 중 인스펙터에서 두께 / 레이어 등을 바꾸면 바로 반영
+    private void OnValidate()
+    {
+        if (Application.isPlaying && wavePulse != null)
+            SetupWavePulse();
     }
 
     public override void OragonDamage()

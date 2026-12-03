@@ -8,6 +8,7 @@ public class Room : MonoBehaviour
     [Header("방 설정")]
     public Transform[] appearPoints;
     public Transform[] frenzyPoints;
+    public Transform[] invisiblePoints;     
     public bool isSafeRoom;
     [Header("조우 (방에 들어올 때 굴림)")]
     [Range(0, 100)] public float frenzyChance = 50f;
