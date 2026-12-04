@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(OraganRenderer_JCY))]
@@ -7,71 +8,115 @@ public abstract class IOrgansEffects_JCY : MonoBehaviour
     public OraganRenderer_JCY RenderCompo { get; private set; }
     public abstract void Deformation(int amount);
 
-    [Header("기력 (장기 개별)")]
-    [SerializeField, Min(1f)] private float maxStamina = 100f;
-    [Tooltip("이 단계 이상이면 기력이 감소")]
-    [SerializeField, Min(1)] private int drainDegree = 3;
-    [SerializeField, Min(0f)] private float drainPerSecond = 1f;
-    [Tooltip("변형 없음(0단계)일 때 초당 회복")]
-    [SerializeField, Min(0f)] private float recoverHealthyPerSecond = 1f;
-    [Tooltip("변형 1~2단계일 때 초당 회복")]
-    [SerializeField, Min(0f)] private float recoverDeformedPerSecond = 0.5f;
-    [Tooltip("변형 최고 단계에서 능력을 또 쓰면 깎이는 기력")]
-    [SerializeField, Min(0f)] private float overusePenalty = 10f;
-    [SerializeField] private float stamina;
+    public const float SharedMaxStamina = 100f;
+    private const float RecoverHealthyPerSecond = 1f;    
+    private const float RecoverDeformedPerSecond = 0.5f;
 
-    // 변형 최고 단계 (이 단계에서 능력을 또 쓰면 overusePenalty 만큼 기력 감소)
+    private static float s_stamina = SharedMaxStamina;
+    private static bool s_exhausted;
+    private static readonly List<IOrgansEffects_JCY> s_organs = new List<IOrgansEffects_JCY>();
+
+    [Header("기력 (공용 기력에 대한 이 장기의 영향)")]
+    [Tooltip("이 단계 이상이면 공용 기력을 소모")]
+    [SerializeField, Min(1)] private int drainDegree = 3;
+    [Tooltip("drainDegree 이상일 때 공용 기력 초당 소모량 (여러 장기가 동시에 소모하면 합산)")]
+    [SerializeField, Min(0f)] private float drainPerSecond = 1f;
+    [Tooltip("변형 최고 단계에서 능력을 또 쓰면 깎이는 공용 기력")]
+    [SerializeField, Min(0f)] private float overusePenalty = 10f;
+
     protected const int MaxDegree = 3;
 
-    public float Stamina => stamina;
-    public float MaxStamina => maxStamina;
-    public bool IsExhausted { get; private set; }
+    public float Stamina => s_stamina;
+    public float MaxStamina => SharedMaxStamina;
+    public bool IsExhausted => s_exhausted;
+    public static float SharedStamina => s_stamina;
+    public static bool SharedExhausted => s_exhausted;
     public virtual int CurrentDegree => 0;
 
     public static event Action<IOrgansEffects_JCY> OnOrganExhausted;
+    public static event Action<IOrgansEffects_JCY> OnOverusePenalty;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        s_organs.Clear();
+        ResetSharedStamina();
+        OnOrganExhausted = null;
+        OnOverusePenalty = null;
+    }
+
+    public static void ResetSharedStamina()
+    {
+        s_stamina = SharedMaxStamina;
+        s_exhausted = false;
+    }
 
     public virtual void Awake()
     {
         RenderCompo = GetComponentInChildren<OraganRenderer_JCY>();
-        stamina = maxStamina;
     }
 
-    public void TickStamina(float deltaTime)
+    protected virtual void OnEnable()
     {
-        if (IsExhausted)
+        if (s_organs.Count == 0)
+            ResetSharedStamina();
+        if (!s_organs.Contains(this))
+            s_organs.Add(this);
+    }
+
+    protected virtual void OnDisable()
+    {
+        s_organs.Remove(this);
+    }
+
+    public static void TickSharedStamina(float deltaTime)
+    {
+        if (s_exhausted || s_organs.Count == 0)
             return;
 
-        int d = CurrentDegree;
-        if (d >= drainDegree)
-            stamina -= drainPerSecond * deltaTime;
-        else if (d <= 0)
-            stamina += recoverHealthyPerSecond * deltaTime;
-        else
-            stamina += recoverDeformedPerSecond * deltaTime;
+        float drain = 0f;
+        bool anyDeformed = false;
+        IOrgansEffects_JCY drainer = null;
+        foreach (var organ in s_organs)
+        {
+            if (organ == null) continue;
+            int d = organ.CurrentDegree;
+            if (d > 0) anyDeformed = true;
+            if (d >= organ.drainDegree)
+            {
+                drain += organ.drainPerSecond;
+                drainer = organ;
+            }
+        }
 
-        stamina = Mathf.Clamp(stamina, 0f, maxStamina);
-        CheckExhausted();
+        if (drain > 0f)
+            s_stamina -= drain * deltaTime;
+        else
+            s_stamina += (anyDeformed ? RecoverDeformedPerSecond : RecoverHealthyPerSecond) * deltaTime;
+
+        s_stamina = Mathf.Clamp(s_stamina, 0f, SharedMaxStamina);
+        CheckExhausted(drainer);
     }
 
-    // 변형 최고 단계에서 능력을 또 썼을 때 호출: 기력을 overusePenalty 만큼 즉시 깎는다
     protected void ApplyOverusePenalty()
     {
-        if (IsExhausted)
+        if (s_exhausted)
             return;
 
-        stamina = Mathf.Clamp(stamina - overusePenalty, 0f, maxStamina);
-        Debug.Log($"{name} 최고 단계에서 능력 사용 → 기력 -{overusePenalty:0} (남은 기력 {stamina:0.0})", this);
-        CheckExhausted();
+        s_stamina = Mathf.Clamp(s_stamina - overusePenalty, 0f, SharedMaxStamina);
+        OnOverusePenalty?.Invoke(this);
+        Debug.Log($"{name} 최고 단계에서 능력 사용 → 공용 기력 -{overusePenalty:0} (남은 기력 {s_stamina:0.0})", this);
+        CheckExhausted(this);
     }
 
-    private void CheckExhausted()
+    private static void CheckExhausted(IOrgansEffects_JCY cause)
     {
-        if (IsExhausted || stamina > 0f)
+        if (s_exhausted || s_stamina > 0f)
             return;
 
-        IsExhausted = true;
-        Debug.Log($"{name} 기력 0 → 사망", this);
-        OnOrganExhausted?.Invoke(this);
+        s_exhausted = true;
+        Debug.Log($"공용 기력 0 → 사망 (원인: {(cause != null ? cause.name : "없음")})");
+        OnOrganExhausted?.Invoke(cause);
     }
 
     public abstract void OragonDamage();
