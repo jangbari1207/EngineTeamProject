@@ -2386,7 +2386,6 @@ MonoBehaviour:
   _fade: {fileID: 1351971073}
   _diectRange: 0.86
   interactKey: 19
-  descriptionKey: 20
   _whatIsObj:
     serializedVersion: 2
     m_Bits: 2048
@@ -5854,6 +5853,7 @@ MonoBehaviour:
   descTxt: {fileID: 1964679932}
   speedButton: {fileID: 0}
   speedButtonLabel: {fileID: 0}
+  appearAnim: {fileID: 0}
   _isDisplay: 0
 --- !u!114 &477795664
 MonoBehaviour:
@@ -178715,6 +178715,7 @@ MonoBehaviour:
   requiredKey: {fileID: 11400000, guid: 062f9a6761bf3a847938262a571e5c82, type: 2}
   ladder: {fileID: 85264729}
   cliffCollider: {fileID: 0}
+  saveId: Enemy_CutRoadForLadder_75cd8472
 --- !u!1 &890098571
 GameObject:
   m_ObjectHideFlags: 0
@@ -198618,6 +198619,7 @@ MonoBehaviour:
   requiredKey: {fileID: 11400000, guid: faa38ab21990d524d82dfa2cde4a9eec, type: 2}
   ladder: {fileID: 779572157}
   cliffCollider: {fileID: 0}
+  saveId: Enemy_CutRoadForPanja_90787585
 --- !u!61 &1826513908
 BoxCollider2D:
   m_ObjectHideFlags: 0
