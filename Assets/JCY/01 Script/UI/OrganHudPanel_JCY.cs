@@ -9,7 +9,8 @@ using UnityEngine.UI;
 ///   변형 단계 하나이고, 눈이 변형될수록 다음 태그의 깜빡임 애니메이션으로 바뀐다 (마지막 태그 이후는 마지막 태그 유지)
 /// - 기력 : 현재 기력 비율만큼 십자가의 빨간색이 아래에서부터 차 있다 (줄어들면 위에서부터 빠지고, 수면이 살짝 출렁인다)
 ///          평상시에도 진한 색 물결 무늬가 흘러가며 일렁이고, 기력이 줄어드는 중이거나 적을수록 더 심해진다 (HudLiquidFill_JCY 셰이더)
-///          '흔들림 방식' 을 물결로 바꾸면 수면이 위아래로 출렁이고 기울며 경계가 물결친다 (HudLiquidWave_JCY 셰이더)
+///          '흔들림 방식' 을 물결로 바꾸면 통 속 물처럼 수면이 계속 출렁이고 가끔 첨벙 튄다
+///          (HudWaterSim_JCY 가 기둥별 수면 높이를 계산하고 HudLiquidWave_JCY 셰이더가 그린다)
 /// - 다이아 : 변형 단계만큼 채워짐 (0단계 = 모두 빈 칸)
 /// 캔버스 아래 빈 오브젝트에 붙이고 컴포넌트 ⋮ 메뉴의 "HUD 만들기 (다시 만들기)" 를 누르면 자식 UI를 만든다.
 /// </summary>
@@ -79,37 +80,21 @@ public class OrganHudPanel_JCY : MonoBehaviour
     public enum ShakeMode
     {
         [InspectorName("기존 (줄어들 때 출렁 + 일렁임)")] Classic,
-        [InspectorName("물결 (수면이 파도처럼 일렁임)")] Wave,
+        [InspectorName("물결 (통 속 물이 출렁이고 첨벙임)")] Wave,
     }
 
     [Header("흔들림 방식 (플레이 중에 바꿔도 바로 적용)")]
-    [Tooltip("기존 = 위의 '기력 출렁임 / 일렁임' 그대로.\n물결 = 수면이 위아래로 출렁이고, 기울고, 경계가 물결친다 (아래 '물결 모드' 값 사용)")]
+    [Tooltip("기존 = 위의 '기력 출렁임 / 일렁임' 그대로.\n물결 = 통을 가볍게 흔드는 것처럼 수면이 계속 출렁이고 가끔 첨벙 튄다 (아래 '물결 모드' 값 사용)")]
     [SerializeField] private ShakeMode shakeMode = ShakeMode.Classic;
 
     [Header("물결 모드 (흔들림 방식 = 물결 일 때만 사용)")]
     [Tooltip("비우면 Resources/HudLiquidWave_JCY 셰이더를 사용")]
     [SerializeField] private Shader waveShader;
-    [Tooltip("전체 세기 배율 (0 = 잔잔함)")]
-    [SerializeField, Range(0f, 3f)] private float waveStrength = 1f;
-    [Tooltip("전체 속도 배율")]
-    [SerializeField, Range(0f, 4f)] private float waveSpeed = 1f;
-    [Tooltip("위아래 출렁임 높이 (픽셀 줄 수)")]
-    [SerializeField, Min(0f)] private float waveBobRows = 0.8f;
-    [Tooltip("기울기 : 수면 양 끝이 위아래로 움직이는 정도 (픽셀 줄 수)")]
-    [SerializeField, Min(0f)] private float waveTiltRows = 1f;
-    [Tooltip("수면 경계 물결 높이 (픽셀 줄 수)")]
-    [SerializeField, Min(0f)] private float waveRippleRows = 0.8f;
-    [Tooltip("가로 폭 안에 들어가는 물결 개수")]
-    [SerializeField, Min(0.1f)] private float waveRippleCount = 1.5f;
-    [Tooltip("기력이 줄어든 순간 세기가 몇 배까지 더해지는지 (0 = 줄어들어도 그대로)")]
-    [SerializeField, Min(0f)] private float waveDrainBoost = 1.5f;
-    [Tooltip("줄어들 때 더해진 세기가 잦아드는 빠르기 (클수록 빨리)")]
-    [SerializeField, Min(0.1f)] private float waveDrainDamping = 2f;
-    [Tooltip("수면 바로 아래 밝은 줄 색 (a = 진하기, 0 이면 줄 없음)")]
-    [SerializeField] private Color waveSurfaceColor = new Color(1f, 0.6f, 0.6f, 0.6f);
-    [Tooltip("물결 갱신 횟수 (초당). 낮을수록 도트 애니메이션처럼 끊겨 보임. 0 = 매 프레임")]
+    [Tooltip("물 움직임 설정 (펼쳐서 조절)")]
+    [SerializeField] private HudWaterSettings_JCY water = new HudWaterSettings_JCY();
+    [Tooltip("화면 갱신 횟수 (초당). 낮을수록 도트 애니메이션처럼 끊겨 보임. 0 = 매 프레임 (물 움직임 자체는 항상 부드럽게 계산)")]
     [SerializeField, Min(0f)] private float waveFps = 0f;
-    [Tooltip("체크하면 HUD 전체도 위아래로 살짝 떠다니고 기울어진다")]
+    [Tooltip("체크하면 HUD 전체도 물이 기우는 방향에 맞춰 살짝 기울고 떠다닌다")]
     [SerializeField] private bool waveMoveWholeHud = false;
     [Tooltip("HUD 전체 위아래 움직임 (aseprite 픽셀 단위)")]
     [SerializeField, Min(0f)] private float waveHudBobPixels = 1f;
@@ -135,8 +120,9 @@ public class OrganHudPanel_JCY : MonoBehaviour
     private ShakeMode appliedMode = ShakeMode.Classic; // 지금 실제로 적용된 방식
     private Material baseFillMaterial;       // 기존 모드로 돌아갈 때 쓸 원래 머티리얼
     private Material waveMaterial;
-    private float waveTime;
-    private float waveExcite;                // 0~1, 기력이 줄어든 직후일수록 1
+    private HudWaterSim_JCY waterSim;
+    private readonly float[] waveHeights = new float[MaxWaveColumns];
+    private readonly Vector4[] waveDrops = new Vector4[HudWaterSim_JCY.MaxDrops];
     private float waveShownRatio = -1f;
     private float waveStepTimer;
     private bool hudMoved;
@@ -148,12 +134,13 @@ public class OrganHudPanel_JCY : MonoBehaviour
     private static readonly int FillLevelId = Shader.PropertyToID("_FillLevel");
     private static readonly int MinRowsId = Shader.PropertyToID("_MinRows");
     private static readonly int BobId = Shader.PropertyToID("_Bob");
-    private static readonly int TiltId = Shader.PropertyToID("_Tilt");
-    private static readonly int RippleAmpId = Shader.PropertyToID("_RippleAmp");
-    private static readonly int RippleCountId = Shader.PropertyToID("_RippleCount");
-    private static readonly int RipplePhaseId = Shader.PropertyToID("_RipplePhase");
+    private static readonly int HeightsId = Shader.PropertyToID("_Heights");
+    private static readonly int ColumnCountId = Shader.PropertyToID("_ColumnCount");
+    private static readonly int DropsId = Shader.PropertyToID("_Drops");
     private static readonly int SnapId = Shader.PropertyToID("_Snap");
     private static readonly int SurfaceColorId = Shader.PropertyToID("_SurfaceColor");
+    private static readonly int DropColorId = Shader.PropertyToID("_DropColor");
+    private const int MaxWaveColumns = 64; // 셰이더 _Heights 배열 크기와 같아야 함
 
     private static readonly int IntensityId = Shader.PropertyToID("_Intensity");
     private static readonly int PhaseId = Shader.PropertyToID("_Phase");
@@ -310,7 +297,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
         shownStaminaLevel = -1f;
         sloshTime = -1f;
         waveShownRatio = -1f;
-        waveExcite = 0f;
         waveStepTimer = 0f;
         RestoreHudTransform();
 
@@ -348,21 +334,27 @@ public class OrganHudPanel_JCY : MonoBehaviour
     private void UpdateWave()
     {
         float dt = Time.deltaTime;
-        float rows = staminaFill.sprite != null ? staminaFill.sprite.rect.height : 100f;
-        bool snap = snapStaminaToPixels && staminaFill.sprite != null;
+        Sprite sprite = staminaFill.sprite;
+        float rows = sprite != null ? sprite.rect.height : 100f;
+        int width = sprite != null ? Mathf.RoundToInt(sprite.rect.width) : 32;
+        bool snap = snapStaminaToPixels && sprite != null;
 
         float ratio = Mathf.Clamp01(organ.Stamina / organ.MaxStamina);
         if (snap)
             ratio = Mathf.Ceil(ratio * rows) / rows; // 조금이라도 남아 있으면 한 줄은 보이게
 
-        // 보이는 높이가 줄어든 순간 크게 출렁이고, 천천히 잦아든다
-        if (waveShownRatio >= 0f && ratio < waveShownRatio - 0.0001f)
-            waveExcite = 1f;
-        waveShownRatio = ratio;
-        waveExcite *= Mathf.Exp(-waveDrainDamping * dt);
+        // 픽셀 칸 하나 = 물 기둥 하나 (너무 넓으면 셰이더 배열 크기까지만)
+        int columns = Mathf.Clamp(width, 2, MaxWaveColumns);
+        if (waterSim == null || waterSim.Columns != columns)
+            waterSim = new HudWaterSim_JCY(columns);
 
-        float energy = waveStrength * (1f + waveExcite * waveDrainBoost);
-        waveTime += dt * waveSpeed * (1f + waveExcite * 0.8f); // 출렁일 때는 조금 더 빨리
+        // 보이는 높이가 줄어든 순간 바로 첨벙하고 잠깐 더 세게 출렁인다
+        if (waveShownRatio >= 0f && ratio < waveShownRatio - 0.0001f)
+            waterSim.Excite();
+        waveShownRatio = ratio;
+
+        float level = ratio * rows;
+        waterSim.Tick(dt, water, level);
 
         // 일렁임 무늬는 기존과 같은 계산을 쓴다 (staminaShimmer 가 꺼져 있으면 무늬 없음)
         if (staminaShimmer)
@@ -376,40 +368,46 @@ public class OrganHudPanel_JCY : MonoBehaviour
             waveStepTimer %= 1f / waveFps;
         }
 
-        // 서로 어긋난 주기의 사인파를 겹쳐서 규칙적이지 않게
-        float t = waveTime;
-        float bob = Mathf.Sin(t * 2.3f) * 0.7f + Mathf.Sin(t * 3.7f + 1.1f) * 0.3f;
-        float tilt = Mathf.Sin(t * 1.7f + 0.6f) * 0.75f + Mathf.Sin(t * 2.9f + 2.4f) * 0.25f;
-
         staminaFill.fillAmount = 1f; // 자르는 건 셰이더가 한다
 
+        bool empty = ratio <= 0f;
+        System.Array.Clear(waveHeights, 0, waveHeights.Length);
+        System.Array.Copy(waterSim.Heights, waveHeights, columns);
+
+        // 물방울 위치 : 기둥 → 스프라이트 픽셀
+        float columnToPixel = sprite != null ? sprite.rect.width / columns : 1f;
+        for (int i = 0; i < waveDrops.Length; i++)
+        {
+            Vector4 drop = waterSim.Drops[i];
+            waveDrops[i] = empty || drop.z <= 0f
+                ? Vector4.zero
+                : new Vector4(drop.x * columnToPixel, drop.y, 1f, 0f);
+        }
+
         Material m = waveMaterial;
-        Sprite sprite = staminaFill.sprite;
         if (sprite != null)
         {
             m.SetVector(SpriteUVId, UnityEngine.Sprites.DataUtility.GetOuterUV(sprite));
             m.SetVector(SpriteSizeId, new Vector4(sprite.rect.width, sprite.rect.height, 0f, 0f));
         }
-
-        bool empty = ratio <= 0f;
-        m.SetFloat(FillLevelId, empty ? -10000f : ratio * rows);
+        m.SetFloat(FillLevelId, empty ? -10000f : level);
         m.SetFloat(MinRowsId, empty ? -10000f : 1f);          // 출렁여도 남은 기력이 사라져 보이지 않게
-        m.SetFloat(BobId, bob * waveBobRows * energy);
-        m.SetFloat(TiltId, tilt * waveTiltRows * energy);
-        m.SetFloat(RippleAmpId, waveRippleRows * energy);
-        m.SetFloat(RippleCountId, waveRippleCount);
-        m.SetFloat(RipplePhaseId, t * 3.1f);
+        m.SetFloat(BobId, waterSim.Bob);
+        m.SetFloat(ColumnCountId, columns);
+        m.SetFloatArray(HeightsId, waveHeights);
+        m.SetVectorArray(DropsId, waveDrops);
         m.SetFloat(SnapId, snap ? 1f : 0f);
-        m.SetColor(SurfaceColorId, waveSurfaceColor);
+        m.SetColor(SurfaceColorId, water.surfaceColor);
+        m.SetColor(DropColorId, water.dropletColor);
 
         if (waveMoveWholeHud)
-            MoveHud(t, energy);
+            MoveHud(waterSim.Slosh, waterSim.BobWave, waterSim.Energy);
         else
             RestoreHudTransform();
     }
 
-    // HUD 전체를 가운데 기준으로 살짝 띄우고 기울인다
-    private void MoveHud(float t, float energy)
+    // HUD 전체를 가운데 기준으로 살짝 띄우고, 물이 기우는 방향에 맞춰 기울인다
+    private void MoveHud(float slosh, float bobWave, float energy)
     {
         RectTransform rect = (RectTransform)transform;
         if (!hudMoved)
@@ -419,8 +417,8 @@ public class OrganHudPanel_JCY : MonoBehaviour
             hudMoved = true;
         }
 
-        float bob = (Mathf.Sin(t * 1.3f) * 0.8f + Mathf.Sin(t * 2.1f + 0.9f) * 0.2f) * waveHudBobPixels * pixelScale * energy;
-        float angle = (Mathf.Sin(t * 1.1f + 0.4f) * 0.8f + Mathf.Sin(t * 1.9f + 2.2f) * 0.2f) * waveHudTiltDegrees * energy;
+        float bob = bobWave * waveHudBobPixels * pixelScale * energy;
+        float angle = -slosh * waveHudTiltDegrees * energy;
 
         // pivot(오른쪽 위)이 아니라 HUD 가운데를 기준으로 돌도록 위치를 보정
         Quaternion spin = Quaternion.Euler(0f, 0f, angle);

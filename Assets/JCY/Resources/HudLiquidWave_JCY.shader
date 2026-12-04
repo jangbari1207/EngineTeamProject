@@ -1,8 +1,10 @@
 // 눈 HUD 기력(피) 게이지용 '물결 모드' UI 셰이더. (기존 HudLiquidFill_JCY 는 그대로 두고 따로 만든 것)
-// - 게이지 높이(수면)를 셰이더가 직접 자른다 : 위아래 출렁임(_Bob) + 기울기(_Tilt) + 수면 물결(_RippleAmp)
+// - 수면 높이는 세로 기둥(픽셀 칸)마다 스크립트가 계산해서 _Heights 배열로 넣어준다 (HudWaterSim_JCY)
+//   수면 = _FillLevel + _Bob + _Heights[기둥]. 그 위는 보이지 않게 자른다
 // - 수면 바로 아래 한 줄은 밝은 색(_SurfaceColor)으로 칠해 물 표면처럼 보이게 한다
+// - 튄 물방울(_Drops)은 게이지 모양(스프라이트 알파) 안에서만 보인다 → 통 밖으로 넘치지 않음
 // - 안쪽의 진한 색 / 밝은 색 일렁임 무늬는 HudLiquidFill_JCY 와 같은 방식 (_Intensity, _Phase)
-// 값은 모두 스크립트(OrganHudPanel_JCY)가 매 프레임 넣어준다. 단위는 스프라이트 픽셀(줄).
+// 단위는 스프라이트 픽셀(줄 / 칸).
 Shader "JCY/HudLiquidWave"
 {
     Properties
@@ -23,14 +25,12 @@ Shader "JCY/HudLiquidWave"
         _SpriteUV ("Sprite UV Rect (xMin, yMin, xMax, yMax)", Vector) = (0, 0, 1, 1)
         _SpriteSize ("Sprite Size (px)", Vector) = (16, 16, 0, 0)
         _FillLevel ("Fill Level (rows)", Float) = 16
-        _MinRows ("Min Rows (남은 기력이 있으면 최소 이만큼)", Float) = 1
+        _MinRows ("Min Rows", Float) = 1
         _Bob ("Bob (rows)", Float) = 0
-        _Tilt ("Tilt (rows at edge)", Float) = 0
-        _RippleAmp ("Ripple Amplitude (rows)", Float) = 0
-        _RippleCount ("Ripple Count (across width)", Float) = 1.5
-        _RipplePhase ("Ripple Phase", Float) = 0
+        _ColumnCount ("Column Count", Float) = 16
         _Snap ("Snap To Pixels", Float) = 1
         _SurfaceColor ("Surface Line Color (a = strength)", Color) = (1, 0.6, 0.6, 0.6)
+        _DropColor ("Droplet Color (a = strength)", Color) = (1, 0.5, 0.5, 0.5)
 
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
@@ -81,6 +81,9 @@ Shader "JCY/HudLiquidWave"
             #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
             #pragma multi_compile_local _ UNITY_UI_ALPHACLIP
 
+            #define MAX_COLUMNS 64   // OrganHudPanel_JCY.MaxWaveColumns 와 같아야 함
+            #define MAX_DROPS 8      // HudWaterSim_JCY.MaxDrops 와 같아야 함
+
             struct appdata_t
             {
                 float4 vertex   : POSITION;
@@ -117,12 +120,13 @@ Shader "JCY/HudLiquidWave"
             float _FillLevel;
             float _MinRows;
             float _Bob;
-            float _Tilt;
-            float _RippleAmp;
-            float _RippleCount;
-            float _RipplePhase;
+            float _ColumnCount;
             float _Snap;
             fixed4 _SurfaceColor;
+            fixed4 _DropColor;
+
+            float _Heights[MAX_COLUMNS];   // 기둥별 수면 높이 (줄)
+            float4 _Drops[MAX_DROPS];      // 물방울 (x 칸, y 줄, z = 1 이면 보임)
 
             v2f vert(appdata_t v)
             {
@@ -136,32 +140,52 @@ Shader "JCY/HudLiquidWave"
                 return OUT;
             }
 
+            float ColumnHeight(float i)
+            {
+                return _Heights[(int)clamp(i, 0.0, _ColumnCount - 1.0)];
+            }
+
             fixed4 frag(v2f IN) : SV_Target
             {
                 half4 color = (tex2D(_MainTex, IN.texcoord) + _TextureSampleAdd) * IN.color;
 
-                // ---- 수면 : 스프라이트 안 좌표(픽셀)로 바꿔서 기둥(세로 줄)마다 수면 높이를 구한다 ----
+                // ---- 스프라이트 안 좌표(픽셀, 아래 왼쪽 원점) ----
                 float2 size = max(_SpriteSize.xy, 1.0);
                 float2 local = (IN.texcoord - _SpriteUV.xy) / max(_SpriteUV.zw - _SpriteUV.xy, 1e-5);
-                float2 pos = local * size;                       // 0 ~ size (아래 왼쪽 원점)
-                float2 px = clamp(floor(pos), 0.0, size - 1.0);  // 픽셀 칸
-
+                float2 pos = local * size;
+                float2 px = clamp(floor(pos), 0.0, size - 1.0);
                 float snap = step(0.5, _Snap);
-                float x = lerp(pos.x, px.x + 0.5, snap);         // 도트 모드면 칸 가운데 기준
-                float u = x / size.x;                            // 0 ~ 1
 
-                float k = 6.2831853 * _RippleCount;
-                float ripple = 0.65 * sin(u * k - _RipplePhase)
-                             + 0.35 * sin(u * k * 1.9 + _RipplePhase * 1.37 + 2.1);
+                // ---- 이 세로 줄의 수면 높이 ----
+                float n = max(_ColumnCount, 1.0);
+                float cx = lerp(pos.x, px.x + 0.5, snap) / size.x * n;   // 기둥 좌표
+                float hSnap = ColumnHeight(floor(cx));
+                float f = cx - 0.5;                                        // 도트가 아니면 이웃 기둥 사이를 부드럽게
+                float i0 = floor(f);
+                float hSmooth = lerp(ColumnHeight(i0), ColumnHeight(i0 + 1.0), saturate(f - i0));
+                float h = lerp(hSmooth, hSnap, snap);
 
-                float surface = _FillLevel + _Bob + _Tilt * (u * 2.0 - 1.0) + _RippleAmp * ripple;
+                float surface = _FillLevel + _Bob + h;
                 surface = lerp(surface, floor(surface + 0.5), snap);
                 surface = max(surface, _MinRows);
 
-                float y = lerp(pos.y, px.y + 0.5, snap);         // 도트 모드면 칸 가운데 기준
+                float y = lerp(pos.y, px.y + 0.5, snap);
                 float depth = surface - y;                       // 수면에서 얼마나 아래인지 (줄)
                 float inside = step(0.0, depth);
                 float surfaceLine = inside * step(depth, 1.0);   // 수면 바로 아래 한 줄
+
+                // ---- 튄 물방울 (1픽셀) ----
+                float drop = 0.0;
+                [unroll]
+                for (int d = 0; d < MAX_DROPS; d++)
+                {
+                    float4 dp = _Drops[d];
+                    float2 diff = abs(px - floor(dp.xy));
+                    float hitSnap = step(diff.x, 0.5) * step(diff.y, 0.5);
+                    float hitSmooth = step(length(pos - dp.xy), 0.6);
+                    drop = max(drop, lerp(hitSmooth, hitSnap, snap) * step(0.5, dp.z));
+                }
+                drop *= 1.0 - inside;
 
                 // ---- 안쪽 일렁임 무늬 (HudLiquidFill_JCY 와 같은 계산) ----
                 float2 p = floor(IN.texcoord * _TexSize.xy) * _WaveScale;
@@ -177,14 +201,15 @@ Shader "JCY/HudLiquidWave"
                 dark = floor(dark * levels + 0.5) / levels;
                 float light = step(0.6 - bias * 0.5, -w);
 
-                color.rgb = lerp(color.rgb, _DarkColor.rgb, dark * _DarkColor.a * _Intensity);
-                color.rgb = lerp(color.rgb, _LightColor.rgb, light * _LightColor.a * _Intensity);
+                color.rgb = lerp(color.rgb, _DarkColor.rgb, dark * _DarkColor.a * _Intensity * inside);
+                color.rgb = lerp(color.rgb, _LightColor.rgb, light * _LightColor.a * _Intensity * inside);
 
-                // 수면 밝은 줄
+                // 수면 밝은 줄 / 물방울 색
                 color.rgb = lerp(color.rgb, _SurfaceColor.rgb, surfaceLine * _SurfaceColor.a);
+                color.rgb = lerp(color.rgb, _DropColor.rgb, drop * _DropColor.a);
 
-                // 수면 위는 보이지 않게
-                color.a *= inside;
+                // 수면 위는 물방울만 보이게 (게이지 모양 밖은 원래 알파가 0 이라 안 보임)
+                color.a *= max(inside, drop);
 
                 #ifdef UNITY_UI_CLIP_RECT
                 color.a *= UnityGet2DClipping(IN.worldPosition.xy, _ClipRect);

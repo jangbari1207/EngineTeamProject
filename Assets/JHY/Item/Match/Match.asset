@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemName: "\uC131\uB0E5"
   statToChange: 0
-  category: 0
   amountToChangeStat: 0
-  sprite: {fileID: 7201025767541354067, guid: 057eb42337ccb5641bddf8b0a2d8426b, type: 3}
+  sprite: {fileID: 6021847834042992206, guid: 7b5b9146ae403df458baa8ed78d177d8, type: 3}
   itemDescription: "\uC131\uB0E5\uC774\uB2E4.\uBB34\uC5B8\uAC00\uB97C \uAC00\uC5F4
     \uD560\uC218\uC788\uC744\uAC83 \uAC19\uB2E4"
