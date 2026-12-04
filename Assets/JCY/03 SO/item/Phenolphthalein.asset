@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: Phenolphthalein
   statToChange: 0
   amountToChangeStat: 0
-  sprite: {fileID: 7509860518518112746, guid: 7d6690c714f5e4e458d8f4245b9a2751, type: 3}
+  sprite: {fileID: -7709764465898991618, guid: c57dc73815cd94f42bdc6bec85ca2e46, type: 3}
   itemDescription: "\uD398\uB178\uD504\uD0C8\uB808\uC778 \uC6A9\uC561\uC774\uB2E4."

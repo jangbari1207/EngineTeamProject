@@ -50,5 +50,6 @@ public static class SaveOrder_JCY
     public const int Inventory = -100;
     public const int Quest = 0;
     public const int WorldObject = 100;
+    public const int AfterWorldObject = 150; // 다른 오브젝트 복원 결과를 덮어써야 할 때 (예: 사다리 설치 → 주운 사다리를 다시 켬)
     public const int Player = 200;
 }

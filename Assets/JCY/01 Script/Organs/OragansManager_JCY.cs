@@ -13,9 +13,7 @@ public class OragansManager_JCY : MonoBehaviour
 
     private void Update()
     {
-        TickOrgan(_hart);
-        TickOrgan(_eye);
-        TickOrgan(_leg);
+        IOrgansEffects_JCY.TickSharedStamina(Time.deltaTime);
 
         if (Keyboard.current == null)
             return;
@@ -40,25 +38,20 @@ public class OragansManager_JCY : MonoBehaviour
         }
     }
 
-    private void TickOrgan(IOrgansEffects_JCY organ)
-    {
-        if (organ != null)
-            organ.TickStamina(Time.deltaTime);
-    }
-
     private void OnGUI() //테스트용 UI
     {
         if (!showStaminaDebug)
             return;
 
-        GUI.Label(new Rect(10, 10, 400, 22), Line("눈", _eye));
-        GUI.Label(new Rect(10, 30, 400, 22), Line("다리", _leg));
-        GUI.Label(new Rect(10, 50, 400, 22), Line("심장", _hart));
+        GUI.Label(new Rect(10, 10, 400, 22), $"공용 기력 {IOrgansEffects_JCY.SharedStamina:0.0}/{IOrgansEffects_JCY.SharedMaxStamina:0}");
+        GUI.Label(new Rect(10, 30, 400, 22), Line("눈", _eye));
+        GUI.Label(new Rect(10, 50, 400, 22), Line("다리", _leg));
+        GUI.Label(new Rect(10, 70, 400, 22), Line("심장", _hart));
     }
 
     private string Line(string label, IOrgansEffects_JCY organ)
     {
         if (organ == null) return label + ": 없음";
-        return $"{label}  변형 {organ.CurrentDegree}단계  기력 {organ.Stamina:0.0}/{organ.MaxStamina:0}";
+        return $"{label}  변형 {organ.CurrentDegree}단계";
     }
 }

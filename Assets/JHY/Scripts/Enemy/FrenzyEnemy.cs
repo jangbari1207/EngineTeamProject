@@ -77,10 +77,12 @@ public class FrenzyEnemy : Enemy
         Vector2 dest = _home;
         if (patrolPoints.Length > 0) dest = patrolPoints[_patrolIndex].position;
 
-        if (HasArrived(dest))
+        // 칸 중앙이 아니라 찍은 좌표 그대로 직선으로 이동한다
+        Vector3 exact = new Vector3(dest.x, dest.y, transform.position.z);
+        transform.position = Vector3.MoveTowards(transform.position, exact, patrolSpeed * Time.deltaTime);
+
+        if (Vector2.Distance(transform.position, dest) < 0.01f)
             _patrolIndex = (_patrolIndex + 1) % Mathf.Max(patrolPoints.Length, 1);
-        else
-            MoveTo(dest, patrolSpeed, Vector3Int.down);
     }
 
    

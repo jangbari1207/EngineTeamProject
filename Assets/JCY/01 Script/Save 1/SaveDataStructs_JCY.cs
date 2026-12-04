@@ -121,6 +121,13 @@ public struct ItemGiverSaveData_JCY
     public int quantity;
 }
 
+/// <summary>사다리 설치 (CutRoadForLadder)</summary>
+[Serializable]
+public struct LadderSaveData_JCY
+{
+    public bool placed;
+}
+
 /// <summary>한 번만 일어나는 이벤트/대화 등 on/off 플래그</summary>
 [Serializable]
 public struct FlagSaveData_JCY
