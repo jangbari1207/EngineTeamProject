@@ -71,6 +71,13 @@ public class Leg_JCY : IOrgansEffects_JCY
         _boostTimer = boostDuration;
         movement.SetChargeMultiplier(boostMultiplier);
 
+        // 이미 최고 단계에서 또 쓰면 기력 페널티 (단계는 더 안 오름)
+        if (degree >= MaxDegree)
+        {
+            ApplyOverusePenalty();
+            return;
+        }
+
         _useCount++;
         if (_useCount >= usesPerStage)
         {
@@ -89,7 +96,7 @@ public class Leg_JCY : IOrgansEffects_JCY
 
     public override void OragonDamage()
     {
-        if (degree >= 3)
+        if (degree >= MaxDegree)
             return;
 
         degree++;

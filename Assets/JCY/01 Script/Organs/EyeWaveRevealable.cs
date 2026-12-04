@@ -2,7 +2,6 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-/// <summary>Attach to a trace or transparent creature that should appear when an eye wave reaches it.</summary>
 public sealed class EyeWaveRevealable : MonoBehaviour
 {
     [SerializeField] private Color revealedColor = new Color(0.55f, 0.9f, 1f, 1f);
@@ -20,12 +19,19 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     private Color restingColor;
     private Color textRevealedColor;
     private float textRestingAlpha;
-    private float revealAmount;   // 0 = 평소 상태, 1 = 완전히 드러난 상태
+    private float revealAmount;   
     private Tween revealTween;
 
     private void Awake()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
+        if (spriteRenderer == null)
+        {
+            Debug.LogWarning("[EyeWaveRevealable] SpriteRenderer 를 찾지 못했습니다.", this);
+            enabled = false;
+            return;
+        }
+        spriteRenderer.enabled = true;  
         restingColor = spriteRenderer.color;
         if (hideUntilDetected)
             restingColor.a = 0f;
@@ -35,7 +41,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
 
         if (childText != null)
         {
-            // 인스펙터에서 정한 텍스트 색이 드러났을 때의 색
             textRevealedColor = childText.color;
             textRestingAlpha = hideUntilDetected ? 0f : textRevealedColor.a;
         }
@@ -59,6 +64,21 @@ public sealed class EyeWaveRevealable : MonoBehaviour
                         revealTween = TweenRevealAmount(0f, restoreDuration))
                     .SetLink(gameObject);
             });
+    }
+
+    public void ShowInstant()
+    {
+        if (spriteRenderer == null) return;
+        revealTween?.Kill();
+        revealAmount = 1f;
+        ApplyReveal(1f);
+    }
+
+    public void FadeOut(float duration)
+    {
+        if (spriteRenderer == null) return;
+        revealTween?.Kill();
+        revealTween = TweenRevealAmount(0f, duration);
     }
 
     private Tween TweenRevealAmount(float target, float duration)

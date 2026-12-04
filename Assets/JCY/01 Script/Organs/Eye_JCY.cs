@@ -63,7 +63,16 @@ public class Eye_JCY : IOrgansEffects_JCY
 
     public override void Deformation(int amount)
     {
-        if (amount > 0 && degree < 3)
+        // 이미 최고 단계에서 또 쓰면 파장은 나가지만 기력 페널티
+        if (amount > 0 && degree >= MaxDegree)
+        {
+            deformationRiskPending = false;
+            EmitWave();
+            ApplyOverusePenalty();
+            return;
+        }
+
+        if (amount > 0 && degree < MaxDegree)
         {
             if (!deformationRiskPending)
             {
