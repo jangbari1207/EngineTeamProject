@@ -1,5 +1,5 @@
 using System;
-using System.Linq;
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,6 +14,8 @@ public class OrganHudIcon_JCY : MonoBehaviour
     public class Stage
     {
         public Sprite[] frames;
+        [Tooltip("프레임별 시간 (초). 비우면 아래 공통 프레임 시간을 쓴다")]
+        public float[] durations;
     }
 
     [Header("대상 장기 (비우면 씬의 Eye_JCY를 찾음)")]
@@ -22,19 +24,11 @@ public class OrganHudIcon_JCY : MonoBehaviour
     [Header("변형 단계별 스프라이트 (0, 1, 2 ...)")]
     [SerializeField] private Stage[] stages;
 
-    [Header("프레임 시간 (초) - 모든 단계 공통")]
-    [Tooltip("pixel/timing.json 기준: 2760, 60, 100, 80 ms")]
+    [Header("프레임 시간 (초) - 단계에 시간이 없을 때 공통으로 사용")]
     [SerializeField] private float[] frameDurations = { 2.76f, 0.06f, 0.1f, 0.08f };
     [SerializeField] private bool loop = true;
     [Tooltip("체크하면 일시정지(Time.timeScale = 0) 중에도 재생")]
     [SerializeField] private bool useUnscaledTime = true;
-
-#if UNITY_EDITOR
-    [Header("에디터: 스프라이트 자동 채우기")]
-    [Tooltip("{0} 자리에 단계 번호가 들어간다")]
-    [SerializeField] private string spritePathFormat = "Assets/JCY/02 Sprite/pixel-hud (1)/pixel/eye-{0}.png";
-    [SerializeField, Min(1)] private int autoFillStageCount = 3;
-#endif
 
     private Image image;
     private int currentStage = -1;
@@ -124,62 +118,35 @@ public class OrganHudIcon_JCY : MonoBehaviour
 
     private float GetFrameDuration(int index)
     {
-        if (frameDurations == null || frameDurations.Length == 0)
+        float[] durations = null;
+        if (stages != null && currentStage >= 0 && currentStage < stages.Length && stages[currentStage] != null)
+            durations = stages[currentStage].durations;
+        if (durations == null || durations.Length == 0)
+            durations = frameDurations;
+
+        if (durations == null || durations.Length == 0)
             return 0.1f;
-        float duration = frameDurations[Mathf.Min(index, frameDurations.Length - 1)];
+        float duration = durations[Mathf.Min(index, durations.Length - 1)];
         return Mathf.Max(0.01f, duration);
     }
 
 #if UNITY_EDITOR
-    // 컴포넌트를 처음 붙이거나 Reset 하면 eye-0, eye-1, eye-2 스프라이트를 자동으로 채운다
-    private void Reset() => AutoFillSprites();
-
-    /// <summary>OrganHudPanel_JCY 가 HUD 만들 때 사용: 단계 하나짜리 프레임 애니메이션으로 설정</summary>
-    public void SetFramesEditor(Sprite[] frames, float[] durations)
+    /// <summary>OrganHudPanel_JCY 가 HUD 만들 때 사용: 변형 단계별 프레임 애니메이션으로 설정 (aseprite 태그 1개 = 단계 1개)</summary>
+    public void SetStagesEditor(Stage[] newStages)
     {
         UnityEditor.Undo.RecordObject(this, "Set Organ HUD Frames");
-        stages = new[] { new Stage { frames = frames } };
-        if (durations != null && durations.Length > 0)
-            frameDurations = durations;
+        stages = newStages;
         UnityEditor.EditorUtility.SetDirty(this);
 
         Image img = GetComponent<Image>();
-        if (img != null && frames != null && frames.Length > 0)
+        Sprite first = newStages != null && newStages.Length > 0 && newStages[0] != null &&
+                       newStages[0].frames != null && newStages[0].frames.Length > 0
+            ? newStages[0].frames[0]
+            : null;
+        if (img != null && first != null)
         {
             UnityEditor.Undo.RecordObject(img, "Set Organ HUD Sprite");
-            img.sprite = frames[0];
-            img.preserveAspect = true;
-            UnityEditor.EditorUtility.SetDirty(img);
-        }
-    }
-
-    [ContextMenu("스프라이트 자동 채우기")]
-    public void AutoFillSprites()
-    {
-        Stage[] result = new Stage[autoFillStageCount];
-        for (int i = 0; i < autoFillStageCount; i++)
-        {
-            string path = string.Format(spritePathFormat, i);
-            Sprite[] sprites = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(path)
-                .OfType<Sprite>()
-                .OrderBy(s => s.rect.x) // 왼쪽 → 오른쪽 순서
-                .ToArray();
-
-            if (sprites.Length == 0)
-                Debug.LogWarning($"[OrganHudIcon_JCY] 스프라이트를 찾지 못했습니다: {path}", this);
-
-            result[i] = new Stage { frames = sprites };
-        }
-
-        UnityEditor.Undo.RecordObject(this, "Auto Fill Organ HUD Sprites");
-        stages = result;
-        UnityEditor.EditorUtility.SetDirty(this);
-
-        Image img = GetComponent<Image>();
-        if (img != null && result.Length > 0 && result[0].frames.Length > 0)
-        {
-            UnityEditor.Undo.RecordObject(img, "Set Organ HUD Sprite");
-            img.sprite = result[0].frames[0];
+            img.sprite = first;
             img.preserveAspect = true;
             UnityEditor.EditorUtility.SetDirty(img);
         }

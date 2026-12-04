@@ -1,10 +1,16 @@
 using UnityEngine;
 
-public class CutRoadForLadder : MonoBehaviour, IObject_JCY
+public class CutRoadForLadder : MonoBehaviour, IObject_JCY, ISaveable_JCY
 {
     [SerializeField] private ItemSO requiredKey;
     [SerializeField] private GameObject ladder;
     [SerializeField] private Collider2D cliffCollider;
+
+    [Header("세이브")]
+    [Tooltip("오브젝트마다 다른 ID (비어 있으면 자동 생성)")]
+    [SerializeField] private string saveId;
+
+    private bool placed;
 
     public void Interaction(PlayerInterecttion_JCY player, FadePanel_JCY fadePanelJcy = null)
     {
@@ -21,20 +27,56 @@ public class CutRoadForLadder : MonoBehaviour, IObject_JCY
             !InventoryManager.instance.HasItem(requiredKey))
             return;
 
-        ladder.transform.position = transform.position;
-        Item ladderPickup = ladder.GetComponent<Item>();
-        if (ladderPickup != null)
-            ladderPickup.enabled = false;
+        ApplyPlaced();
+        InventoryManager.instance.UseItem(requiredKey);
+    }
 
-        Collider2D[] ladderColliders = ladder.GetComponents<Collider2D>();
-        foreach (Collider2D ladderCollider in ladderColliders)
-            ladderCollider.enabled = false;
+    // 사다리를 이 자리에 설치한 상태로 만든다 (아이템 소모는 하지 않음 → 불러오기에서도 사용)
+    private void ApplyPlaced()
+    {
+        placed = true;
 
-        ladder.SetActive(true);
+        if (ladder != null)
+        {
+            ladder.transform.position = transform.position;
+            Item ladderPickup = ladder.GetComponent<Item>();
+            if (ladderPickup != null)
+                ladderPickup.enabled = false;
+
+            Collider2D[] ladderColliders = ladder.GetComponents<Collider2D>();
+            foreach (Collider2D ladderCollider in ladderColliders)
+                ladderCollider.enabled = false;
+
+            ladder.SetActive(true);
+        }
+
         if (cliffCollider != null)
             cliffCollider.enabled = false;
 
-        InventoryManager.instance.UseItem(requiredKey);
         gameObject.SetActive(false);
     }
+
+    // ───────── 세이브 ─────────
+    public string SaveId => saveId;
+    // 사다리를 주웠으면 Item 복원이 사다리를 숨기므로, 그 뒤에 다시 설치 상태로 덮어쓴다
+    public int RestoreOrder => SaveOrder_JCY.AfterWorldObject;
+
+    public string CaptureState()
+    {
+        return JsonUtility.ToJson(new LadderSaveData_JCY { placed = placed });
+    }
+
+    public void RestoreState(string json)
+    {
+        LadderSaveData_JCY data = JsonUtility.FromJson<LadderSaveData_JCY>(json);
+        if (data.placed)
+            ApplyPlaced();
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        SaveIdUtility_JCY.EnsureId(this, ref saveId);
+    }
+#endif
 }

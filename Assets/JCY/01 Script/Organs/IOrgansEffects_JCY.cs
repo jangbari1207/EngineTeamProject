@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 [RequireComponent(typeof(OraganRenderer_JCY))]
-public abstract class IOrgansEffects_JCY : MonoBehaviour
+public abstract class IOrgansEffects_JCY : MonoBehaviour, ISaveable_JCY
 {
     public OraganRenderer_JCY RenderCompo { get; private set; }
     public abstract void Deformation(int amount);
@@ -56,4 +56,31 @@ public abstract class IOrgansEffects_JCY : MonoBehaviour
 
     public abstract void OragonDamage();
     public abstract void OragonHealth();
+
+    // ───────── 세이브 (변형 단계 + 기력) ─────────
+    // 장기는 종류마다 하나씩이라 ID 를 타입 이름으로 고정 (예: Organ_Eye_JCY)
+    public string SaveId => "Organ_" + GetType().Name;
+    public int RestoreOrder => SaveOrder_JCY.WorldObject;
+
+    public string CaptureState()
+    {
+        return JsonUtility.ToJson(new OrganSaveData_JCY
+        {
+            degree = CurrentDegree,
+            stamina = stamina
+        });
+    }
+
+    public void RestoreState(string json)
+    {
+        OrganSaveData_JCY data = JsonUtility.FromJson<OrganSaveData_JCY>(json);
+        stamina = Mathf.Clamp(data.stamina, 0f, maxStamina);
+        IsExhausted = false; // 기력 0 이면 다음 TickStamina 에서 다시 판정
+        RestoreDegree(Mathf.Max(0, data.degree));
+    }
+
+    /// <summary>
+    /// 불러오기: 변형 단계를 바로 적용 (효과음 / 화면 번쩍임 같은 '변형되는 순간' 연출은 하지 않고 결과 상태만)
+    /// </summary>
+    protected abstract void RestoreDegree(int degree);
 }
