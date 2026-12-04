@@ -1,0 +1,108 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "5267bf31-eed1-4e43-8639-21aa825ce9ef",
+    "type": "brownfield",
+    "initial_idea": "가로 및 세로 복도 양옆에 붙일 등불을 16×16 픽셀 캔버스 두 시점으로 제작",
+    "rounds": [
+      {
+        "number": 1,
+        "question": "복도 벽등은 유리 안에 불이 들어 있는 황동 등불과 불꽃이 드러나는 벽걸이 촛대 중 어느 쪽으로 그릴까요?",
+        "answer": "낡은 황동 등불로 가자",
+        "ambiguity": 0.096,
+        "weakest_dimension": "context",
+        "assessments": {
+          "goal": {
+            "score": 0.95,
+            "justification": "벽부착형 황동 등불을 선택함",
+            "gap": "황동 산화 표현의 강도는 제작 판단"
+          },
+          "constraints": {
+            "score": 0.94,
+            "justification": "16×16과 두 벽 방향을 확인함",
+            "gap": "측면 반전과 정적 점등 상태는 작업 가정"
+          },
+          "criteria": {
+            "score": 0.86,
+            "justification": "두 시점의 형태, 픽셀 크기, 투명도, 실루엣을 검사 가능",
+            "gap": "씬에서의 배치 높이는 배치 시 조정"
+          },
+          "context": {
+            "score": 0.81,
+            "justification": "1층 복도 지도·타일·조명 소품·완두콩 수프 스프라이트를 확인함",
+            "gap": "실시간 씬의 조명과 가림 관계는 배치 시 확인"
+          }
+        }
+      }
+    ],
+    "current_ambiguity": 0.096,
+    "threshold": 0.2,
+    "clarity": {
+      "goal": 0.95,
+      "constraints": 0.94,
+      "criteria": 0.86,
+      "context": 0.81
+    },
+    "codebase_context": {
+      "floor_map": "Minimap_1F.png",
+      "existing_item": "Assets/JHY/Item/Lamp/lamp.asset",
+      "existing_flame": "Assets/KHM/RF_Catacombs_v1.0/torch_1.png",
+      "reference_status": "docs/art의 두 지정 파일이 비어 있어 프로젝트의 완두콩 수프 Aseprite 원본을 대체 참조로 확인할 수 있음",
+      "delivery": "16×16 Aseprite, 기존 30도 로우 탑다운 시점 참고"
+    },
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "황동 벽등",
+            "type": "월드 소품",
+            "fields": [
+              "낡은 황동",
+              "유리",
+              "따뜻한 불빛"
+            ],
+            "relationships": [
+              "복도 벽에 부착",
+              "두 시점에 동일한 등불을 표시"
+            ]
+          },
+          {
+            "name": "복도 벽",
+            "type": "설치 표면",
+            "fields": [
+              "가로 벽",
+              "세로 벽"
+            ],
+            "relationships": [
+              "가로 벽은 정면 사용",
+              "세로 벽은 측면과 좌우 반전 사용"
+            ]
+          },
+          {
+            "name": "시점",
+            "type": "스프라이트 변형",
+            "fields": [
+              "정면",
+              "측면",
+              "16×16",
+              "투명 배경"
+            ],
+            "relationships": [
+              "황동 벽등의 외형과 불빛을 공유"
+            ]
+          }
+        ],
+        "new": [
+          "황동 벽등",
+          "복도 벽",
+          "시점"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "ready"
+  }
+}

@@ -245,15 +245,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Way (1)_da2f23c9
   _endDoor: {fileID: 2110566878}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1252646707}
   _doorTfm: {fileID: 705457333}
+  _collider2D: {fileID: 1252646707}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &15827410
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -346,7 +358,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -473,7 +485,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1215147439
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7152930139536384079, guid: 6a71bf446b2f0254cbe1a5a7fdf64bdd, type: 3}
@@ -533,15 +545,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (2)_f7745b79
   _endDoor: {fileID: 1809214933}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1920722887}
   _doorTfm: {fileID: 751633489}
+  _collider2D: {fileID: 1920722887}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &58389829
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -634,7 +658,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -1832,6 +1856,7 @@ MonoBehaviour:
   restoredLightLine: {fileID: 11400000, guid: 4e04da91d878454ebc85fee70f43cc5b, type: 2}
   darknessRadius: 7
   darknessDuration: 5
+  waitForLampBeforeRestoringLight: 0
   delayBeforeLeaveQuest: 5
   finalLineHoldDuration: 1.5
 --- !u!61 &252258972
@@ -2980,15 +3005,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Way_2b0f2269
   _endDoor: {fileID: 1840292984}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1252646707}
   _doorTfm: {fileID: 1174373938}
+  _collider2D: {fileID: 1252646707}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!4 &354929655
 Transform:
   m_ObjectHideFlags: 0
@@ -5132,11 +5169,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b01f974a12f3bf43ba007812e56dfbc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Leg_JCY
+  maxStamina: 100
+  drainDegree: 3
+  drainPerSecond: 1
+  recoverHealthyPerSecond: 1
+  recoverDeformedPerSecond: 0.5
+  stamina: 0
   movement: {fileID: 0}
   degree: 0
-  damageBoostMultiplier: 1.5
-  fullBoostDuration: 5
-  fadeDuration: 5
+  boostMultiplier: 1.8
+  boostDuration: 4
+  usesPerStage: 2
+  boneBreakSound: {fileID: 0}
+  boneBreakVolume: 1
+  bottomRedColor: {r: 0.5, g: 0, b: 0, a: 1}
+  bottomRedHeightByDegree:
+  - 0.15
+  - 0.3
+  - 0.5
+  bottomRedIntensityByDegree:
+  - 0.4
+  - 0.55
+  - 0.7
+  bottomRedChangeSpeed: 0.5
 --- !u!114 &709430387
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5320,7 +5375,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: c92b4d45feea0f84c91fb1c335af0eb7, type: 3}
@@ -5863,6 +5918,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: afa3cd136b0e3c845b347e70663caf86, type: 2}
   quantity: 1
+  saveId: First_Floor_TileArt_Key1_7c7aa1af
 --- !u!114 &775458590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5968,7 +6024,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1485373025
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3119114190357680807, guid: 4ad955c74c8a73044839ce2c8c529935, type: 3}
@@ -7096,11 +7152,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   _speed: 5
-  maxStamina: 100
-  staminaDrainPerSecond: 10
-  staminaRecoveryPerSecond: 7.5
-  dashSpeedMultiplier: 1.2
-  leg: {fileID: 0}
 --- !u!114 &922363111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7211,6 +7262,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ee24633bc5f85f43b7e3b795672bc4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInterecttion_JCY
+  panjaAndLadderQuest: {fileID: 0}
+  panjaItem: {fileID: 0}
+  ladderItem: {fileID: 0}
   _fade: {fileID: 1465436163}
   _diectRange: 1.5
   interactKey: 19
@@ -7388,15 +7442,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (3)_4edf2e04
   _endDoor: {fileID: 1186992989}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 810788310}
   _doorTfm: {fileID: 580539354}
+  _collider2D: {fileID: 810788310}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &982853985
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7489,7 +7555,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -8496,15 +8562,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (4)_a66069c6
   _endDoor: {fileID: 982853984}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1182470011}
   _doorTfm: {fileID: 1000657520}
+  _collider2D: {fileID: 1182470011}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 1
-  questStepOnUse: {fileID: 11400000, guid: c0e5d5fed8a24948a541677f4b827325, type: 2}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 11400000, guid: c0e5d5fed8a24948a541677f4b827325, type: 2}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &1186992990
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8597,7 +8675,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -8769,6 +8847,10 @@ MonoBehaviour:
   - {fileID: 407960188}
   - {fileID: 527498711}
   - {fileID: 1169639307}
+  useButton: {fileID: 0}
+  requestMessageText: {fileID: 0}
+  selectItemMessage: "\uC0AC\uC6A9\uD560 \uC544\uC774\uD15C\uC744 \uACE0\uB974\uC138\uC694."
+  wrongItemMessage: "\uC5EC\uAE30\uC5D0\uB294 \uC4F8 \uC218 \uC5C6\uB294 \uAC83 \uAC19\uB2E4."
 --- !u!114 &1216926606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8888,6 +8970,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba30c63791a2d604dafe55d828debf14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hart
+  maxStamina: 100
+  drainDegree: 3
+  drainPerSecond: 1
+  recoverHealthyPerSecond: 1
+  recoverDeformedPerSecond: 0.5
+  stamina: 0
   currentDeformation: 0
   maxDeformation: 10
 --- !u!114 &1226164166
@@ -9073,7 +9161,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: c92b4d45feea0f84c91fb1c335af0eb7, type: 3}
@@ -9128,7 +9216,7 @@ Transform:
   m_GameObject: {fileID: 1246236967}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.03, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9180,7 +9268,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1564845855
-  m_SortingLayer: -3
+  m_SortingLayer: -2
   m_SortingOrder: -100
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -43411,7 +43499,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -56462,6 +56550,7 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: 01da37c8a0cf7c34f8e46a9351153dfe, type: 2}
   quantity: 1
   openedSprite: {fileID: 0}
+  saveId: First_Floor_TileArt_LampDesk_03c9e128
 --- !u!4 &1454014364
 Transform:
   m_ObjectHideFlags: 0
@@ -56598,6 +56687,7 @@ MonoBehaviour:
   _hart: {fileID: 1226164165}
   _eye: {fileID: 1535711372}
   _leg: {fileID: 709430386}
+  showStaminaDebug: 1
 --- !u!4 &1509601683
 Transform:
   m_ObjectHideFlags: 0
@@ -56747,11 +56837,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aeedf8dd14a2b94e9bcf4e9d41df615, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Eye_JCY
+  maxStamina: 100
+  drainDegree: 3
+  drainPerSecond: 1
+  recoverHealthyPerSecond: 1
+  recoverDeformedPerSecond: 0.5
+  stamina: 0
   light: {fileID: 665265943}
   degree: 0
   currentLight: 25
   damageValue: 140000000f0000000a000000
   healthValue: 19000000140000000f000000
+  waveRadius: 7
+  waveDuration: 1.2
+  waveColor: {r: 0.25, g: 0.8, b: 1, a: 0.55}
+  waveThickness: 0.045
+  waveSortingLayer: 
+  waveSortingOrder: 1000
+  bloodTearEffect: {fileID: 0}
+  finalRedOverlayAlpha: 0.3
+  redReturnBaseDuration: 3
+  extraRedReturnDurationPerDeformation: 1
 --- !u!114 &1535711373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56935,7 +57041,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: c92b4d45feea0f84c91fb1c335af0eb7, type: 3}
@@ -57180,6 +57286,7 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: cab341b0a08436a47b66eb040cf2253b, type: 2}
   quantity: 1
   openedSprite: {fileID: 0}
+  saveId: First_Floor_TileArt_CleanerDesk_da2022e1
 --- !u!4 &1576884145
 Transform:
   m_ObjectHideFlags: 0
@@ -58203,7 +58310,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -58417,15 +58524,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (1)_1de4af39
   _endDoor: {fileID: 58389828}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 810788310}
   _doorTfm: {fileID: 1666197358}
+  _collider2D: {fileID: 810788310}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &1809214934
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -58518,7 +58637,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -58543,15 +58662,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2_376a6d3a
   _endDoor: {fileID: 352851981}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1161988624}
   _doorTfm: {fileID: 1390237468}
+  _collider2D: {fileID: 1161988624}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!1 &1842001533
 GameObject:
   m_ObjectHideFlags: 0
@@ -59469,7 +59600,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -59915,6 +60046,75 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2035523002}
   m_CullTransparentMesh: 1
+--- !u!1001 &2048054434
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -2253911629886400664, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_Name
+      value: pea_soup_16 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.54361475
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5523158
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.3955
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 13.92
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 69
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: -8435245712485981826, guid: f0acbb581595d134a88a7571f8d263cc, type: 3}
 --- !u!1 &2057544243
 GameObject:
   m_ObjectHideFlags: 0
@@ -59962,15 +60162,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Garden (2)_c2d38123
   _endDoor: {fileID: 2075526059}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1042872259}
   _doorTfm: {fileID: 2139339854}
+  _collider2D: {fileID: 1042872259}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &2057544246
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -60063,7 +60275,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -60123,15 +60335,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Way_3 (1)_9c0f4df5
   _endDoor: {fileID: 2057544245}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 330442685}
   _doorTfm: {fileID: 105065140}
+  _collider2D: {fileID: 330442685}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &2075526060
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -60224,7 +60448,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -60468,15 +60692,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Geust_2 (1)_e289efdc
   _endDoor: {fileID: 1006037688}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 810788310}
   _doorTfm: {fileID: 579432735}
+  _collider2D: {fileID: 810788310}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
-  minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
+  talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &2091040818
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -60569,7 +60805,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -60594,15 +60830,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Doo_Cafe_ceafdd0a
   _endDoor: {fileID: 1499361680449597125}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1161988624}
   _doorTfm: {fileID: 325386550}
+  _collider2D: {fileID: 1161988624}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!4 &2097637776
 Transform:
   m_ObjectHideFlags: 0
@@ -60711,7 +60959,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -60918,15 +61166,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Way_3_094ae935
   _endDoor: {fileID: 15827409}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 330442685}
   _doorTfm: {fileID: 2078689050}
+  _collider2D: {fileID: 330442685}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &2110566879
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -61019,7 +61279,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -61395,6 +61655,83 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2121098379}
   m_CullTransparentMesh: 1
+--- !u!1001 &2126481181
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -2253911629886400664, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_Name
+      value: A_single_wooden_bed_as_a_stand (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 1485373025
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -0.84780777
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8899
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8899
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 17.8723
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 71.6882
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: -8435245712485981826, guid: 10f158e08d1d3c44bb0a8d585ebe9656, type: 3}
 --- !u!1 &2139339853
 GameObject:
   m_ObjectHideFlags: 0
@@ -61593,7 +61930,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 519656649
-  m_SortingLayer: -2
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -197133,15 +197470,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Hoal_Door_2_828d5091
   _endDoor: {fileID: 2097637773}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1611966664}
   _doorTfm: {fileID: 1774294372}
+  _collider2D: {fileID: 1611966664}
+  _camera: {fileID: 844607028}
+  two_Way: 0
+  x: 0
+  _offset: 5
   _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
   _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!4 &1499361680449597126
 Transform:
   m_ObjectHideFlags: 0
@@ -197250,7 +197599,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -560943565
-  m_SortingLayer: -1
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: a21474b5e1643d644a455a0cd43a8389, type: 3}
@@ -197333,6 +197682,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba30c63791a2d604dafe55d828debf14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hart
+  maxStamina: 100
+  drainDegree: 3
+  drainPerSecond: 1
+  recoverHealthyPerSecond: 1
+  recoverDeformedPerSecond: 0.5
+  stamina: 0
   currentDeformation: 0
   maxDeformation: 10
 --- !u!212 &5561997431232278558
@@ -197644,3 +197999,5 @@ SceneRoots:
   - {fileID: 1576884145}
   - {fileID: 1454014364}
   - {fileID: 341293674}
+  - {fileID: 2048054434}
+  - {fileID: 2126481181}

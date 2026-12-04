@@ -1,0 +1,108 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "4d93f5b6-0656-45ec-83a7-4b174da051ef",
+    "type": "brownfield",
+    "initial_idea": "바닥에 쓰러져 숨진 영국인 양복 신사를 이전 작업물 참조 없이 48×48 캔버스에 새로 그린다.",
+    "rounds": [
+      {
+        "number": 1,
+        "question": "바닥에 등을 대고 팔다리가 힘없이 벌어진 자세와, 옆으로 쓰러져 한쪽 무릎이 꺾인 자세 중 어느 쪽이 장면에 어울리나요?",
+        "answer": "등을 대고 누워 팔다리가 힘없이 벌어진 자세. 머리가 누인 방향은 대각선 오른쪽 위로 그려줘.",
+        "ambiguity": 0.059,
+        "weakest_dimension": "context",
+        "assessments": {
+          "goal": {
+            "score": 0.95,
+            "justification": "쓰러진 영국인 양복 신사 한 명이라는 대상과 상태를 확인했다.",
+            "gap": "양복의 색과 세부 시대상은 제작 판단"
+          },
+          "constraints": {
+            "score": 0.96,
+            "justification": "48×48 캔버스와 신규 작화를 확인했다.",
+            "gap": "레이어 세분화는 제작 판단"
+          },
+          "criteria": {
+            "score": 0.94,
+            "justification": "등을 댄 자세, 팔과 다리의 배치, 오른쪽 위 머리 방향을 확인했다.",
+            "gap": "표정과 정지 상태의 작은 디테일은 제작 판단"
+          },
+          "context": {
+            "score": 0.89,
+            "justification": "Unity Aseprite 임포트 설정과 월드 소품의 기본 포맷을 확인했다.",
+            "gap": "맵 안의 정확한 설치 위치는 배치 시 결정"
+          }
+        }
+      }
+    ],
+    "current_ambiguity": 0.059,
+    "threshold": 0.2,
+    "clarity": {
+      "goal": 0.95,
+      "constraints": 0.96,
+      "criteria": 0.94,
+      "context": 0.89
+    },
+    "codebase_context": {
+      "technical_context": "Unity 프로젝트에서 Aseprite 스프라이트를 가져올 수 있는 설정을 확인했다.",
+      "art_context": "사용자 요청에 맞춰 신규 인물 디자인으로 진행하며 기존 이미지 파일은 열지 않았다.",
+      "source_files": [
+        "AGENTS.md",
+        "ProjectSettings/ProjectVersion.txt",
+        "Packages/manifest.json"
+      ]
+    },
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "양복 신사",
+            "type": "인물",
+            "fields": [
+              "영국인",
+              "고전적인 스리피스",
+              "감긴 눈"
+            ],
+            "relationships": [
+              "바닥에 누워 있다"
+            ]
+          },
+          {
+            "name": "쓰러진 자세",
+            "type": "포즈",
+            "fields": [
+              "등을 댐",
+              "팔다리를 힘없이 벌림",
+              "머리가 오른쪽 위"
+            ],
+            "relationships": [
+              "인물의 실루엣과 캔버스 내 방향을 결정한다"
+            ]
+          },
+          {
+            "name": "스프라이트",
+            "type": "월드 아트",
+            "fields": [
+              "48×48",
+              "투명 배경",
+              "편집 가능한 Aseprite"
+            ],
+            "relationships": [
+              "하나의 정적 포즈를 담는다"
+            ]
+          }
+        ],
+        "new": [
+          "양복 신사",
+          "쓰러진 자세",
+          "스프라이트"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "ready"
+  }
+}

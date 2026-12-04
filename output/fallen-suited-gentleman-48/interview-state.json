@@ -1,0 +1,124 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "b8ccd89c-055d-4916-b0d6-582ee981b142",
+    "type": "brownfield",
+    "initial_idea": "바닥에 쓰러져 죽은 영국인 양복 신사를 48×48 도트 스프라이트로 새로 제작. 플레이어 애니메이션을 신체 비율에만 참고.",
+    "rounds": [
+      {
+        "number": 1,
+        "question": "등을 대고 얼굴과 양복 앞섶이 보이는 자세와, 옆으로 무너져 몸이 비틀어진 자세 중 어느 쪽이 장면에 더 어울릴까요?",
+        "answer": "옆으로 쓰러져 몸이 비틀어진 자세",
+        "ambiguity": 0.099,
+        "weakest_dimension": "criteria",
+        "assessments": {
+          "goal": {
+            "score": 0.94,
+            "justification": "영국인 양복 신사가 바닥에 쓰러진 캐릭터로 확정",
+            "gap": "외형 세부는 제작 판단"
+          },
+          "constraints": {
+            "score": 0.94,
+            "justification": "48×48, 신규 작화, 플레이어 비율 참조 범위 확정",
+            "gap": "색상과 배치 방향은 제작 판단"
+          },
+          "criteria": {
+            "score": 0.82,
+            "justification": "옆으로 쓰러진 비틀림과 도트 비율을 실제 크기에서 검수 가능",
+            "gap": "의상 색과 명암의 선호는 정하지 않음"
+          },
+          "context": {
+            "score": 0.88,
+            "justification": "플레이어 걷기 두 방향의 실제 프레임을 확보",
+            "gap": "배치할 맵 좌표는 제작 범위 밖"
+          }
+        }
+      }
+    ],
+    "current_ambiguity": 0.099,
+    "threshold": 0.2,
+    "clarity": {
+      "goal": 0.94,
+      "constraints": 0.94,
+      "criteria": 0.82,
+      "context": 0.88
+    },
+    "codebase_context": {
+      "reference_scope": "사용자는 이전 작업물을 참고하지 않고 새로 그리되, 플레이어 애니메이션을 신체 비율에만 참고하라고 지정했다.",
+      "source_animations": [
+        "Assets/JHY/Animation/PlayerDownWalk.anim",
+        "Assets/JHY/Animation/PlayerRightWalk.anim"
+      ],
+      "referenced_frames": [
+        "Assets/JHY/PlayerAnimation/Down_Ji/TeamProjectChr_Walk1.png",
+        "Assets/JHY/PlayerAnimation/Right/TeamProjectChr_Walk3_2.png"
+      ],
+      "ratio_observation": "원본 프레임은 32×32이며, 머리 주요 덩어리의 폭은 양 방향에서 약 15–17px이다. 머리카락까지 포함한 머리가 전체 높이의 약 절반을 차지한다.",
+      "requirement": "48×48 투명 캔버스에 정적 캐릭터 스프라이트를 납품한다."
+    },
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "양복 신사",
+            "type": "월드 캐릭터",
+            "fields": [
+              "영국인 설정",
+              "양복",
+              "사망 상태"
+            ],
+            "relationships": [
+              "쓰러진 자세로 바닥에 배치"
+            ]
+          },
+          {
+            "name": "쓰러진 자세",
+            "type": "정적 포즈",
+            "fields": [
+              "옆으로 누움",
+              "상체와 골반의 방향 차이"
+            ],
+            "relationships": [
+              "플레이어 애니메이션의 머리와 신체 비율 적용"
+            ]
+          },
+          {
+            "name": "플레이어 애니메이션",
+            "type": "비율 참조",
+            "fields": [
+              "32×32 프레임",
+              "머리 약 15–17px 폭"
+            ],
+            "relationships": [
+              "새 스프라이트의 신체 비율에 사용"
+            ]
+          },
+          {
+            "name": "스프라이트",
+            "type": "납품 자산",
+            "fields": [
+              "48×48",
+              "투명 배경",
+              "Aseprite",
+              "PNG"
+            ],
+            "relationships": [
+              "양복 신사와 쓰러진 자세를 표시"
+            ]
+          }
+        ],
+        "new": [
+          "양복 신사",
+          "쓰러진 자세",
+          "플레이어 애니메이션",
+          "스프라이트"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "ready"
+  }
+}

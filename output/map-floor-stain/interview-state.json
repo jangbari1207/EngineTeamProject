@@ -1,0 +1,92 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "8e73e5ec-79d0-4c5f-988f-f706dbc9ebc3",
+    "type": "brownfield",
+    "initial_idea": "맵 바닥을 꾸미는 얼룩을 48×48픽셀 캔버스에 제작",
+    "rounds": [
+      {
+        "number": 1,
+        "question": "바닥 얼룩은 오래 밴 때와 변색, 물이 마르고 남은 자국, 정체 모를 검은 액체 자국 중 어떤 느낌으로 그릴까요?",
+        "answer": "물이 마른 자국",
+        "ambiguity": 0.09,
+        "weakest_dimension": "context",
+        "assessments": {
+          "goal": {
+            "score": 0.95,
+            "justification": "바닥 장식용 마른 물자국으로 확정",
+            "gap": "번짐 윤곽은 제작 판단"
+          },
+          "constraints": {
+            "score": 0.96,
+            "justification": "48×48과 투명 합성 범위가 명확함",
+            "gap": "얼룩이 차지하는 픽셀 범위는 제작 판단"
+          },
+          "criteria": {
+            "score": 0.87,
+            "justification": "타일 무늬 보존, 픽셀 크기와 경계 형태를 검수 가능",
+            "gap": "정확한 명암은 실제 크기에서 조정"
+          },
+          "context": {
+            "score": 0.8,
+            "justification": "프로젝트의 두 바닥 재질과 기존 웅덩이 그래픽을 확인함",
+            "gap": "최종 배치 위치와 씬 조명은 지정되지 않음"
+          }
+        }
+      }
+    ],
+    "current_ambiguity": 0.09,
+    "threshold": 0.2,
+    "clarity": {
+      "goal": 0.95,
+      "constraints": 0.96,
+      "criteria": 0.87,
+      "context": 0.8
+    },
+    "codebase_context": {
+      "wood_and_stone": "Assets/JCY/NES Mansion Tile Set/housetileset.png",
+      "mansion_tiles": "Assets/JCY/NES Mansion Tile Set/Tileset/Tileset.png",
+      "existing_puddle": "Assets/JHY/EnemyPrefab/BlackPuddle.prefab",
+      "reference_status": "docs/art에서 지침과 승인 수프 PNG를 찾을 수 없음. 프로젝트의 Assets/KHM/Art1/pea_soup_16.aseprite가 대체 참조 후보.",
+      "working_delivery": "48×48 Aseprite와 투명 PNG. 바닥 타일 합성으로 1배 확인."
+    },
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "마른 물자국",
+            "type": "장식 스프라이트",
+            "fields": [
+              "48×48",
+              "반투명 변색",
+              "끊어진 테두리"
+            ],
+            "relationships": [
+              "맵 바닥 위에 겹쳐 보임"
+            ]
+          },
+          {
+            "name": "맵 바닥",
+            "type": "합성 표면",
+            "fields": [
+              "나무 타일",
+              "돌 타일"
+            ],
+            "relationships": [
+              "마른 물자국 아래에서 타일 무늬가 비침"
+            ]
+          }
+        ],
+        "new": [
+          "마른 물자국",
+          "맵 바닥"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "ready"
+  }
+}

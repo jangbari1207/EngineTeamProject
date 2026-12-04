@@ -1,0 +1,27 @@
+{
+  "interview_id": "3ce01c68-d154-441d-9b12-f3c29e39d9cf",
+  "status": "ready",
+  "type": "brownfield",
+  "final_ambiguity": 0.077,
+  "threshold": 0.2,
+  "rounds": 1,
+  "weakest_dimension": "context",
+  "recommended_next_action": "execute",
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json"
+  },
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "ambiguity": 0.077,
+    "project_type": "brownfield",
+    "acceptance_criteria_count": 3,
+    "core_entities": [
+      "변색과 때",
+      "맵 바닥"
+    ],
+    "recommended_mode": "execute"
+  }
+}

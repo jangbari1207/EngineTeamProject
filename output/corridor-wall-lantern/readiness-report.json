@@ -1,0 +1,28 @@
+{
+  "interview_id": "5267bf31-eed1-4e43-8639-21aa825ce9ef",
+  "status": "ready",
+  "type": "brownfield",
+  "final_ambiguity": 0.096,
+  "threshold": 0.2,
+  "rounds": 1,
+  "weakest_dimension": "context",
+  "recommended_next_action": "execute",
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json"
+  },
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "ambiguity": 0.096,
+    "project_type": "brownfield",
+    "acceptance_criteria_count": 4,
+    "core_entities": [
+      "황동 벽등",
+      "복도 벽",
+      "시점"
+    ],
+    "recommended_mode": "execute"
+  }
+}

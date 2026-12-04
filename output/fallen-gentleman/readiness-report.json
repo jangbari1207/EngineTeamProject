@@ -1,0 +1,28 @@
+{
+  "interview_id": "9a640350-ed6d-42df-945e-15100efb0d9d",
+  "status": "ready",
+  "type": "brownfield",
+  "final_ambiguity": 0.0755,
+  "threshold": 0.2,
+  "rounds": 1,
+  "weakest_dimension": "context",
+  "recommended_next_action": "execute",
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json"
+  },
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "ambiguity": 0.0755,
+    "project_type": "brownfield",
+    "acceptance_criteria_count": 4,
+    "core_entities": [
+      "양복 신사",
+      "옆으로 쓰러진 자세",
+      "48×48 스프라이트"
+    ],
+    "recommended_mode": "execute"
+  }
+}

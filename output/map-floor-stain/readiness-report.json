@@ -1,0 +1,27 @@
+{
+  "interview_id": "8e73e5ec-79d0-4c5f-988f-f706dbc9ebc3",
+  "status": "ready",
+  "type": "brownfield",
+  "final_ambiguity": 0.09,
+  "threshold": 0.2,
+  "rounds": 1,
+  "weakest_dimension": "context",
+  "recommended_next_action": "execute",
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json"
+  },
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "ambiguity": 0.09,
+    "project_type": "brownfield",
+    "acceptance_criteria_count": 4,
+    "core_entities": [
+      "마른 물자국",
+      "맵 바닥"
+    ],
+    "recommended_mode": "execute"
+  }
+}

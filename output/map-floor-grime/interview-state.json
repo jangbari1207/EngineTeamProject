@@ -1,0 +1,91 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "3ce01c68-d154-441d-9b12-f3c29e39d9cf",
+    "type": "brownfield",
+    "initial_idea": "맵 바닥을 꾸미는 얼룩을 48×48픽셀 캔버스에 제작",
+    "rounds": [
+      {
+        "number": 1,
+        "question": "바닥 얼룩은 오래 밴 때와 변색, 물이 마르고 남은 자국, 정체 모를 검은 액체 자국 중 어떤 느낌으로 그릴까요?",
+        "answer": "변색과 때",
+        "ambiguity": 0.077,
+        "weakest_dimension": "context",
+        "assessments": {
+          "goal": {
+            "score": 0.97,
+            "justification": "변색과 오래 밴 때로 확정",
+            "gap": "색조 강도는 제작 판단"
+          },
+          "constraints": {
+            "score": 0.97,
+            "justification": "48×48 투명 스프라이트라는 범위가 명확함",
+            "gap": "얼룩 실제 픽셀 크기는 제작 판단"
+          },
+          "criteria": {
+            "score": 0.89,
+            "justification": "크기, 바닥 무늬 보존, 실루엣을 검사 가능",
+            "gap": "두 타일에 합성해 명암 조정"
+          },
+          "context": {
+            "score": 0.79,
+            "justification": "프로젝트 바닥 타일과 기존 어두운 웅덩이를 확인함",
+            "gap": "구체적인 씬 배치 위치와 조명은 미지정"
+          }
+        }
+      }
+    ],
+    "current_ambiguity": 0.077,
+    "threshold": 0.2,
+    "clarity": {
+      "goal": 0.97,
+      "constraints": 0.97,
+      "criteria": 0.89,
+      "context": 0.79
+    },
+    "codebase_context": {
+      "wood_and_stone": "Assets/JCY/NES Mansion Tile Set/housetileset.png",
+      "mansion_tiles": "Assets/JCY/NES Mansion Tile Set/Tileset/Tileset.png",
+      "reference_status": "docs/art의 지정 파일 두 개가 없어 프로젝트의 완두콩 수프 원본을 형태와 장식 밀도의 대체 참조로 확인",
+      "working_delivery": "48×48 레이어가 있는 Aseprite와 투명 PNG"
+    },
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "변색과 때",
+            "type": "장식 스프라이트",
+            "fields": [
+              "48×48",
+              "반투명",
+              "불연속 윤곽"
+            ],
+            "relationships": [
+              "바닥 타일 위에 겹쳐 사용"
+            ]
+          },
+          {
+            "name": "맵 바닥",
+            "type": "합성 표면",
+            "fields": [
+              "나무",
+              "돌"
+            ],
+            "relationships": [
+              "얼룩 아래로 결이 비침"
+            ]
+          }
+        ],
+        "new": [
+          "변색과 때",
+          "맵 바닥"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "ready"
+  }
+}

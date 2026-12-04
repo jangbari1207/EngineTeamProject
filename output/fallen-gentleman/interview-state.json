@@ -1,0 +1,116 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "9a640350-ed6d-42df-945e-15100efb0d9d",
+    "type": "brownfield",
+    "initial_idea": "저택 바닥에 쓰러져 죽은 영국인 양복 신사를 48×48 캔버스의 픽셀 스프라이트로 제작",
+    "rounds": [
+      {
+        "number": 1,
+        "question": "기존 시안처럼 얼굴과 양복 앞섶이 보이게 등을 대고 쓰러진 자세로 갈까요, 아니면 몸이 옆으로 돌아가 얼굴이 일부 가려지는 자세로 갈까요?",
+        "answer": "몸이 옆으로 돌아가 얼굴이 일부 가려지는 자세로 가자. 그리고 머리 색노 연회색으로 바꿔줘.",
+        "ambiguity": 0.0755,
+        "weakest_dimension": "context",
+        "assessments": {
+          "goal": {
+            "score": 0.96,
+            "justification": "옆으로 쓰러진 자세와 연회색 머리가 확정됨",
+            "gap": "손, 무릎, 구두의 정확한 위치는 작화 판단"
+          },
+          "constraints": {
+            "score": 0.95,
+            "justification": "48×48 투명 스프라이트와 기존 저택 소품 시점을 사용",
+            "gap": "픽셀 팔레트의 세부 명도"
+          },
+          "criteria": {
+            "score": 0.9,
+            "justification": "누운 자세, 가려진 얼굴, 머리색, 원본과 PNG의 일치를 확인할 수 있음",
+            "gap": "실제 씬에서 배치 위치는 배치 시 결정"
+          },
+          "context": {
+            "score": 0.84,
+            "justification": "기존 48×48 신사 시안과 저택 아트에 맞춰 제작",
+            "gap": "특정 NPC와 스프라이트를 연결할 정보는 주어지지 않음"
+          }
+        }
+      }
+    ],
+    "current_ambiguity": 0.0755,
+    "threshold": 0.2,
+    "clarity": {
+      "goal": 0.96,
+      "constraints": 0.95,
+      "criteria": 0.9,
+      "context": 0.84
+    },
+    "codebase_context": {
+      "existing_aseprite": "output/fallen-gentleman/fallen-gentleman.aseprite",
+      "existing_png": "output/fallen-gentleman/fallen-gentleman.png",
+      "existing_png_width": 48,
+      "existing_png_height": 48,
+      "existing_png_sha256": "67A7BFBAFEB333E0EE044263F4B8D2A36746BAEB4C594055AB6D5A28D1D9CB70",
+      "existing_pose": "화면 왼쪽 위에 얼굴이 보이고 오른쪽 아래로 몸이 이어지는 대각선 구도",
+      "character_reference": "Assets/JHY/character.png",
+      "nearby_story_assets": [
+        "Assets/JCY/05 Prefab/Butler_JCY.prefab",
+        "Assets/JCY/00 Scene/Second_Floor_Dead.unity"
+      ],
+      "style_reference": "docs/art의 두 지정 파일이 현재 폴더에 없으며 Assets/KHM/Art1/pea_soup_16.aseprite가 색면 참조로 있음"
+    },
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "양복 신사",
+            "type": "캐릭터",
+            "fields": [
+              "짙은 양복",
+              "버건디색 넥타이",
+              "연회색 머리"
+            ],
+            "relationships": [
+              "기존 시안의 복장과 인상을 이어받음",
+              "옆으로 쓰러진 자세를 취함"
+            ]
+          },
+          {
+            "name": "옆으로 쓰러진 자세",
+            "type": "시각 연출",
+            "fields": [
+              "옆으로 돌아간 몸",
+              "일부만 보이는 얼굴",
+              "힘이 풀린 팔과 다리"
+            ],
+            "relationships": [
+              "바닥에 체중이 실려 보임",
+              "저택의 로우 탑다운 시점에 맞춤"
+            ]
+          },
+          {
+            "name": "48×48 스프라이트",
+            "type": "월드 소품",
+            "fields": [
+              "투명 배경",
+              "Aseprite",
+              "PNG"
+            ],
+            "relationships": [
+              "양복 신사의 새 자세를 담음",
+              "기존 시안과 별도의 파일로 저장"
+            ]
+          }
+        ],
+        "new": [
+          "양복 신사",
+          "옆으로 쓰러진 자세",
+          "48×48 스프라이트"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "ready"
+  }
+}
