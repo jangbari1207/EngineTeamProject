@@ -12,6 +12,9 @@ GameObject:
   - component: {fileID: 4414145765842464985}
   - component: {fileID: 4211173041332824958}
   - component: {fileID: 4635799988704513203}
+  - component: {fileID: 321864513795892672}
+  - component: {fileID: 7883249207421748818}
+  - component: {fileID: 3708914668479885367}
   m_Layer: 15
   m_Name: InvisibleEnemy
   m_TagString: Untagged
@@ -72,10 +75,10 @@ BoxCollider2D:
   m_Offset: {x: 0.009189725, y: -0.010517806}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3.23, y: 3.3}
+    newSize: {x: 3.23, y: 3.3}
+    adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
@@ -126,24 +129,66 @@ MonoBehaviour:
   tracker: {fileID: 0}
   loseTime: 3
   puddlePrefab: {fileID: 0}
-  routePoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  puddleTrans: {fileID: 0}
+  routePoints: []
   patrolSpeed: 3
   detectRange: 2.06
-  revealTime: 3
   showTime: 0.5
+  attackFadeOut: 0.5
   attackCooldown: 1
   damage: 1
   footstepSound: {fileID: 0}
   walkPitch: 1
+--- !u!114 &321864513795892672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421892625016681837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
+  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  colorChangeDuration: 0.5
+  holdDuration: 2
+  restoreDuration: 0.5
+  hideUntilDetected: 1
+  requiresPhenolphthalein: 0
+  childText: {fileID: 0}
+--- !u!114 &7883249207421748818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421892625016681837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1192f55c8f598294198cdf989cfdfcf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InvisibleRoomAppear
+--- !u!114 &3708914668479885367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421892625016681837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4e29c42129a3194f88498bf99144882, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InvisibleFootprints
+  footprintSprite: {fileID: -8024906229548186543, guid: 70af36f200839404bb31b950a313d88f, type: 3}
+  stepDistance: 1
+  sideOffset: 0.08
+  showTime: 4
+  fadeOutTime: 2
+  teleportDistance: 1.5
+  sortingOrder: -1
 --- !u!1 &7167631890356493380
 GameObject:
   m_ObjectHideFlags: 0
@@ -171,7 +216,7 @@ Transform:
   m_GameObject: {fileID: 7167631890356493380}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0031, y: 0.0181, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.34992793, y: 0.45142448, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

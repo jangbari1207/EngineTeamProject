@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemName: Ladder
   statToChange: 0
-  category: 0
   amountToChangeStat: 0
-  sprite: {fileID: 7433351069114795130, guid: d0fe856c4cd3eb5479ffa2d57e865445, type: 3}
+  sprite: {fileID: 1833247098351559992, guid: 6404b3e54b4128d48b5f57eb5ebf8578, type: 3}
   itemDescription: "\uC0AC\uB2E4\uB9AC \uC774\uB2E4."

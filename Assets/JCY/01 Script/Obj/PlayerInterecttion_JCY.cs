@@ -10,8 +10,8 @@ public class PlayerInterecttion_JCY : MonoBehaviour
     [SerializeField] private ItemSO ladderItem;
     [SerializeField] private FadePanel_JCY _fade;
     [SerializeField] private float _diectRange = 1f;
+    [Tooltip("상호작용 / 설명 보기 공용 키")]
     [SerializeField] private Key interactKey = Key.E;
-    [SerializeField] private Key descriptionKey = Key.F;
     public LayerMask _whatIsObj;
 
     private void OnDrawGizmos()
@@ -27,9 +27,7 @@ public class PlayerInterecttion_JCY : MonoBehaviour
     {
         if (Keyboard.current == null) return;
 
-        bool interactPressed = Keyboard.current[interactKey].wasPressedThisFrame;
-        bool descriptionPressed = Keyboard.current[descriptionKey].wasPressedThisFrame;
-        if (!interactPressed && !descriptionPressed)
+        if (!Keyboard.current[interactKey].wasPressedThisFrame)
             return;
 
         // 범위 안 오브젝트 전부 받기
@@ -40,25 +38,20 @@ public class PlayerInterecttion_JCY : MonoBehaviour
         if (Physics2D.OverlapCircle(transform.position, _diectRange, filter, _hits) == 0)
             return;
 
-        if (interactPressed)
-        {
-            Collider2D col = FindNearest<IObject_JCY>(out IObject_JCY obj);
-            if (col != null)
-                Interact(col, obj);
-        }
+        // 한 키로 처리: 가장 가까운 오브젝트가 상호작용 가능하면 상호작용, 설명만 있으면 설명 출력
+        Collider2D col = FindNearest();
+        if (col == null)
+            return;
 
-        if (descriptionPressed)
-        {
-            Collider2D col = FindNearest<IObjectDescription_JCY>(out IObjectDescription_JCY description);
-            if (col != null)
-                description.ShowDescription();
-        }
+        if (col.TryGetComponent(out IObject_JCY obj))
+            Interact(col, obj);
+        else if (col.TryGetComponent(out IObjectDescription_JCY description))
+            description.ShowDescription();
     }
 
-    // 범위 안에서 T 컴포넌트를 가진 것 중 가장 가까운 콜라이더
-    private Collider2D FindNearest<T>(out T target) where T : class
+    // 범위 안에서 상호작용 또는 설명 컴포넌트를 가진 것 중 가장 가까운 콜라이더
+    private Collider2D FindNearest()
     {
-        target = null;
         Collider2D nearest = null;
         float bestEdgeDist = float.MaxValue;
         float bestCenterDist = float.MaxValue;
@@ -66,7 +59,8 @@ public class PlayerInterecttion_JCY : MonoBehaviour
 
         foreach (Collider2D hit in _hits)
         {
-            if (hit == null || !hit.TryGetComponent(out T component))
+            if (hit == null ||
+                (!hit.TryGetComponent(out IObject_JCY _) && !hit.TryGetComponent(out IObjectDescription_JCY _)))
                 continue;
 
             // 콜라이더 테두리까지 거리 (큰 문 같은 것도 공정하게 비교), 같으면 중심 거리로 비교
@@ -79,7 +73,6 @@ public class PlayerInterecttion_JCY : MonoBehaviour
                 continue;
 
             nearest = hit;
-            target = component;
             bestEdgeDist = edgeDist;
             bestCenterDist = centerDist;
         }
