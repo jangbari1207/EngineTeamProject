@@ -16,7 +16,12 @@ public abstract class IOrgansEffects_JCY : MonoBehaviour, ISaveable_JCY
     [SerializeField, Min(0f)] private float recoverHealthyPerSecond = 1f;
     [Tooltip("변형 1~2단계일 때 초당 회복")]
     [SerializeField, Min(0f)] private float recoverDeformedPerSecond = 0.5f;
+    [Tooltip("변형 최고 단계에서 능력을 또 쓰면 깎이는 기력")]
+    [SerializeField, Min(0f)] private float overusePenalty = 10f;
     [SerializeField] private float stamina;
+
+    // 변형 최고 단계 (이 단계에서 능력을 또 쓰면 overusePenalty 만큼 기력 감소)
+    protected const int MaxDegree = 3;
 
     public float Stamina => stamina;
     public float MaxStamina => maxStamina;
@@ -45,13 +50,28 @@ public abstract class IOrgansEffects_JCY : MonoBehaviour, ISaveable_JCY
             stamina += recoverDeformedPerSecond * deltaTime;
 
         stamina = Mathf.Clamp(stamina, 0f, maxStamina);
+        CheckExhausted();
+    }
 
-        if (stamina <= 0f)
-        {
-            IsExhausted = true;
-            Debug.Log($"{name} 기력 0 → 사망", this);
-            OnOrganExhausted?.Invoke(this);
-        }
+    // 변형 최고 단계에서 능력을 또 썼을 때 호출: 기력을 overusePenalty 만큼 즉시 깎는다
+    protected void ApplyOverusePenalty()
+    {
+        if (IsExhausted)
+            return;
+
+        stamina = Mathf.Clamp(stamina - overusePenalty, 0f, maxStamina);
+        Debug.Log($"{name} 최고 단계에서 능력 사용 → 기력 -{overusePenalty:0} (남은 기력 {stamina:0.0})", this);
+        CheckExhausted();
+    }
+
+    private void CheckExhausted()
+    {
+        if (IsExhausted || stamina > 0f)
+            return;
+
+        IsExhausted = true;
+        Debug.Log($"{name} 기력 0 → 사망", this);
+        OnOrganExhausted?.Invoke(this);
     }
 
     public abstract void OragonDamage();

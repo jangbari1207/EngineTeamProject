@@ -27,7 +27,7 @@ public class EnemyRouteEditor : EditorWindow
     private string[] _fieldNames = new string[0];
     private int _fieldIndex;
     private bool _editing;
-    private bool _snapToCell = true;
+    private bool _snapToCell = false;   // 기본: 클릭한 위치 그대로 (켜면 칸 중앙 스냅)
     private bool _loopPreview = true;
     private int _selected = -1;
     private Tilemap _snapMap;

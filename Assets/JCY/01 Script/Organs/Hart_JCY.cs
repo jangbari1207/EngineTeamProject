@@ -25,6 +25,10 @@ public class Hart_JCY : IOrgansEffects_JCY
 
     public override void Deformation(int amount)
     {
+        // 이미 최고 단계에서 또 쓰면 기력 페널티
+        if (currentDeformation >= MaxDegree)
+            ApplyOverusePenalty();
+
         currentDeformation += 1;
         Debug.Log("심장 변형");
         Debug.Log("현재 심장 변형도:" + currentDeformation);
