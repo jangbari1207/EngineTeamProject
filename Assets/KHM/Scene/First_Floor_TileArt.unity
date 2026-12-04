@@ -245,21 +245,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Way (1)_bf591f1a
   _endDoor: {fileID: 2110566878}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1252646707}
   _doorTfm: {fileID: 705457333}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 1252646707}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &15827410
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -539,21 +545,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (2)_54831cb5
   _endDoor: {fileID: 1809214933}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1920722887}
   _doorTfm: {fileID: 751633489}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 1920722887}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &58389829
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2182,21 +2194,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (8)_c6fd126c
   _endDoor: {fileID: 1576574863}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 810788310}
   _doorTfm: {fileID: 464391533}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 810788310}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &290584282
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3269,21 +3287,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Way_64df63f3
   _endDoor: {fileID: 1840292984}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1252646707}
   _doorTfm: {fileID: 1174373938}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 1252646707}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!4 &354929655
 Transform:
   m_ObjectHideFlags: 0
@@ -4374,21 +4398,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Geust_2 (7)_6d3422ad
   _endDoor: {fileID: 1089263572}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 59201227}
   _doorTfm: {fileID: 1549552685}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 59201227}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
+  talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &435078463
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6281,21 +6311,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (6)_9b368d61
   _endDoor: {fileID: 959355597}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 548973170}
   _doorTfm: {fileID: 664214566}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 548973170}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &737523027
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6666,6 +6702,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: afa3cd136b0e3c845b347e70663caf86, type: 2}
   quantity: 1
+  saveId: First_Floor_TileArt_Key1_05766b1b
 --- !u!114 &775458590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8105,21 +8142,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (5)_17b63797
   _endDoor: {fileID: 737523026}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1202666908}
   _doorTfm: {fileID: 836297103}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 1202666908}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &959355598
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8395,21 +8438,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (3)_a703d64e
   _endDoor: {fileID: 1186992989}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 59201227}
   _doorTfm: {fileID: 580539354}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 59201227}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &982853985
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9027,21 +9076,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Geust_2 (6)_a9203105
   _endDoor: {fileID: 435078462}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 810788310}
   _doorTfm: {fileID: 1633344039}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 810788310}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
+  talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &1089263573
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9728,21 +9783,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (4)_cd0bea92
   _endDoor: {fileID: 982853984}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1182470011}
   _doorTfm: {fileID: 1000657520}
-  _isKey: 1
-  questStepOnUse: {fileID: 11400000, guid: c0e5d5fed8a24948a541677f4b827325, type: 2}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 1182470011}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 1
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 11400000, guid: c0e5d5fed8a24948a541677f4b827325, type: 2}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &1186992990
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -50653,8 +50714,8 @@ Tilemap:
   - first: {x: -23, y: 41, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 2
-      m_TileSpriteIndex: 8
+      m_TileIndex: 86
+      m_TileSpriteIndex: 91
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -51263,7 +51324,7 @@ Tilemap:
   - first: {x: -18, y: 43, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 87
+      m_TileIndex: 89
       m_TileSpriteIndex: 90
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
@@ -51494,17 +51555,17 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 22
-      m_TileSpriteIndex: 27
+      m_TileSpriteIndex: 38
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -19, y: 44, z: 0}
+  - first: {x: -18, y: 44, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 22
-      m_TileSpriteIndex: 27
+      m_TileIndex: 94
+      m_TileSpriteIndex: 39
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -56164,7 +56225,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 22
-      m_TileSpriteIndex: 27
+      m_TileSpriteIndex: 38
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -58366,7 +58427,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: fe4da89092ae84c458b6291115b64866, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: c9aea40fd06ee5649b3402c68ef5a281, type: 2}
-  - m_RefCount: 12
+  - m_RefCount: 11
     m_Data: {fileID: 11400000, guid: 88ff254db33e54f4ebdc7dce3f2c5ed2, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 902d34fe0e2083743810fefd4e9b6b24, type: 2}
@@ -58406,7 +58467,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 039856dadc41b27419e837da0a631cec, type: 2}
   - m_RefCount: 12
     m_Data: {fileID: 11400000, guid: bffd4fb1ee76839408fff86fa5c407cb, type: 2}
-  - m_RefCount: 3
+  - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: bf7e3d0fd7d8c2e44aa21c77f00f6cdf, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: fc97dda14aa39d64dba78cc5c03ea7be, type: 2}
@@ -58534,14 +58595,14 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 58794fbd1e221fa4e9a7fb5b246f5ca6, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 559cb480d9303b2429925ea4c89ea5ae, type: 2}
-  - m_RefCount: 1
+  - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 9f13ac7f2f0d4714e99498014944ccc4, type: 2}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 2c5aeea4748a98a42ade6e20d77ba6d7, type: 2}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+    m_Data: {fileID: 11400000, guid: 2a6b18c37f789bc41972bce199b02acc, type: 2}
   - m_RefCount: 15
     m_Data: {fileID: 11400000, guid: 2559eccf92e81e043acd820d21bcaf1b, type: 2}
   - m_RefCount: 4
@@ -58550,14 +58611,14 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: a7ab4d6e7dacf4a48a138f8fe850644a, type: 2}
   - m_RefCount: 17
     m_Data: {fileID: 11400000, guid: 5eaacd10103aef94b8a48b75bcd6ae23, type: 2}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: ad8ab827fbee7744aaee54df00d66d80, type: 2}
   - m_RefCount: 3
     m_Data: {fileID: 11400000, guid: 6ac1090ffd7823b43a7cf681efa6f5c9, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: d3c3ffd38d8556c4d953020ed0808408, type: 2}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: ab95ec008e4db7c4db1c0b3b083b0b3a, type: 2}
+    m_Data: {fileID: 11400000, guid: 526197042a5d90e4da336cb8f260fe3a, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: da5c9e6128b49b545bd03b91360dceb6, type: 2}
   - m_RefCount: 1
@@ -58567,9 +58628,9 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: eee11d3b50b1e8746af9b81b99b34318, type: 2}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 2a6b18c37f789bc41972bce199b02acc, type: 2}
+    m_Data: {fileID: 11400000, guid: 3fa1005dc6a79894589f26ee370a17ee, type: 2}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 526197042a5d90e4da336cb8f260fe3a, type: 2}
+    m_Data: {fileID: 11400000, guid: da2477bb0516e6f44aa5fa33006bf0a4, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 179074cecc4f40949ac01cf0ec04e5b7, type: 2}
   - m_RefCount: 1
@@ -58601,7 +58662,7 @@ Tilemap:
     m_Data: {fileID: 1626777029, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: 634569905, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
-  - m_RefCount: 12
+  - m_RefCount: 11
     m_Data: {fileID: -1958663272, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 12
     m_Data: {fileID: 142053166, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
@@ -58639,8 +58700,8 @@ Tilemap:
     m_Data: {fileID: 2276339578964441627, guid: f717715f06b95e640ac7b975d26dbfef, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: -7050578965077482555, guid: f717715f06b95e640ac7b975d26dbfef, type: 3}
-  - m_RefCount: 3
-    m_Data: {fileID: -176903164, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
   - m_RefCount: 2
@@ -58661,10 +58722,10 @@ Tilemap:
     m_Data: {fileID: -762055706, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 2
+    m_Data: {fileID: -176903164, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 1409281933, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 5
     m_Data: {fileID: 1303511562, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 1
@@ -58766,11 +58827,11 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: -1824571795, guid: f717715f06b95e640ac7b975d26dbfef, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -182921858, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
-  - m_RefCount: 1
+    m_Data: {fileID: 1571401082, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
+  - m_RefCount: 2
     m_Data: {fileID: -1858221947, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -1858336100, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
+    m_Data: {fileID: 1771809377, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 7265313343042191254, guid: f717715f06b95e640ac7b975d26dbfef, type: 3}
   - m_RefCount: 1
@@ -58790,9 +58851,9 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: 1127746953, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 1571401082, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
+    m_Data: {fileID: 1605548203, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 1771809377, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
+    m_Data: {fileID: 1634130536, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: -247367069, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 1
@@ -59091,21 +59152,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Geust_2 (4)_ecbc86a8
   _endDoor: {fileID: 1382416839}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 810788310}
   _doorTfm: {fileID: 1132780016}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 810788310}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
+  talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &1326957802
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -59555,21 +59622,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Geust_2 (5)_ec6a423b
   _endDoor: {fileID: 1326957801}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1202666908}
   _doorTfm: {fileID: 1753330218}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 1202666908}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
+  talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &1382416840
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -59864,6 +59937,7 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: 01da37c8a0cf7c34f8e46a9351153dfe, type: 2}
   quantity: 1
   openedSprite: {fileID: 0}
+  saveId: First_Floor_TileArt_LampDesk_f1ef777a
 --- !u!4 &1454014364
 Transform:
   m_ObjectHideFlags: 0
@@ -60263,6 +60337,9 @@ MonoBehaviour:
   waveRadius: 7
   waveDuration: 1.2
   waveColor: {r: 0.25, g: 0.8, b: 1, a: 0.55}
+  waveThickness: 0.045
+  waveSortingLayer: 
+  waveSortingOrder: 1000
   bloodTearEffect: {fileID: 0}
   finalRedOverlayAlpha: 0.3
   redReturnBaseDuration: 3
@@ -60634,21 +60711,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (7)_e2d7038d
   _endDoor: {fileID: 290584281}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 548973170}
   _doorTfm: {fileID: 1863503290}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 548973170}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &1576574864
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -60893,6 +60976,7 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: cab341b0a08436a47b66eb040cf2253b, type: 2}
   quantity: 1
   openedSprite: {fileID: 0}
+  saveId: First_Floor_TileArt_CleanerDesk_b91ef021
 --- !u!4 &1576884145
 Transform:
   m_ObjectHideFlags: 0
@@ -62223,6 +62307,10 @@ CompositeCollider2D:
       - X: -230000000
         Y: 440000000
       - X: -230000000
+        Y: 430000000
+      - X: -220000000
+        Y: 430000000
+      - X: -220000000
         Y: 410000000
       - X: -180000000
         Y: 410000000
@@ -62287,7 +62375,9 @@ CompositeCollider2D:
     - - {x: -18.000029, y: 41}
       - {x: -18.000029, y: 44}
       - {x: -23, y: 43.999973}
-      - {x: -22.999971, y: 41}
+      - {x: -22.999971, y: 43}
+      - {x: -22, y: 42.999973}
+      - {x: -21.999971, y: 41}
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
@@ -62384,21 +62474,11 @@ Tilemap:
   m_GameObject: {fileID: 1756884993}
   m_Enabled: 1
   m_Tiles:
-  - first: {x: -23, y: 41, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 16
-      m_TileSpriteIndex: 17
-      m_TileMatrixIndex: 3
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741826
   - first: {x: -22, y: 41, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 16
-      m_TileSpriteIndex: 12
+      m_TileSpriteIndex: 17
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -62434,21 +62514,11 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741826
-  - first: {x: -23, y: 42, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 16
-      m_TileSpriteIndex: 10
-      m_TileMatrixIndex: 3
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741826
   - first: {x: -22, y: 42, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 16
-      m_TileSpriteIndex: 11
+      m_TileSpriteIndex: 10
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -62488,7 +62558,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 16
-      m_TileSpriteIndex: 19
+      m_TileSpriteIndex: 18
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -63328,7 +63398,7 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 91
+  - m_RefCount: 89
     m_Data: {fileID: 11400000, guid: 18df64734d0afb7469da2dfd24544399, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 0
@@ -63353,9 +63423,9 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 4
     m_Data: {fileID: -870394159, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
-  - m_RefCount: 6
+  - m_RefCount: 5
     m_Data: {fileID: -634874191, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
-  - m_RefCount: 15
+  - m_RefCount: 14
     m_Data: {fileID: 133389198, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 16
     m_Data: {fileID: 1752341338, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
@@ -63367,9 +63437,9 @@ Tilemap:
     m_Data: {fileID: 610837615, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 4
     m_Data: {fileID: -1118235624, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
-  - m_RefCount: 26
+  - m_RefCount: 27
     m_Data: {fileID: 621846170, guid: c0a792c73776b604c90dc4717bef2cf0, type: 3}
-  - m_RefCount: 7
+  - m_RefCount: 6
     m_Data: {fileID: -732517300, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 0
@@ -63426,7 +63496,7 @@ Tilemap:
       e31: 0
       e32: 7.48e-43
       e33: 7.43e-43
-  - m_RefCount: 91
+  - m_RefCount: 89
     m_Data:
       e00: 1
       e01: 0
@@ -63445,7 +63515,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 91
+  - m_RefCount: 89
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -63673,21 +63743,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2 (1)_6c7d5680
   _endDoor: {fileID: 58389828}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 59201227}
   _doorTfm: {fileID: 1666197358}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 59201227}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &1809214934
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -63805,21 +63881,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Cafe2_f92fb49c
   _endDoor: {fileID: 352851981}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1161988624}
   _doorTfm: {fileID: 1390237468}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 1161988624}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!1 &1842001533
 GameObject:
   m_ObjectHideFlags: 0
@@ -65261,21 +65343,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Garden (2)_0d630f0b
   _endDoor: {fileID: 2075526059}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1042872259}
   _doorTfm: {fileID: 2139339854}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 1042872259}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &2057544246
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -65428,21 +65516,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Way_3 (1)_8ac19908
   _endDoor: {fileID: 2057544245}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 330442685}
   _doorTfm: {fileID: 105065140}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 330442685}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &2075526060
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -65779,21 +65873,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Geust_2 (1)_9e73dfc2
   _endDoor: {fileID: 2057544245}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 2057544246}
   _doorTfm: {fileID: 579432735}
-  _isKey: 1
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 11400000, guid: 2a3c16c6c2ab4aa9b2d6325de9076b1a, type: 2}
-  followupTalkTextOnUse: {fileID: 11400000, guid: d6b60d40e134497f94840c35f847a55e, type: 2}
-  minimumQuestForTalk: {fileID: 11400000, guid: c404f71ae81f42cf81c9ae82ee181975, type: 2}
-  lockedTalkText: {fileID: 11400000, guid: 9dd1e9b0d4cc4e5a8e5bb0410953b663, type: 2}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 2057544246}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 1
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 11400000, guid: c404f71ae81f42cf81c9ae82ee181975, type: 2}
+  talkTextOnUse: {fileID: 11400000, guid: 2a3c16c6c2ab4aa9b2d6325de9076b1a, type: 2}
+  followupTalkTextOnUse: {fileID: 11400000, guid: d6b60d40e134497f94840c35f847a55e, type: 2}
+  lockedTalkText: {fileID: 11400000, guid: 9dd1e9b0d4cc4e5a8e5bb0410953b663, type: 2}
+  objectInfo: {fileID: 0}
 --- !u!61 &2091040818
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -65911,21 +66011,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Doo_Cafe_2d0041fc
   _endDoor: {fileID: 1499361680449597125}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1161988624}
   _doorTfm: {fileID: 325386550}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 1161988624}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!4 &2097637776
 Transform:
   m_ObjectHideFlags: 0
@@ -66241,21 +66347,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Door_Way_3_32cae215
   _endDoor: {fileID: 15827409}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 330442685}
   _doorTfm: {fileID: 2078689050}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 330442685}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!61 &2110566879
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -241688,21 +241800,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
+  saveId: First_Floor_TileArt_Hoal_Door_2_0e396e88
   _endDoor: {fileID: 2097637773}
-  _camera: {fileID: 844607028}
-  _collider2D: {fileID: 1611966664}
   _doorTfm: {fileID: 1774294372}
-  _isKey: 0
-  questStepOnUse: {fileID: 0}
-  talkTextOnUse: {fileID: 0}
-  followupTalkTextOnUse: {fileID: 0}
-  minimumQuestForTalk: {fileID: 0}
-  lockedTalkText: {fileID: 0}
-  _knob: {fileID: 0}
-  objectInfo: {fileID: 0}
+  _collider2D: {fileID: 1611966664}
+  _camera: {fileID: 844607028}
   two_Way: 0
   x: 0
   _offset: 5
+  _isKey: 0
+  _knob: {fileID: 0}
+  _keyItem: {fileID: 0}
+  noKeyTalkText: {fileID: 0}
+  _isPassword: 0
+  _passwordUnlocked: 0
+  passwordDoorUI: {fileID: 0}
+  questStepOnUse: {fileID: 0}
+  minimumQuestForTalk: {fileID: 0}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
+  lockedTalkText: {fileID: 0}
+  objectInfo: {fileID: 0}
 --- !u!4 &1499361680449597126
 Transform:
   m_ObjectHideFlags: 0
