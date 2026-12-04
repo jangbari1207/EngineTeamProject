@@ -2386,7 +2386,6 @@ MonoBehaviour:
   _fade: {fileID: 1351971073}
   _diectRange: 0.86
   interactKey: 19
-  descriptionKey: 20
   _whatIsObj:
     serializedVersion: 2
     m_Bits: 2048
@@ -5854,6 +5853,7 @@ MonoBehaviour:
   descTxt: {fileID: 1964679932}
   speedButton: {fileID: 0}
   speedButtonLabel: {fileID: 0}
+  appearAnim: {fileID: 0}
   _isDisplay: 0
 --- !u!114 &477795664
 MonoBehaviour:
@@ -143177,13 +143177,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b01f974a12f3bf43ba007812e56dfbc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Leg_JCY
-  maxStamina: 100
   drainDegree: 3
   drainPerSecond: 1
-  recoverHealthyPerSecond: 1
-  recoverDeformedPerSecond: 0.5
   overusePenalty: 10
-  stamina: 0
   movement: {fileID: 0}
   degree: 0
   boostMultiplier: 1.8
@@ -178812,6 +178808,7 @@ MonoBehaviour:
   requiredKey: {fileID: 11400000, guid: 062f9a6761bf3a847938262a571e5c82, type: 2}
   ladder: {fileID: 85264729}
   cliffCollider: {fileID: 0}
+  saveId: Enemy_CutRoadForLadder_aeb194f9
 --- !u!1 &890098571
 GameObject:
   m_ObjectHideFlags: 0
@@ -190194,13 +190191,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aeedf8dd14a2b94e9bcf4e9d41df615, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Eye_JCY
-  maxStamina: 100
   drainDegree: 3
   drainPerSecond: 1
-  recoverHealthyPerSecond: 1
-  recoverDeformedPerSecond: 0.5
   overusePenalty: 10
-  stamina: 0
   light: {fileID: 931873137}
   degree: 0
   currentLight: 25
@@ -191800,13 +191793,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba30c63791a2d604dafe55d828debf14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hart
-  maxStamina: 100
   drainDegree: 3
   drainPerSecond: 1
-  recoverHealthyPerSecond: 1
-  recoverDeformedPerSecond: 0.5
   overusePenalty: 10
-  stamina: 0
   currentDeformation: 0
   maxDeformation: 10
 --- !u!114 &1639639391
@@ -198718,6 +198707,7 @@ MonoBehaviour:
   requiredKey: {fileID: 11400000, guid: faa38ab21990d524d82dfa2cde4a9eec, type: 2}
   ladder: {fileID: 779572157}
   cliffCollider: {fileID: 0}
+  saveId: Enemy_CutRoadForPanja_48759407
 --- !u!61 &1826513908
 BoxCollider2D:
   m_ObjectHideFlags: 0

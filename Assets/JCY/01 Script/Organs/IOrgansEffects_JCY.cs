@@ -132,15 +132,16 @@ public abstract class IOrgansEffects_JCY : MonoBehaviour, ISaveable_JCY
         return JsonUtility.ToJson(new OrganSaveData_JCY
         {
             degree = CurrentDegree,
-            stamina = stamina
+            stamina = s_stamina
         });
     }
 
     public void RestoreState(string json)
     {
         OrganSaveData_JCY data = JsonUtility.FromJson<OrganSaveData_JCY>(json);
-        stamina = Mathf.Clamp(data.stamina, 0f, maxStamina);
-        IsExhausted = false; // 기력 0 이면 다음 TickStamina 에서 다시 판정
+        // 기력은 모든 장기가 공유하는 static 값 → 장기마다 같은 값이 저장/복원됨
+        s_stamina = Mathf.Clamp(data.stamina, 0f, SharedMaxStamina);
+        s_exhausted = false; // 기력 0 이면 다음 TickSharedStamina 에서 다시 판정
         RestoreDegree(Mathf.Max(0, data.degree));
     }
 
