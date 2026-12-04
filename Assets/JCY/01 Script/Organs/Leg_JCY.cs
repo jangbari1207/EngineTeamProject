@@ -111,6 +111,16 @@ public class Leg_JCY : IOrgansEffects_JCY
         ApplyBottomRed();
     }
 
+    protected override void RestoreDegree(int restoredDegree)
+    {
+        degree = Mathf.Clamp(restoredDegree, 0, 3);
+        _useCount = 0;
+        if (movement == null)
+            movement = FindFirstObjectByType<PlayerMovement>();
+        ApplySpeedMultiplier();
+        ApplyBottomRed(); // 뼈 부러지는 소리는 내지 않음
+    }
+
     private void ApplyBottomRed()
     {
         float height = 0f;

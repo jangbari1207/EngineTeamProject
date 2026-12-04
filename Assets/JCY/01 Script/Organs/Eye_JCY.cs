@@ -141,6 +141,28 @@ public class Eye_JCY : IOrgansEffects_JCY
         ApplyDegree();
     }
 
+    protected override void RestoreDegree(int restoredDegree)
+    {
+        degree = Mathf.Clamp(restoredDegree, 0, 3);
+        deformationCount = degree;       // 다음 변형 때 붉은 화면 지속 시간 계산용
+        deformationRiskPending = false;
+        ApplyDegree();
+        // 시야(빛 반경)를 천천히 줄이지 않고 바로 단계에 맞춤
+        if (light != null && !isStoryLightRadiusOverridden && normalLightRadius > 0f)
+            light.pointLightOuterRadius = normalLightRadius * GetVisionMultiplier();
+
+        // 변형된 상태면 피눈물도 계속 흐르게 (붉은 화면 번쩍임은 하지 않음)
+        if (bloodTearEffect != null && degree > 0)
+        {
+            if (bloodTearPuddle == null)
+                bloodTearPuddle = bloodTearEffect.GetComponent<BloodTearPuddle>();
+            if (bloodTearPuddle != null)
+                bloodTearPuddle.SetBloodActive(true);
+            else
+                bloodTearEffect.Play(true);
+        }
+    }
+
     public void OverrideStoryLightRadius(float radius)
     {
         if (light == null) return;

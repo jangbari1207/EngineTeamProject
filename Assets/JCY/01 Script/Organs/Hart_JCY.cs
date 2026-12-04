@@ -28,6 +28,11 @@ public class Hart_JCY : IOrgansEffects_JCY
         currentDeformation += 1;
         Debug.Log("심장 변형");
         Debug.Log("현재 심장 변형도:" + currentDeformation);
+        ApplyVisual();
+    }
+
+    private void ApplyVisual()
+    {
         RenderCompo.SetHash(currentDeformation);
         if (currentDeformation >= maxDeformation)
         {
@@ -38,5 +43,13 @@ public class Hart_JCY : IOrgansEffects_JCY
         {
             RenderCompo.Renderer.color = Color.red;
         }
+    }
+
+    protected override void RestoreDegree(int degree)
+    {
+        // 불러오기는 씬을 새로 로드한 뒤라 색은 처음 상태 → 변형 결과만 다시 적용
+        currentDeformation = degree;
+        if (RenderCompo != null && RenderCompo.AniCompo != null)
+            ApplyVisual();
     }
 }

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4a8a569b9c50c104cb426bc8cc5315fd
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - audioMixer: {fileID: 24100000, guid: 8e3b7c1a9d2f4e6b8a0c5d7f1e3a9b42, type: 2}
+  - masterSlider: {instanceID: 0}
+  - bgmSlider: {instanceID: 0}
+  - sfxSlider: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData:
+  assetBundleName:
+  assetBundleVariant:
