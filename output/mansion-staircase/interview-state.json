@@ -1,0 +1,122 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "82b87373-7fb0-47a7-9abd-03aa7deeb161",
+    "type": "brownfield",
+    "initial_idea": "저택 맵에 쓰는 가로 4×세로 3타일 크기의 계단 스프라이트 제작",
+    "rounds": [
+      {
+        "number": 1,
+        "question": "계단은 화면 아래에서 위로 곧게 올라가나요, 아니면 화면 옆으로 올라가거나 중간에서 꺾이는 구조인가요?",
+        "answer": "위로 곧게 올라가는 계단이다.",
+        "ambiguity": 0.116,
+        "assessments": {
+          "goal": {
+            "score": 0.91,
+            "justification": "아래에서 위로 곧게 오르는 맵 계단",
+            "gap": "목재와 난간의 외형은 제작 판단"
+          },
+          "constraints": {
+            "score": 0.9,
+            "justification": "16픽셀 타일 기준 4×3, 로우 탑다운",
+            "gap": "단 수는 픽셀 가독성에 맞춤"
+          },
+          "criteria": {
+            "score": 0.84,
+            "justification": "캔버스 크기, 진입과 도착 방향, 1배 단차 가독성으로 검수 가능",
+            "gap": "씬의 최종 접점은 배치 시 정해짐"
+          },
+          "context": {
+            "score": 0.87,
+            "justification": "프로젝트의 타일 규격, 30° 기준, 목재 소품을 확인",
+            "gap": "설치할 개별 방은 지정되지 않음"
+          }
+        }
+      }
+    ],
+    "current_ambiguity": 0.116,
+    "threshold": 0.2,
+    "clarity": {
+      "goal": 0.91,
+      "constraints": 0.9,
+      "criteria": 0.84,
+      "context": 0.87
+    },
+    "codebase_context": {
+      "tilemap": "Assets/JCY/00 Scene/First_Floor_TileArt.unity",
+      "tile_atlas": "Assets/JCY/NES Mansion Tile Set/Tileset/Tileset.png",
+      "tileset_metadata": "Assets/JCY/NES Mansion Tile Set/Tileset/Tileset.png.meta",
+      "tile_dimensions": "16×16 pixels",
+      "canvas": "64×48 pixels",
+      "art_angle": "30° low top-down, output/marble-statue/clarified-spec.md",
+      "floor_map": "Minimap_1F.png",
+      "visual_reference": "정면 나무 난간과 석재·목재 바닥 팔레트를 확인했다. 기존 펜로즈 계단은 캐릭터가 오르는 맵 계단과 다른 그림 소품이다.",
+      "reference_status": "docs/art의 아트 기준과 승인 수프 PNG를 찾지 못했다. 기존 저택 타일과 완두콩 수프 Aseprite를 참고할 수 있다."
+    },
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "직선 계단",
+            "type": "맵 스프라이트",
+            "fields": [
+              "4×3타일",
+              "64×48픽셀",
+              "어두운 목재",
+              "30°"
+            ],
+            "relationships": [
+              "아래 진입부에서 위쪽 계단참까지 연결"
+            ]
+          },
+          {
+            "name": "디딤면과 챌면",
+            "type": "단의 면",
+            "fields": [
+              "밝은 앞모서리",
+              "어두운 수직면"
+            ],
+            "relationships": [
+              "디딤면과 챌면을 교대로 배치해 오름을 표현"
+            ]
+          },
+          {
+            "name": "진입부와 계단참",
+            "type": "맵 접점",
+            "fields": [
+              "아래 진입",
+              "위 도착",
+              "플레이어 통로"
+            ],
+            "relationships": [
+              "한 축으로 연결"
+            ]
+          },
+          {
+            "name": "양옆 난간",
+            "type": "외곽 구조",
+            "fields": [
+              "기둥",
+              "손잡이",
+              "목재"
+            ],
+            "relationships": [
+              "계단 양옆에서 열린 통로의 폭을 정함"
+            ]
+          }
+        ],
+        "new": [
+          "직선 계단",
+          "디딤면과 챌면",
+          "진입부와 계단참",
+          "양옆 난간"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "ready"
+  }
+}

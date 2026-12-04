@@ -1,0 +1,105 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "c35e76c3-ce62-4269-86af-554ffeaccd77",
+    "type": "brownfield",
+    "initial_idea": "석재 바닥용 48×48 대리석 조각상에 탑다운 시점 반영",
+    "rounds": [
+      {
+        "number": 1,
+        "question": "프로젝트의 약 30° 로우 탑다운에 맞출까요, 아니면 정수리와 받침대 윗면이 더 크게 보이는 약 45° 시점으로 높일까요?",
+        "answer": "30° 시점",
+        "ambiguity": 0.0555,
+        "assessments": {
+          "goal": {
+            "score": 0.98,
+            "decision": "기존 인물상에 프로젝트 기준 시점 적용",
+            "gap": "조형에 필요한 픽셀 배분"
+          },
+          "constraints": {
+            "score": 0.94,
+            "decision": "30°, 48×48, 대리석, 투명 배경",
+            "gap": "레이어별 색면 조정"
+          },
+          "criteria": {
+            "score": 0.92,
+            "decision": "정수리·어깨·받침 상판과 캐릭터 높이의 변화 대조",
+            "gap": "1배 가독성의 시각 평가"
+          },
+          "context": {
+            "score": 0.91,
+            "decision": "기존 인물상과 석재 타일, 로우 탑다운 기준 확보",
+            "gap": "씬 배치 위치는 지정되지 않음"
+          }
+        }
+      }
+    ],
+    "current_ambiguity": 0.0555,
+    "threshold": 0.2,
+    "clarity": {
+      "goal": 0.98,
+      "constraints": 0.94,
+      "criteria": 0.92,
+      "context": 0.91
+    },
+    "codebase_context": {
+      "asset": "output/marble-statue/marble-statue.aseprite",
+      "existing_png": "output/marble-statue/marble-statue.png",
+      "evidence": "approved nominal 30-degree low top-down art angle, corridor-lantern/clarified-spec.md; Unity scene camera is orthographic",
+      "art_constraints": "석재 바닥용, 48×48 투명 캔버스, 기존 로브 인물 전신상과 낮은 받침대",
+      "visual_gap": "조각상의 정수리와 어깨 윗면, 받침대 깊이가 작아 현 시점은 정면에 가깝게 보인다."
+    },
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "대리석 인물상",
+            "type": "월드 소품",
+            "fields": [
+              "로브",
+              "전신",
+              "밝은 대리석"
+            ],
+            "relationships": [
+              "낮은 받침대 위에 서 있음"
+            ]
+          },
+          {
+            "name": "낮은 받침대",
+            "type": "설치면",
+            "fields": [
+              "상판",
+              "정면",
+              "석재 바닥 접지점"
+            ],
+            "relationships": [
+              "인물상을 받치고 바닥에 놓임"
+            ]
+          },
+          {
+            "name": "로우 탑다운",
+            "type": "아트 시점",
+            "fields": [
+              "30°",
+              "48×48",
+              "투명 캔버스"
+            ],
+            "relationships": [
+              "인물과 받침대 윗면을 같은 시점으로 표현"
+            ]
+          }
+        ],
+        "new": [
+          "대리석 인물상",
+          "낮은 받침대",
+          "로우 탑다운"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "ready"
+  }
+}

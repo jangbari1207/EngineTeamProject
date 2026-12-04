@@ -1,0 +1,106 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "21c0a80d-c1d1-4ade-abd8-f33b4623dde1",
+    "type": "brownfield",
+    "initial_idea": "똑바로 선 옷장의 문이 화면 왼쪽을 향하도록 90° 돌린 48×48 로우 탑다운 스프라이트",
+    "rounds": [
+      {
+        "number": 1,
+        "question": "타일 시트의 기존 갈색 양문형 옷장을 왼쪽으로 돌린 버전으로 만들까요, 아니면 새 디자인의 옷장으로 그릴까요?",
+        "answer": "새 디자인으로 그려줘. 저건 대문, 서랍장이어서.",
+        "ambiguity": 0.0655,
+        "assessments": {
+          "goal": {
+            "score": 0.97,
+            "decision": "기존 대문이나 서랍장과 별개의 신규 옷장",
+            "gap": "목재 가구의 장식 밀도 결정"
+          },
+          "constraints": {
+            "score": 0.94,
+            "decision": "48×48과 왼쪽 90° 고정, 기존 맵과 같은 로우 탑다운",
+            "gap": "가장자리 두께의 픽셀 처리"
+          },
+          "criteria": {
+            "score": 0.9,
+            "decision": "서 있는 형태, 왼쪽 방향, 윗면과 옆판의 가시성으로 검수",
+            "gap": "1배 가독성 확인"
+          },
+          "context": {
+            "score": 0.9,
+            "decision": "사용자가 예시를 대문과 서랍장으로 정정함",
+            "gap": "설치할 방은 지정되지 않음"
+          }
+        }
+      }
+    ],
+    "current_ambiguity": 0.0655,
+    "threshold": 0.2,
+    "clarity": {
+      "goal": 0.97,
+      "constraints": 0.94,
+      "criteria": 0.9,
+      "context": 0.9
+    },
+    "codebase_context": {
+      "furniture_atlas": "Assets/JCY/NES Mansion Tile Set/Tileset/Tileset.png",
+      "secondary_atlas": "Assets/JCY/NES Mansion Tile Set/Tileset/Props.png",
+      "angle": "기존 월드 소품 기준 약 30° 로우 탑다운",
+      "canvas": "48×48픽셀",
+      "reference_status": "지정 아트 기준과 승인 수프 PNG가 발견되지 않아 프로젝트 가구 색감과 완두콩 수프 원본을 참고할 수 있다.",
+      "furniture_correction": "타일 시트 예시는 대문과 서랍장이다. 사용자가 새 옷장 디자인을 선택했다."
+    },
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "새 목제 옷장",
+            "type": "월드 가구",
+            "fields": [
+              "수직으로 세운 몸체",
+              "어두운 목재",
+              "닫힌 양문"
+            ],
+            "relationships": [
+              "문을 왼쪽으로 돌려 배치"
+            ]
+          },
+          {
+            "name": "왼쪽을 향한 문",
+            "type": "방향 표시",
+            "fields": [
+              "90° 회전",
+              "얇은 문짝",
+              "황동 손잡이"
+            ],
+            "relationships": [
+              "옆판 왼쪽 바깥으로 문짝 모서리와 손잡이가 보임"
+            ]
+          },
+          {
+            "name": "로우 탑다운",
+            "type": "스프라이트 시점",
+            "fields": [
+              "약 30°",
+              "48×48픽셀",
+              "투명 배경"
+            ],
+            "relationships": [
+              "옷장 윗면과 카메라 쪽 옆판을 보여 줌"
+            ]
+          }
+        ],
+        "new": [
+          "새 목제 옷장",
+          "왼쪽을 향한 문",
+          "로우 탑다운"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "ready"
+  }
+}

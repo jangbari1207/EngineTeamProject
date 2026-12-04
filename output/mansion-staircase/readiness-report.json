@@ -1,0 +1,29 @@
+{
+  "interview_id": "82b87373-7fb0-47a7-9abd-03aa7deeb161",
+  "status": "ready",
+  "type": "brownfield",
+  "final_ambiguity": 0.116,
+  "threshold": 0.2,
+  "rounds": 1,
+  "weakest_dimension": "criteria",
+  "recommended_next_action": "execute",
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json"
+  },
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "ambiguity": 0.116,
+    "project_type": "brownfield",
+    "acceptance_criteria_count": 4,
+    "core_entities": [
+      "직선 계단",
+      "디딤면과 챌면",
+      "진입부와 계단참",
+      "양옆 난간"
+    ],
+    "recommended_mode": "execute"
+  }
+}

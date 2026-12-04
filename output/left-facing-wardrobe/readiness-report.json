@@ -1,0 +1,28 @@
+{
+  "interview_id": "21c0a80d-c1d1-4ade-abd8-f33b4623dde1",
+  "status": "ready",
+  "type": "brownfield",
+  "final_ambiguity": 0.0655,
+  "threshold": 0.2,
+  "rounds": 1,
+  "weakest_dimension": "criteria",
+  "recommended_next_action": "execute",
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json"
+  },
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "ambiguity": 0.0655,
+    "project_type": "brownfield",
+    "acceptance_criteria_count": 4,
+    "core_entities": [
+      "새 목제 옷장",
+      "왼쪽을 향한 문",
+      "로우 탑다운"
+    ],
+    "recommended_mode": "execute"
+  }
+}
