@@ -13,6 +13,8 @@ public class TalkManager : MonoSingleton<TalkManager>
     [SerializeField] private TextMeshProUGUI descTxt;
     [SerializeField] private Button speedButton;
     [SerializeField] private TMP_Text speedButtonLabel;
+    [Tooltip("패널 등장 애니메이션. 비워두면 talkPanel 에서 찾음. 없으면 기존 스케일 연출 사용")]
+    [SerializeField] private TalkPanelAppearAnim_JCY appearAnim;
     public bool _isDisplay;
 
     private bool _isFastMode;
@@ -38,6 +40,35 @@ public class TalkManager : MonoSingleton<TalkManager>
         }
 
         RefreshSpeedButtonLabel();
+
+        if (appearAnim == null && talkPanel != null)
+            appearAnim = talkPanel.GetComponent<TalkPanelAppearAnim_JCY>();
+    }
+
+    private bool UseAppearAnim => appearAnim != null && appearAnim.HasFrames;
+
+    /// <summary>패널을 보이게 하고 등장 연출 시작 (이미 떠 있으면 연출 없음)</summary>
+    private void OpenPanel(bool wasDisplayed)
+    {
+        talkPanel.DOKill();
+        if (UseAppearAnim)
+        {
+            talkPanel.localScale = Vector3.one;
+            if (!wasDisplayed)
+                appearAnim.Play(() => CurrentSpeedMultiplier);
+        }
+        else
+        {
+            if (!wasDisplayed)
+                talkPanel.localScale = Vector3.zero;
+            talkPanel.DOScale(1, duration).SetEase(Ease.OutQuart);
+        }
+    }
+
+    private IEnumerator WaitAppear()
+    {
+        if (UseAppearAnim)
+            yield return appearAnim.WaitUntilDone();
     }
 
     protected override void OnDestroy()
@@ -53,7 +84,9 @@ public class TalkManager : MonoSingleton<TalkManager>
             !Keyboard.current.spaceKey.wasPressedThisFrame)
             return;
 
-        if (_isTyping)
+        if (UseAppearAnim && appearAnim.IsPlaying)
+            appearAnim.Skip();
+        else if (_isTyping)
             _skipTypingRequested = true;
         else if (_closeOnAdvance)
             CloseTalk();
@@ -96,15 +129,14 @@ public class TalkManager : MonoSingleton<TalkManager>
         _skipTypingRequested = false;
         _advanceRequested = false;
 
-        talkPanel.DOKill();
         titleTxt.text = title ?? string.Empty;
         descTxt.text = string.Empty;
         descTxt.maxVisibleCharacters = int.MaxValue;
-        if (!_isDisplay)
-            talkPanel.localScale = Vector3.zero;
 
+        bool wasDisplayed = _isDisplay;
         _isDisplay = true;
-        talkPanel.DOScale(1, duration).SetEase(Ease.OutQuart);
+        OpenPanel(wasDisplayed);
+        yield return WaitAppear();
 
         yield return TextTypewriter.Instance.TypeText(
             descTxt,
@@ -151,10 +183,15 @@ public class TalkManager : MonoSingleton<TalkManager>
         titleTxt.text = speakerName ?? string.Empty;
         descTxt.text = string.Empty;
         descTxt.maxVisibleCharacters = int.MaxValue;
-        if (!_isDisplay)
-            talkPanel.localScale = new Vector3(1,1, 1);
-
+        bool wasDisplayed = _isDisplay;
         _isDisplay = true;
+        if (UseAppearAnim)
+        {
+            OpenPanel(wasDisplayed);
+            yield return WaitAppear();
+        }
+        else if (!wasDisplayed)
+            talkPanel.localScale = Vector3.one;
 
         yield return TextTypewriter.Instance.TypeText(
             descTxt,
@@ -203,8 +240,8 @@ public class TalkManager : MonoSingleton<TalkManager>
             talkPanel.DOScale(0, duration).SetEase(Ease.OutQuart);
         }
         else
-        { 
-            talkPanel.DOScale(1, duration).SetEase(Ease.OutQuart);
+        {
+            OpenPanel(false);
         }
 
         _isDisplay = !_isDisplay;

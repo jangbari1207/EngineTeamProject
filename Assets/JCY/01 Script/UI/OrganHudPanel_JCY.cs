@@ -4,8 +4,13 @@ using UnityEngine.UI;
 
 /// <summary>
 /// 오른쪽 위 눈 HUD (eye-hud-compact.aseprite 사용).
-/// 레이어: 눈 프레임 / 눈 사진(깜빡임 애니메이션) / 기력(빨간 십자가) / 덩굴
-/// - 기력 : 현재 기력 비율만큼 십자가의 빨간색이 아래에서부터 차 있다 (줄어들면 위에서부터 빠짐)
+/// 레이어: 눈 프레임 / 눈 사진 / 기력(빨간 십자가) / 덩굴
+/// - 눈 사진 자리에는 eye-only-20px.aseprite 를 넣는다. 태그(0 - Normal, 1 - Bloodshot, 2 - Blood-filled) 하나가
+///   변형 단계 하나이고, 눈이 변형될수록 다음 태그의 깜빡임 애니메이션으로 바뀐다 (마지막 태그 이후는 마지막 태그 유지)
+/// - 기력 : 현재 기력 비율만큼 십자가의 빨간색이 아래에서부터 차 있다 (줄어들면 위에서부터 빠지고, 수면이 살짝 출렁인다)
+///          평상시에도 진한 색 물결 무늬가 흘러가며 일렁이고, 기력이 줄어드는 중이거나 적을수록 더 심해진다 (HudLiquidFill_JCY 셰이더)
+///          '흔들림 방식' 을 물결로 바꾸면 통 속 물처럼 수면이 계속 출렁이고 가끔 첨벙 튄다
+///          (HudWaterSim_JCY 가 기둥별 수면 높이를 계산하고 HudLiquidWave_JCY 셰이더가 그린다)
 /// - 다이아 : 변형 단계만큼 채워짐 (0단계 = 모두 빈 칸)
 /// 캔버스 아래 빈 오브젝트에 붙이고 컴포넌트 ⋮ 메뉴의 "HUD 만들기 (다시 만들기)" 를 누르면 자식 UI를 만든다.
 /// </summary>
@@ -13,6 +18,7 @@ using UnityEngine.UI;
 public class OrganHudPanel_JCY : MonoBehaviour
 {
     private const string AsepritePath = "Assets/JCY/02 Sprite/eye-hud-compact.aseprite";
+    private const string EyeAsepritePath = "Assets/JCY/02 Sprite/eye-only-20px.aseprite";
     private const string FrameLayer = "눈 프레임";
     private const string EyeLayer = "눈 사진";
     private const string StaminaLayer = "기력";
@@ -39,12 +45,108 @@ public class OrganHudPanel_JCY : MonoBehaviour
     [Tooltip("체크하면 기력 게이지를 픽셀 한 줄 단위로 줄인다 (도트 느낌 유지)")]
     [SerializeField] private bool snapStaminaToPixels = true;
 
+    [Header("기력 출렁임 (기력이 줄어들 때마다 수면이 잠깐 출렁인다)")]
+    [SerializeField] private bool staminaSlosh = true;
+    [Tooltip("출렁이는 높이 (픽셀 줄 수). 1~2 정도가 '살짝'")]
+    [SerializeField, Min(0f)] private float sloshAmplitude = 1.5f;
+    [Tooltip("초당 출렁이는 횟수")]
+    [SerializeField, Min(0.1f)] private float sloshFrequency = 3f;
+    [Tooltip("클수록 빨리 잦아든다")]
+    [SerializeField, Min(0.1f)] private float sloshDamping = 3f;
+
+    [Header("기력 일렁임 (평상시에도 진한 색 무늬가 흘러가며 흔들거림)")]
+    [SerializeField] private bool staminaShimmer = true;
+    [Tooltip("비우면 Resources/HudLiquidFill_JCY 셰이더를 사용")]
+    [SerializeField] private Shader shimmerShader;
+    [Tooltip("진한 물결 색 (a = 최대 진하기)")]
+    [SerializeField] private Color shimmerDarkColor = new Color(0.32f, 0.02f, 0.07f, 0.85f);
+    [Tooltip("밝은 반짝임 색 (a = 최대 진하기)")]
+    [SerializeField] private Color shimmerLightColor = new Color(1f, 0.55f, 0.55f, 0.5f);
+    [Tooltip("평상시 세기 (0~1)")]
+    [SerializeField, Range(0f, 1f)] private float shimmerIdle = 0.35f;
+    [Tooltip("기력이 줄어드는 동안 더해지는 세기")]
+    [SerializeField, Range(0f, 1f)] private float shimmerDrainBoost = 0.4f;
+    [Tooltip("기력이 적을수록 더해지는 세기 (기력 0일 때 최대)")]
+    [SerializeField, Range(0f, 1f)] private float shimmerLowStaminaBoost = 0.3f;
+    [Tooltip("평상시 흐르는 속도")]
+    [SerializeField, Min(0f)] private float shimmerSpeed = 0.8f;
+    [Tooltip("세기 1일 때 속도가 몇 배 더 빨라지는지")]
+    [SerializeField, Min(0f)] private float shimmerSpeedBoost = 2.5f;
+    [Tooltip("기력이 안 줄어들면 '줄어드는 중' 세기가 초당 얼마나 빠지는지")]
+    [SerializeField, Min(0.01f)] private float shimmerDrainFade = 0.8f;
+    [Tooltip("무늬 갱신 횟수 (초당). 낮을수록 도트 애니메이션처럼 끊겨 보임. 0 = 매 프레임")]
+    [SerializeField, Min(0f)] private float shimmerFps = 12f;
+
+    public enum ShakeMode
+    {
+        [InspectorName("기존 (줄어들 때 출렁 + 일렁임)")] Classic,
+        [InspectorName("물결 (통 속 물이 출렁이고 첨벙임)")] Wave,
+    }
+
+    [Header("흔들림 방식 (플레이 중에 바꿔도 바로 적용)")]
+    [Tooltip("기존 = 위의 '기력 출렁임 / 일렁임' 그대로.\n물결 = 통을 가볍게 흔드는 것처럼 수면이 계속 출렁이고 가끔 첨벙 튄다 (아래 '물결 모드' 값 사용)")]
+    [SerializeField] private ShakeMode shakeMode = ShakeMode.Classic;
+
+    [Header("물결 모드 (흔들림 방식 = 물결 일 때만 사용)")]
+    [Tooltip("비우면 Resources/HudLiquidWave_JCY 셰이더를 사용")]
+    [SerializeField] private Shader waveShader;
+    [Tooltip("물 움직임 설정 (펼쳐서 조절)")]
+    [SerializeField] private HudWaterSettings_JCY water = new HudWaterSettings_JCY();
+    [Tooltip("화면 갱신 횟수 (초당). 낮을수록 도트 애니메이션처럼 끊겨 보임. 0 = 매 프레임 (물 움직임 자체는 항상 부드럽게 계산)")]
+    [SerializeField, Min(0f)] private float waveFps = 0f;
+    [Tooltip("체크하면 HUD 전체도 물이 기우는 방향에 맞춰 살짝 기울고 떠다닌다")]
+    [SerializeField] private bool waveMoveWholeHud = false;
+    [Tooltip("HUD 전체 위아래 움직임 (aseprite 픽셀 단위)")]
+    [SerializeField, Min(0f)] private float waveHudBobPixels = 1f;
+    [Tooltip("HUD 전체 기울기 (도)")]
+    [SerializeField, Min(0f)] private float waveHudTiltDegrees = 1.5f;
+
     [Header("생성된 UI (자동으로 채워짐)")]
     [SerializeField] private OrganHudIcon_JCY eyeIcon;
     [SerializeField] private Image staminaFill;
     [SerializeField] private Image[] diamonds;
 
     private int shownDegree = -1;
+    private float shownStaminaLevel = -1f;   // 마지막으로 표시한 기력 높이 (출렁임 제외)
+    private float sloshTime = -1f;           // 출렁임 시작 후 지난 시간 (음수 = 출렁이지 않음)
+
+    private Material shimmerMaterial;
+    private float lastStamina = -1f;
+    private float drainAmount;               // 0~1, 기력이 줄어드는 중일수록 1
+    private float shimmerPhase;
+    private float shimmerStepTimer;
+
+    // 물결 모드
+    private ShakeMode appliedMode = ShakeMode.Classic; // 지금 실제로 적용된 방식
+    private Material baseFillMaterial;       // 기존 모드로 돌아갈 때 쓸 원래 머티리얼
+    private Material waveMaterial;
+    private HudWaterSim_JCY waterSim;
+    private readonly float[] waveHeights = new float[MaxWaveColumns];
+    private readonly Vector4[] waveDrops = new Vector4[HudWaterSim_JCY.MaxDrops];
+    private float waveShownRatio = -1f;
+    private float waveStepTimer;
+    private bool hudMoved;
+    private Vector2 hudBasePosition;
+    private Quaternion hudBaseRotation;
+
+    private static readonly int SpriteUVId = Shader.PropertyToID("_SpriteUV");
+    private static readonly int SpriteSizeId = Shader.PropertyToID("_SpriteSize");
+    private static readonly int FillLevelId = Shader.PropertyToID("_FillLevel");
+    private static readonly int MinRowsId = Shader.PropertyToID("_MinRows");
+    private static readonly int BobId = Shader.PropertyToID("_Bob");
+    private static readonly int HeightsId = Shader.PropertyToID("_Heights");
+    private static readonly int ColumnCountId = Shader.PropertyToID("_ColumnCount");
+    private static readonly int DropsId = Shader.PropertyToID("_Drops");
+    private static readonly int SnapId = Shader.PropertyToID("_Snap");
+    private static readonly int SurfaceColorId = Shader.PropertyToID("_SurfaceColor");
+    private static readonly int DropColorId = Shader.PropertyToID("_DropColor");
+    private const int MaxWaveColumns = 64; // 셰이더 _Heights 배열 크기와 같아야 함
+
+    private static readonly int IntensityId = Shader.PropertyToID("_Intensity");
+    private static readonly int PhaseId = Shader.PropertyToID("_Phase");
+    private static readonly int TexSizeId = Shader.PropertyToID("_TexSize");
+    private static readonly int DarkColorId = Shader.PropertyToID("_DarkColor");
+    private static readonly int LightColorId = Shader.PropertyToID("_LightColor");
     private static Sprite diamondSprite;
 
     private void Awake()
@@ -68,6 +170,91 @@ public class OrganHudPanel_JCY : MonoBehaviour
                 diamond.enabled = false;
             }
         }
+
+        if (staminaFill != null)
+            baseFillMaterial = staminaFill.material == staminaFill.defaultMaterial ? null : staminaFill.material;
+
+        SetupShimmer();
+
+        if (shakeMode != appliedMode)
+            ApplyShakeMode();
+    }
+
+    private void OnDisable()
+    {
+        RestoreHudTransform();
+    }
+
+    private void OnDestroy()
+    {
+        if (shimmerMaterial != null)
+            Destroy(shimmerMaterial);
+        if (waveMaterial != null)
+            Destroy(waveMaterial);
+    }
+
+    // 기력 채움 이미지에 일렁임 셰이더 머티리얼을 씌운다 (런타임에만, 씬 데이터는 그대로)
+    private void SetupShimmer()
+    {
+        if (!staminaShimmer || staminaFill == null)
+            return;
+
+        Shader shader = shimmerShader != null ? shimmerShader : Resources.Load<Shader>("HudLiquidFill_JCY");
+        if (shader == null || !shader.isSupported)
+        {
+            Debug.LogWarning($"{name}: 기력 일렁임 셰이더(HudLiquidFill_JCY)를 찾지 못했거나 지원되지 않아 일렁임 없이 표시합니다.", this);
+            return;
+        }
+
+        shimmerMaterial = new Material(shader) { name = "HudLiquidFill (Instance)" };
+        staminaFill.material = shimmerMaterial;
+        ApplyShimmer(shimmerMaterial, 0f);
+    }
+
+    private void UpdateShimmer() => UpdateShimmer(shimmerMaterial);
+
+    private void UpdateShimmer(Material target)
+    {
+        if (target == null)
+            return;
+
+        float dt = Time.deltaTime;
+        float stamina = organ.Stamina;
+
+        // 기력이 줄어드는 중이면 빠르게 세지고, 멈추면 천천히 잦아든다
+        bool draining = lastStamina >= 0f && stamina < lastStamina - 0.0001f;
+        lastStamina = stamina;
+        drainAmount = draining
+            ? Mathf.MoveTowards(drainAmount, 1f, dt * 4f)
+            : Mathf.MoveTowards(drainAmount, 0f, dt * shimmerDrainFade);
+
+        float ratio = Mathf.Clamp01(stamina / organ.MaxStamina);
+        float intensity = Mathf.Clamp01(shimmerIdle + drainAmount * shimmerDrainBoost + (1f - ratio) * shimmerLowStaminaBoost);
+
+        shimmerPhase += dt * shimmerSpeed * (1f + intensity * shimmerSpeedBoost);
+
+        // 도트 느낌: 정해진 간격으로만 무늬 갱신
+        if (shimmerFps > 0f)
+        {
+            shimmerStepTimer += dt;
+            if (shimmerStepTimer < 1f / shimmerFps)
+                return;
+            shimmerStepTimer %= 1f / shimmerFps;
+        }
+
+        ApplyShimmer(target, intensity);
+    }
+
+    private void ApplyShimmer(Material target, float intensity)
+    {
+        target.SetFloat(IntensityId, intensity);
+        target.SetFloat(PhaseId, shimmerPhase);
+        target.SetColor(DarkColorId, shimmerDarkColor);
+        target.SetColor(LightColorId, shimmerLightColor);
+
+        Texture texture = staminaFill.sprite != null ? staminaFill.sprite.texture : null;
+        if (texture != null)
+            target.SetVector(TexSizeId, new Vector4(texture.width, texture.height, 0f, 0f));
     }
 
     private void Update()
@@ -82,16 +269,217 @@ public class OrganHudPanel_JCY : MonoBehaviour
             RefreshDiamonds(degree);
         }
 
+        if (shakeMode != appliedMode)
+            ApplyShakeMode();
+
         if (staminaFill != null && organ.MaxStamina > 0f)
         {
-            float ratio = Mathf.Clamp01(organ.Stamina / organ.MaxStamina);
-            if (snapStaminaToPixels && staminaFill.sprite != null)
+            if (appliedMode == ShakeMode.Wave && waveMaterial != null)
             {
-                float rows = staminaFill.sprite.rect.height;
-                ratio = Mathf.Ceil(ratio * rows) / rows; // 조금이라도 남아 있으면 한 줄은 보이게
+                UpdateWave();
             }
-            staminaFill.fillAmount = ratio;
+            else
+            {
+                UpdateStaminaFill();
+                UpdateShimmer();
+            }
         }
+    }
+
+    // ───────────────────────── 물결 모드 ─────────────────────────
+
+    // 흔들림 방식을 바꾼다. 기존 모드로 돌아가면 기존 머티리얼 / 위치를 그대로 되돌린다.
+    private void ApplyShakeMode()
+    {
+        appliedMode = shakeMode;
+
+        // 두 모드가 서로의 상태를 이어받지 않도록 초기화
+        shownStaminaLevel = -1f;
+        sloshTime = -1f;
+        waveShownRatio = -1f;
+        waveStepTimer = 0f;
+        RestoreHudTransform();
+
+        if (staminaFill == null)
+            return;
+
+        if (appliedMode == ShakeMode.Wave)
+        {
+            SetupWave();
+            if (waveMaterial != null)
+                staminaFill.material = waveMaterial;
+        }
+        else
+        {
+            staminaFill.material = shimmerMaterial != null ? shimmerMaterial : baseFillMaterial;
+        }
+    }
+
+    private void SetupWave()
+    {
+        if (waveMaterial != null)
+            return;
+
+        Shader shader = waveShader != null ? waveShader : Resources.Load<Shader>("HudLiquidWave_JCY");
+        if (shader == null || !shader.isSupported)
+        {
+            Debug.LogWarning($"{name}: 물결 셰이더(HudLiquidWave_JCY)를 찾지 못했거나 지원되지 않아 기존 흔들림으로 표시합니다.", this);
+            return;
+        }
+
+        waveMaterial = new Material(shader) { name = "HudLiquidWave (Instance)" };
+        ApplyShimmer(waveMaterial, 0f);
+    }
+
+    private void UpdateWave()
+    {
+        float dt = Time.deltaTime;
+        Sprite sprite = staminaFill.sprite;
+        float rows = sprite != null ? sprite.rect.height : 100f;
+        int width = sprite != null ? Mathf.RoundToInt(sprite.rect.width) : 32;
+        bool snap = snapStaminaToPixels && sprite != null;
+
+        float ratio = Mathf.Clamp01(organ.Stamina / organ.MaxStamina);
+        if (snap)
+            ratio = Mathf.Ceil(ratio * rows) / rows; // 조금이라도 남아 있으면 한 줄은 보이게
+
+        // 픽셀 칸 하나 = 물 기둥 하나 (너무 넓으면 셰이더 배열 크기까지만)
+        int columns = Mathf.Clamp(width, 2, MaxWaveColumns);
+        if (waterSim == null || waterSim.Columns != columns)
+            waterSim = new HudWaterSim_JCY(columns);
+
+        // 보이는 높이가 줄어든 순간 바로 첨벙하고 잠깐 더 세게 출렁인다
+        if (waveShownRatio >= 0f && ratio < waveShownRatio - 0.0001f)
+            waterSim.Excite();
+        waveShownRatio = ratio;
+
+        float level = ratio * rows;
+        waterSim.Tick(dt, water, level);
+
+        // 일렁임 무늬는 기존과 같은 계산을 쓴다 (staminaShimmer 가 꺼져 있으면 무늬 없음)
+        if (staminaShimmer)
+            UpdateShimmer(waveMaterial);
+
+        if (waveFps > 0f)
+        {
+            waveStepTimer += dt;
+            if (waveStepTimer < 1f / waveFps)
+                return;
+            waveStepTimer %= 1f / waveFps;
+        }
+
+        staminaFill.fillAmount = 1f; // 자르는 건 셰이더가 한다
+
+        bool empty = ratio <= 0f;
+        System.Array.Clear(waveHeights, 0, waveHeights.Length);
+        System.Array.Copy(waterSim.Heights, waveHeights, columns);
+
+        // 물방울 위치 : 기둥 → 스프라이트 픽셀
+        float columnToPixel = sprite != null ? sprite.rect.width / columns : 1f;
+        for (int i = 0; i < waveDrops.Length; i++)
+        {
+            Vector4 drop = waterSim.Drops[i];
+            waveDrops[i] = empty || drop.z <= 0f
+                ? Vector4.zero
+                : new Vector4(drop.x * columnToPixel, drop.y, 1f, 0f);
+        }
+
+        Material m = waveMaterial;
+        if (sprite != null)
+        {
+            m.SetVector(SpriteUVId, UnityEngine.Sprites.DataUtility.GetOuterUV(sprite));
+            m.SetVector(SpriteSizeId, new Vector4(sprite.rect.width, sprite.rect.height, 0f, 0f));
+        }
+        m.SetFloat(FillLevelId, empty ? -10000f : level);
+        m.SetFloat(MinRowsId, empty ? -10000f : 1f);          // 출렁여도 남은 기력이 사라져 보이지 않게
+        m.SetFloat(BobId, waterSim.Bob);
+        m.SetFloat(ColumnCountId, columns);
+        m.SetFloatArray(HeightsId, waveHeights);
+        m.SetVectorArray(DropsId, waveDrops);
+        m.SetFloat(SnapId, snap ? 1f : 0f);
+        m.SetColor(SurfaceColorId, water.surfaceColor);
+        m.SetColor(DropColorId, water.dropletColor);
+
+        if (waveMoveWholeHud)
+            MoveHud(waterSim.Slosh, waterSim.BobWave, waterSim.Energy);
+        else
+            RestoreHudTransform();
+    }
+
+    // HUD 전체를 가운데 기준으로 살짝 띄우고, 물이 기우는 방향에 맞춰 기울인다
+    private void MoveHud(float slosh, float bobWave, float energy)
+    {
+        RectTransform rect = (RectTransform)transform;
+        if (!hudMoved)
+        {
+            hudBasePosition = rect.anchoredPosition;
+            hudBaseRotation = rect.localRotation;
+            hudMoved = true;
+        }
+
+        float bob = bobWave * waveHudBobPixels * pixelScale * energy;
+        float angle = -slosh * waveHudTiltDegrees * energy;
+
+        // pivot(오른쪽 위)이 아니라 HUD 가운데를 기준으로 돌도록 위치를 보정
+        Quaternion spin = Quaternion.Euler(0f, 0f, angle);
+        Vector2 center = (new Vector2(0.5f, 0.5f) - rect.pivot) * rect.rect.size;
+        Vector3 shift = Vector3.Scale(rect.localScale, (Vector3)center - spin * (Vector3)center);
+        Vector2 correction = hudBaseRotation * shift;
+
+        rect.localRotation = hudBaseRotation * spin;
+        rect.anchoredPosition = hudBasePosition + correction + new Vector2(0f, bob);
+    }
+
+    private void RestoreHudTransform()
+    {
+        if (!hudMoved)
+            return;
+
+        RectTransform rect = (RectTransform)transform;
+        rect.anchoredPosition = hudBasePosition;
+        rect.localRotation = hudBaseRotation;
+        hudMoved = false;
+    }
+
+    private void UpdateStaminaFill()
+    {
+        float ratio = Mathf.Clamp01(organ.Stamina / organ.MaxStamina);
+        bool snap = snapStaminaToPixels && staminaFill.sprite != null;
+        float rows = staminaFill.sprite != null ? staminaFill.sprite.rect.height : 100f;
+        if (snap)
+            ratio = Mathf.Ceil(ratio * rows) / rows; // 조금이라도 남아 있으면 한 줄은 보이게
+
+        // 보이는 높이가 줄어든 순간 출렁임 시작 (처음 표시 / 늘어날 때는 출렁이지 않음)
+        if (staminaSlosh && shownStaminaLevel >= 0f && ratio < shownStaminaLevel - 0.0001f)
+            sloshTime = 0f;
+        shownStaminaLevel = ratio;
+
+        float level = ratio;
+        if (sloshTime >= 0f && ratio > 0f)
+        {
+            sloshTime += Time.deltaTime;
+            float envelope = Mathf.Exp(-sloshDamping * sloshTime);
+            if (envelope < 0.05f)
+            {
+                sloshTime = -1f; // 충분히 잦아들면 종료
+            }
+            else
+            {
+                // 먼저 아래로 출렁였다가 위아래로 점점 작게 흔들리며 원래 높이로 돌아온다
+                float offsetRows = -sloshAmplitude * envelope * Mathf.Sin(2f * Mathf.PI * sloshFrequency * sloshTime);
+                if (snap)
+                    offsetRows = Mathf.Round(offsetRows);
+                level = Mathf.Clamp01(ratio + offsetRows / rows);
+                if (level <= 0f)
+                    level = 1f / rows; // 출렁여도 남은 기력이 사라져 보이지 않게
+            }
+        }
+        else if (ratio <= 0f)
+        {
+            sloshTime = -1f;
+        }
+
+        staminaFill.fillAmount = level;
     }
 
     private void RefreshDiamonds(int degree)
@@ -146,19 +534,23 @@ public class OrganHudPanel_JCY : MonoBehaviour
         if (!PrepareAsepriteImport())
             return;
 
-        if (!ReadAsepriteInfo(out Vector2 canvasSize, out float[] frameDurations))
+        if (!AsepriteHudUtil_JCY.ReadInfo(AsepritePath, out Vector2 canvasSize, out _, out _))
+            return;
+
+        if (!LoadEyeStages(out OrganHudIcon_JCY.Stage[] eyeStages))
             return;
 
         Dictionary<string, List<Sprite>> layers = LoadLayerSprites();
         Sprite frameSprite = FirstSprite(layers, FrameLayer);
         Sprite staminaSprite = FirstSprite(layers, StaminaLayer);
         Sprite vineSprite = FirstSprite(layers, VineLayer);
-        layers.TryGetValue(EyeLayer, out List<Sprite> eyeFrames);
+        List<Sprite> eyeFrames = GetLayer(layers, EyeLayer);
 
         if (frameSprite == null || staminaSprite == null || eyeFrames == null || eyeFrames.Count == 0)
         {
             Debug.LogError($"[OrganHudPanel_JCY] {AsepritePath} 에서 레이어 스프라이트를 찾지 못했습니다. " +
-                           $"레이어 이름({FrameLayer}, {EyeLayer}, {StaminaLayer}, {VineLayer})을 확인하세요.", this);
+                           $"레이어 이름({FrameLayer}, {EyeLayer}, {StaminaLayer}, {VineLayer})을 확인하세요. " +
+                           $"찾은 레이어: {string.Join(", ", layers.Keys)}", this);
             return;
         }
 
@@ -179,14 +571,11 @@ public class OrganHudPanel_JCY : MonoBehaviour
         // aseprite 레이어 순서 그대로 (아래 → 위)
         CreateLayerImage("Frame", frameSprite, canvasSize);
 
+        // 기존 눈 사진 자리(위치/크기)에 eye-only-20px 눈을 맞춰 넣는다
         Image eyeImage = CreateLayerImage("Eye", eyeFrames[0], canvasSize);
+        eyeImage.preserveAspect = true;
         eyeIcon = eyeImage.gameObject.AddComponent<OrganHudIcon_JCY>();
-        eyeIcon.SetFramesEditor(eyeFrames.ToArray(), frameDurations);
-        foreach (Sprite eyeFrame in eyeFrames)
-        {
-            if (eyeFrame.rect.size != eyeFrames[0].rect.size || eyeFrame.pivot != eyeFrames[0].pivot)
-                Debug.LogWarning($"[OrganHudPanel_JCY] 눈 사진 프레임 크기/위치가 서로 다릅니다 ({eyeFrame.name}). 애니메이션 중 위치가 어긋날 수 있습니다.", this);
-        }
+        eyeIcon.SetStagesEditor(eyeStages);
 
         Image staminaBack = CreateLayerImage("StaminaBack", staminaSprite, canvasSize);
         staminaBack.color = staminaEmptyColor;
@@ -243,37 +632,50 @@ public class OrganHudPanel_JCY : MonoBehaviour
         if (changed)
         {
             Debug.Log($"[OrganHudPanel_JCY] {AsepritePath} 를 레이어별(Individual Layers) 임포트로 변경합니다.", this);
+            // 이 세 설정은 임포터가 스스로 Dirty 표시를 안 해서, 직접 해줘야 meta 에 저장되고 다시 임포트된다
+            UnityEditor.EditorUtility.SetDirty(importer);
             importer.SaveAndReimport();
+        }
+
+        if (importer.layerImportMode != UnityEditor.U2D.Aseprite.LayerImportModes.IndividualLayers)
+        {
+            Debug.LogError($"[OrganHudPanel_JCY] {AsepritePath} 임포트 설정 변경에 실패했습니다. " +
+                           "파일을 선택해서 Inspector 의 Layer Import Mode 를 'Individual Layers' 로 바꾸고 Apply 한 뒤 다시 시도하세요.", this);
+            return false;
         }
         return true;
     }
 
-    // aseprite 파일 헤더에서 캔버스 크기와 프레임 시간(ms) 읽기
-    private bool ReadAsepriteInfo(out Vector2 canvasSize, out float[] frameDurations)
+    // eye-only-20px.aseprite 를 태그별 단계로 나눈다. 태그가 없으면 전체 프레임을 단계 하나로 쓴다.
+    private bool LoadEyeStages(out OrganHudIcon_JCY.Stage[] stages)
     {
-        canvasSize = Vector2.zero;
-        frameDurations = null;
-        try
-        {
-            byte[] bytes = System.IO.File.ReadAllBytes(AsepritePath);
-            int frameCount = System.BitConverter.ToUInt16(bytes, 6);
-            canvasSize = new Vector2(System.BitConverter.ToUInt16(bytes, 8), System.BitConverter.ToUInt16(bytes, 10));
+        stages = null;
+        if (!AsepriteHudUtil_JCY.ReadInfo(EyeAsepritePath, out _, out float[] durations, out List<AsepriteHudUtil_JCY.Tag> tags))
+            return false;
 
-            frameDurations = new float[frameCount];
-            int offset = 128;
-            for (int i = 0; i < frameCount; i++)
-            {
-                int frameBytes = (int)System.BitConverter.ToUInt32(bytes, offset);
-                frameDurations[i] = System.BitConverter.ToUInt16(bytes, offset + 8) / 1000f;
-                offset += frameBytes;
-            }
-            return true;
-        }
-        catch (System.Exception e)
+        SortedList<int, Sprite> frames = AsepriteHudUtil_JCY.LoadFrameSprites(EyeAsepritePath);
+        if (frames.Count == 0)
+            return false;
+
+        if (tags.Count == 0)
+            tags.Add(new AsepriteHudUtil_JCY.Tag { name = "All", from = 0, to = durations.Length - 1 });
+
+        var result = new List<OrganHudIcon_JCY.Stage>();
+        foreach (AsepriteHudUtil_JCY.Tag tag in tags)
         {
-            Debug.LogError($"[OrganHudPanel_JCY] aseprite 파일 읽기 실패: {e.Message}", this);
+            OrganHudIcon_JCY.Stage stage = AsepriteHudUtil_JCY.BuildAnim(frames, durations, tag.from, tag.to);
+            if (stage != null)
+                result.Add(stage);
+        }
+
+        if (result.Count == 0)
+        {
+            Debug.LogError($"[OrganHudPanel_JCY] {EyeAsepritePath} 의 태그에 맞는 프레임이 없습니다.", this);
             return false;
         }
+
+        stages = result.ToArray();
+        return true;
     }
 
     // "기력_Frame_2" → 레이어 "기력" 의 2번 프레임. 프레임이 1개뿐이면 이름이 레이어 이름 그대로.
@@ -307,7 +709,28 @@ public class OrganHudPanel_JCY : MonoBehaviour
 
     private static Sprite FirstSprite(Dictionary<string, List<Sprite>> layers, string layerName)
     {
-        return layers.TryGetValue(layerName, out List<Sprite> frames) && frames.Count > 0 ? frames[0] : null;
+        List<Sprite> frames = GetLayer(layers, layerName);
+        return frames != null && frames.Count > 0 ? frames[0] : null;
+    }
+
+    // aseprite 임포터가 한글 레이어 이름(UTF-8)을 바이트 그대로 글자로 읽어서 "기력" → "ê¸°ë ¥" 처럼 깨진 이름이 된다.
+    // 원래 이름과 깨진 이름 둘 다로 찾는다.
+    private static List<Sprite> GetLayer(Dictionary<string, List<Sprite>> layers, string layerName)
+    {
+        if (layers.TryGetValue(layerName, out List<Sprite> frames))
+            return frames;
+        if (layers.TryGetValue(ToImporterName(layerName), out frames))
+            return frames;
+        return null;
+    }
+
+    private static string ToImporterName(string name)
+    {
+        byte[] utf8 = System.Text.Encoding.UTF8.GetBytes(name);
+        char[] chars = new char[utf8.Length];
+        for (int i = 0; i < utf8.Length; i++)
+            chars[i] = (char)utf8[i];
+        return new string(chars);
     }
 
     // 레이어 스프라이트를 aseprite 캔버스의 원래 위치에 배치

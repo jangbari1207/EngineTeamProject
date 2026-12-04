@@ -95,10 +95,15 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
             }
             else
             {
-                if (lockedTalkText != null && TalkManager.Instance != null)
-                    TalkManager.Instance.ShowTalk(lockedTalkText);
-                else if (_knob != null)
+                // 손잡이 퍼즐은 잠금을 푸는 수단이라 그대로 열고, 그 외엔 설명을 우선 띄운다
+                if (_knob != null)
                     _knob.Open();
+                else if (TryShowLockedDescription())
+                {
+                    // 설명 출력으로 끝
+                }
+                else if (lockedTalkText != null && TalkManager.Instance != null)
+                    TalkManager.Instance.ShowTalk(lockedTalkText);
                 else if (TalkManager.Instance != null)
                     TalkManager.Instance.ShowTalk(LockedSpeakerName, LockedDialogue);
                 else
@@ -191,6 +196,9 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         InventoryManager inventory = InventoryManager.instance;
         if (inventory == null || !inventory.HasItem(_keyItem))
         {
+            if (TryShowLockedDescription())
+                return false;
+
             if (TalkManager.Instance == null)
             {
                 Debug.Log($"{name}: 열쇠({_keyItem.itemName})가 필요합니다.", this);
@@ -274,7 +282,18 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
 
     public void ShowDescription()
     {
-        TalkManager.Instance.ShowObjectInfo(objectInfo.objectName, objectInfo.description);
+        if (objectInfo != null && TalkManager.Instance != null)
+            TalkManager.Instance.ShowObjectInfo(objectInfo.objectName, objectInfo.description);
+    }
+
+    // 잠긴 문을 상호작용했을 때 설명(objectInfo)이 있으면 잠김 대사 대신 설명을 띄운다
+    private bool TryShowLockedDescription()
+    {
+        if (objectInfo == null || TalkManager.Instance == null)
+            return false;
+
+        ShowDescription();
+        return true;
     }
 
     // ───────── 세이브 ─────────
