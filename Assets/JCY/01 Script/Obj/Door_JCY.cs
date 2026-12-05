@@ -52,6 +52,11 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
     [SerializeField] private TalkTextSO passTalkText;
     private bool hasPlayedPassTalk;
 
+    [Header("특정 퀘스트 중에는 이 문으로 못 가게 막고 대사")]
+    [Tooltip("지금 진행 중인 퀘스트가 이것이면 문이 열리지 않고 아래 대사가 나온다")]
+    [SerializeField] private QuestStepData blockQuest;
+    [SerializeField] private TalkTextSO blockTalkText;
+
     [Header("설명")]
     [SerializeField] private ObjectDescriptionSO objectInfo;
 
@@ -85,6 +90,9 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         {
             return;
         }
+
+        if (TryBlockForCurrentQuest())
+            return;
 
         if (_keyItem != null && !_keyUnlocked && !TryUnlockWithKeyItem())
             return;
@@ -291,6 +299,23 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
 
         hasPlayedPassTalk = true;
         talkManager.ShowTalk(passTalkText);
+    }
+
+    // 지정한 퀘스트 진행 중이면 문을 열지 않고 대사만 띄운다 (예: 정원 퀘스트 중 반대 방향 문)
+    private bool TryBlockForCurrentQuest()
+    {
+        if (blockQuest == null || blockTalkText == null)
+            return false;
+
+        QuestManager manager = QuestManager.instance;
+        if (manager == null || manager.steps == null ||
+            manager.currentStep < 0 || manager.currentStep >= manager.steps.Count ||
+            manager.steps[manager.currentStep] != blockQuest)
+            return false;
+
+        if (TalkManager.Instance != null)
+            TalkManager.Instance.ShowTalk(blockTalkText);
+        return true;
     }
 
     private bool CanUnlockForCurrentQuest()

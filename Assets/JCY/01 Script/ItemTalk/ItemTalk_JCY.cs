@@ -2,12 +2,6 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
-/// 오브젝트에 붙이고 Key 만 적으면, 상호작용(E)할 때 ItemTalkSO_JCY 에서 그 Key 의 독백을 띄운다.
-/// 자물쇠·열쇠처럼 Key 의 "hideWhenCompleted" 가 켜진 독백은 아래 완료 조건을 채우면 더 이상 나오지 않는다.
-///  - 같은 오브젝트(또는 연결한) 문이 열렸을 때
-///  - 연결한 아이템을 한 번이라도 얻었을 때
-///  - 다른 스크립트/이벤트에서 MarkCompleted() 를 불렀을 때
 /// </summary>
 public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
 {
@@ -48,7 +42,6 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
             _completed = true;
     }
 
-    /// <summary>퍼즐을 풀었을 때 등 외부에서 완료 처리 (UnityEvent 에 연결해도 된다)</summary>
     public void MarkCompleted()
     {
         _completed = true;
@@ -75,7 +68,6 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
         }
     }
 
-    /// <summary>지금 띄울 독백이 있는지. ignoreCompletion 이면 완료돼도 내용을 돌려준다 (완료되는 그 순간용)</summary>
     public bool TryGetLine(out string title, out string content, bool ignoreCompletion = false)
     {
         title = null;
@@ -116,20 +108,17 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
         return true;
     }
 
-    // E 상호작용 (PlayerInterecttion_JCY 가 부른다)
     public void ShowDescription()
     {
         ShowWhenReady(false);
     }
 
-    /// <summary>그림 보기 창 등이 닫힌 뒤에 띄운다. 아이템을 주워 오브젝트가 꺼져도 동작한다</summary>
     public void ShowWhenReady(bool ignoreCompletion)
     {
         if (TryGetLine(out string title, out string content, ignoreCompletion))
             Request(title, content);
     }
 
-    /// <summary>아이템 획득 기본 문구 "{아이템명}을/를 얻었다." 를 띄운다</summary>
     public static void ShowGetItem(ItemSO item)
     {
         if (item == null)

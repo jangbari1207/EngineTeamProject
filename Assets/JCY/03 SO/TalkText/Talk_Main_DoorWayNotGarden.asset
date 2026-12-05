@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Talk_Main_DoorWayNotGarden
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
   speakerName: 주인공
-  dialogueText: "이 문은 정원이 아니라 식당으로 가는 길이었던 것 같아."
+  dialogueText: "정원은 이쪽 반대 방향이었던 것 같아"
 
