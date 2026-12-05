@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Talk_Main_GardenButlerMissing
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
   speakerName: 주인공
-  dialogueText: "집사는 어디 갔지?"
+  dialogueText: "정원에도 집사가 없네"

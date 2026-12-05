@@ -1,5 +1,7 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class QuestMaidDarknessSequence_JCY : MonoBehaviour
 {
@@ -15,10 +17,13 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
     [SerializeField] private bool waitForLampBeforeRestoringLight;
     [SerializeField, Min(0f)] private float delayBeforeLeaveQuest = 5f;
     [SerializeField, Min(0f)] private float finalLineHoldDuration = 1.5f;
+    [Tooltip("암전 동안 플레이어 시야 빛을 뺀 씬의 다른 조명(벽 등불 등)을 모두 끈다. 글로벌 라이트는 그대로 둔다")]
+    [SerializeField] private bool turnOffSceneLights = true;
 
     private bool hasStarted;
     private bool canTakeLamp;
     private bool lampTaken;
+    private readonly List<Light2D> turnedOffLights = new List<Light2D>();
 
     public bool TryHandleDeskInteraction(GameObject target)
     {
@@ -69,6 +74,7 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
 
         if (playerEye != null)
             playerEye.OverrideStoryLightRadius(darknessRadius);
+        TurnOffSceneLights();
 
         float darknessStartedAt = Time.time;
         yield return PlayLine(talkManager, darknessLine);
@@ -81,14 +87,19 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
 
             if (playerEye != null)
                 playerEye.RestoreStoryLightRadius();
+            RestoreSceneLights();
         }
 
         canTakeLamp = true;
         while (!lampTaken)
             yield return null;
 
-        if (waitForLampBeforeRestoringLight && playerEye != null)
-            playerEye.RestoreStoryLightRadius();
+        if (waitForLampBeforeRestoringLight)
+        {
+            if (playerEye != null)
+                playerEye.RestoreStoryLightRadius();
+            RestoreSceneLights();
+        }
 
         yield return PlayLine(talkManager, restoredLightLine);
         yield return new WaitForSeconds(delayBeforeLeaveQuest);
@@ -105,10 +116,41 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
         talkManager.CloseTalk();
     }
 
+    // 플레이어 시야 빛·플레이어에 붙은 빛·글로벌 라이트를 뺀 켜진 Light2D 를 끄고 기억해 둔다
+    private void TurnOffSceneLights()
+    {
+        if (!turnOffSceneLights)
+            return;
+
+        Light2D eyeLight = playerEye != null ? playerEye.StoryLight : null;
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        foreach (Light2D sceneLight in FindObjectsByType<Light2D>(FindObjectsSortMode.None))
+        {
+            if (sceneLight == null || !sceneLight.enabled || sceneLight == eyeLight ||
+                sceneLight.lightType == Light2D.LightType.Global)
+                continue;
+            if (player != null && sceneLight.transform.IsChildOf(player.transform))
+                continue;
+
+            sceneLight.enabled = false;
+            turnedOffLights.Add(sceneLight);
+        }
+    }
+
+    private void RestoreSceneLights()
+    {
+        foreach (Light2D sceneLight in turnedOffLights)
+            if (sceneLight != null)
+                sceneLight.enabled = true;
+        turnedOffLights.Clear();
+    }
+
     private void OnDisable()
     {
         canTakeLamp = false;
         if (playerEye != null)
             playerEye.RestoreStoryLightRadius();
+        RestoreSceneLights();
     }
 }

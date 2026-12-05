@@ -4126,11 +4126,12 @@ MonoBehaviour:
   toolsPickedUpLine: {fileID: 11400000, guid: 4bb286c1e3c241e8b845fa4430a8265d, type: 2}
   darknessLine: {fileID: 11400000, guid: a6f89b9902bd4c41b98e51f8c6d87eef, type: 2}
   restoredLightLine: {fileID: 11400000, guid: 4e04da91d878454ebc85fee70f43cc5b, type: 2}
-  darknessRadius: 7
+  darknessRadius: 3
   darknessDuration: 5
   waitForLampBeforeRestoringLight: 1
   delayBeforeLeaveQuest: 5
   finalLineHoldDuration: 1.5
+  turnOffSceneLights: 1
 --- !u!61 &252258972
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -78902,7 +78903,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1780435395
 Transform:
   m_ObjectHideFlags: 0
@@ -78912,8 +78913,8 @@ Transform:
   m_GameObject: {fileID: 1780435394}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16.39, y: -46.67, z: 0}
-  m_LocalScale: {x: 6, y: 8, z: 1}
+  m_LocalPosition: {x: 12.8046, y: -46.61, z: 0}
+  m_LocalScale: {x: 13, y: 13, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2080193336}
@@ -78968,7 +78969,7 @@ SpriteRenderer:
   m_SortingOrder: 1000
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.23137255}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -81608,6 +81609,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2421732423146356929, guid: 9fdf89e4953befc4badd5e560f3b4d18, type: 3}
   m_PrefabInstance: {fileID: 5907220475682961299}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1969272219 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2374021779289127093, guid: 9fdf89e4953befc4badd5e560f3b4d18, type: 3}
+  m_PrefabInstance: {fileID: 5907220475682961299}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09f059bf432d25344a82b3a875d01f5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
 --- !u!1 &1969315016
 GameObject:
   m_ObjectHideFlags: 0
@@ -83498,7 +83510,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door_JCY
   saveId: First_Floor_TileArt_Door_Geust_2 (1)_9e73dfc2
-  _endDoor: {fileID: 2057544245}
+  _endDoor: {fileID: 1969272219}
   _doorTfm: {fileID: 579432735}
   _collider2D: {fileID: 2057544246}
   _camera: {fileID: 844607028}
@@ -83514,8 +83526,8 @@ MonoBehaviour:
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 11400000, guid: c404f71ae81f42cf81c9ae82ee181975, type: 2}
-  talkTextOnUse: {fileID: 11400000, guid: 2a3c16c6c2ab4aa9b2d6325de9076b1a, type: 2}
-  followupTalkTextOnUse: {fileID: 11400000, guid: d6b60d40e134497f94840c35f847a55e, type: 2}
+  talkTextOnUse: {fileID: 0}
+  followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 11400000, guid: 9dd1e9b0d4cc4e5a8e5bb0410953b663, type: 2}
   objectInfo: {fileID: 0}
 --- !u!61 &2091040818
@@ -259787,6 +259799,7 @@ MonoBehaviour:
   requiredQuest: {fileID: 11400000, guid: 3318f7cfc88c4b2e9c163f7da9a12267, type: 2}
   completeQuest: {fileID: 11400000, guid: 3318f7cfc88c4b2e9c163f7da9a12267, type: 2}
   dialogueLines:
+  - {fileID: 11400000, guid: d6b60d40e134497f94840c35f847a55e, type: 2}
   - {fileID: 11400000, guid: 7a8e1a460b624da69a6ab1e078a15c63, type: 2}
   delayBetweenLines: 3
   triggerOnExit: 0

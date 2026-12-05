@@ -38,6 +38,8 @@ public class Eye_JCY : IOrgansEffects_JCY
     private int deformationCount;
 
     public override int CurrentDegree => degree;
+    /// <summary>플레이어 시야 빛 (암전 연출에서 이 빛만 남길 때 사용)</summary>
+    public Light2D StoryLight => light;
 
     private void Update()
     {

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Talk_Main_GardenWellSound
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
   speakerName: 주인공
-  dialogueText: "메인 홀에서 큰 소리가 들렸다"
+  dialogueText: "갑자기 메인홀에서 큰 소리가 들렸어"
 
