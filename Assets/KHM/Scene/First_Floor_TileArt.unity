@@ -22086,7 +22086,7 @@ MonoBehaviour:
   tracker: {fileID: 990318248}
   roller: {fileID: 990318250}
   timer: {fileID: 990318249}
-  catchDistance: 0.8
+  catchDistance: 0.9
 --- !u!4 &990318252
 Transform:
   m_ObjectHideFlags: 0
