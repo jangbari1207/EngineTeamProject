@@ -6,11 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/HSW/Scene/Intro.unity
+    guid: 2eaa8682988cc5c47920232dfcf329eb
   - enabled: 1
-    path: Assets/HSW/Scene/Death.unity
-    guid: 48a0b30fa221e6d47acb87c46a8e3527
+    path: Assets/KHM/Scene/First_Floor_TileArt.unity
+    guid: a147d1392b9c474e99802f1e300472af
+  - enabled: 1
+    path: Assets/JCY/00 Scene/Second_Floor_tileArt_JCY.unity
+    guid: 29de6de4a95c82644893c934bfbd406a
+  - enabled: 1
+    path: Assets/KHM/Scene/Third_Floor_tileArt.unity
+    guid: 2528a73c182c8b944b7c3d1ab639d587
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -14617,7 +14617,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneMoveManager
   isDontDestroy: 0
-  nextScenenum: 0
+  nextScenenum: 2
 --- !u!4 &642823905
 Transform:
   m_ObjectHideFlags: 0
