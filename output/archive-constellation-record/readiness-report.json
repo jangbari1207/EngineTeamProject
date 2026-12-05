@@ -1,0 +1,25 @@
+{
+  "interview_id": "b1b9156b-8d15-47f3-8736-66321da862ec",
+  "status": "ready",
+  "type": "brownfield",
+  "rounds": 3,
+  "final_ambiguity": 0.02,
+  "threshold": 0.2,
+  "weakest_dimension": "Context Clarity",
+  "scores": {
+    "goal": 1,
+    "constraints": 1,
+    "criteria": 0.98,
+    "context": 0.9
+  },
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json",
+    "observation": "telescope-observation.aseprite",
+    "records": [
+      "record-A.aseprite",
+      "record-B.aseprite",
+      "record-C.aseprite"
+    ]
+  }
+}
