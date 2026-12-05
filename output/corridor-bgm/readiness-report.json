@@ -1,0 +1,23 @@
+{
+  "interview_id": "e0b847a9-8417-4619-ba5b-5362831aa3d9",
+  "status": "ready",
+  "type": "brownfield",
+  "final_ambiguity": 0.096,
+  "threshold": 0.2,
+  "rounds": 1,
+  "weakest_dimension": "Constraint Clarity",
+  "recommended_next_action": "execute",
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json"
+  },
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "ambiguity": 0.096,
+    "project_type": "brownfield",
+    "acceptance_criteria_count": 4,
+    "recommended_mode": "planning-first"
+  }
+}

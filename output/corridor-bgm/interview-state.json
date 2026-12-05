@@ -1,0 +1,97 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "e0b847a9-8417-4619-ba5b-5362831aa3d9",
+    "type": "brownfield",
+    "initial_idea": "가스등이 비추는 복도에서 재생할 잔잔한 BGM용 SUNO AI 프롬프트",
+    "rounds": [
+      {
+        "round": 1,
+        "question": "복도를 걸을 때 음악이 어떤 감정을 가장 먼저 전달하면 좋을까요?",
+        "answer": "1,2 번 두개 버전으로 써줘",
+        "ambiguity": 0.096,
+        "clarity": {
+          "goal": 0.98,
+          "constraints": 0.82,
+          "criteria": 0.86,
+          "context": 0.94
+        },
+        "weakest_dimension": "constraints",
+        "weakest_dimension_rationale": "악기, 템포, 반복 구조는 편곡 선택으로 남아 있다."
+      }
+    ],
+    "current_ambiguity": 0.096,
+    "threshold": 0.2,
+    "clarity": {
+      "goal": 0.98,
+      "constraints": 0.82,
+      "criteria": 0.86,
+      "context": 0.94
+    },
+    "codebase_context": "기존 Unity 저택 복도. 황동 벽등 사양은 바랜 금속과 따뜻한 유리 불빛을 사용한다. SceneBGM은 씬 단위 배경음 변경을 지원한다. 요청 범위는 SUNO 프롬프트 작성이다.",
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "가스등 복도",
+            "type": "게임 공간",
+            "fields": [
+              "오래된 저택",
+              "따뜻한 조명",
+              "탐색"
+            ],
+            "relationships": [
+              "두 BGM 변형이 같은 복도에서 흐르도록 설계한다."
+            ]
+          },
+          {
+            "name": "따뜻한 적막",
+            "type": "BGM 변형",
+            "fields": [
+              "편안함",
+              "펠트 피아노",
+              "약한 첼로"
+            ],
+            "relationships": [
+              "가스등 복도의 온기와 고요함을 표현한다."
+            ]
+          },
+          {
+            "name": "은은한 미스터리",
+            "type": "BGM 변형",
+            "fields": [
+              "호기심",
+              "하프",
+              "약음기 비올라"
+            ],
+            "relationships": [
+              "가스등 복도의 옅은 긴장감을 표현한다."
+            ]
+          },
+          {
+            "name": "Suno 프롬프트",
+            "type": "산출물",
+            "fields": [
+              "영문 Styles 텍스트 두 개",
+              "가사 없는 연주곡"
+            ],
+            "relationships": [
+              "각 프롬프트가 BGM 변형 하나를 정의한다."
+            ]
+          }
+        ],
+        "new_entities": [
+          "가스등 복도",
+          "따뜻한 적막",
+          "은은한 미스터리",
+          "Suno 프롬프트"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "completed"
+  }
+}

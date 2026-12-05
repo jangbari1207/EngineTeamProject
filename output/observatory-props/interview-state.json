@@ -1,0 +1,325 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "3d894c6d-4f3b-4e55-8526-c533adac7b36",
+    "type": "brownfield",
+    "initial_idea": "천문대 쪽을 꾸며야 하는데 어떤 물체를 만들어야 할까",
+    "rounds": [
+      {
+        "round": 1,
+        "weakest_dimension": "Success Criteria Clarity",
+        "question": "플레이어가 천문대에 처음 들어왔을 때, 새 소품이 가장 먼저 어떤 역할을 해주면 좋겠어요?",
+        "answer": "3. 멀리서도 천문대라는 게 느껴지게 한다.",
+        "scores": {
+          "goal": 0.91,
+          "constraints": 0.6,
+          "criteria": 0.75,
+          "context": 0.8
+        },
+        "ambiguity": 0.224,
+        "gaps": {
+          "goal": "상징 소품의 최종 형태 확정",
+          "constraints": "배치 위치 및 점유 면적",
+          "criteria": "실제 게임 화면 크기에서 실루엣 확인",
+          "context": "망원경과 소품의 씬 내 위치 확인"
+        }
+      },
+      {
+        "round": 2,
+        "weakest_dimension": "Constraint Clarity",
+        "question": "천구의는 천문대 어디에서 먼저 보이면 좋겠어요?",
+        "answer": "망원경 옆 관측 책상 위. 근데 천문대가 꽤 넓어서 천구의 하나만으로 채우기 쉽지 않아",
+        "scores": {
+          "goal": 0.91,
+          "constraints": 0.64,
+          "criteria": 0.77,
+          "context": 0.8
+        },
+        "ambiguity": 0.209,
+        "gaps": {
+          "goal": "추가 소품 조합 확정",
+          "constraints": "망원경 주변 외에 먼저 채울 공간",
+          "criteria": "큰 화면에서 공간의 빈 부분과 시선이 개선되는지",
+          "context": "천문대 전체 배치와 빈 구역은 미확인"
+        }
+      },
+      {
+        "round": 3,
+        "weakest_dimension": "Context Clarity",
+        "question": "망원경 주변을 제외하면, 천문대에서 가장 비어 보이는 곳은 어디예요?",
+        "answer": "탑다운 시점으로 천구의 정면 48×48, 별자리 지도 정면 48×48, 렌즈 보관장 옆면 64×64에 그려줘.",
+        "scores": {
+          "goal": 0.97,
+          "constraints": 0.94,
+          "criteria": 0.92,
+          "context": 0.88
+        },
+        "ambiguity": 0.0635,
+        "gaps": {
+          "goal": "세 소품으로 확정",
+          "constraints": "보관장의 좌우 방향은 왼쪽으로 선택",
+          "criteria": "원본 파일 검사 및 실제 픽셀 크기 확인",
+          "context": "천문대 씬의 정확한 배치 정보는 미확인"
+        }
+      }
+    ],
+    "current_ambiguity": 0.0635,
+    "initial_ambiguity": 1,
+    "threshold": 0.2,
+    "scores": {
+      "goal": 0.97,
+      "constraints": 0.94,
+      "criteria": 0.92,
+      "context": 0.88
+    },
+    "codebase_context": {
+      "quest": "Assets/JCY/01 Script/Quest/QuestData_2floor/Quest_12.asset:17",
+      "quest_sequence": [
+        "2.12 천문대 망원경 퍼즐",
+        "2.13 숨겨진 기록소 개방",
+        "2.14 별모양 팬던트 획득"
+      ],
+      "sprite_default": "64×64픽셀 Aseprite 파일",
+      "art_references_missing": [
+        "docs/art/object-sprite-style.md",
+        "docs/art/pea-soup-approved.png"
+      ],
+      "scene_inventory": "천문대 전용 소품 배치는 확인되지 않음"
+    },
+    "pending_round": null,
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "천문대",
+            "type": "공간",
+            "fields": [
+              "2층",
+              "관측 공간"
+            ],
+            "relationships": [
+              "망원경 퍼즐과 새 소품이 놓이는 공간"
+            ]
+          },
+          {
+            "name": "망원경 퍼즐",
+            "type": "기존 퀘스트",
+            "fields": [
+              "2.12"
+            ],
+            "relationships": [
+              "천문대에 배치됨"
+            ]
+          },
+          {
+            "name": "고리형 천구의",
+            "type": "장식 소품 후보",
+            "fields": [
+              "금속 고리 실루엣",
+              "멀리서 식별",
+              "배치 미정"
+            ],
+            "relationships": [
+              "천문대의 정체성을 드러냄"
+            ]
+          }
+        ],
+        "stability_ratio": null
+      },
+      {
+        "round": 2,
+        "entities": [
+          {
+            "name": "천문대",
+            "type": "공간",
+            "fields": [
+              "2층",
+              "관측 공간"
+            ],
+            "relationships": [
+              "망원경 퍼즐과 새 소품이 놓이는 공간"
+            ]
+          },
+          {
+            "name": "망원경 퍼즐",
+            "type": "기존 퀘스트",
+            "fields": [
+              "2.12"
+            ],
+            "relationships": [
+              "천문대에 배치됨"
+            ]
+          },
+          {
+            "name": "고리형 천구의",
+            "type": "장식 소품 후보",
+            "fields": [
+              "금속 고리 실루엣",
+              "멀리서 식별",
+              "관측 책상 위 탁상형"
+            ],
+            "relationships": [
+              "천문대의 정체성을 드러냄",
+              "망원경 옆 관측 책상에 배치"
+            ]
+          },
+          {
+            "name": "관측 책상",
+            "type": "가구",
+            "fields": [
+              "망원경 옆"
+            ],
+            "relationships": [
+              "고리형 천구의를 받침"
+            ]
+          },
+          {
+            "name": "벽걸이 성도",
+            "type": "장식 소품 후보",
+            "fields": [
+              "넓은 벽면",
+              "별자리 지도"
+            ],
+            "relationships": [
+              "천문대 벽을 채움"
+            ]
+          },
+          {
+            "name": "렌즈 보관장",
+            "type": "가구 후보",
+            "fields": [
+              "측면",
+              "유리문",
+              "렌즈 케이스"
+            ],
+            "relationships": [
+              "천문대 가장자리를 채움"
+            ]
+          },
+          {
+            "name": "도면 작업대",
+            "type": "가구 후보",
+            "fields": [
+              "방 가운데",
+              "낮은 수평 실루엣",
+              "펼친 성도"
+            ],
+            "relationships": [
+              "천문대 바닥 공간을 채움"
+            ]
+          }
+        ],
+        "stability_ratio": 0.42857142857142855,
+        "stable": [
+          "천문대",
+          "망원경 퍼즐",
+          "고리형 천구의"
+        ],
+        "changed": [],
+        "new": [
+          "관측 책상",
+          "벽걸이 성도",
+          "렌즈 보관장",
+          "도면 작업대"
+        ],
+        "removed": []
+      },
+      {
+        "round": 3,
+        "entities": [
+          {
+            "name": "천문대",
+            "type": "공간",
+            "fields": [
+              "2층",
+              "관측 공간"
+            ],
+            "relationships": [
+              "망원경 퍼즐과 새 소품이 놓이는 공간"
+            ]
+          },
+          {
+            "name": "망원경 퍼즐",
+            "type": "기존 퀘스트",
+            "fields": [
+              "2.12"
+            ],
+            "relationships": [
+              "천문대에 배치됨"
+            ]
+          },
+          {
+            "name": "고리형 천구의",
+            "type": "장식 소품 후보",
+            "fields": [
+              "금속 고리 실루엣",
+              "멀리서 식별",
+              "관측 책상 위 탁상형",
+              "정면",
+              "48×48"
+            ],
+            "relationships": [
+              "천문대의 정체성을 드러냄",
+              "망원경 옆 관측 책상에 배치"
+            ]
+          },
+          {
+            "name": "관측 책상",
+            "type": "가구",
+            "fields": [
+              "망원경 옆"
+            ],
+            "relationships": [
+              "고리형 천구의를 받침"
+            ]
+          },
+          {
+            "name": "벽걸이 성도",
+            "type": "장식 소품 후보",
+            "fields": [
+              "넓은 벽면",
+              "별자리 지도",
+              "정면",
+              "48×48"
+            ],
+            "relationships": [
+              "천문대 벽을 채움"
+            ]
+          },
+          {
+            "name": "렌즈 보관장",
+            "type": "가구 후보",
+            "fields": [
+              "측면",
+              "유리문",
+              "렌즈 케이스",
+              "왼쪽을 향한 옆면",
+              "64×64"
+            ],
+            "relationships": [
+              "천문대 가장자리를 채움"
+            ]
+          }
+        ],
+        "stability_ratio": 1,
+        "stable": [
+          "천문대",
+          "망원경 퍼즐",
+          "고리형 천구의",
+          "관측 책상",
+          "벽걸이 성도",
+          "렌즈 보관장"
+        ],
+        "changed": [],
+        "new": [],
+        "removed": [
+          "도면 작업대"
+        ]
+      }
+    ],
+    "status": "complete"
+  }
+}

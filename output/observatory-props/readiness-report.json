@@ -1,0 +1,55 @@
+{
+  "interview_id": "3d894c6d-4f3b-4e55-8526-c533adac7b36",
+  "status": "ready",
+  "type": "brownfield",
+  "final_ambiguity": 0.0635,
+  "threshold": 0.2,
+  "rounds": 3,
+  "weakest_dimension": "Context Clarity",
+  "recommended_next_action": "execute",
+  "execution_status": "completed",
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json"
+  },
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "ambiguity": 0.0635,
+    "project_type": "brownfield",
+    "acceptance_criteria_count": 4,
+    "core_entities": [
+      "천문대",
+      "망원경 퍼즐",
+      "고리형 천구의",
+      "관측 책상",
+      "벽걸이 성도",
+      "렌즈 보관장"
+    ],
+    "recommended_mode": "planning-first"
+  },
+  "verification": [
+    {
+      "file": "armillary-sphere-front",
+      "size": "48×48",
+      "layers": 4,
+      "transparent": true,
+      "matchingComposite": true
+    },
+    {
+      "file": "star-chart-front",
+      "size": "48×48",
+      "layers": 4,
+      "transparent": true,
+      "matchingComposite": true
+    },
+    {
+      "file": "lens-cabinet-left",
+      "size": "64×64",
+      "layers": 4,
+      "transparent": true,
+      "matchingComposite": true
+    }
+  ]
+}

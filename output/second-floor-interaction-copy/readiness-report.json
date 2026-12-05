@@ -1,0 +1,30 @@
+{
+  "interview_id": "81214923-0c44-4324-9915-d24557caf343",
+  "status": "ready",
+  "type": "brownfield",
+  "final_ambiguity": 0.1005,
+  "threshold": 0.2,
+  "rounds": 0,
+  "weakest_dimension": "Context Clarity",
+  "recommended_next_action": "execute",
+  "execution_status": "draft-complete",
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json"
+  },
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "ambiguity": 0.1005,
+    "project_type": "brownfield",
+    "acceptance_criteria_count": 4,
+    "core_entities": [
+      "2층 퀘스트",
+      "상호작용 문구",
+      "퍼즐 오브젝트",
+      "천문대 장식 소품"
+    ],
+    "recommended_mode": "planning-first"
+  }
+}

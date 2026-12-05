@@ -1,0 +1,106 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "0c7cdfd2-c9bd-4405-a887-d03017f307b7",
+    "type": "brownfield",
+    "initial_idea": "저택 맵에 배치할 놋쇠 종 스프라이트 제작",
+    "rounds": [
+      {
+        "number": 1,
+        "question": "맵에서 누르는 탁상 호출벨, 손잡이 달린 손종, 벽이나 틀에 매다는 종 중 어떤 형태로 배치할까요?",
+        "answer": "캔버스 사이즈는 48×48로 해줘. 종의 종류는 나무 지지대에 매달려 서 있는 종이야.",
+        "ambiguity": 0.0555,
+        "assessments": {
+          "goal": {
+            "score": 0.98,
+            "justification": "독립 목제 지지대의 놋쇠 종으로 확정",
+            "gap": "목재의 세부 조형"
+          },
+          "constraints": {
+            "score": 0.97,
+            "justification": "48×48과 맵 소품 시점 확정",
+            "gap": "시점에 맞는 여백 배분"
+          },
+          "criteria": {
+            "score": 0.92,
+            "justification": "종의 매달림, 지지대와 접지, 1배 가독성으로 검수",
+            "gap": "장식 밀도"
+          },
+          "context": {
+            "score": 0.86,
+            "justification": "기존 저택 타일과 황동 소품을 참조",
+            "gap": "실제 배치할 방의 색감"
+          }
+        }
+      }
+    ],
+    "current_ambiguity": 0.0555,
+    "threshold": 0.2,
+    "clarity": {
+      "goal": 0.98,
+      "constraints": 0.97,
+      "criteria": 0.92,
+      "context": 0.86
+    },
+    "codebase_context": {
+      "canvas": "사용자 지정 48×48픽셀, 투명 Aseprite와 PNG",
+      "angle": "기존 저택 월드 소품의 30° 로우 탑다운",
+      "brass_reference": "output/corridor-wall-lantern/clarified-spec.md",
+      "environment_reference": "Assets/JCY/NES Mansion Tile Set/Tileset/Props.png",
+      "existing_bell": "파일명과 인터랙션 자료에서 적용할 기존 종 아트나 배치를 확인하지 못함",
+      "art_references": "docs/art의 두 지정 파일이 작업 폴더에서 확인되지 않음. 기존 황동 벽등과 완두콩 수프 Aseprite를 대체 참조로 쓸 수 있음."
+    },
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "놋쇠 종",
+            "type": "맵 소품",
+            "fields": [
+              "놋쇠 몸체",
+              "넓게 벌어진 입구",
+              "추"
+            ],
+            "relationships": [
+              "고리로 가로보에 매달림"
+            ]
+          },
+          {
+            "name": "목제 지지대",
+            "type": "설치 구조",
+            "fields": [
+              "가로보",
+              "기둥 두 개",
+              "바닥에 놓인 받침"
+            ],
+            "relationships": [
+              "바닥에 독립적으로 서서 종을 지탱"
+            ]
+          },
+          {
+            "name": "로우 탑다운",
+            "type": "아트 시점",
+            "fields": [
+              "30°",
+              "48×48픽셀",
+              "투명 여백"
+            ],
+            "relationships": [
+              "종과 지지대를 한 소품으로 표현"
+            ]
+          }
+        ],
+        "new": [
+          "놋쇠 종",
+          "목제 지지대",
+          "로우 탑다운"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "ready"
+  }
+}

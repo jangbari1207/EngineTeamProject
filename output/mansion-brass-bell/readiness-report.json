@@ -1,0 +1,28 @@
+{
+  "interview_id": "0c7cdfd2-c9bd-4405-a887-d03017f307b7",
+  "status": "ready",
+  "type": "brownfield",
+  "final_ambiguity": 0.0555,
+  "threshold": 0.2,
+  "rounds": 1,
+  "weakest_dimension": "context",
+  "recommended_next_action": "execute",
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json"
+  },
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "ambiguity": 0.0555,
+    "project_type": "brownfield",
+    "acceptance_criteria_count": 4,
+    "core_entities": [
+      "놋쇠 종",
+      "목제 지지대",
+      "로우 탑다운"
+    ],
+    "recommended_mode": "execute"
+  }
+}
