@@ -18,6 +18,10 @@ public enum SoundChannel
 // 페이드는 unscaled time을 쓰므로 인벤토리를 열어 Time.timeScale = 0 이어도 동작한다.
 public class SoundManager : MonoSingleton<SoundManager>
 {
+    [Header("사운드 목록 (비우면 Resources/SoundLibrary를 불러온다)")]
+    [SerializeField] private SoundLibrarySO library;
+    private const string LibraryResourcePath = "SoundLibrary";
+
     [Header("볼륨 기본값 (저장된 값이 없을 때)")]
     [Range(0f, 1f)] [SerializeField] private float masterVolume = 1f;
     [Range(0f, 1f)] [SerializeField] private float bgmVolume = 0.7f;
@@ -134,6 +138,52 @@ public class SoundManager : MonoSingleton<SoundManager>
             info.source.volume = info.sound.volume * info.fade * GetChannelVolume(info.sound.type) * masterVolume;
         }
     }
+
+    // ───────────────────── 사운드 목록에서 찾기 ─────────────────────
+    // 다른 스크립트는 SoundSO 없이 SoundId나 이름으로 부른다.
+    //   SoundManager.Instance.PlaySFX(SoundId.DoorOpen);
+    //   SoundManager.Instance.PlaySFX("SFX_DoorOpen", transform.position);
+    //   SoundManager.Instance.PlayLoop(SoundId.HeartbeatB, 0.5f);  → StopLoop(SoundId.HeartbeatB)
+
+    public SoundLibrarySO Library
+    {
+        get
+        {
+            if (library == null) library = Resources.Load<SoundLibrarySO>(LibraryResourcePath);
+            return library;
+        }
+    }
+
+    public SoundSO GetSound(SoundId id)
+    {
+        if (id == SoundId.None) return null;
+        SoundSO sound = Library != null ? Library.Get(id) : null;
+        if (sound == null) Debug.LogWarning("[SoundManager] SoundLibrary에 " + id + "가 없습니다.");
+        return sound;
+    }
+
+    public SoundSO GetSound(string soundName)
+    {
+        if (string.IsNullOrEmpty(soundName)) return null;
+        SoundSO sound = Library != null ? Library.Get(soundName) : null;
+        if (sound == null) Debug.LogWarning("[SoundManager] SoundLibrary에 '" + soundName + "'가 없습니다.");
+        return sound;
+    }
+
+    public AudioSource PlaySFX(SoundId id) { return PlaySFX(GetSound(id)); }
+    public AudioSource PlaySFX(SoundId id, Vector2 position) { return PlaySFX(GetSound(id), position); }
+    public AudioSource PlaySFX(string soundName) { return PlaySFX(GetSound(soundName)); }
+    public AudioSource PlaySFX(string soundName, Vector2 position) { return PlaySFX(GetSound(soundName), position); }
+
+    public void PlayBGM(SoundId id, float fade = -1f) { PlayBGM(GetSound(id), fade); }
+    public void PlayBGM(string soundName, float fade = -1f) { PlayBGM(GetSound(soundName), fade); }
+
+    // 반복 소리. key를 따로 안 주면 SoundId 이름을 key로 쓴다.
+    public void PlayLoop(SoundId id, float fadeIn = 0f) { PlayLoop(id.ToString(), GetSound(id), fadeIn); }
+    public void PlayLoop(string key, SoundId id, float fadeIn = 0f) { PlayLoop(key, GetSound(id), fadeIn); }
+    public void PlayLoop(string key, string soundName, float fadeIn = 0f) { PlayLoop(key, GetSound(soundName), fadeIn); }
+    public void StopLoop(SoundId id, float fadeOut = 0f) { StopLoop(id.ToString(), fadeOut); }
+    public bool IsLoopPlaying(SoundId id) { return IsLoopPlaying(id.ToString()); }
 
     // ───────────────────────── BGM ─────────────────────────
 

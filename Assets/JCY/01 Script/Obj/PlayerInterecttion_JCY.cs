@@ -45,8 +45,79 @@ public class PlayerInterecttion_JCY : MonoBehaviour
 
         if (col.TryGetComponent(out IObject_JCY obj))
             Interact(col, obj);
+        else if (col.TryGetComponent(out ItemTalk_JCY itemTalk))
+            itemTalk.ShowDescription();   // 독백(ItemTalk)이 있으면 다른 설명보다 먼저
         else if (col.TryGetComponent(out IObjectDescription_JCY description))
             description.ShowDescription();
+    }
+
+    // ───────── 아이템 독백 ─────────
+
+    // 상호작용 전 인벤토리에 아이템별로 몇 개 있었는지
+    private readonly Dictionary<ItemSO, int> _inventoryBefore = new Dictionary<ItemSO, int>();
+
+    private void SnapshotInventory()
+    {
+        _inventoryBefore.Clear();
+        InventoryManager inventory = InventoryManager.instance;
+        if (inventory == null || inventory.itemSlot == null)
+            return;
+
+        foreach (ItemSlot slot in inventory.itemSlot)
+        {
+            if (slot == null || slot.itemData == null || slot.quantity <= 0)
+                continue;
+
+            _inventoryBefore.TryGetValue(slot.itemData, out int count);
+            _inventoryBefore[slot.itemData] = count + slot.quantity;
+        }
+    }
+
+    // 상호작용하는 동안 새로 늘어난 아이템 (없으면 null)
+    private ItemSO FindGainedItem()
+    {
+        InventoryManager inventory = InventoryManager.instance;
+        if (inventory == null || inventory.itemSlot == null)
+            return null;
+
+        Dictionary<ItemSO, int> after = new Dictionary<ItemSO, int>();
+        foreach (ItemSlot slot in inventory.itemSlot)
+        {
+            if (slot == null || slot.itemData == null || slot.quantity <= 0)
+                continue;
+
+            after.TryGetValue(slot.itemData, out int count);
+            after[slot.itemData] = count + slot.quantity;
+        }
+
+        foreach (KeyValuePair<ItemSO, int> pair in after)
+        {
+            _inventoryBefore.TryGetValue(pair.Key, out int before);
+            if (pair.Value > before)
+                return pair.Key;
+        }
+
+        return null;
+    }
+
+    // 아이템을 얻었으면: 그 오브젝트 전용 독백이 있으면 그것, 없으면 기본 문구 "{아이템명}을/를 얻었다."
+    // 아이템을 안 얻었으면: 오브젝트 독백 (문은 잠겼을 때 Door_JCY 가 직접 띄운다)
+    private void ShowItemTalk(Collider2D col, ItemSO gainedItem)
+    {
+        col.TryGetComponent(out ItemTalk_JCY itemTalk);
+
+        if (gainedItem != null)
+        {
+            // 아이템을 얻는 그 순간은 완료 처리와 겹쳐도 전용 독백을 보여준다
+            if (itemTalk != null && itemTalk.HasLine(true))
+                itemTalk.ShowWhenReady(true);
+            else
+                ItemTalk_JCY.ShowGetItem(gainedItem);
+            return;
+        }
+
+        if (itemTalk != null && !col.TryGetComponent(out Door_JCY _))
+            itemTalk.ShowDescription();
     }
 
     // 범위 안에서 상호작용 또는 설명 컴포넌트를 가진 것 중 가장 가까운 콜라이더
@@ -89,11 +160,15 @@ public class PlayerInterecttion_JCY : MonoBehaviour
         QuestMaidDarknessSequence_JCY maidSequence = FindFirstObjectByType<QuestMaidDarknessSequence_JCY>();
         maidSequence?.TryHandleDeskInteraction(col.gameObject);
 
+        SnapshotInventory();
+
         obj.Interaction(this, _fade);
 
         // ViewObject 등 다른 상호작용과 같이 붙어 있어도 문 잠금 해제는 따로 실행
         if (col.TryGetComponent(out DoorUnlockInteraction_JCY doorUnlock) && !ReferenceEquals(doorUnlock, obj))
             doorUnlock.Interaction(this, _fade);
+
+        ShowItemTalk(col, FindGainedItem());
 
         // 2.01(가짜 초상화 찾기)은 Quest_01의 requiredItem(ArtKey)을 얻으면 QuestManager가 자동 완료한다
         QuestManager manager = QuestManager.instance;

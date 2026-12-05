@@ -46,8 +46,23 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
     [SerializeField] private TalkTextSO followupTalkTextOnUse;
     [SerializeField] private TalkTextSO lockedTalkText;
 
+    [Header("특정 퀘스트 중에 이 문을 지나가면 대사 (한 번)")]
+    [Tooltip("지금 진행 중인 퀘스트가 이것일 때만 대사가 나온다")]
+    [SerializeField] private QuestStepData passTalkQuest;
+    [SerializeField] private TalkTextSO passTalkText;
+    private bool hasPlayedPassTalk;
+
     [Header("설명")]
     [SerializeField] private ObjectDescriptionSO objectInfo;
+
+    [Header("사운드 (SoundLibrary에 등록된 이름표)")]
+    [SerializeField] private SoundId _openSound = SoundId.DoorOpen;
+    [SerializeField] private SoundId _lockedSound = SoundId.DoorLocked;
+    [Tooltip("열쇠 아이템으로 잠금을 풀 때. 끝난 뒤에 문 열리는 소리가 이어서 난다")]
+    [SerializeField] private SoundId _unlockSound = SoundId.DoorUnlock;
+
+    // 잠금 해제 소리가 끝나는 시각(unscaled). 그 전에 문이 열리면 열리는 소리를 이 시각까지 미룬다
+    private float _openSoundDelayUntil;
 
     public static float _time;
     private bool hasPlayedUseDialogue;
@@ -57,6 +72,12 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
     {
         _isKey = locked;
     }
+
+    /// <summary>아직 잠겨 있는지 (잠금 / 열쇠 아이템 / 비밀번호 중 하나라도 남았으면 true)</summary>
+    public bool IsLocked =>
+        _isKey ||
+        (_keyItem != null && !_keyUnlocked) ||
+        (_isPassword && !_passwordUnlocked);
 
     public void Interaction(PlayerInterecttion_JCY player, FadePanel_JCY fadePanelJcy = null)
     {
@@ -95,6 +116,8 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
             }
             else
             {
+                PlayLockedSound();
+
                 // 손잡이 퍼즐은 잠금을 푸는 수단이라 그대로 열고, 그 외엔 설명을 우선 띄운다
                 if (_knob != null)
                     _knob.Open();
@@ -113,11 +136,13 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
             }
         }
 
+        PlayOpenSound();
+
         if (fadePanelJcy != null)
         {
             fadePanelJcy.Fade();
         }
-        
+
         if (two_Way)
         {
             Transform doorTfm = gameObject.transform;
@@ -167,9 +192,8 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         if (questStepOnUse != null && QuestManager.instance != null)
             QuestManager.instance.ReportSignal(questStepOnUse);
         TryShowUseDialogue();
-        //문 열리는 사운드 출력
-        //이동
-       
+        TryShowPassTalk();
+
         if (GameManager.Instance._enemyManager._isChase)
         {
             _time = Time.time + 3f;
@@ -196,6 +220,8 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         InventoryManager inventory = InventoryManager.instance;
         if (inventory == null || !inventory.HasItem(_keyItem))
         {
+            PlayLockedSound();
+
             if (TryShowLockedDescription())
                 return false;
 
@@ -214,6 +240,7 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
 
         inventory.UseItem(_keyItem);
         UnlockByKey();
+        PlayUnlockSound();
 
         // 연결된 도착 문이 같은 열쇠를 쓰면 함께 열어서 열쇠가 두 번 소모되지 않게 한다
         if (_endDoor != null && _endDoor._keyItem == _keyItem)
@@ -244,6 +271,26 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
 
         hasPlayedUseDialogue = true;
         talkManager.ShowTalk(talkTextOnUse);
+    }
+
+    // 지정한 퀘스트 진행 중에 문을 지나가면 한 번만 대사를 띄운다
+    private void TryShowPassTalk()
+    {
+        if (hasPlayedPassTalk || passTalkQuest == null || passTalkText == null)
+            return;
+
+        QuestManager manager = QuestManager.instance;
+        if (manager == null || manager.steps == null ||
+            manager.currentStep < 0 || manager.currentStep >= manager.steps.Count ||
+            manager.steps[manager.currentStep] != passTalkQuest)
+            return;
+
+        TalkManager talkManager = TalkManager.Instance;
+        if (talkManager == null)
+            return;
+
+        hasPlayedPassTalk = true;
+        talkManager.ShowTalk(passTalkText);
     }
 
     private bool CanUnlockForCurrentQuest()
@@ -286,14 +333,52 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
             TalkManager.Instance.ShowObjectInfo(objectInfo.objectName, objectInfo.description);
     }
 
-    // 잠긴 문을 상호작용했을 때 설명(objectInfo)이 있으면 잠김 대사 대신 설명을 띄운다
+    // 잠긴 문을 상호작용했을 때 독백(ItemTalk_JCY)이나 설명(objectInfo)이 있으면 잠김 대사 대신 그것을 띄운다
     private bool TryShowLockedDescription()
     {
+        if (TryGetComponent(out ItemTalk_JCY itemTalk) && itemTalk.TryShow())
+            return true;
+
         if (objectInfo == null || TalkManager.Instance == null)
             return false;
 
         ShowDescription();
         return true;
+    }
+
+    // ───────── 사운드 ─────────
+    private void PlayOpenSound()
+    {
+        float wait = _openSoundDelayUntil - Time.unscaledTime;
+        if (wait > 0f && isActiveAndEnabled)
+            StartCoroutine(PlaySoundAfter(wait, _openSound));
+        else
+            PlaySound(_openSound);
+    }
+
+    private void PlayLockedSound()
+    {
+        PlaySound(_lockedSound);
+    }
+
+    private void PlayUnlockSound()
+    {
+        AudioSource source = PlaySound(_unlockSound);
+        if (source != null && source.clip != null)
+            _openSoundDelayUntil = Time.unscaledTime + source.clip.length / Mathf.Max(0.01f, Mathf.Abs(source.pitch));
+    }
+
+    private IEnumerator PlaySoundAfter(float delay, SoundId id)
+    {
+        yield return new WaitForSecondsRealtime(delay);
+        PlaySound(id);
+    }
+
+    private static AudioSource PlaySound(SoundId id)
+    {
+        if (id != SoundId.None && SoundManager.Instance != null)
+            return SoundManager.Instance.PlaySFX(id);
+        return null;
     }
 
     // ───────── 세이브 ─────────

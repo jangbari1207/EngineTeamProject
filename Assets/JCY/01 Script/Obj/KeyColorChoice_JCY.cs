@@ -3,6 +3,8 @@ using UnityEngine;
 public class KeyColorChoice_JCY : MonoBehaviour
 {
     [SerializeField] private ItemSO blueKeyItem;
+    [Tooltip("열쇠를 얻었을 때 (SoundLibrary에 등록된 이름표)")]
+    [SerializeField] private SoundId pickupSound = SoundId.KeyPickup;
 
     private bool hasCollectedKey;
 
@@ -25,6 +27,8 @@ public class KeyColorChoice_JCY : MonoBehaviour
         }
 
         hasCollectedKey = true;
+        if (pickupSound != SoundId.None && SoundManager.Instance != null)
+            SoundManager.Instance.PlaySFX(pickupSound);
         CloseSelectionPanel();
     }
 
