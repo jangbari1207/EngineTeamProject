@@ -2236,6 +2236,7 @@ MonoBehaviour:
   choiceVisual:
     before: {fileID: 5862173934414310357, guid: 259c98736eacd7440adf7194542c1a5e, type: 3}
     afterUse: {fileID: 563789354125786788, guid: e6da9dfe82e3c474794bc6d72d20e5ef, type: 3}
+  saveId: Second_Floor_tileArt_JCY_PandentBox_3c9214e4
 --- !u!61 &111877843
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -21510,6 +21511,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KeyColorChoice_JCY
   blueKeyItem: {fileID: 11400000, guid: 4fe1351dd4f3f9a4fbe686532c5b2e0c, type: 2}
   pickupSound: 30
+  saveId: Second_Floor_tileArt_JCY_Square_65ab409d
 --- !u!114 &172018792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21540,8 +21542,8 @@ MonoBehaviour:
   isFakePicture: 0
   rewardItem: {fileID: 0}
   knocksToFall: 3
-  hiddenKeyVisual: {fileID: 0}
   fallDuration: 0.4
+  saveId: Second_Floor_tileArt_JCY_Square_5c1037a1
 --- !u!61 &172018794
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -22821,8 +22823,8 @@ MonoBehaviour:
   isFakePicture: 1
   rewardItem: {fileID: 11400000, guid: 7be25ac71f8178b479f3c71aecca3118, type: 2}
   knocksToFall: 3
-  hiddenKeyVisual: {fileID: 0}
   fallDuration: 0.4
+  saveId: Second_Floor_tileArt_JCY_Picture (1)_478393d9
 --- !u!212 &223778661
 SpriteRenderer:
   serializedVersion: 2
@@ -23988,6 +23990,9 @@ MonoBehaviour:
   speedButtonLabel: {fileID: 570714315}
   appearAnim: {fileID: 0}
   _isDisplay: 0
+  selectionPanel: {fileID: 0}
+  selectionButtons: []
+  pauseWhileSelecting: 1
 --- !u!114 &267723893
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24344,7 +24349,7 @@ MonoBehaviour:
   waveSortingLayer: 
   waveSortingOrder: 1000
   bloodTearEffect: {fileID: 0}
-  borderAlphaAtFirst: 0.6
+  borderAlphaAtFirst: 0.1
   borderAlphaPerDegree: 0.1
   borderFadeBaseDuration: 3
   borderFadeExtraPerDegree: 1
@@ -34189,6 +34194,7 @@ MonoBehaviour:
   noticeText: {fileID: 1897063385}
   needMatchMessage: "\uC131\uB0E5\uC774 \uD544\uC694\uD558\uB2E4."
   noticeTime: 1.5
+  saveId: Second_Floor_tileArt_JCY_Ample_6827118c
 --- !u!212 &658867665
 SpriteRenderer:
   serializedVersion: 2
@@ -40347,8 +40353,8 @@ MonoBehaviour:
   isFakePicture: 0
   rewardItem: {fileID: 0}
   knocksToFall: 3
-  hiddenKeyVisual: {fileID: 0}
   fallDuration: 0.4
+  saveId: "Second_Floor_tileArt_JCY_\uAE30\uB85D\uC9C0_82421b28"
 --- !u!212 &815015753
 SpriteRenderer:
   serializedVersion: 2
@@ -333271,7 +333277,7 @@ MonoBehaviour:
   appearPoints: []
   frenzyPoints: []
   invisiblePoints: []
-  isSafeRoom: 1
+  isSafeRoom: 0
   frenzyChance: 50
   encountChance: 10
   chaseTime: 13
@@ -333732,7 +333738,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 100
+  encountChance: 10
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
