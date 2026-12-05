@@ -12,5 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Main_GardenButlerMissing
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 필리아
-  dialogueText: "정원에도 집사가 없네"
+  speakerName: "\uD544\uB9AC\uC544"
+  dialogueText: "\uC815\uC6D0\uC5D0\uB3C4 \uC5C6\uB294\uAC74\uAC00... \uC870\uAE08\uB9CC
+    \uB354 \uCC3E\uC544\uBCFC\uAE4C?"
+  soundBeforeLine: 0
+  delayAfterSound: 0

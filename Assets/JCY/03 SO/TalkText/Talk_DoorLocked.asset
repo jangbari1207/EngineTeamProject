@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_DoorLocked
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 필리아
-  dialogueText: "이 문은 잠겨있는 것 같다."
+  speakerName: "\uD544\uB9AC\uC544"
+  dialogueText: "\uC544\uC9C1 \uAC08 \uC218 \uC5C6\uC5B4"
+  soundBeforeLine: 0
+  delayAfterSound: 0

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Main_GardenWellSound
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 필리아
-  dialogueText: "갑자기 메인홀에서 큰 소리가 들렸어"
+  speakerName: "\uD544\uB9AC\uC544"
+  dialogueText: "\uAC11\uC790\uAE30 \uD640\uC5D0\uC11C \uD070 \uC18C\uB9AC\uAC00
+    \uB4E4\uB838\uC5B4"
   soundBeforeLine: 40
   delayAfterSound: 0.6

@@ -12,5 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Main_ButlerGone
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 필리아
-  dialogueText: "집사가 사라졌다."
+  speakerName: "\uD544\uB9AC\uC544"
+  dialogueText: "\uC5B4\uB290\uC0CC\uAC00 \uC9D1\uC0AC\uAC00 \uC0AC\uB77C\uC84C\uB2E4.
+    \uC0AC\uC2E4 \uAF64\uB098 \uC7A5\uB09C\uC2A4\uB7EC\uC6B4 \uC131\uACA9\uC774\uB824\uB098?"
+  soundBeforeLine: 0
+  delayAfterSound: 0
