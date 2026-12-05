@@ -16,6 +16,13 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        if (TalkManager.AnyDisplaying)
+        {
+            AnimCompo.SetAnimation(Vector2.zero);
+            MoveCompo.SetDir(Vector2.zero);
+            return;
+        }
+
         Vector2 moveDir = InputCompo.MoveDir;
         AnimCompo.SetAnimation(moveDir);
         MoveCompo.SetDir(moveDir);
