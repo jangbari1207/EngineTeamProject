@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Playables;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 
 // 집사 사망 컷신 재생기.
 // PlayableDirector 와 같은 오브젝트에 붙인다. MainHallButlerReturn_JCY 가 메인홀 도착 시 PlayRoutine 을 호출한다.
@@ -30,6 +31,13 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     [SerializeField, Min(0f)] private float delayAfterBlackout = 1.5f;
     [Tooltip("플레이어를 기준점으로 옮길 때 걸리는 시간")]
     [SerializeField, Min(0f)] private float moveToHoldPointDuration = 0.3f;
+
+    [Header("화면 암전 (컷신 위치에 도착하면 화면을 까맣게 한 뒤 컷신 시작)")]
+    [SerializeField] private bool screenBlackout = true;
+    [Tooltip("화면이 완전히 까만 시간 (초). 이 동안 플레이어를 컷신 위치로 옮기고 불을 끈다")]
+    [SerializeField, Min(0f)] private float screenBlackoutDuration = 1f;
+    [Tooltip("까만 화면이 걷히는 시간 (초)")]
+    [SerializeField, Min(0f)] private float screenFadeOutDuration = 0.3f;
 
     private Player player;
     private bool isPlaying;
@@ -92,6 +100,10 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         BeginCutscene();
         AttachButlerWalkAnim();
 
+        // 0. 화면을 바로 까맣게
+        Image blackScreen = screenBlackout ? ShowBlackScreen() : null;
+        float blackStartedAt = Time.time;
+
         if (hold)
         {
             yield return MovePlayerTo(holdPosition);
@@ -100,11 +112,18 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
 
         // 1. 메인홀에 들어서면 플레이어 빛만 남기고 암전
         if (blackoutBeforeCutscene)
-        {
             TurnOffSceneLights();
-            if (delayAfterBlackout > 0f)
-                yield return new WaitForSeconds(delayAfterBlackout);
+
+        if (blackScreen != null)
+        {
+            // 까만 화면을 정해진 시간만큼 유지한 뒤 걷어내고 바로 컷신 시작
+            float remaining = screenBlackoutDuration - (Time.time - blackStartedAt);
+            if (remaining > 0f)
+                yield return new WaitForSeconds(remaining);
+            yield return FadeOutBlackScreen(blackScreen);
         }
+        else if (blackoutBeforeCutscene && delayAfterBlackout > 0f)
+            yield return new WaitForSeconds(delayAfterBlackout);
 
         if (director == null || director.playableAsset == null)
         {
@@ -135,6 +154,40 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         RestoreSceneLights();
         isPlaying = false;
         onFinished?.Invoke();
+    }
+
+    // 모든 UI 위를 덮는 까만 화면을 만든다
+    private Image ShowBlackScreen()
+    {
+        var canvasObject = new GameObject("CutsceneBlackScreen");
+        Canvas canvas = canvasObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 32000;
+
+        var imageObject = new GameObject("Black");
+        imageObject.transform.SetParent(canvasObject.transform, false);
+        Image image = imageObject.AddComponent<Image>();
+        image.color = Color.black;
+        image.raycastTarget = false;
+        RectTransform rect = image.rectTransform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        return image;
+    }
+
+    private IEnumerator FadeOutBlackScreen(Image image)
+    {
+        if (image == null)
+            yield break;
+
+        for (float elapsed = 0f; elapsed < screenFadeOutDuration; elapsed += Time.deltaTime)
+        {
+            image.color = new Color(0f, 0f, 0f, 1f - elapsed / screenFadeOutDuration);
+            yield return null;
+        }
+        Destroy(image.canvas.gameObject);
     }
 
     // 플레이어를 기준점으로 짧게 미끄러지듯 옮겨 그 자리에 세운다 (이동 입력은 BeginCutscene 에서 이미 막음)
@@ -237,6 +290,8 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
             if (sceneLight == null || !sceneLight.enabled || sceneLight == eyeLight)
                 continue;
             if (playerObject != null && sceneLight.transform.IsChildOf(playerObject.transform))
+                continue;
+            if (KeepLightOnInBlackout_JCY.ShouldKeepOn(sceneLight))
                 continue;
 
             if (sceneLight.lightType == Light2D.LightType.Global)

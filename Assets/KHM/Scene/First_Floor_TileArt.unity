@@ -486,10 +486,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -1335,10 +1331,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -6486,10 +6478,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -8552,10 +8540,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests:
   - {fileID: 11400000, guid: 3318f7cfc88c4b2e9c163f7da9a12267, type: 2}
   tempLockTalkText: {fileID: 11400000, guid: e3645b29d73d3b94aa76e4e1a9c2c406, type: 2}
@@ -10711,10 +10695,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -16888,10 +16868,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -21742,10 +21718,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -21924,10 +21896,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -22118,7 +22086,7 @@ MonoBehaviour:
   tracker: {fileID: 990318248}
   roller: {fileID: 990318250}
   timer: {fileID: 990318249}
-  catchDistance: 0.8
+  catchDistance: 0.9
 --- !u!4 &990318252
 Transform:
   m_ObjectHideFlags: 0
@@ -23824,6 +23792,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: covered-canvas
       objectReference: {fileID: 0}
+    - target: {fileID: -2253911629886400664, guid: 8f7d4d9e3d51e744b974c9c9fb4aec7c, type: 3}
+      propertyPath: m_Layer
+      value: 11
+      objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 8f7d4d9e3d51e744b974c9c9fb4aec7c, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -24214,10 +24186,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -24735,6 +24703,10 @@ PrefabInstance:
     - target: {fileID: -2253911629886400664, guid: 500aefda9e820d34ebf0da822e572ffa, type: 3}
       propertyPath: m_Name
       value: maid-room-clothes-rack
+      objectReference: {fileID: 0}
+    - target: {fileID: -2253911629886400664, guid: 500aefda9e820d34ebf0da822e572ffa, type: 3}
+      propertyPath: m_Layer
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 500aefda9e820d34ebf0da822e572ffa, type: 3}
       propertyPath: m_LocalScale.x
@@ -26704,10 +26676,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -81113,10 +81081,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -82929,10 +82893,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -83729,6 +83689,9 @@ MonoBehaviour:
   globalLightIntensity: 0
   delayAfterBlackout: 1.5
   moveToHoldPointDuration: 0.3
+  screenBlackout: 1
+  screenBlackoutDuration: 1
+  screenFadeOutDuration: 0.3
 --- !u!320 &1416344287
 PlayableDirector:
   m_ObjectHideFlags: 0
@@ -84429,6 +84392,7 @@ GameObject:
   - component: {fileID: 1454014363}
   - component: {fileID: 1454014362}
   - component: {fileID: 1454014361}
+  - component: {fileID: 1454014365}
   m_Layer: 11
   m_Name: LampDesk
   m_TagString: Untagged
@@ -84572,6 +84536,58 @@ Transform:
   m_Children: []
   m_Father: {fileID: 341293674}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1454014365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1454014360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 2
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 1
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 63a91bcc1fa7455dc954f91e0000000033ae90de61fe8858afad6d48eb940d1b
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 1
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
 --- !u!1001 &1454706140
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -87630,10 +87646,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -92843,19 +92855,27 @@ CompositeCollider2D:
         Y: 840000000
       - X: 730000000
         Y: 840000000
-    - - X: 730000000
-        Y: 820000000
-      - X: 690000000
-        Y: 820000000
-      - X: 690000000
+    - - X: 720000000
+        Y: 770000000
+      - X: 730000000
+        Y: 770000000
+      - X: 730000000
+        Y: 780000000
+      - X: 720000000
+        Y: 780000000
+      - X: 720000000
         Y: 810000000
       - X: 730000000
         Y: 810000000
-    - - X: 630000000
-        Y: 770000000
-      - X: 640000000
-        Y: 770000000
-      - X: 640000000
+      - X: 730000000
+        Y: 820000000
+      - X: 710000000
+        Y: 820000000
+      - X: 710000000
+        Y: 760000000
+      - X: 720000000
+        Y: 760000000
+    - - X: 640000000
         Y: 780000000
       - X: 660000000
         Y: 780000000
@@ -92865,27 +92885,7 @@ CompositeCollider2D:
         Y: 810000000
       - X: 620000000
         Y: 760000000
-      - X: 630000000
-        Y: 760000000
-    - - X: 720000000
-        Y: 800000000
-      - X: 710000000
-        Y: 800000000
-      - X: 710000000
-        Y: 790000000
-      - X: 720000000
-        Y: 790000000
-    - - X: 720000000
-        Y: 770000000
-      - X: 730000000
-        Y: 770000000
-      - X: 730000000
-        Y: 780000000
-      - X: 710000000
-        Y: 780000000
-      - X: 710000000
-        Y: 760000000
-      - X: 720000000
+      - X: 640000000
         Y: 760000000
     - - X: 200000000
         Y: 760000000
@@ -92949,28 +92949,22 @@ CompositeCollider2D:
       - {x: 65.99997, y: 85}
       - {x: 62, y: 84.99997}
       - {x: 62.000034, y: 83}
-    - - {x: 72.99997, y: 81}
+    - - {x: 71.99997, y: 76}
+      - {x: 72.00003, y: 77}
+      - {x: 73, y: 77.00003}
+      - {x: 72.99997, y: 78}
+      - {x: 72, y: 78.00003}
+      - {x: 72.00003, y: 81}
+      - {x: 73, y: 81.00003}
       - {x: 72.99997, y: 82}
-      - {x: 69, y: 81.99997}
-      - {x: 69.00003, y: 81}
-    - - {x: 62.99997, y: 76}
-      - {x: 63.000034, y: 77}
-      - {x: 64, y: 77.00003}
+      - {x: 71, y: 81.99997}
+      - {x: 71.00003, y: 76}
+    - - {x: 63.99997, y: 76}
       - {x: 64.00003, y: 78}
       - {x: 66, y: 78.00003}
       - {x: 65.99997, y: 81}
       - {x: 62, y: 80.99997}
       - {x: 62.000034, y: 76}
-    - - {x: 71.99997, y: 79}
-      - {x: 71.99997, y: 80}
-      - {x: 71, y: 79.99997}
-      - {x: 71.00003, y: 79}
-    - - {x: 71.99997, y: 76}
-      - {x: 72.00003, y: 77}
-      - {x: 73, y: 77.00003}
-      - {x: 72.99997, y: 78}
-      - {x: 71, y: 77.99997}
-      - {x: 71.00003, y: 76}
     - - {x: 19.999971, y: 74}
       - {x: 19.999971, y: 76}
       - {x: 11, y: 75.99997}
@@ -93531,7 +93525,17 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 16
-      m_TileSpriteIndex: 18
+      m_TileSpriteIndex: 17
+      m_TileMatrixIndex: 3
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
+  - first: {x: 63, y: 76, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 16
+      m_TileSpriteIndex: 15
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -93561,7 +93565,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 16
-      m_TileSpriteIndex: 15
+      m_TileSpriteIndex: 16
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -93571,7 +93575,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 16
-      m_TileSpriteIndex: 19
+      m_TileSpriteIndex: 10
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -93622,6 +93626,16 @@ Tilemap:
       serializedVersion: 2
       m_TileIndex: 16
       m_TileSpriteIndex: 15
+      m_TileMatrixIndex: 3
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
+  - first: {x: 71, y: 78, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 16
+      m_TileSpriteIndex: 18
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -93717,17 +93731,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741826
-  - first: {x: 69, y: 81, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 16
-      m_TileSpriteIndex: 18
-      m_TileMatrixIndex: 3
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741826
-  - first: {x: 70, y: 81, z: 0}
+  - first: {x: 71, y: 80, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 16
@@ -93741,7 +93745,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 16
-      m_TileSpriteIndex: 18
+      m_TileSpriteIndex: 19
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -94011,7 +94015,7 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 89
+  - m_RefCount: 90
     m_Data: {fileID: 11400000, guid: 18df64734d0afb7469da2dfd24544399, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 0
@@ -94034,7 +94038,7 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 4
+  - m_RefCount: 5
     m_Data: {fileID: -870394159, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 5
     m_Data: {fileID: -634874191, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
@@ -94046,11 +94050,11 @@ Tilemap:
     m_Data: {fileID: 974182886, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 6
     m_Data: {fileID: 1432735546, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
-  - m_RefCount: 2
+  - m_RefCount: 3
     m_Data: {fileID: 610837615, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
-  - m_RefCount: 4
+  - m_RefCount: 5
     m_Data: {fileID: -1118235624, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
-  - m_RefCount: 27
+  - m_RefCount: 25
     m_Data: {fileID: 621846170, guid: c0a792c73776b604c90dc4717bef2cf0, type: 3}
   - m_RefCount: 6
     m_Data: {fileID: -732517300, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
@@ -94109,7 +94113,7 @@ Tilemap:
       e31: 0
       e32: 7.48e-43
       e33: 7.43e-43
-  - m_RefCount: 89
+  - m_RefCount: 90
     m_Data:
       e00: 1
       e01: 0
@@ -94128,7 +94132,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 89
+  - m_RefCount: 90
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -94658,6 +94662,9 @@ MonoBehaviour:
   globalLightIntensity: 0
   delayAfterBlackout: 1.5
   moveToHoldPointDuration: 0.3
+  screenBlackout: 1
+  screenBlackoutDuration: 1
+  screenFadeOutDuration: 0.3
 --- !u!320 &1784510043
 PlayableDirector:
   m_ObjectHideFlags: 0
@@ -95004,10 +95011,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -95934,10 +95937,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -101598,10 +101597,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -102192,10 +102187,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -102849,10 +102840,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 11400000, guid: 9dd1e9b0d4cc4e5a8e5bb0410953b663, type: 2}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -102996,10 +102983,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -103619,10 +103602,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -103758,6 +103737,7 @@ MonoBehaviour:
   holdPlayerAtPoint: 1
   useHoldPosition: 1
   holdPosition: {x: 3, y: 1}
+  holdArriveRadius: 0.5
 --- !u!61 &2111000003
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -279593,10 +279573,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}

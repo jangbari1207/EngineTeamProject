@@ -42,6 +42,9 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
                 return false;
 
             hasStarted = true;
+            ButlerTrailFollow_JCY butlerFollow = FindFirstObjectByType<ButlerTrailFollow_JCY>();
+            if (butlerFollow != null)
+                butlerFollow.gameObject.SetActive(false);
             Helper butlerHelper = FindFirstObjectByType<Helper>();
             if (butlerHelper != null)
                 butlerHelper.gameObject.SetActive(false);
@@ -71,6 +74,9 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
         Helper butlerHelper = FindFirstObjectByType<Helper>();
         if (butlerHelper != null)
             butlerHelper.enabled = false;
+        ButlerTrailFollow_JCY butlerFollow = FindFirstObjectByType<ButlerTrailFollow_JCY>();
+        if (butlerFollow != null)
+            butlerFollow.enabled = false;
 
         if (playerEye != null)
             playerEye.OverrideStoryLightRadius(darknessRadius);
@@ -131,6 +137,8 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
                 sceneLight.lightType == Light2D.LightType.Global)
                 continue;
             if (player != null && sceneLight.transform.IsChildOf(player.transform))
+                continue;
+            if (KeepLightOnInBlackout_JCY.ShouldKeepOn(sceneLight))
                 continue;
 
             sceneLight.enabled = false;

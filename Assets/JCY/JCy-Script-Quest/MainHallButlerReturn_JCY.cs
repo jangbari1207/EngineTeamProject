@@ -25,13 +25,16 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
     [Tooltip("컷신이 재생되는 동안 플레이어를 아래 월드 위치에 세워 두고 끝날 때까지 고정")]
     [SerializeField] private bool useHoldPosition = true;
     [SerializeField] private Vector2 holdPosition = new Vector2(3f, 1f);
+    [Tooltip("플레이어가 위 컷신 위치에서 이 거리 안에 도착하면 컷신 시작 (콜라이더·기준점 대신 사용)")]
+    [SerializeField, Min(0.05f)] private float holdArriveRadius = 0.5f;
 
     private bool hasStarted;
     private Transform playerTransform;
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (hasStarted || triggerPoint != null || !other.CompareTag("Player"))
+        // 컷신 위치를 쓰면 콜라이더가 아니라 그 위치에 도착했을 때 시작한다 (Update)
+        if (hasStarted || useHoldPosition || triggerPoint != null || !other.CompareTag("Player"))
             return;
 
         if (IsMainHallQuestActive(out QuestManager manager))
@@ -40,7 +43,8 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
 
     private void Update()
     {
-        if (hasStarted || triggerPoint == null || !IsMainHallQuestActive(out QuestManager manager))
+        if (hasStarted || (!useHoldPosition && triggerPoint == null) ||
+            !IsMainHallQuestActive(out QuestManager manager))
             return;
 
         if (playerTransform == null)
@@ -51,8 +55,10 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
             playerTransform = player.transform;
         }
 
-        Vector2 offset = playerTransform.position - triggerPoint.position;
-        if (offset.sqrMagnitude <= triggerRadius * triggerRadius)
+        Vector2 center = useHoldPosition ? holdPosition : (Vector2)triggerPoint.position;
+        float radius = useHoldPosition ? holdArriveRadius : triggerRadius;
+        Vector2 offset = (Vector2)playerTransform.position - center;
+        if (offset.sqrMagnitude <= radius * radius)
             Begin(manager);
     }
 
@@ -62,7 +68,8 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
         if (useHoldPosition)
         {
             Gizmos.color = new Color(0.3f, 0.8f, 1f, 0.9f);
-            Gizmos.DrawWireSphere(holdPosition, 0.4f);
+            Gizmos.DrawWireSphere(holdPosition, holdArriveRadius);
+            return;
         }
 
         if (triggerPoint == null)
