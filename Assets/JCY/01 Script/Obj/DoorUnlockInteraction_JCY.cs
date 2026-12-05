@@ -14,7 +14,7 @@ public class DoorUnlockInteraction_JCY : MonoBehaviour, IObject_JCY, IObjectDesc
     [Header("대사")]
     [Tooltip("넣으면 아래 문자열 대신 이 대사를 쓴다")]
     [SerializeField] private TalkTextSO unlockTalkText;
-    [SerializeField] private string speakerName = "주인공";
+    [SerializeField] private string speakerName = TalkManager.PlayerName;
     [SerializeField] private string unlockDialogue = "어딘가로 향하는 문이 열린 것 같다.";
 
     [Header("퀘스트 / 설명 (선택)")]

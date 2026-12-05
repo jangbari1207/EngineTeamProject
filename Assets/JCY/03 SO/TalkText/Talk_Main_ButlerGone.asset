@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Main_ButlerGone
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 주인공
+  speakerName: 필리아
   dialogueText: "집사가 사라졌다."

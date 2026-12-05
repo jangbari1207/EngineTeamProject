@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6356e6bf3cf9f140b4b25335f2477a8, type: 3}
   m_Name: Ladder
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  itemName: Ladder
+  itemName: "\uC0AC\uB2E4\uB9AC"
   statToChange: 0
   amountToChangeStat: 0
   sprite: {fileID: 1833247098351559992, guid: 6404b3e54b4128d48b5f57eb5ebf8578, type: 3}

@@ -10,6 +10,20 @@ using UnityEngine.InputSystem;
 
 public class TalkManager : MonoSingleton<TalkManager>
 {
+    /// <summary>주인공 이름. 대사창 제목에 쓴다 (아이템 획득 독백 등)</summary>
+    public const string PlayerName = "필리아";
+
+    // 예전 대사 데이터에 남아 있는 화자 이름 → 주인공 이름으로 바꿔서 보여준다
+    private const string LegacyPlayerName = "주인공";
+
+    /// <summary>대사창 제목으로 보여줄 이름 ("주인공" 은 필리아로)</summary>
+    public static string ToDisplayName(string name)
+    {
+        if (string.IsNullOrEmpty(name))
+            return string.Empty;
+        return name.Trim() == LegacyPlayerName ? PlayerName : name;
+    }
+
     [SerializeField] private RectTransform talkPanel;
     [SerializeField] private float duration;
     [SerializeField] private TextMeshProUGUI titleTxt;
@@ -282,7 +296,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         _skipTypingRequested = false;
         _advanceRequested = false;
 
-        titleTxt.text = title ?? string.Empty;
+        titleTxt.text = ToDisplayName(title);
         descTxt.text = string.Empty;
         descTxt.maxVisibleCharacters = int.MaxValue;
 
@@ -337,7 +351,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         _skipTypingRequested = false;
         _advanceRequested = false;
 
-        titleTxt.text = title ?? string.Empty;
+        titleTxt.text = ToDisplayName(title);
         descTxt.text = string.Empty;
         descTxt.maxVisibleCharacters = int.MaxValue;
 
@@ -388,7 +402,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         _skipTypingRequested = false;
         _advanceRequested = false;
         talkPanel.DOKill();
-        titleTxt.text = speakerName ?? string.Empty;
+        titleTxt.text = ToDisplayName(speakerName);
         descTxt.text = string.Empty;
         descTxt.maxVisibleCharacters = int.MaxValue;
         bool wasDisplayed = _isDisplay;
@@ -440,7 +454,7 @@ public class TalkManager : MonoSingleton<TalkManager>
     public void TalkStart(string title = null , string desc = null)
     {
         talkPanel.DOKill();
-        titleTxt.text = title != null ? title : "오브젝트 이름 등";
+        titleTxt.text = title != null ? ToDisplayName(title) : "오브젝트 이름 등";
         descTxt.text = desc != null ? desc : "그에따른 설명";
         descTxt.maxVisibleCharacters = int.MaxValue;
 

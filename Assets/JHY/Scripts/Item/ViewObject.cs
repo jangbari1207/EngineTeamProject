@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class ViewObject : MonoBehaviour , IObject_JCY
+public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
 {
     public static bool IsOpen { get; private set; }
 
@@ -15,8 +15,15 @@ public class ViewObject : MonoBehaviour , IObject_JCY
     [SerializeField] private bool isFakePicture;
     [SerializeField] private ItemSO rewardItem;
     [SerializeField, Min(1)] private int knocksToFall = 3;
-    [SerializeField] private GameObject hiddenKeyVisual;
     [SerializeField, Min(0.05f)] private float fallDuration = 0.4f;
+
+    [Header("세이브 (가짜 그림일 때만 저장)")]
+    [Tooltip("오브젝트마다 다른 ID (비어 있으면 자동 생성)")]
+    [SerializeField] private string saveId;
+
+    // 떨어진 그림의 최종 모습 (연출과 불러오기에서 같이 사용)
+    private const float FallOffsetY = 0.35f;
+    private const float FallAngleZ = -80f;
 
     private bool isViewing;
     private int knockCount;
@@ -27,24 +34,6 @@ public class ViewObject : MonoBehaviour , IObject_JCY
     private void Awake()
     {
         pictureCollider = GetComponent<Collider2D>();
-        if (isFakePicture && hiddenKeyVisual == null && rewardItem != null && rewardItem.sprite != null)
-        {
-            hiddenKeyVisual = new GameObject("HiddenKeyVisual");
-            hiddenKeyVisual.transform.SetParent(transform.parent, true);
-            hiddenKeyVisual.transform.position = transform.position + Vector3.forward * 0.01f;
-            SpriteRenderer keyRenderer = hiddenKeyVisual.AddComponent<SpriteRenderer>();
-            keyRenderer.sprite = rewardItem.sprite;
-
-            SpriteRenderer pictureRenderer = GetComponent<SpriteRenderer>();
-            if (pictureRenderer != null)
-            {
-                keyRenderer.sortingLayerID = pictureRenderer.sortingLayerID;
-                keyRenderer.sortingOrder = pictureRenderer.sortingOrder - 1;
-            }
-        }
-
-        if (hiddenKeyVisual != null)
-            hiddenKeyVisual.SetActive(false);
 
         if (isFakePicture && viewImage != null)
         {
@@ -95,17 +84,12 @@ public class ViewObject : MonoBehaviour , IObject_JCY
         }
 
         SetView(false);
-        puzzleCompleted = true;
-        if (pictureCollider != null)
-            pictureCollider.enabled = false;
-
-        if (hiddenKeyVisual != null)
-            hiddenKeyVisual.SetActive(true);
+        ApplyCompleted();
 
         fallTween?.Kill();
         fallTween = DOTween.Sequence()
-            .Join(transform.DOMoveY(transform.position.y - 0.35f, fallDuration).SetEase(Ease.InQuad))
-            .Join(transform.DORotate(new Vector3(0f, 0f, -80f), fallDuration).SetEase(Ease.InQuad))
+            .Join(transform.DOMoveY(transform.position.y - FallOffsetY, fallDuration).SetEase(Ease.InQuad))
+            .Join(transform.DORotate(new Vector3(0f, 0f, FallAngleZ), fallDuration).SetEase(Ease.InQuad))
             .SetLink(gameObject);
 
         Debug.Log($"[ViewObject] 가짜 그림이 떨어졌고 {rewardItem.itemName}을 인벤토리에 넣었습니다.", this);
@@ -126,6 +110,44 @@ public class ViewObject : MonoBehaviour , IObject_JCY
         if (isViewing) SetView(false);
     }
 
+    // 퍼즐을 푼 뒤 상태 (더 이상 클릭/상호작용 안 됨)
+    // 보상 열쇠는 획득 알림으로 보여주므로 바닥에 열쇠 그림을 따로 남기지 않는다
+    private void ApplyCompleted()
+    {
+        puzzleCompleted = true;
+        if (pictureCollider != null)
+            pictureCollider.enabled = false;
+    }
+
+    // ───────── 세이브 ─────────
+    // 일반 그림은 저장할 상태가 없으므로 null → 저장 대상에서 빠짐
+    public string SaveId => isFakePicture ? saveId : null;
+    public int RestoreOrder => SaveOrder_JCY.WorldObject;
+
+    public string CaptureState()
+    {
+        return JsonUtility.ToJson(new FlagSaveData_JCY { done = puzzleCompleted });
+    }
+
+    public void RestoreState(string json)
+    {
+        FlagSaveData_JCY data = JsonUtility.FromJson<FlagSaveData_JCY>(json);
+        if (!data.done || puzzleCompleted)
+            return;
+
+        // 떨어지는 연출 없이 떨어진 결과 모습만 적용 (보상 열쇠는 인벤토리 세이브에 이미 반영됨)
+        ApplyCompleted();
+        fallTween?.Kill();
+        transform.position += Vector3.down * FallOffsetY;
+        transform.rotation = Quaternion.Euler(0f, 0f, FallAngleZ);
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        SaveIdUtility_JCY.EnsureId(this, ref saveId);
+    }
+#endif
 
 }
 
