@@ -35,7 +35,7 @@ public class Eye_JCY : IOrgansEffects_JCY
     private EyeWavePulse wavePulse;
     private BloodTearPuddle bloodTearPuddle;
     private float normalLightRadius;
-
+    private Color normalLightColor;
     public override int CurrentDegree => degree;
     /// <summary>플레이어 시야 빛 (암전 연출에서 이 빛만 남길 때 사용)</summary>
     public Light2D StoryLight => light;
@@ -51,6 +51,7 @@ public class Eye_JCY : IOrgansEffects_JCY
     {
         if (light != null)
         {
+            normalLightColor = light.color;
             normalLightRadius = light.pointLightOuterRadius > 0f ? light.pointLightOuterRadius : currentLight;
             light.pointLightOuterRadius = normalLightRadius * GetVisionMultiplier();
         }
@@ -181,7 +182,7 @@ public class Eye_JCY : IOrgansEffects_JCY
     private void ApplyDegree()
     {
         if (light != null)
-            light.color = Color.white;
+            light.color = normalLightColor;
     }
 
     private float GetVisionMultiplier()

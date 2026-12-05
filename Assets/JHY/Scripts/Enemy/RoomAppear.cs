@@ -51,7 +51,7 @@ public class RoomAppear : MonoBehaviour
 
     private bool CanSpawnIn(Room room)
     {
-        return room != null && !room.isSafeRoom && !room.noEncount && room.frenzyPoints.Length > 0;
+        return EnemyUnlock.CanAppear && room != null && !room.isSafeRoom && !room.noEncount && room.frenzyPoints.Length > 0;
     }
 
     private void Enter(Room room)
