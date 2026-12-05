@@ -89,21 +89,10 @@ public sealed class PasswordDoorUI : MonoBehaviour
 
     private void BindGroupButtons()
     {
-        Button[] buttons = buttonGroup != null
-            ? buttonGroup.GetComponentsInChildren<Button>(true)
-            : System.Array.Empty<Button>();
+        if (buttonGroup == null)
+            return;
 
-        // buttonGroup에 버튼이 없으면(잘못 연결됨) 패널 전체에서 버튼을 찾는다
-        if (buttons.Length == 0 && passwordPanel != null)
-        {
-            if (buttonGroup != null)
-                Debug.LogWarning($"Button Group '{buttonGroup.name}' 아래에 버튼이 없어 '{passwordPanel.name}' 패널에서 버튼을 찾습니다. Button Group에 LockButtons를 연결하세요.", this);
-            buttons = passwordPanel.GetComponentsInChildren<Button>(true);
-        }
-
-        if (buttons.Length == 0)
-            Debug.LogWarning("비밀번호 문 UI에서 숫자 버튼을 하나도 찾지 못했습니다.", this);
-
+        Button[] buttons = buttonGroup.GetComponentsInChildren<Button>(true);
         for (int i = 0; i < buttons.Length; i++)
         {
             Button button = buttons[i];

@@ -29,6 +29,9 @@ public class TalkManager : MonoSingleton<TalkManager>
     protected override void Awake()
     {
         base.Awake();
+
+        // 씬에 켜진 채로 저장돼 있어도 시작할 때는 대사창이 닫힌 상태 (Start 에서 패널을 숨긴다)
+        _isDisplay = false;
         if (speedButton == null && talkPanel != null)
             speedButton = talkPanel.GetComponentInChildren<Button>(true);
 

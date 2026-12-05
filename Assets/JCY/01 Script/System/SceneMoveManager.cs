@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SceneMoveManager : MonoSingleton<SceneMoveManager>
 {
+    public int nextScenenum;
     public void MoveScene(int a)
     {
         StartCoroutine(SceneCo(a));
@@ -13,5 +15,13 @@ public class SceneMoveManager : MonoSingleton<SceneMoveManager>
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(a);
         yield return null;
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            MoveScene(nextScenenum);
+        }
     }
 }
