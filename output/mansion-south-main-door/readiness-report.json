@@ -1,0 +1,20 @@
+{
+  "interview_id": "4cd2f56c-2601-4775-8092-c2a40bb2f1b9",
+  "type": "brownfield",
+  "status": "ready",
+  "rounds": 1,
+  "final_ambiguity": 0.05,
+  "threshold": 0.2,
+  "scores": {
+    "goal": 1,
+    "constraints": 0.96,
+    "criteria": 0.9,
+    "context": 0.9
+  },
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json",
+    "sprite": "1_MainHall_MainDoor.aseprite",
+    "preview": "1_MainHall_MainDoor-placement.png"
+  }
+}

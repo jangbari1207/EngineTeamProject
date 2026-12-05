@@ -1,0 +1,153 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "cbf6908e-d70b-42a1-9ccb-49108809d132",
+    "type": "brownfield",
+    "initial_idea": "맵에 배치할 상호작용 오브젝트를 하나씩 인터뷰하고 탑다운 픽셀 아트로 제작한다.",
+    "objects": [
+      "1_MaidRoom_Mirror",
+      "1_MaidRoom_Window",
+      "1_MaidRoom_Wardrobe",
+      "1_Storage_Canvas"
+    ],
+    "current_object": null,
+    "rounds": [
+      {
+        "round": 1,
+        "target": "Constraint Clarity",
+        "question": "메이드 방에서 플레이어가 조사할 거울은 어디에 놓여 있나요?",
+        "rationale": "배치에 따라 거울의 실루엣, 받침, 유리면을 그릴 공간이 달라진다.",
+        "object": "1_MaidRoom_Mirror",
+        "answer": "48×48 사이즈 캔버스. 거울 형태는 2번(탁상거울).",
+        "scores": {
+          "goal": 1,
+          "constraints": 0.94,
+          "criteria": 0.9,
+          "context": 0.8
+        },
+        "ambiguity": 0.07
+      },
+      {
+        "round": 1,
+        "target": "Constraint Clarity",
+        "question": "메이드 방의 불투명한 창문은 어느 벽에 배치하나요?",
+        "rationale": "벽 방향이 창틀과 창턱의 투시를 결정한다.",
+        "object": "1_MaidRoom_Window",
+        "answer": "화면 위쪽 벽. 한 타일 32픽셀, 창틀 포함 대략 126×64.",
+        "scores": {
+          "goal": 1,
+          "constraints": 0.98,
+          "criteria": 0.94,
+          "context": 0.9
+        },
+        "ambiguity": 0.035
+      },
+      {
+        "round": 1,
+        "target": "Goal Clarity",
+        "question": "플레이어가 천을 걷어내면 맵에서 무엇이 보이나요?",
+        "rationale": "상호작용 후 상태가 덮인 스프라이트와 짝을 이룰 후속 아트를 결정한다.",
+        "object": "1_Storage_Canvas",
+        "answer": "천을 걷으면 자줏빛 레이디 코트를 입은 흑장발 여성(빨간 눈)의 그림이 드러난다.",
+        "scores": {
+          "goal": 1,
+          "constraints": 0.98,
+          "criteria": 0.98,
+          "context": 0.98
+        },
+        "ambiguity": 0.013
+      }
+    ],
+    "current_ambiguity": 0.013,
+    "threshold": 0.2,
+    "codebase_context": {
+      "object_data": "Assets/JCY/03 SO/Objinfo/1_MaidRoom_Mirror.asset",
+      "description": "조금 금이 간 거울이다. 어긋난 얼굴이 보인다.",
+      "default_delivery": "64×64픽셀 Aseprite",
+      "references_missing_in_checkout": [
+        "docs/art/object-sprite-style.md",
+        "docs/art/pea-soup-approved.png"
+      ],
+      "unverified_reference_candidates": [
+        "Assets/KHM/Art1/pea_soup_16.aseprite",
+        "Assets/KHM/Art1/pea_soup_16 1.aseprite"
+      ],
+      "existing_covered_canvas": "output/covered-canvas/covered-canvas.aseprite"
+    },
+    "pending_round": null,
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "new_entities": [
+          {
+            "name": "탁상거울",
+            "type": "월드 소품",
+            "fields": [
+              "48×48",
+              "받침",
+              "가는 금",
+              "어긋난 얼굴 반사"
+            ],
+            "relationships": [
+              "메이드 방 화장대 위에 놓임"
+            ]
+          }
+        ],
+        "stability_ratio": null
+      },
+      {
+        "object": "1_MaidRoom_Window",
+        "round": 1,
+        "new_entities": [
+          {
+            "name": "불투명 유리창",
+            "type": "월드 소품",
+            "fields": [
+              "126×64",
+              "창틀 포함"
+            ],
+            "relationships": [
+              "메이드 방 위쪽 벽에 설치"
+            ]
+          }
+        ],
+        "stability_ratio": null
+      },
+      {
+        "object": "1_Storage_Canvas",
+        "round": 1,
+        "new_entities": [
+          {
+            "name": "창고 캔버스",
+            "type": "상호작용 소품",
+            "fields": [
+              "덮인 상태",
+              "공개 상태",
+              "48×48"
+            ],
+            "relationships": [
+              "기존 나무 이젤에 놓임"
+            ]
+          },
+          {
+            "name": "여성 초상화",
+            "type": "그림",
+            "fields": [
+              "자줏빛 레이디 코트",
+              "검은 장발",
+              "붉은 눈"
+            ],
+            "relationships": [
+              "천을 걷으면 드러남"
+            ]
+          }
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "complete",
+    "wardrobe_status": "사용자가 별도 제작"
+  }
+}

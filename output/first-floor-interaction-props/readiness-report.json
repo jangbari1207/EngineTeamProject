@@ -1,0 +1,23 @@
+{
+  "interview_id": "cbf6908e-d70b-42a1-9ccb-49108809d132",
+  "object": "1_MaidRoom_Mirror",
+  "status": "ready",
+  "type": "brownfield",
+  "rounds": 1,
+  "final_ambiguity": 0.07,
+  "threshold": 0.2,
+  "scores": {
+    "goal": 1,
+    "constraints": 0.94,
+    "criteria": 0.9,
+    "context": 0.8
+  },
+  "weakest_dimension": "Context Clarity",
+  "verification": "Aseprite에서 다시 연 32×32, RGBA 1프레임, 두 레이어. 투명 PNG와 6배 정수 확대 비교 완료.",
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "asset_path": "1_MaidRoom_Mirror.aseprite"
+  }
+}

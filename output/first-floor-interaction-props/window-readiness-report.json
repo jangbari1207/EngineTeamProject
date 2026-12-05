@@ -1,0 +1,21 @@
+{
+  "interview_id": "cbf6908e-d70b-42a1-9ccb-49108809d132",
+  "object": "1_MaidRoom_Window",
+  "type": "brownfield",
+  "rounds": 1,
+  "status": "ready",
+  "threshold": 0.2,
+  "final_ambiguity": 0.035,
+  "weakest_dimension": "Context Clarity",
+  "scores": {
+    "goal": 1,
+    "constraints": 0.98,
+    "criteria": 0.94,
+    "context": 0.9
+  },
+  "artifacts": {
+    "spec": "window-clarified-spec.md",
+    "state": "interview-state.json",
+    "sprite": "1_MaidRoom_Window.aseprite"
+  }
+}

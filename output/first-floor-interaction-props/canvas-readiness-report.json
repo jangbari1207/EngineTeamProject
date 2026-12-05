@@ -1,0 +1,20 @@
+{
+  "interview_id": "cbf6908e-d70b-42a1-9ccb-49108809d132",
+  "type": "brownfield",
+  "object": "1_Storage_Canvas",
+  "status": "ready",
+  "rounds": 1,
+  "final_ambiguity": 0.013,
+  "threshold": 0.2,
+  "scores": {
+    "goal": 1,
+    "constraints": 0.98,
+    "criteria": 0.98,
+    "context": 0.98
+  },
+  "artifacts": {
+    "spec": "canvas-clarified-spec.md",
+    "state": "interview-state.json",
+    "sprite": "1_Storage_Canvas.aseprite"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "4cd2f56c-2601-4775-8092-c2a40bb2f1b9",
+    "type": "brownfield",
+    "initial_idea": "저택 메인 홀의 화면 아래쪽 벽에 붙는 폭 128픽셀 대문. 직각 시점에서의 식별성을 해결한다.",
+    "rounds": [
+      {
+        "round": 1,
+        "target": "Constraint Clarity",
+        "question": "바로 위에서 보이는 면만으로 표현할까요, 아니면 실내 쪽 문짝 면을 몇 픽셀 보여줘도 될까요?",
+        "rationale": "허용되는 면이 중앙 이음새, 문턱, 잠금쇠 등 입구를 알아보게 할 단서의 선택을 결정한다.",
+        "answer": "윗면만 보이게",
+        "scores": {
+          "goal": 1,
+          "constraints": 0.96,
+          "criteria": 0.9,
+          "context": 0.9
+        },
+        "ambiguity": 0.05
+      }
+    ],
+    "current_ambiguity": 0.05,
+    "threshold": 0.2,
+    "codebase_context": {
+      "object": "1_MainHall_MainDoor",
+      "dialogue_source": "Assets/JCY/Resources/ItemTalk/ItemTalkData.asset:142",
+      "interaction": "굳게 잠겨 열리지 않는다.",
+      "tile_size": 32,
+      "width_px": 128,
+      "placement": "화면 아래쪽 벽"
+    },
+    "pending_round": null,
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "new_entities": [
+          "저택 대문",
+          "두 문짝",
+          "문설주",
+          "돌 문턱"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "complete"
+  }
+}
