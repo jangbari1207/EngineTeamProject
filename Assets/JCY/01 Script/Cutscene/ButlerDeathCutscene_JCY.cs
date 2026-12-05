@@ -11,6 +11,7 @@ using UnityEngine.UI;
 // - 먼저 플레이어 빛만 남기고 암전한 뒤 잠깐 기다렸다가 타임라인을 재생한다.
 // - 재생 동안 플레이어 이동을 막고, 눈(시야 빛) 스크립트가 빛 반경을 덮어쓰지 않게 잠근다.
 // - 타임라인에 "집사 컷신 대사" 마커를 놓으면 그 시점에 대사를 띄우고, 대사가 끝날 때까지 타임라인을 멈춘다.
+// - 컷신이 끝나면 씬의 불을 전부 끄고(플레이어 시야 빛은 옵션), 창고 촛불(LampDesk)을 다시 주울 수 있게 되돌린다.
 [RequireComponent(typeof(PlayableDirector))]
 public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
 {
@@ -38,6 +39,30 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     [SerializeField, Min(0f)] private float screenBlackoutDuration = 1f;
     [Tooltip("까만 화면이 걷히는 시간 (초)")]
     [SerializeField, Min(0f)] private float screenFadeOutDuration = 0.3f;
+
+    [Header("컷신이 끝난 뒤 소등 (켜 두면 불을 다시 켜지 않고 전부 끔)")]
+    [Tooltip("컷신이 끝나도 불을 다시 켜지 않는다. 컷신 동안 남겨 둔 불(LampDesk 등 KeepLightOnInBlackout_JCY)까지 모두 끈다")]
+    [SerializeField] private bool lightsOffAfterFinish = true;
+    [Tooltip("소등할 때 플레이어 시야 빛(눈)과 플레이어에 붙은 빛은 남긴다. 끄면 화면이 완전히 깜깜해진다")]
+    [SerializeField] private bool keepPlayerLightAfterFinish = true;
+
+    [Header("창고 촛불 다시 놓기 (소등 뒤 원래 자리에서 다시 주울 수 있게)")]
+    [SerializeField] private bool respawnStorageCandle = true;
+    [Tooltip("다시 놓을 창고 촛불 (ItemGiver). 비우면 씬에서 이름이 LampDesk 인 ItemGiver 를 찾는다")]
+    [SerializeField] private ItemGiver storageCandle;
+    [Tooltip("다시 주울 수 있는 촛불 개수")]
+    [SerializeField, Min(1)] private int storageCandleQuantity = 1;
+    [Tooltip("소등 뒤 창고 촛불이 다시 생기기까지 기다리는 시간 (초)")]
+    [SerializeField, Min(0f)] private float storageCandleRespawnDelay = 0f;
+    [Tooltip("다시 놓인 창고 촛불의 불빛(Light2D)을 켠다. 꺼진 저택에서 촛불 위치가 보인다")]
+    [SerializeField] private bool relightStorageCandle = true;
+    [Tooltip("소등할 때 플레이어 인벤토리의 촛불을 하나 뺀다 (들고 있던 촛불도 꺼진 것으로 침)")]
+    [SerializeField] private bool removeCandleFromInventory = true;
+    [Tooltip("인벤토리에서 뺄 촛불 아이템. 비우면 이름이 아래와 같은 아이템을 뺀다")]
+    [SerializeField] private ItemSO candleItem;
+    [SerializeField] private string candleItemName = "촛불";
+
+    private const string StorageCandleObjectName = "LampDesk";
 
     private Player player;
     private bool isPlaying;
@@ -72,20 +97,17 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
             director.playOnAwake = false;
     }
 
-    /// <summary>인스펙터 이벤트나 시그널에서 부를 때 사용</summary>
     public void Play()
     {
         if (!isPlaying)
             StartCoroutine(PlayRoutine());
     }
 
-    /// <summary>컷신을 처음부터 끝까지 재생하고 끝나면 돌아온다. holdPoint 를 주면 플레이어를 그 자리로 옮겨 고정한다</summary>
     public IEnumerator PlayRoutine(Transform holdPoint = null)
     {
         return holdPoint != null ? PlayRoutineInternal(true, holdPoint.position) : PlayRoutineInternal(false, Vector3.zero);
     }
 
-    /// <summary>컷신을 재생하는 동안 플레이어를 이 월드 위치로 옮겨 끝날 때까지 고정한다</summary>
     public IEnumerator PlayRoutineAt(Vector3 holdPosition)
     {
         return PlayRoutineInternal(true, holdPosition);
@@ -110,7 +132,6 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
             PinPlayer();
         }
 
-        // 1. 메인홀에 들어서면 플레이어 빛만 남기고 암전
         if (blackoutBeforeCutscene)
             TurnOffSceneLights();
 
@@ -137,7 +158,6 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         director.Play();
         yield return null;
 
-        // 대사로 멈춰 있는 동안(속도 0)에도 state 는 Playing 이라 계속 기다린다
         while (runningTalkCount > 0 ||
                (director.state == PlayState.Playing && director.time < director.duration))
             yield return null;
@@ -151,9 +171,119 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     private void FinishCutscene()
     {
         EndCutscene();
-        RestoreSceneLights();
+        if (lightsOffAfterFinish)
+        {
+            TurnOffAllLightsAfterCutscene();
+            if (removeCandleFromInventory)
+                RemoveCandleFromInventory();
+        }
+        else
+            RestoreSceneLights();
+
         isPlaying = false;
+
+        if (respawnStorageCandle)
+        {
+            if (storageCandleRespawnDelay > 0f)
+                StartCoroutine(RespawnStorageCandleAfterDelay());
+            else
+                RespawnStorageCandle();
+        }
+
         onFinished?.Invoke();
+    }
+
+    // 컷신이 끝난 뒤: 컷신 동안 남겨 둔 불까지 씬의 Light2D 를 전부 끈다 (플레이어 빛은 옵션으로 남김).
+    // 끈 불은 turnedOffLights 에 모아 두므로 나중에 RestoreSceneLights 로 다시 켤 수 있다.
+    private void TurnOffAllLightsAfterCutscene()
+    {
+        Light2D eyeLight = playerEye != null ? playerEye.StoryLight : null;
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+
+        foreach (Light2D sceneLight in FindObjectsByType<Light2D>(FindObjectsSortMode.None))
+        {
+            if (sceneLight == null || !sceneLight.enabled)
+                continue;
+            if (keepPlayerLightAfterFinish &&
+                (sceneLight == eyeLight ||
+                 (playerObject != null && sceneLight.transform.IsChildOf(playerObject.transform))))
+                continue;
+
+            if (sceneLight.lightType == Light2D.LightType.Global)
+            {
+                if (!dimmedGlobalLights.ContainsKey(sceneLight))
+                {
+                    dimmedGlobalLights.Add(sceneLight, sceneLight.intensity);
+                    sceneLight.intensity = globalLightIntensity;
+                }
+                continue;
+            }
+
+            sceneLight.enabled = false;
+            turnedOffLights.Add(sceneLight);
+        }
+    }
+
+    // 들고 있던 촛불도 꺼진 것으로 보고 인벤토리에서 하나 뺀다
+    private void RemoveCandleFromInventory()
+    {
+        InventoryManager inventory = InventoryManager.instance;
+        if (inventory == null || inventory.itemSlot == null)
+            return;
+
+        foreach (ItemSlot slot in inventory.itemSlot)
+        {
+            if (slot == null || slot.itemData == null || slot.quantity <= 0)
+                continue;
+
+            bool isCandle = candleItem != null
+                ? slot.itemData == candleItem
+                : !string.IsNullOrWhiteSpace(candleItemName) && slot.itemData.itemName == candleItemName;
+            if (!isCandle)
+                continue;
+
+            slot.RemoveOne();
+            inventory.RefreshSlotVisuals();
+            return;
+        }
+    }
+
+    private IEnumerator RespawnStorageCandleAfterDelay()
+    {
+        yield return new WaitForSeconds(storageCandleRespawnDelay);
+        RespawnStorageCandle();
+    }
+
+    /// <summary>창고 촛불(ItemGiver)을 원래 자리에 다시 놓아 플레이어가 다시 주울 수 있게 한다</summary>
+    public void RespawnStorageCandle()
+    {
+        ItemGiver candle = storageCandle != null ? storageCandle : FindStorageCandle();
+        if (candle == null)
+        {
+            Debug.LogWarning($"집사 사망 컷신: 창고 촛불({StorageCandleObjectName})을 찾지 못해 다시 놓지 못했습니다. Inspector 의 Storage Candle 에 넣어 주세요.", this);
+            return;
+        }
+
+        candle.gameObject.SetActive(true);
+        // ItemGiver 는 남은 개수만 저장·복원하므로, 불러오기와 같은 방법으로 개수를 되돌린다 (세이브에도 그대로 남음)
+        candle.RestoreState(JsonUtility.ToJson(new ItemGiverSaveData_JCY { quantity = storageCandleQuantity }));
+
+        if (!relightStorageCandle)
+            return;
+
+        foreach (Light2D candleLight in candle.GetComponentsInChildren<Light2D>(true))
+        {
+            candleLight.enabled = true;
+            turnedOffLights.Remove(candleLight);
+        }
+    }
+
+    private static ItemGiver FindStorageCandle()
+    {
+        foreach (ItemGiver giver in FindObjectsByType<ItemGiver>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (giver != null && giver.name == StorageCandleObjectName)
+                return giver;
+        return null;
     }
 
     // 모든 UI 위를 덮는 까만 화면을 만든다
@@ -211,8 +341,6 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         SetPlayerPosition(playerTransform, body, target);
     }
 
-    // 타임라인에 묶인 컷신용 집사(CutsceneButler/Body/Normal/Sprite)에 걷기 애니메이션을 붙인다.
-    // 걷는 방향은 타임라인이 움직이는 Body 를 보고 정한다 (경련 흔들림은 Normal 이라 걷기로 치지 않음)
     private void AttachButlerWalkAnim()
     {
         if (director == null || director.playableAsset == null)
@@ -237,7 +365,6 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         }
     }
 
-    // 컷신이 끝날 때까지 플레이어를 지금 자리에 묶어 둔다 (물리 밀림·대시도 막음)
     private void PinPlayer()
     {
         Player targetPlayer = player != null ? player : FindFirstObjectByType<Player>();
@@ -279,7 +406,6 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         }
     }
 
-    // 플레이어 시야 빛과 플레이어에 붙은 빛만 남기고 씬의 Light2D 를 끈다. 글로벌 라이트는 끄지 않고 세기만 낮춘다
     private void TurnOffSceneLights()
     {
         Light2D eyeLight = playerEye != null ? playerEye.StoryLight : null;
@@ -309,7 +435,6 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         }
     }
 
-    /// <summary>암전으로 끈 불을 다시 켠다 (추격전이 끝날 때 등 밖에서 호출)</summary>
     public void RestoreSceneLights()
     {
         foreach (Light2D sceneLight in turnedOffLights)

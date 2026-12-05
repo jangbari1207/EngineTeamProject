@@ -6478,8 +6478,9 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  tempLockQuests: []
-  tempLockTalkText: {fileID: 0}
+  tempLockQuests:
+  - {fileID: 11400000, guid: 4b810656ec6d419d89325681b6e1ff2c, type: 2}
+  tempLockTalkText: {fileID: 11400000, guid: af89dcab9eeca3144a7bf4d45d23a92d, type: 2}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -11133,11 +11134,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.19
+      value: 2.09
       objectReference: {fileID: 0}
     - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.9
+      value: 2.37
       objectReference: {fileID: 0}
     - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11170,6 +11171,14 @@ PrefabInstance:
     - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1553245445066999177, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1553245445066999177, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 1215147439
       objectReference: {fileID: 0}
     - target: {fileID: 3192650056205129782, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: tracker
@@ -13637,6 +13646,7 @@ Transform:
   - {fileID: 548973169}
   - {fileID: 810788311}
   - {fileID: 1920722888}
+  - {fileID: 849177972}
   - {fileID: 1652755609}
   - {fileID: 1341902228}
   - {fileID: 1182470012}
@@ -17834,7 +17844,7 @@ MonoBehaviour:
   talkKey: 1_Caffeteria_DeaedBody
   completeWhenDoorUnlocked: {fileID: 0}
   completeWhenItemObtained: {fileID: 0}
-  isSelect: 0
+  isSelect: 1
   choices:
   - text: "\uAC00\uC838\uAC04\uB2E4"
     giveItem: {fileID: 11400000, guid: afa3cd136b0e3c845b347e70663caf86, type: 2}
@@ -19801,6 +19811,108 @@ Transform:
   m_Children: []
   m_Father: {fileID: 959355596}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &849177971
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 849177972}
+  - component: {fileID: 849177974}
+  - component: {fileID: 849177973}
+  m_Layer: 0
+  m_Name: Boundery_Guest (5)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &849177972
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849177971}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 9.11, y: 44.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1532816334}
+  m_Father: {fileID: 565597228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &849177973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849177971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 731ef7f475ba48e4abec780b5940a362, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDetourTalkZone_JCY
+  activeQuests:
+  - {fileID: 11400000, guid: c0bddc7026004962986d2ffef70cc1d7, type: 2}
+  dialogueLines:
+  - {fileID: 11400000, guid: e31f275956774ce89dc543d3fd86c43d, type: 2}
+  - {fileID: 11400000, guid: 0db50d776e0843e58cd07ea3ebce43f5, type: 2}
+  repeatDialogueLines:
+  - {fileID: 11400000, guid: 0db50d776e0843e58cd07ea3ebce43f5, type: 2}
+  playOnlyOnce: 0
+  delayBetweenLines: 3
+  blockerCollider: {fileID: 1532816335}
+--- !u!61 &849177974
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849177971}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -3.8027692, y: -0.780056}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 12.17673, y: 6.131302}
+  m_EdgeRadius: 0
 --- !u!1 &855854968
 GameObject:
   m_ObjectHideFlags: 0
@@ -23923,10 +24035,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemTalk_JCY
   talkData: {fileID: 0}
-  talkKey: 
+  talkKey: 1_Storage_Canvas
   completeWhenDoorUnlocked: {fileID: 0}
   completeWhenItemObtained: {fileID: 0}
-  isSelect: 0
+  isSelect: 1
   choices:
   - text: "\uAC77\uC5B4 \uB0B8\uB2E4"
     giveItem: {fileID: 0}
@@ -83692,6 +83804,16 @@ MonoBehaviour:
   screenBlackout: 1
   screenBlackoutDuration: 1
   screenFadeOutDuration: 0.3
+  lightsOffAfterFinish: 1
+  keepPlayerLightAfterFinish: 1
+  respawnStorageCandle: 1
+  storageCandle: {fileID: 0}
+  storageCandleQuantity: 1
+  storageCandleRespawnDelay: 0
+  relightStorageCandle: 1
+  removeCandleFromInventory: 1
+  candleItem: {fileID: 0}
+  candleItemName: "\uCD1B\uBD88"
 --- !u!320 &1416344287
 PlayableDirector:
   m_ObjectHideFlags: 0
@@ -85906,6 +86028,84 @@ Transform:
   m_Children: []
   m_Father: {fileID: 168318878}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1532816333
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1532816334}
+  - component: {fileID: 1532816335}
+  m_Layer: 0
+  m_Name: Boundery_Guest (6)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1532816334
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532816333}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 8.28, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 849177972}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1532816335
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532816333}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.99857473, y: -0.780056}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 6.5683413, y: 6.131302}
+  m_EdgeRadius: 0
 --- !u!1001 &1535061857
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94632,6 +94832,7 @@ GameObject:
   - component: {fileID: 1784510043}
   - component: {fileID: 1784510042}
   - component: {fileID: 1784510044}
+  - component: {fileID: 1784510049}
   m_Layer: 0
   m_Name: ButlerDeathCutscene
   m_TagString: Untagged
@@ -94656,7 +94857,19 @@ MonoBehaviour:
   lockPlayer: 1
   onFinished:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1784510049}
+        m_TargetAssemblyTypeName: ButlerMonsterChase, Assembly-CSharp
+        m_MethodName: StartChase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   blackoutBeforeCutscene: 1
   dimGlobalLight: 1
   globalLightIntensity: 0
@@ -94665,6 +94878,16 @@ MonoBehaviour:
   screenBlackout: 1
   screenBlackoutDuration: 1
   screenFadeOutDuration: 0.3
+  lightsOffAfterFinish: 1
+  keepPlayerLightAfterFinish: 1
+  respawnStorageCandle: 1
+  storageCandle: {fileID: 0}
+  storageCandleQuantity: 1
+  storageCandleRespawnDelay: 0
+  relightStorageCandle: 1
+  removeCandleFromInventory: 1
+  candleItem: {fileID: 0}
+  candleItemName: "\uCD1B\uBD88"
 --- !u!320 &1784510043
 PlayableDirector:
   m_ObjectHideFlags: 0
@@ -94801,6 +95024,21 @@ Transform:
   - {fileID: 1746891384}
   m_Father: {fileID: 1416344285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1784510049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1784510041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6df78fbf0f3f1d4ad066c110e202f8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButlerMonsterChase
+  butler: {fileID: 224846180}
+  director: {fileID: 990318251}
+  endRoom: {fileID: 435098359}
 --- !u!1 &1787217655
 GameObject:
   m_ObjectHideFlags: 0
@@ -98887,6 +99125,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1920722888}
   - component: {fileID: 1920722887}
+  - component: {fileID: 1920722889}
   m_Layer: 0
   m_Name: Boundery_Guest
   m_TagString: Untagged
@@ -98955,6 +99194,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 565597228}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1920722889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920722886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 731ef7f475ba48e4abec780b5940a362, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDetourTalkZone_JCY
+  activeQuests:
+  - {fileID: 11400000, guid: c0bddc7026004962986d2ffef70cc1d7, type: 2}
+  dialogueLines:
+  - {fileID: 11400000, guid: 67825f73f8604fb684e1ad656c2c3756, type: 2}
+  repeatDialogueLines: []
+  playOnlyOnce: 1
+  delayBetweenLines: 3
+  blockerCollider: {fileID: 0}
 --- !u!1001 &1925626570
 PrefabInstance:
   m_ObjectHideFlags: 0
