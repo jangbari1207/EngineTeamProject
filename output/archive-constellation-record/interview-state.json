@@ -1,0 +1,210 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "b1b9156b-8d15-47f3-8736-66321da862ec",
+    "type": "brownfield",
+    "initial_idea": "천문대에서 관측한 별자리를 기록 보관소의 별자리 기록서와 대조하는 퍼즐을 설계한다.",
+    "rounds": [
+      {
+        "round": 1,
+        "target": "Goal Clarity",
+        "question": "플레이어가 같은 별자리를 찾아내면 끝인가요, 아니면 기록을 대조해 달라진 별까지 짚어내야 하나요?",
+        "rationale": "비교의 목적에 따라 기록서에 실을 도형과 망원경에서 관측할 단서가 달라진다.",
+        "answer": "2. 관측한 별자리 식별하기. 기록서의 세 후보 중 망원경에서 본 별자리를 고른다.",
+        "scores": {
+          "goal": 0.95,
+          "constraints": 0.56,
+          "criteria": 0.7,
+          "context": 0.75
+        },
+        "ambiguity": 0.24,
+        "gaps": {
+          "goal": "식별 방식 확정",
+          "constraints": "관측 도안이 기존 자산인지 신규 창작인지 미정",
+          "criteria": "세 후보에서 정답을 식별할 특징 미정",
+          "context": "정확한 관측 화면 미확인"
+        }
+      },
+      {
+        "round": 2,
+        "target": "Constraint Clarity",
+        "question": "망원경에 보일 별자리는 이미 정해져 있나요, 아니면 기록서 후보 세 개와 함께 새로 디자인할까요?",
+        "rationale": "관측 원본이 있어야 기록서 정답의 별 위치와 방향을 맞출 수 있다.",
+        "answer": "별자리를 새로 디자인한다. 기록서 해상도는 128×96픽셀.",
+        "scores": {
+          "goal": 1,
+          "constraints": 0.98,
+          "criteria": 0.96,
+          "context": 0.9
+        },
+        "ambiguity": 0.03,
+        "gaps": {
+          "goal": "관측한 도형을 식별한다.",
+          "constraints": "해상도와 신규 제작 확정",
+          "criteria": "점의 방향과 상대 배치 일치",
+          "context": "입력 및 씬 연결 별도"
+        }
+      },
+      {
+        "round": 3,
+        "target": "Constraint Clarity",
+        "question": "기록지 한 장의 캔버스를 세로 96×128로 바꿀까요, 기존 128×96 안에 세로 종이를 넣을까요?",
+        "rationale": "기존 가로 해상도와 새 세로 스케치를 어떤 방식으로 조합할지에 따라 별 도형의 표시 크기가 달라진다.",
+        "answer": "1. 세로 96×128픽셀.",
+        "scores": {
+          "goal": 1,
+          "constraints": 1,
+          "criteria": 0.98,
+          "context": 0.9
+        },
+        "ambiguity": 0.02
+      }
+    ],
+    "current_ambiguity": 0.02,
+    "threshold": 0.2,
+    "codebase_context": {
+      "archive": "Assets/JCY/Resources/ItemTalk/ItemTalkData.asset:226",
+      "telescope": "Assets/JCY/Resources/ItemTalk/ItemTalkData.asset:232",
+      "chart": "Assets/JCY/Resources/ItemTalk/ItemTalkData.asset:244",
+      "progression": [
+        "2.12 천문대 망원경 퍼즐",
+        "2.13 숨겨진 기록소 개방"
+      ],
+      "existing_record": "빈 기록지는 날짜조차 없는 빈 양식이다.",
+      "input_rule": "조사한 퀘스트와 조사 문구에는 구체적 정답 입력 방식이 명시되지 않았다."
+    },
+    "pending_round": null,
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "관측 별자리",
+            "type": "단서",
+            "fields": [
+              "별 배치"
+            ],
+            "relationships": [
+              "세 후보 중 하나에 대응"
+            ]
+          },
+          {
+            "name": "기록서",
+            "type": "게임 소품",
+            "fields": [
+              "후보 도해 세 개"
+            ],
+            "relationships": [
+              "관측 별자리 식별에 사용"
+            ]
+          }
+        ],
+        "new": [
+          "관측 별자리",
+          "기록서"
+        ],
+        "stability_ratio": null
+      },
+      {
+        "round": 2,
+        "stable": [
+          "관측 별자리",
+          "기록서"
+        ],
+        "changed": [],
+        "new": [
+          "후보 도안"
+        ],
+        "removed": [],
+        "stability_ratio": 0.6666666666666666,
+        "entities": [
+          {
+            "name": "관측 별자리",
+            "fields": [
+              "돛",
+              "별 5개"
+            ],
+            "relationships": [
+              "후보 II와 일치"
+            ]
+          },
+          {
+            "name": "기록서",
+            "fields": [
+              "128×96"
+            ],
+            "relationships": [
+              "후보 도안 세 개 수록"
+            ]
+          },
+          {
+            "name": "후보 도안",
+            "fields": [
+              "갈고리",
+              "돛",
+              "번개"
+            ],
+            "relationships": [
+              "관측 별자리와 비교"
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "stable": [
+          "관측 별자리",
+          "후보 도안"
+        ],
+        "changed": [
+          "기록서 → 낱장 기록지"
+        ],
+        "new": [],
+        "removed": [],
+        "stability_ratio": 1,
+        "entities": [
+          {
+            "name": "관측 별자리",
+            "type": "단서",
+            "fields": [
+              "돛",
+              "별 5개"
+            ],
+            "relationships": [
+              "B와 대응"
+            ]
+          },
+          {
+            "name": "낱장 기록지",
+            "type": "게임 소품",
+            "fields": [
+              "96×128",
+              "상단 제목",
+              "하단 날짜",
+              "종이 한 장"
+            ],
+            "relationships": [
+              "한 장에 후보 도안 하나"
+            ]
+          },
+          {
+            "name": "후보 도안",
+            "type": "도해",
+            "fields": [
+              "A",
+              "B",
+              "C"
+            ],
+            "relationships": [
+              "각각 다른 낱장에 표시"
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "complete",
+    "revision_request": "낱장 한 장당 별자리 한 개. 스케치처럼 상단 제목, 중앙의 별과 연결선, 우측 하단 날짜. 두 번째 참조의 종이색과 가장자리를 단순화한다."
+  }
+}
