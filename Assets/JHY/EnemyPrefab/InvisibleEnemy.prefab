@@ -151,7 +151,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.42, g: 0.78, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
+  nightVisionDark: {r: 0.02, g: 0.1, b: 0.3, a: 1}
+  nightVisionLight: {r: 0.7, g: 0.95, b: 1, a: 1}
+  glowColor: {r: 0.3, g: 0.85, b: 1, a: 1}
+  glowStrength: 0.62
+  glowLayerScales:
+  - 1.06
+  - 1.2
+  - 1.42
+  glowLayerAlphas:
+  - 0.85
+  - 0.5
+  - 0.28
+  glowPulseAmount: 0.15
+  glowPulseSpeed: 5
+  sparkleFlash: 0.25
+  sparkleSpeed: 9
   colorChangeDuration: 0.5
   holdDuration: 2
   restoreDuration: 0.5
@@ -267,8 +286,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1215147439
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3399763519989605968, guid: 6ed70fabd399dcd42a36ce74890dbe52, type: 3}

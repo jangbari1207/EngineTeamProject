@@ -11134,11 +11134,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.19
+      value: 2.09
       objectReference: {fileID: 0}
     - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.9
+      value: 2.37
       objectReference: {fileID: 0}
     - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11171,6 +11171,14 @@ PrefabInstance:
     - target: {fileID: 490228935098870452, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1553245445066999177, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1553245445066999177, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 1215147439
       objectReference: {fileID: 0}
     - target: {fileID: 3192650056205129782, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: tracker
@@ -94824,6 +94832,7 @@ GameObject:
   - component: {fileID: 1784510043}
   - component: {fileID: 1784510042}
   - component: {fileID: 1784510044}
+  - component: {fileID: 1784510049}
   m_Layer: 0
   m_Name: ButlerDeathCutscene
   m_TagString: Untagged
@@ -94848,7 +94857,19 @@ MonoBehaviour:
   lockPlayer: 1
   onFinished:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1784510049}
+        m_TargetAssemblyTypeName: ButlerMonsterChase, Assembly-CSharp
+        m_MethodName: StartChase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   blackoutBeforeCutscene: 1
   dimGlobalLight: 1
   globalLightIntensity: 0
@@ -95003,6 +95024,21 @@ Transform:
   - {fileID: 1746891384}
   m_Father: {fileID: 1416344285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1784510049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1784510041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6df78fbf0f3f1d4ad066c110e202f8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButlerMonsterChase
+  butler: {fileID: 224846180}
+  director: {fileID: 990318251}
+  endRoom: {fileID: 435098359}
 --- !u!1 &1787217655
 GameObject:
   m_ObjectHideFlags: 0
