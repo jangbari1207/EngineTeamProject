@@ -43,3 +43,9 @@ MonoBehaviour:
     sound: {fileID: 11400000, guid: 76911b2995c649f698b7d5911d167d69, type: 2}
   - id: 100
     sound: {fileID: 11400000, guid: 03df3cc97e5e488fb2b8a0bd6cdc4e6c, type: 2}
+  - id: 101
+    sound: {fileID: 11400000, guid: ed0589bd826c41c39ec1491827f31fbb, type: 2}
+  - id: 102
+    sound: {fileID: 11400000, guid: 0d82bb0b69834b43b00190197d2233fc, type: 2}
+  - id: 103
+    sound: {fileID: 11400000, guid: 9440c6dd5a2c4ccb85b8ea5498ea335c, type: 2}

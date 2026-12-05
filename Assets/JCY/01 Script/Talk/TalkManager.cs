@@ -399,7 +399,21 @@ public class TalkManager : MonoSingleton<TalkManager>
                 yield return new WaitForSecondsRealtime(dialogue.delayAfterSound);
         }
 
-        yield return ShowTalkRoutine(dialogue.speakerName, dialogue.dialogueText, isLastLine);
+        // 한 SO 에 여러 줄이 있으면 차례로. 마지막 줄만 부른 쪽의 isLastLine 을 따른다
+        IReadOnlyList<string> lines = dialogue.Lines;
+        int last = lines.Count - 1;
+        for (int i = 0; i <= last; i++)
+        {
+            bool isFinal = i == last;
+            yield return ShowTalkRoutine(dialogue.speakerName, lines[i], isFinal && isLastLine);
+
+            if (!isFinal)
+            {
+                yield return WaitForNextLine(dialogue.delayBetweenLines);
+                if (!_isDisplay)
+                    yield break;   // 중간에 대사창이 닫혔으면 그만
+            }
+        }
     }
 
     public IEnumerator ShowTalkRoutine(string speakerName, string dialogue, bool isLastLine = true)

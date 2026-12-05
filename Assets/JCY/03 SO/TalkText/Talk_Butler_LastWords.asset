@@ -12,5 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Butler_LastWords
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 집사
-  dialogueText: "아가씨... 안녕히.."
+  speakerName: "\uC9D1\uC0AC"
+  dialogueLines:
+  - "\uC544\uAC00\uC528... \uC548\uB155\uD788.."
+  delayBetweenLines: 1.5
+  dialogueText: 
+  soundBeforeLine: 0
+  delayAfterSound: 0

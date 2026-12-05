@@ -62,6 +62,12 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     [SerializeField] private ItemSO candleItem;
     [SerializeField] private string candleItemName = "촛불";
 
+    [Header("BGM (타임라인 재생이 시작되면 바꾸고, 컷신이 끝나도 그대로 유지)")]
+    [Tooltip("컷신 재생 시작부터 틀 BGM. None이면 BGM을 바꾸지 않음")]
+    [SerializeField] private SoundId bgmFromStart = SoundId.TensePianoMusicBox;
+    [Tooltip("기존 BGM에서 넘어가는 시간(초)")]
+    [SerializeField, Min(0f)] private float bgmFade = 0.5f;
+
     private const string StorageCandleObjectName = "LampDesk";
 
     private Player player;
@@ -157,7 +163,10 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
             yield break;
         }
 
-        // 2. 컷신 재생
+        // 2. 컷신 재생 (이때부터 긴박한 BGM)
+        if (bgmFromStart != SoundId.None && SoundManager.Instance != null)
+            SoundManager.Instance.PlayBGM(bgmFromStart, bgmFade);
+
         director.time = 0;
         director.Play();
         yield return null;

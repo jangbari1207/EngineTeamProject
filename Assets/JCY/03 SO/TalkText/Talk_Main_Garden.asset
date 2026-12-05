@@ -12,5 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Main_Garden
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 필리아
-  dialogueText: "집사랑 평소에 자주 가던 정원으로 가자."
+  speakerName: "\uD544\uB9AC\uC544"
+  dialogueLines:
+  - "\uC9D1\uC0AC\uB791 \uD3C9\uC18C\uC5D0 \uC790\uC8FC \uAC00\uB358 \uC815\uC6D0\uC73C\uB85C
+    \uAC00\uC790."
+  delayBetweenLines: 1.5
+  dialogueText: 
+  soundBeforeLine: 0
+  delayAfterSound: 0

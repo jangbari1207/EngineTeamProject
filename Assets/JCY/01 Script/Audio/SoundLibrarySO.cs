@@ -32,6 +32,9 @@ public enum SoundId
 
     // BGM · 환경음 (PlayBGM으로 재생)
     GardenGrass = 100,    // 정원 안에서 깔리는 바람에 풀 흔들리는 소리
+    MansionAmbience = 101,// 저택 기본 사운드 (빈 공간의 공허한 소리, 평소에 깔림)
+    ParlorMusicBox = 102, // 응접실 BGM (차이콥스키 6월 뱃노래 오르골)
+    TensePianoMusicBox = 103,// 긴박한 BGM (공포 피아노 루프 + 오르골 겹친 버전, 정원 밖 소란 연출)
 
     // 심장박동
     HeartbeatB = 20,

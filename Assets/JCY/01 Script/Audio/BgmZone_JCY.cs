@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // 플레이어가 이 트리거 영역 안에 있는 동안만 BGM(환경음)을 바꿔 튼다.
-// 들어오면 지정한 BGM으로 크로스페이드, 나가면 들어오기 전 BGM으로 되돌린다 (없었으면 끈다).
+// 들어오면 지정한 BGM으로 크로스페이드, 나가면 들어오기 전 BGM으로 되돌린다 (없었으면 기본 BGM, DefaultBgm_JCY).
 // 예) Boundery_Garden 에 붙여서 정원 안에서만 풀소리가 나게 한다.
 // 같은 소리를 쓰는 영역이 여러 개 겹쳐 있어도 마지막 영역을 나갈 때만 되돌린다.
 [RequireComponent(typeof(Collider2D))]
@@ -91,6 +91,8 @@ public class BgmZone_JCY : MonoBehaviour
 
         previousBgm.TryGetValue(bgm, out SoundSO previous);
         previousBgm.Remove(bgm);
+        if (previous == null)
+            previous = DefaultBgm_JCY.GetFallback(manager);   // 돌아갈 BGM이 없으면 기본 BGM으로
 
         // 그 사이 다른 BGM(추격 등)으로 바뀌었으면 건드리지 않는다
         if (manager.CurrentBGM != manager.GetSound(bgm))

@@ -12,5 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Father_01
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 아버지
-  dialogueText: "필리아, 아래층 식당의 손님들이 포도주를 엎지른 모양이구나.\n메이드 방의 청소 도구를 가져다 주렴."
+  speakerName: "\uC544\uBC84\uC9C0"
+  dialogueLines:
+  - "\uD544\uB9AC\uC544, \uC544\uB798\uCE35 \uC2DD\uB2F9\uC758 \uC190\uB2D8\uB4E4\uC774
+    \uD3EC\uB3C4\uC8FC\uB97C \uC5CE\uC9C0\uB978 \uBAA8\uC591\uC774\uAD6C\uB098.\n\uBA54\uC774\uB4DC
+    \uBC29\uC758 \uCCAD\uC18C \uB3C4\uAD6C\uB97C \uAC00\uC838\uB2E4 \uC8FC\uB834."
+  delayBetweenLines: 1.5
+  dialogueText: 
+  soundBeforeLine: 0
+  delayAfterSound: 0

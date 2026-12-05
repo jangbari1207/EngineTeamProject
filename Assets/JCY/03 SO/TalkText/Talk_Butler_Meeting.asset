@@ -12,5 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Butler_Meeting
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 집사
-  dialogueText: "아버지를 만나러 가실 시간입니다."
+  speakerName: "\uC9D1\uC0AC"
+  dialogueLines:
+  - "\uC544\uBC84\uC9C0\uB97C \uB9CC\uB098\uB7EC \uAC00\uC2E4 \uC2DC\uAC04\uC785\uB2C8\uB2E4."
+  delayBetweenLines: 1.5
+  dialogueText: 
+  soundBeforeLine: 0
+  delayAfterSound: 0

@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Main_ButlerRoom
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 집사
-  dialogueText: "방이 좀 허전하죠? 아직 짐을 전부 옮기지 못했거든요."
+  speakerName: "\uC9D1\uC0AC"
+  dialogueLines:
+  - "\uBC29\uC774 \uC880 \uD5C8\uC804\uD558\uC8E0? \uC544\uC9C1 \uC9D0\uC744 \uC804\uBD80
+    \uC62E\uAE30\uC9C0 \uBABB\uD588\uAC70\uB4E0\uC694."
+  delayBetweenLines: 1.5
+  dialogueText: 
   soundBeforeLine: 0
   delayAfterSound: 0

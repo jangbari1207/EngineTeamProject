@@ -13754,6 +13754,7 @@ GameObject:
   - component: {fileID: 569192529}
   - component: {fileID: 569192528}
   - component: {fileID: 569192527}
+  - component: {fileID: 569192530}
   m_Layer: 0
   m_Name: Boundery_Guest (1)
   m_TagString: Untagged
@@ -13859,6 +13860,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 13.225939, y: 11.167366}
   m_EdgeRadius: 0
+--- !u!114 &569192530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 569192525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2d2860c0f38477ea951ff7edc715886, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BgmZone_JCY
+  bgm: 102
+  fade: 1.5
 --- !u!1001 &571230791
 PrefabInstance:
   m_ObjectHideFlags: 0

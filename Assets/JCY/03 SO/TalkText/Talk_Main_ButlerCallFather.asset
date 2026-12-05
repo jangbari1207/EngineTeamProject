@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Main_ButlerCallFather
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 집사
-  dialogueText: "필리아, 공작님이 찾으십니다."
+  speakerName: "\uC9D1\uC0AC"
+  dialogueLines:
+  - "\uD544\uB9AC\uC544, \uACF5\uC791\uB2D8\uC774 \uCC3E\uC73C\uC2ED\uB2C8\uB2E4."
+  delayBetweenLines: 1.5
+  dialogueText: 
   soundBeforeLine: 0
   delayAfterSound: 0

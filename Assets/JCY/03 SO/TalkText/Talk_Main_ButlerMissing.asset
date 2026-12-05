@@ -12,5 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Main_ButlerMissing
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 필리아
-  dialogueText: "이제 다시 밝아졌긴한데 집사는 어디갔지?"
+  speakerName: "\uD544\uB9AC\uC544"
+  dialogueLines:
+  - "\uC774\uC81C \uB2E4\uC2DC \uBC1D\uC544\uC84C\uAE34\uD55C\uB370 \uC9D1\uC0AC\uB294
+    \uC5B4\uB514\uAC14\uC9C0?"
+  delayBetweenLines: 1.5
+  dialogueText: 
+  soundBeforeLine: 0
+  delayAfterSound: 0

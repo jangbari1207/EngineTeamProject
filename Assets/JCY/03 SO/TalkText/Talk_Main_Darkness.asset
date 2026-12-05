@@ -12,5 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Main_Darkness
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: 필리아
-  dialogueText: "갑자기 주변이 어두워졌다.\n집사님? 어디간거지..\n어두우니까 일단 창고에서 촛불을 찾자."
+  speakerName: "\uD544\uB9AC\uC544"
+  dialogueLines:
+  - "\uAC11\uC790\uAE30 \uC8FC\uBCC0\uC774 \uC5B4\uB450\uC6CC\uC84C\uB2E4.\n\uC9D1\uC0AC\uB2D8?
+    \uC5B4\uB514\uAC04\uAC70\uC9C0..\n\uC5B4\uB450\uC6B0\uB2C8\uAE4C \uC77C\uB2E8
+    \uCC3D\uACE0\uC5D0\uC11C \uCD1B\uBD88\uC744 \uCC3E\uC790."
+  delayBetweenLines: 1.5
+  dialogueText: 
+  soundBeforeLine: 0
+  delayAfterSound: 0

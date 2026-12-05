@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: Talk_Main_NoCafe
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
   speakerName: "\uD544\uB9AC\uC544"
-  dialogueText: "\uC815\uC6D0\uC740 \uC5EC\uAE30 \uBC18\uB300 \uBC29\uD5A5\uC774\uC5C8\uB358
+  dialogueLines:
+  - "\uC815\uC6D0\uC740 \uC5EC\uAE30 \uBC18\uB300 \uBC29\uD5A5\uC774\uC5C8\uB358
     \uAC83 \uAC19\uC544."
+  delayBetweenLines: 1.5
+  dialogueText: 
   soundBeforeLine: 0
   delayAfterSound: 0
