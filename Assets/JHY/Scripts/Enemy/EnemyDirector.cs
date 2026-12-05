@@ -85,6 +85,7 @@ public class EnemyDirector : MonoBehaviour
 
         if (!IsChasing)
         {
+            if (!EnemyUnlock.CanAppear) return;  
             roller.AddVoltage();
             if (tracker.IsSafe) return;
             if (roller.Roll(room, tracker.Steps)) StartChase(room);
