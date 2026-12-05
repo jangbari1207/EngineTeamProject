@@ -310111,8 +310111,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7929379db1557146ac86f87754d6fae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomCameraController
-  cam: {fileID: 0}
-  player: {fileID: 0}
+  cam: {fileID: 1995657343}
+  player: {fileID: 1293211371}
   slideTime: 0.6
 --- !u!4 &1220450037
 Transform:
@@ -310380,8 +310380,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 413578dd14e113b41a3d96e6030a9ffa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FadePanel_JCY
-  holdDuration: 1
-  fadeOutDuration: 0.2
+  blackHoldDuration: 0.25
+  returnDuration: 0
 --- !u!114 &1238753606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323453,7 +323453,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1753739524
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -329727,8 +329727,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98a1210bc51c0d14aa8a7919b543b824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTracker
-  player: {fileID: 0}
-  grid: {fileID: 0}
+  player: {fileID: 1293211371}
+  grid: {fileID: 1194874251}
   safeZones: []
 --- !u!114 &1981888300
 MonoBehaviour:
