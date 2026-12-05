@@ -19,6 +19,7 @@ public class EnemyDirector : MonoBehaviour
     }
     public bool IsChasing { get; private set; }
     private bool _caught;
+    private Room _endRoom;   // 설정되면 이 방에 들어가야만 추격 종료 (시간·안전방 무시)
 
     private void OnEnable()
     {
@@ -38,14 +39,20 @@ public class EnemyDirector : MonoBehaviour
         {
             if (enemy.WaitingAppear)           
             {
-                EndChase();
+                if (_endRoom == null) EndChase();
                 return;
             }
-            if (!enemy.IsLosing) enemy.LosePlayer(tracker.PPosition);
+            if (!enemy.IsLosing && !enemy.GaveUp) enemy.LosePlayer(tracker.PPosition);
         }
-        else if (enemy.IsLosing)
+        else if (enemy.IsLosing || (_endRoom != null && enemy.GaveUp))
         {
             enemy.ResumeChase();
+        }
+
+        if (_endRoom != null)
+        {
+            CheckCatch();
+            return;
         }
 
         if (enemy.GaveUp)
@@ -91,7 +98,7 @@ public class EnemyDirector : MonoBehaviour
             return;
         }
 
-        if (room.isSafeRoom || timer.IsOver)
+        if (_endRoom != null ? room == _endRoom : (room.isSafeRoom || timer.IsOver))
         {
             EndChase();
             return;
@@ -107,6 +114,18 @@ public class EnemyDirector : MonoBehaviour
         _caught = false;
         timer.Begin(room.chaseTime);
         enemy.Appear(room.GetRandomPosition(), room.spawnDelay);
+    }
+
+    public void StartChaseAt(Vector2 pos, Room endRoom = null)
+    {
+        _endRoom = endRoom;
+        Room room = Room.Find(pos);
+        IsChasing = true;
+        _caught = false;
+        timer.Begin(room != null ? room.chaseTime : 0f);
+        enemy.transform.position = new Vector3(pos.x, pos.y, enemy.transform.position.z);
+        enemy.SetVisible(true);
+        enemy.ResumeChase();
     }
 
     private void FollowToRoom(Room room, Vector2 exitPos, Vector2 oldEntryPos)
@@ -125,6 +144,7 @@ public class EnemyDirector : MonoBehaviour
     {
         Debug.Log("추적 종료! 남은시간=" + timer.Remaining);
         IsChasing = false;
+        _endRoom = null;
         timer.Stop();
         roller.MarkChaseEnded(tracker.Steps);
         if (enemy.IsVisibleNow) enemy.LeavePuddle();   
