@@ -30,6 +30,9 @@ public enum SoundId
     // 장기
     EyePulse = 50,        // 눈 파동이 퍼질 때 (단발성 띵)
 
+    // BGM · 환경음 (PlayBGM으로 재생)
+    GardenGrass = 100,    // 정원 안에서 깔리는 바람에 풀 흔들리는 소리
+
     // 심장박동
     HeartbeatB = 20,
     HeartBeat1 = 21,

@@ -14,11 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 8
   questCode: 1.08
-  content: "\uC6B0\uBB3C \uCABD\uC73C\uB85C \uB098\uAE30\uC9C0."
+  content: "\uC815\uC6D0\uC73C\uB85C \uAC00\uBCF4\uC790"
   goal: "\uC124\uC815 \uC804\uB2EC"
-  transformationNote: 
-  npcDialogue: "\uC6B0\uBB3C \uCABD\uC73C\uB85C \uB098\uAC04\uB2E4. \uAF2C\uB86C\uD55C
-    \uC18C\uB9AC\uAC00 \uB4E4\uB9B0\uB2E4"
+  transformationNote:
+  npcDialogue: "\uC815\uC6D0\uC73C\uB85C \uAC00\uBCF4\uC790"
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

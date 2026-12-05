@@ -46,16 +46,11 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
     [SerializeField] private TalkTextSO followupTalkTextOnUse;
     [SerializeField] private TalkTextSO lockedTalkText;
 
-    [Header("특정 퀘스트 중에 이 문을 지나가면 대사 (한 번)")]
-    [Tooltip("지금 진행 중인 퀘스트가 이것일 때만 대사가 나온다")]
-    [SerializeField] private QuestStepData passTalkQuest;
-    [SerializeField] private TalkTextSO passTalkText;
-    private bool hasPlayedPassTalk;
-
-    [Header("특정 퀘스트 중에는 이 문으로 못 가게 막고 대사")]
-    [Tooltip("지금 진행 중인 퀘스트가 이것이면 문이 열리지 않고 아래 대사가 나온다")]
-    [SerializeField] private QuestStepData blockQuest;
-    [SerializeField] private TalkTextSO blockTalkText;
+    [Header("특정 퀘스트 동안 임시로 잠김")]
+    [Tooltip("지금 진행 중인 퀘스트가 이 목록에 있으면 잠긴 문처럼 열리지 않는다. 퀘스트가 넘어가면 다시 열린다.\n연결된 도착 문(_endDoor)에 넣어도 이 문까지 같이 잠긴다")]
+    [SerializeField] private QuestStepData[] tempLockQuests;
+    [Tooltip("임시로 잠겼을 때 대사. 비우면 기본 대사(필리아 - 이 문은 잠겨있는 것 같아)")]
+    [SerializeField] private TalkTextSO tempLockTalkText;
 
     [Header("설명")]
     [SerializeField] private ObjectDescriptionSO objectInfo;
@@ -91,7 +86,7 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
             return;
         }
 
-        if (TryBlockForCurrentQuest())
+        if (TryTempLockForCurrentQuest())
             return;
 
         if (_keyItem != null && !_keyUnlocked && !TryUnlockWithKeyItem())
@@ -200,7 +195,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         if (questStepOnUse != null && QuestManager.instance != null)
             QuestManager.instance.ReportSignal(questStepOnUse);
         TryShowUseDialogue();
-        TryShowPassTalk();
 
         if (GameManager.Instance._enemyManager._isChase)
         {
@@ -281,40 +275,49 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         talkManager.ShowTalk(talkTextOnUse);
     }
 
-    // 지정한 퀘스트 진행 중에 문을 지나가면 한 번만 대사를 띄운다
-    private void TryShowPassTalk()
+    /// <summary>지금 퀘스트 때문에 임시로 잠겨 있는지 (이 문 또는 연결된 도착 문의 목록 기준)</summary>
+    public bool IsTempLocked =>
+        IsCurrentQuestIn(tempLockQuests) || (_endDoor != null && IsCurrentQuestIn(_endDoor.tempLockQuests));
+
+    private static bool IsCurrentQuestIn(QuestStepData[] quests)
     {
-        if (hasPlayedPassTalk || passTalkQuest == null || passTalkText == null)
-            return;
+        if (quests == null || quests.Length == 0)
+            return false;
 
         QuestManager manager = QuestManager.instance;
         if (manager == null || manager.steps == null ||
-            manager.currentStep < 0 || manager.currentStep >= manager.steps.Count ||
-            manager.steps[manager.currentStep] != passTalkQuest)
-            return;
+            manager.currentStep < 0 || manager.currentStep >= manager.steps.Count)
+            return false;
 
-        TalkManager talkManager = TalkManager.Instance;
-        if (talkManager == null)
-            return;
+        QuestStepData current = manager.steps[manager.currentStep];
+        if (current == null)
+            return false;
 
-        hasPlayedPassTalk = true;
-        talkManager.ShowTalk(passTalkText);
+        foreach (QuestStepData quest in quests)
+            if (quest == current)
+                return true;
+        return false;
     }
 
-    // 지정한 퀘스트 진행 중이면 문을 열지 않고 대사만 띄운다 (예: 정원 퀘스트 중 반대 방향 문)
-    private bool TryBlockForCurrentQuest()
+    // 임시 잠금 퀘스트 중이면 잠긴 문처럼 소리와 대사만 내고 열지 않는다
+    private bool TryTempLockForCurrentQuest()
     {
-        if (blockQuest == null || blockTalkText == null)
+        if (!IsTempLocked)
             return false;
 
-        QuestManager manager = QuestManager.instance;
-        if (manager == null || manager.steps == null ||
-            manager.currentStep < 0 || manager.currentStep >= manager.steps.Count ||
-            manager.steps[manager.currentStep] != blockQuest)
-            return false;
+        PlayLockedSound();
+
+        TalkTextSO talk = tempLockTalkText;
+        if (talk == null && _endDoor != null && IsCurrentQuestIn(_endDoor.tempLockQuests))
+            talk = _endDoor.tempLockTalkText;
 
         if (TalkManager.Instance != null)
-            TalkManager.Instance.ShowTalk(blockTalkText);
+        {
+            if (talk != null)
+                TalkManager.Instance.ShowTalk(talk);
+            else
+                TalkManager.Instance.ShowTalk(LockedSpeakerName, LockedDialogue);
+        }
         return true;
     }
 

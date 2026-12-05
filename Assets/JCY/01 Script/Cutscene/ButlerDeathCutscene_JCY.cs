@@ -37,6 +37,12 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     private readonly List<Light2D> turnedOffLights = new List<Light2D>();
     private readonly Dictionary<Light2D, float> dimmedGlobalLights = new Dictionary<Light2D, float>();
 
+    // 컷신 동안 플레이어 고정
+    private Transform pinnedTransform;
+    private Rigidbody2D pinnedBody;
+    private Vector3 pinnedPosition;
+    private RigidbodyConstraints2D savedConstraints;
+
     public bool IsPlaying => isPlaying;
 
     private void Reset()
@@ -64,14 +70,28 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     /// <summary>컷신을 처음부터 끝까지 재생하고 끝나면 돌아온다. holdPoint 를 주면 플레이어를 그 자리로 옮겨 고정한다</summary>
     public IEnumerator PlayRoutine(Transform holdPoint = null)
     {
+        return holdPoint != null ? PlayRoutineInternal(true, holdPoint.position) : PlayRoutineInternal(false, Vector3.zero);
+    }
+
+    /// <summary>컷신을 재생하는 동안 플레이어를 이 월드 위치로 옮겨 끝날 때까지 고정한다</summary>
+    public IEnumerator PlayRoutineAt(Vector3 holdPosition)
+    {
+        return PlayRoutineInternal(true, holdPosition);
+    }
+
+    private IEnumerator PlayRoutineInternal(bool hold, Vector3 holdPosition)
+    {
         if (isPlaying)
             yield break;
 
         isPlaying = true;
         BeginCutscene();
 
-        if (holdPoint != null)
-            yield return MovePlayerTo(holdPoint.position);
+        if (hold)
+        {
+            yield return MovePlayerTo(holdPosition);
+            PinPlayer();
+        }
 
         // 1. 메인홀에 들어서면 플레이어 빛만 남기고 암전
         if (blackoutBeforeCutscene)
@@ -131,6 +151,38 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         }
 
         SetPlayerPosition(playerTransform, body, target);
+    }
+
+    // 컷신이 끝날 때까지 플레이어를 지금 자리에 묶어 둔다 (물리 밀림·대시도 막음)
+    private void PinPlayer()
+    {
+        Player targetPlayer = player != null ? player : FindFirstObjectByType<Player>();
+        if (targetPlayer == null)
+            return;
+
+        pinnedTransform = targetPlayer.transform;
+        pinnedPosition = pinnedTransform.position;
+        pinnedBody = targetPlayer.MoveCompo != null ? targetPlayer.MoveCompo.RbCompo : null;
+        if (pinnedBody != null)
+        {
+            savedConstraints = pinnedBody.constraints;
+            pinnedBody.linearVelocity = Vector2.zero;
+            pinnedBody.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+    }
+
+    private void UnpinPlayer()
+    {
+        if (pinnedBody != null)
+            pinnedBody.constraints = savedConstraints;
+        pinnedBody = null;
+        pinnedTransform = null;
+    }
+
+    private void LateUpdate()
+    {
+        if (pinnedTransform != null)
+            SetPlayerPosition(pinnedTransform, pinnedBody, pinnedPosition);
     }
 
     private static void SetPlayerPosition(Transform playerTransform, Rigidbody2D body, Vector3 position)
@@ -208,6 +260,8 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
 
     private void EndCutscene()
     {
+        UnpinPlayer();
+
         if (playerEye != null)
             playerEye.RestoreStoryLightRadius();
 

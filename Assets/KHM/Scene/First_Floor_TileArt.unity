@@ -490,6 +490,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -1337,6 +1339,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -6486,6 +6490,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -8550,6 +8556,9 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests:
+  - {fileID: 11400000, guid: 3318f7cfc88c4b2e9c163f7da9a12267, type: 2}
+  tempLockTalkText: {fileID: 11400000, guid: e3645b29d73d3b94aa76e4e1a9c2c406, type: 2}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -10706,6 +10715,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -16881,6 +16892,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -21733,6 +21746,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -21913,6 +21928,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -24201,6 +24218,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -26689,6 +26708,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -81096,6 +81117,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -81521,6 +81544,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 446867035697922866, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1787389051}
+    - targetCorrespondingSourceObject: {fileID: 446867035697922866, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1787389052}
   m_SourcePrefab: {fileID: 100100000, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
 --- !u!1 &1335714827
 GameObject:
@@ -82907,6 +82933,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -87606,6 +87634,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -94823,6 +94853,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomCameraZone
   controller: {fileID: 1118134830}
+--- !u!114 &1787389052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1787389049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2d2860c0f38477ea951ff7edc715886, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BgmZone_JCY
+  bgm: 100
+  fade: 1.5
 --- !u!1001 &1804066326
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94964,6 +95008,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -95892,6 +95938,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -101554,6 +101602,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -102146,6 +102196,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -102801,6 +102853,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -102946,6 +103000,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -103567,6 +103623,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -103698,6 +103756,8 @@ MonoBehaviour:
   triggerPoint: {fileID: 0}
   triggerRadius: 1.5
   holdPlayerAtPoint: 1
+  useHoldPosition: 1
+  holdPosition: {x: 3, y: 1}
 --- !u!61 &2111000003
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -141431,7 +141491,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 6
-      m_TileSpriteIndex: 12
+      m_TileSpriteIndex: 10
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -141441,7 +141501,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 6
-      m_TileSpriteIndex: 12
+      m_TileSpriteIndex: 10
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -141451,7 +141511,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 6
-      m_TileSpriteIndex: 12
+      m_TileSpriteIndex: 10
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -141461,7 +141521,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 6
-      m_TileSpriteIndex: 19
+      m_TileSpriteIndex: 17
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -142401,7 +142461,47 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 6
-      m_TileSpriteIndex: 17
+      m_TileSpriteIndex: 10
+      m_TileMatrixIndex: 3
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
+  - first: {x: 29, y: -10, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 6
+      m_TileSpriteIndex: 12
+      m_TileMatrixIndex: 3
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
+  - first: {x: 30, y: -10, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 6
+      m_TileSpriteIndex: 12
+      m_TileMatrixIndex: 3
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
+  - first: {x: 31, y: -10, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 6
+      m_TileSpriteIndex: 12
+      m_TileMatrixIndex: 3
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
+  - first: {x: 32, y: -10, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 6
+      m_TileSpriteIndex: 19
       m_TileMatrixIndex: 3
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -278411,7 +278511,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 8926611d21381f04c94c304f4ce06357, type: 2}
   - m_RefCount: 8
     m_Data: {fileID: 11400000, guid: 5486bf70ac95eea4d806e7c2bbb7d303, type: 2}
-  - m_RefCount: 17244
+  - m_RefCount: 17248
     m_Data: {fileID: 11400000, guid: 18df64734d0afb7469da2dfd24544399, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 4ad37485155d7204a8e6185e92cf73e5, type: 2}
@@ -278458,7 +278558,7 @@ Tilemap:
     m_Data: {fileID: 621846170, guid: c0a792c73776b604c90dc4717bef2cf0, type: 3}
   - m_RefCount: 8
     m_Data: {fileID: 4938342473259674171, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
-  - m_RefCount: 15727
+  - m_RefCount: 15731
     m_Data: {fileID: -634874191, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 370
     m_Data: {fileID: 133389198, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
@@ -278537,7 +278637,7 @@ Tilemap:
       e31: 0
       e32: 0
       e33: 1
-  - m_RefCount: 17335
+  - m_RefCount: 17339
     m_Data:
       e00: 1
       e01: 0
@@ -278556,7 +278656,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 17369
+  - m_RefCount: 17373
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -279069,8 +279169,12 @@ CompositeCollider2D:
         Y: -110000000
       - X: 340000000
         Y: -100000000
-      - X: 290000000
+      - X: 330000000
         Y: -100000000
+      - X: 330000000
+        Y: -90000000
+      - X: 290000000
+        Y: -90000000
       - X: 290000000
         Y: -60000000
       - X: 350000000
@@ -279304,7 +279408,9 @@ CompositeCollider2D:
       - {x: 34.999973, y: -11}
       - {x: 34, y: -10.99997}
       - {x: 33.999973, y: -10}
-      - {x: 29, y: -9.99997}
+      - {x: 33, y: -9.99997}
+      - {x: 32.999973, y: -9}
+      - {x: 29, y: -8.99997}
       - {x: 29.000029, y: -6}
       - {x: 35, y: -6.0000296}
       - {x: 35.00003, y: -7}
@@ -279491,6 +279597,8 @@ MonoBehaviour:
   passTalkText: {fileID: 0}
   blockQuest: {fileID: 0}
   blockTalkText: {fileID: 0}
+  tempLockQuests: []
+  tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2

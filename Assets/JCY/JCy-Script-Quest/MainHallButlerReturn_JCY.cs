@@ -21,6 +21,11 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
     [Tooltip("시작할 때 플레이어를 기준점 위치로 옮겨 컷신이 끝날 때까지 고정")]
     [SerializeField] private bool holdPlayerAtPoint = true;
 
+    [Header("컷신 고정 위치 (켜면 위 기준점보다 우선)")]
+    [Tooltip("컷신이 재생되는 동안 플레이어를 아래 월드 위치에 세워 두고 끝날 때까지 고정")]
+    [SerializeField] private bool useHoldPosition = true;
+    [SerializeField] private Vector2 holdPosition = new Vector2(3f, 1f);
+
     private bool hasStarted;
     private Transform playerTransform;
 
@@ -54,6 +59,12 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
 #if UNITY_EDITOR
     private void OnDrawGizmosSelected()
     {
+        if (useHoldPosition)
+        {
+            Gizmos.color = new Color(0.3f, 0.8f, 1f, 0.9f);
+            Gizmos.DrawWireSphere(holdPosition, 0.4f);
+        }
+
         if (triggerPoint == null)
             return;
         Gizmos.color = new Color(1f, 0.3f, 0.3f, 0.8f);
@@ -81,7 +92,12 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
             yield break;
 
         if (deathCutscene != null)
-            yield return deathCutscene.PlayRoutine(holdPlayerAtPoint ? triggerPoint : null);
+        {
+            if (useHoldPosition)
+                yield return deathCutscene.PlayRoutineAt(holdPosition);
+            else
+                yield return deathCutscene.PlayRoutine(holdPlayerAtPoint ? triggerPoint : null);
+        }
         else
             yield return PlayLastWords();
 
