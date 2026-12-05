@@ -32,6 +32,8 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     [SerializeField, Min(0f)] private float delayAfterBlackout = 1.5f;
     [Tooltip("플레이어를 기준점으로 옮길 때 걸리는 시간")]
     [SerializeField, Min(0f)] private float moveToHoldPointDuration = 0.3f;
+    [Tooltip("고정 위치에 선 플레이어가 바라볼 방향")]
+    [SerializeField] private Vector2 holdFacing = Vector2.up;
 
     [Header("화면 암전 (컷신 위치에 도착하면 화면을 까맣게 한 뒤 컷신 시작)")]
     [SerializeField] private bool screenBlackout = true;
@@ -130,6 +132,9 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         {
             yield return MovePlayerTo(holdPosition);
             PinPlayer();
+            Player facingPlayer = player != null ? player : FindFirstObjectByType<Player>();
+            if (facingPlayer != null && facingPlayer.AnimCompo != null)
+                facingPlayer.AnimCompo.Face(holdFacing);
         }
 
         if (blackoutBeforeCutscene)

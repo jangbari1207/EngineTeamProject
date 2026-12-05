@@ -27,6 +27,8 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
     [SerializeField] private Vector2 holdPosition = new Vector2(3f, 1f);
     [Tooltip("플레이어가 위 컷신 위치에서 이 거리 안에 도착하면 컷신 시작 (콜라이더·기준점 대신 사용)")]
     [SerializeField, Min(0.05f)] private float holdArriveRadius = 0.5f;
+    [Tooltip("플레이어가 이 위치에 도착하면 컷신 시작 (화면 암전 뒤 Hold Position 으로 옮겨짐)")]
+    [SerializeField] private Vector2 startPosition = new Vector2(3f, 1f);
 
     private bool hasStarted;
     private Transform playerTransform;
@@ -55,7 +57,7 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
             playerTransform = player.transform;
         }
 
-        Vector2 center = useHoldPosition ? holdPosition : (Vector2)triggerPoint.position;
+        Vector2 center = useHoldPosition ? startPosition : (Vector2)triggerPoint.position;
         float radius = useHoldPosition ? holdArriveRadius : triggerRadius;
         Vector2 offset = (Vector2)playerTransform.position - center;
         if (offset.sqrMagnitude <= radius * radius)
@@ -68,7 +70,9 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
         if (useHoldPosition)
         {
             Gizmos.color = new Color(0.3f, 0.8f, 1f, 0.9f);
-            Gizmos.DrawWireSphere(holdPosition, holdArriveRadius);
+            Gizmos.DrawWireSphere(holdPosition, 0.3f);
+            Gizmos.color = new Color(1f, 0.3f, 0.3f, 0.8f);
+            Gizmos.DrawWireSphere(startPosition, holdArriveRadius);
             return;
         }
 
