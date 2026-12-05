@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6356e6bf3cf9f140b4b25335f2477a8, type: 3}
   m_Name: Phenolphthalein
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  itemName: Phenolphthalein
+  itemName: "\uD398\uB180\uD504\uD0C8\uB808\uC778"
   statToChange: 0
   amountToChangeStat: 0
   sprite: {fileID: -7709764465898991618, guid: c57dc73815cd94f42bdc6bec85ca2e46, type: 3}

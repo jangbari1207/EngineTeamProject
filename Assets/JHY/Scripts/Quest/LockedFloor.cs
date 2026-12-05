@@ -1,11 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class LockedFloor : MonoBehaviour
+public class LockedFloor : MonoBehaviour, ISaveable_JCY
 {
     [SerializeField] private ItemSO requiredKey;
     [SerializeField] private string questCode;
+
+    [Header("세이브")]
+    [Tooltip("오브젝트마다 다른 ID (비어 있으면 자동 생성)")]
+    [SerializeField] private string saveId;
+
     private bool isPlayerInRange = false;
+    private bool unlocked;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -27,7 +33,8 @@ public class LockedFloor : MonoBehaviour
             {
                 QuestManager.instance.TryComplete(questCode);
                 InventoryManager.instance.UseItem(requiredKey);
-                gameObject.SetActive(false);  
+                unlocked = true;
+                gameObject.SetActive(false);
             }
             else
             {
@@ -35,4 +42,30 @@ public class LockedFloor : MonoBehaviour
             }
         }
     }
+
+    // ───────── 세이브 ─────────
+    public string SaveId => saveId;
+    public int RestoreOrder => SaveOrder_JCY.WorldObject;
+
+    public string CaptureState()
+    {
+        return JsonUtility.ToJson(new FlagSaveData_JCY { done = unlocked });
+    }
+
+    public void RestoreState(string json)
+    {
+        FlagSaveData_JCY data = JsonUtility.FromJson<FlagSaveData_JCY>(json);
+        unlocked = data.done;
+
+        // 열쇠를 이미 써서 열었으면 사라진 상태로 (퀘스트가 다시 켜도 그 뒤에 복원되므로 이 값이 이김)
+        if (unlocked)
+            gameObject.SetActive(false);
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        SaveIdUtility_JCY.EnsureId(this, ref saveId);
+    }
+#endif
 }

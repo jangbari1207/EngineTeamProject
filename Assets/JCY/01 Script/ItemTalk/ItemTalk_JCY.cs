@@ -216,7 +216,8 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
             ? data.FormatGetItem(item.itemName)
             : ItemTalkSO_JCY.FillItemName(ItemTalkSO_JCY.ItemNameToken + ItemTalkSO_JCY.ObjectJosaToken + " 얻었다.", item.itemName);
 
-        Request(item.itemName, line);
+        // 획득 독백은 주인공이 말하는 것이므로 제목은 주인공 이름
+        Request(TalkManager.PlayerName, line);
     }
 
     // ───────── 띄우기 (공용) ─────────

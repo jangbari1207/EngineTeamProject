@@ -1,10 +1,14 @@
 using UnityEngine;
 
-public class KeyColorChoice_JCY : MonoBehaviour
+public class KeyColorChoice_JCY : MonoBehaviour, ISaveable_JCY
 {
     [SerializeField] private ItemSO blueKeyItem;
     [Tooltip("열쇠를 얻었을 때 (SoundLibrary에 등록된 이름표)")]
     [SerializeField] private SoundId pickupSound = SoundId.KeyPickup;
+
+    [Header("세이브")]
+    [Tooltip("오브젝트마다 다른 ID (비어 있으면 자동 생성)")]
+    [SerializeField] private string saveId;
 
     private bool hasCollectedKey;
 
@@ -50,4 +54,30 @@ public class KeyColorChoice_JCY : MonoBehaviour
         if (squareCollider != null)
             squareCollider.enabled = false;
     }
+
+    // ───────── 세이브 ─────────
+    public string SaveId => saveId;
+    public int RestoreOrder => SaveOrder_JCY.WorldObject;
+
+    public string CaptureState()
+    {
+        return JsonUtility.ToJson(new FlagSaveData_JCY { done = hasCollectedKey });
+    }
+
+    public void RestoreState(string json)
+    {
+        FlagSaveData_JCY data = JsonUtility.FromJson<FlagSaveData_JCY>(json);
+        hasCollectedKey = data.done;
+
+        // 이미 열쇠를 받았으면 다시 선택창이 안 열리게 (열쇠는 인벤토리 세이브에 이미 반영됨)
+        if (hasCollectedKey)
+            CloseSelectionPanel();
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        SaveIdUtility_JCY.EnsureId(this, ref saveId);
+    }
+#endif
 }

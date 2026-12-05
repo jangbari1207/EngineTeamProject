@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class Ample : MonoBehaviour
+public class Ample : MonoBehaviour, ISaveable_JCY
 {
     public static bool IsOpen { get; private set; }
 
@@ -24,6 +24,10 @@ public class Ample : MonoBehaviour
     [SerializeField] private TMP_Text noticeText;      // choicePanel 안의 Text
     [SerializeField] private string needMatchMessage = "성냥이 필요하다.";
     [SerializeField, Min(0f)] private float noticeTime = 1.5f;
+
+    [Header("세이브")]
+    [Tooltip("오브젝트마다 다른 ID (비어 있으면 자동 생성)")]
+    [SerializeField] private string saveId;
 
     private bool isPlayerInRange = false;
     private bool opened = false;
@@ -150,4 +154,30 @@ public class Ample : MonoBehaviour
         displayImage.sprite = sprite;
         displayImage.enabled = sprite != null;
     }
+
+    // ───────── 세이브 ─────────
+    public string SaveId => saveId;
+    public int RestoreOrder => SaveOrder_JCY.WorldObject;
+
+    public string CaptureState()
+    {
+        return JsonUtility.ToJson(new FlagSaveData_JCY { done = opened });
+    }
+
+    public void RestoreState(string json)
+    {
+        FlagSaveData_JCY data = JsonUtility.FromJson<FlagSaveData_JCY>(json);
+        opened = data.done;
+
+        // 성냥으로 연 앰플은 사라진 상태로 (성냥 사용 / 열쇠 지급은 인벤토리 세이브에 이미 반영됨)
+        if (opened)
+            gameObject.SetActive(false);
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        SaveIdUtility_JCY.EnsureId(this, ref saveId);
+    }
+#endif
 }

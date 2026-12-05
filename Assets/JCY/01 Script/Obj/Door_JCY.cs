@@ -28,10 +28,10 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
     [Header("열쇠 아이템 (넣으면 열쇠가 있어야 열림)")]
     [Tooltip("인벤토리에 이 아이템이 있으면 1개 소모하고 문이 열린다")]
     [SerializeField] private ItemSO _keyItem;
-    [Tooltip("비워두면 기본 대사(주인공 - 이 문은 잠겨있는 것 같아)가 나온다")]
+    [Tooltip("비워두면 기본 대사(필리아 - 이 문은 잠겨있는 것 같아)가 나온다")]
     [SerializeField] private TalkTextSO noKeyTalkText;
     private bool _keyUnlocked;
-    private const string LockedSpeakerName = "주인공";
+    private const string LockedSpeakerName = TalkManager.PlayerName;
     private const string LockedDialogue = "이 문은 잠겨있는 것 같아";
 
     [Header("비밀번호")]
