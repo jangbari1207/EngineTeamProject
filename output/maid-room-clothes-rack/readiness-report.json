@@ -1,0 +1,20 @@
+{
+  "interview_id": "b8538839-65ee-464d-a5da-925e591c771e",
+  "status": "ready",
+  "type": "brownfield",
+  "rounds": 1,
+  "threshold": 0.2,
+  "final_ambiguity": 0.035,
+  "scores": {
+    "goal": 1,
+    "constraints": 0.98,
+    "criteria": 0.94,
+    "context": 0.9
+  },
+  "weakest_dimension": "Context Clarity",
+  "artifacts": {
+    "state": "interview-state.json",
+    "spec": "clarified-spec.md",
+    "sprite": "maid-room-clothes-rack.aseprite"
+  }
+}

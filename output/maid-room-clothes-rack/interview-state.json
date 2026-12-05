@@ -1,0 +1,54 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "b8538839-65ee-464d-a5da-925e591c771e",
+    "type": "brownfield",
+    "initial_idea": "메이드 방에 메이드복 두 벌이 걸린 32×64픽셀 옷걸이를 제작한다.",
+    "codebase_context": {
+      "room_refs": [
+        "Assets/KHM/1_MaidRoom_Mirror.aseprite",
+        "Assets/KHM/1_MaidRoom_Window.aseprite"
+      ],
+      "tile_px": 32,
+      "canvas_px": [
+        32,
+        64
+      ],
+      "uniform_count": 2,
+      "delivery": "Aseprite"
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "target": "Goal Clarity",
+        "question": "바닥에 세우는 행거와 벽에 고정하는 옷걸이 중 어느 형태인가요?",
+        "rationale": "두 벌이 걸리는 구조와 겹침이 32픽셀 폭에서 옷깃과 앞치마가 각각 보이는 방식을 결정한다.",
+        "answer": "1. 바닥에 세운 목제 행거",
+        "scores": {
+          "goal": 1,
+          "constraints": 0.98,
+          "criteria": 0.94,
+          "context": 0.9
+        },
+        "ambiguity": 0.035
+      }
+    ],
+    "current_ambiguity": 0.035,
+    "threshold": 0.2,
+    "pending_round": null,
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "new_entities": [
+          "목제 행거",
+          "뒤쪽 메이드복",
+          "앞쪽 메이드복"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "complete"
+  }
+}

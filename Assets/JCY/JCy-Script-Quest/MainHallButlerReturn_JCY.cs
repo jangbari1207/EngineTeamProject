@@ -85,12 +85,13 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
         else
             yield return PlayLastWords();
 
+        EnemyUnlock.Unlock();
+
         if (manager != null && findButlerQuest != null && manager.steps != null &&
             manager.currentStep < manager.steps.Count && manager.steps[manager.currentStep] == findButlerQuest)
             manager.ReportSignal(findButlerQuest);
     }
 
-    // 컷신을 넣지 않았을 때 쓰는 기존 연출: 집사를 세우고 유언 한 줄 뒤 사라짐
     private IEnumerator PlayLastWords()
     {
         GameObject butler = null;
