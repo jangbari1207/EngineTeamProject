@@ -17836,7 +17836,7 @@ MonoBehaviour:
   talkKey: 1_Caffeteria_DeaedBody
   completeWhenDoorUnlocked: {fileID: 0}
   completeWhenItemObtained: {fileID: 0}
-  isSelect: 0
+  isSelect: 1
   choices:
   - text: "\uAC00\uC838\uAC04\uB2E4"
     giveItem: {fileID: 11400000, guid: afa3cd136b0e3c845b347e70663caf86, type: 2}
