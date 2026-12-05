@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Talk_Main_Darkness
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
   speakerName: 필리아
-  dialogueText: "갑자기 주변이 어두워졌다."
+  dialogueText: "갑자기 주변이 어두워졌다.\n집사님? 어디간거지..\n어두우니까 일단 창고에서 촛불을 찾자."

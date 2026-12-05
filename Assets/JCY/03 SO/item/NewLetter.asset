@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8adb219e53e2a24faa42b47f79e8da5, type: 3}
+  m_Name: NewLetter
+  m_EditorClassIdentifier: Assembly-CSharp::LetterItemSO_JCY
+  itemName: "\uD3B8\uC9C0"
+  statToChange: 0
+  amountToChangeStat: 0
+  sprite: {fileID: 1950989923901902620, guid: 18c8d80c51e8d5849a2d701ec01ccb24, type: 3}
+  itemDescription: "\uB204\uAD70\uAC00\uC5D0\uAC8C \uB3C4\uCC29\uB410\uC5B4\uC57C
+    \uB410\uC744 \uD3B8\uC9C0\uB2E4."
+  letterTitle: 
+  letterBody: 
+  paperSprite: {fileID: 0}

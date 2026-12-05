@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Talk_Father_01
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
   speakerName: 아버지
-  dialogueText: "필리아, 잘 왔구나. 메이드 방에서 청소 도구를 챙겨 오너라."
+  dialogueText: "필리아, 아래층 식당의 손님들이 포도주를 엎지른 모양이구나.\n메이드 방의 청소 도구를 가져다 주렴."

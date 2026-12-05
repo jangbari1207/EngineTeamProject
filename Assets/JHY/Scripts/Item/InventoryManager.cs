@@ -53,6 +53,7 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
         }
 
         if (ViewObject.IsOpen || DoorKnob.IsOpen || ItemUseUI.IsOpen || Ample.IsOpen) return;
+        if (LetterUI_JCY.BlocksInput) return;   // 편지를 읽는 중에는 Tab 이 편지 닫기로 쓰인다
         if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
             menuActivated = !menuActivated;
@@ -165,6 +166,11 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
             return quantity;
 
         quantity = FillSlots(itemData, quantity);
+
+        // 들어온 아이템이 편지면 그 슬롯 버튼에 "편지 열기" 이벤트를 넣는다
+        if (itemData is LetterItemSO_JCY)
+            LetterSlotButton_JCY.SyncAll(itemSlot);
+
         return quantity;
     }
     private int FillSlots(ItemSO itemData, int quantity)
@@ -218,6 +224,9 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
         if (itemSlot == null) return;
         for (int i = 0; i < itemSlot.Length; i++)
             if (itemSlot[i] != null) itemSlot[i].RefreshVisual();
+
+        // 인벤토리를 열 때·불러오기 후 : 편지 슬롯에는 이벤트를 넣고, 편지가 빠진 슬롯은 이벤트를 뺀다
+        LetterSlotButton_JCY.SyncAll(itemSlot);
     }
 
     public void DeselectAllSlots()

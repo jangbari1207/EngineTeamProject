@@ -513,6 +513,7 @@ MonoBehaviour:
   noticeText: {fileID: 0}
   needMatchMessage: "\uC131\uB0E5\uC774 \uD544\uC694\uD558\uB2E4."
   noticeTime: 1.5
+  saveId: Test_JCY_Ample_c117e813
 --- !u!212 &21399931
 SpriteRenderer:
   serializedVersion: 2
@@ -5852,8 +5853,8 @@ MonoBehaviour:
   isFakePicture: 0
   rewardItem: {fileID: 0}
   knocksToFall: 3
-  hiddenKeyVisual: {fileID: 0}
   fallDuration: 0.4
+  saveId: "Test_JCY_\uAE30\uB85D\uC9C0_23753b90"
 --- !u!212 &470719600
 SpriteRenderer:
   serializedVersion: 2
@@ -6307,16 +6308,6 @@ MonoBehaviour:
   usesPerStage: 2
   boneBreakSound: {fileID: 0}
   boneBreakVolume: 1
-  bottomRedColor: {r: 0.5, g: 0, b: 0, a: 1}
-  bottomRedHeightByDegree:
-  - 0.15
-  - 0.3
-  - 0.5
-  bottomRedIntensityByDegree:
-  - 0.4
-  - 0.55
-  - 0.7
-  bottomRedChangeSpeed: 0.5
 --- !u!1 &493233559
 GameObject:
   m_ObjectHideFlags: 0
@@ -44878,6 +44869,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneMoveManager
   isDontDestroy: 0
+  nextScenenum: 0
 --- !u!4 &629247098
 Transform:
   m_ObjectHideFlags: 0
@@ -47612,9 +47604,10 @@ MonoBehaviour:
   waveSortingLayer: 
   waveSortingOrder: 1000
   bloodTearEffect: {fileID: 1714112673}
-  finalRedOverlayAlpha: 0.3
-  redReturnBaseDuration: 3
-  extraRedReturnDurationPerDeformation: 1
+  borderAlphaAtFirst: 0.6
+  borderAlphaPerDegree: 0.1
+  borderFadeBaseDuration: 3
+  borderFadeExtraPerDegree: 1
 --- !u!114 &724453100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47678,6 +47671,10 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
+  passTalkQuest: {fileID: 0}
+  passTalkText: {fileID: 0}
+  blockQuest: {fileID: 0}
+  blockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
@@ -52829,8 +52826,8 @@ MonoBehaviour:
   isFakePicture: 1
   rewardItem: {fileID: 11400000, guid: afa3cd136b0e3c845b347e70663caf86, type: 2}
   knocksToFall: 3
-  hiddenKeyVisual: {fileID: 0}
   fallDuration: 0.4
+  saveId: Test_JCY_Picture_228dee69
 --- !u!212 &1093058516
 SpriteRenderer:
   serializedVersion: 2
@@ -56414,8 +56411,8 @@ MonoBehaviour:
   isFakePicture: 0
   rewardItem: {fileID: 0}
   knocksToFall: 3
-  hiddenKeyVisual: {fileID: 0}
   fallDuration: 0.4
+  saveId: Test_JCY_Square_82b266b2
 --- !u!114 &1412751749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56430,6 +56427,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KeyColorChoice_JCY
   blueKeyItem: {fileID: 11400000, guid: 4fe1351dd4f3f9a4fbe686532c5b2e0c, type: 2}
   pickupSound: 30
+  saveId: Test_JCY_Square_1ac999d5
 --- !u!114 &1412751750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57170,6 +57168,9 @@ MonoBehaviour:
   speedButtonLabel: {fileID: 0}
   appearAnim: {fileID: 0}
   _isDisplay: 0
+  selectionPanel: {fileID: 0}
+  selectionButtons: []
+  pauseWhileSelecting: 1
 --- !u!4 &1477322905
 Transform:
   m_ObjectHideFlags: 0
@@ -66652,6 +66653,10 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
+  passTalkQuest: {fileID: 0}
+  passTalkText: {fileID: 0}
+  blockQuest: {fileID: 0}
+  blockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
   _lockedSound: 2
