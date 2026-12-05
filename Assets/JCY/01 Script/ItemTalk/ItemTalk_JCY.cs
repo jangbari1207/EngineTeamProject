@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 /// </summary>
 public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
@@ -17,11 +19,42 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
     [Tooltip("이 아이템을 한 번이라도 얻으면 완료 (예: 시체 품의 열쇠, 목함의 열쇠)")]
     [SerializeField] private ItemSO completeWhenItemObtained;
 
+    [Header("선택지")]
+    [Tooltip("켜면 독백이 끝난 뒤 아래 선택지를 띄운다")]
+    [SerializeField] private bool isSelect;
+    [Tooltip("버튼에 나올 글자와, 골랐을 때 할 일. 위에서부터 0, 1, 2 … 번")]
+    [SerializeField] private List<Choice> choices = new List<Choice>
+    {
+        new Choice { text = "가져간다", markCompleted = true },
+        new Choice { text = "지나친다" }
+    };
+
+    [Serializable]
+    public class Choice
+    {
+        [Tooltip("버튼에 나오는 글자")]
+        public string text;
+
+        [Tooltip("고르면 인벤토리에 넣을 아이템 (없으면 비워둔다)")]
+        public ItemSO giveItem;
+        [Min(1)] public int giveCount = 1;
+
+        [Tooltip("고르면 이 오브젝트를 숨긴다 (가져가서 사라지는 물건)")]
+        public bool hideObject;
+
+        [Tooltip("고르면 완료 처리 → 데이터에서 hideWhenCompleted 가 켜진 독백은 더 이상 안 나온다")]
+        public bool markCompleted;
+
+        [Tooltip("고르면 추가로 실행할 것")]
+        public UnityEvent onSelected;
+    }
+
     [Header("세이브")]
     [Tooltip("오브젝트마다 다른 ID (비어 있으면 자동 생성)")]
     [SerializeField] private string saveId;
 
     private bool _completed;
+    private bool _hiddenByChoice;
 
     public string TalkKey => talkKey;
     public ItemTalkSO_JCY Data => talkData != null ? talkData : ItemTalkSO_JCY.Default;
@@ -115,8 +148,62 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
 
     public void ShowWhenReady(bool ignoreCompletion)
     {
-        if (TryGetLine(out string title, out string content, ignoreCompletion))
+        if (!TryGetLine(out string title, out string content, ignoreCompletion))
+            return;
+
+        // 아이템을 얻는 순간(ignoreCompletion)에는 선택지 없이 독백만
+        if (isSelect && !ignoreCompletion && TryGetChoiceTexts(out string[] choiceTexts))
+            Request(title, content, OnChoiceSelected, choiceTexts);
+        else
             Request(title, content);
+    }
+
+    // ───────── 선택지 ─────────
+
+    private bool TryGetChoiceTexts(out string[] texts)
+    {
+        texts = null;
+        if (choices == null || choices.Count == 0)
+            return false;
+
+        texts = new string[choices.Count];
+        for (int i = 0; i < choices.Count; i++)
+            texts[i] = choices[i] != null ? choices[i].text : string.Empty;
+        return true;
+    }
+
+    private void OnChoiceSelected(int index)
+    {
+        // 고르는 사이에 오브젝트가 사라졌으면 무시
+        if (this == null || choices == null || index < 0 || index >= choices.Count || choices[index] == null)
+            return;
+
+        Choice choice = choices[index];
+
+        if (choice.giveItem != null)
+        {
+            InventoryManager inventory = InventoryManager.instance;
+            int remaining = inventory != null ? inventory.AddItem(choice.giveItem, choice.giveCount) : choice.giveCount;
+            if (remaining > 0)
+            {
+                // 가방이 가득 차서 못 넣었으면 숨기거나 완료 처리하지 않는다
+                Debug.LogWarning($"[ItemTalk] 인벤토리에 빈 칸이 없어 {choice.giveItem.itemName} 을(를) 넣지 못했습니다.", this);
+                return;
+            }
+
+            ShowGetItem(choice.giveItem);
+        }
+
+        if (choice.markCompleted)
+            _completed = true;
+
+        choice.onSelected?.Invoke();
+
+        if (choice.hideObject)
+        {
+            _hiddenByChoice = true;
+            gameObject.SetActive(false);
+        }
     }
 
     public static void ShowGetItem(ItemSO item)
@@ -140,20 +227,22 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
     private static string _lastContent;
 
     // 오브젝트가 주운 뒤 꺼져도 되도록 코루틴은 TalkManager 에서 돌린다
-    private static void Request(string title, string content)
+    private static void Request(string title, string content,
+        Action<int> onSelected = null, string[] choiceTexts = null)
     {
         TalkManager talkManager = TalkManager.Instance;
         if (talkManager == null || string.IsNullOrEmpty(content))
             return;
 
-        // 같은 독백이 이미 떠 있으면 E 를 다시 눌러도 또 띄우지 않는다
-        if (talkManager._isDisplay && _lastContent == content)
+        // 같은 독백이 이미 떠 있거나 선택지를 고르는 중이면 E 를 다시 눌러도 또 띄우지 않는다
+        if (talkManager.IsSelecting || (talkManager._isDisplay && _lastContent == content))
             return;
 
-        talkManager.StartCoroutine(ShowRoutine(title, content));
+        talkManager.StartCoroutine(ShowRoutine(title, content, onSelected, choiceTexts));
     }
 
-    private static IEnumerator ShowRoutine(string title, string content)
+    private static IEnumerator ShowRoutine(string title, string content,
+        Action<int> onSelected, string[] choiceTexts)
     {
         // 같은 프레임에 시작된 잠금 해제·퀘스트 대사가 먼저 자리를 잡도록 한 프레임 뒤에
         yield return null;
@@ -175,7 +264,10 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
             yield break;
 
         _lastContent = content;
-        TalkManager.Instance.ShowObjectInfo(title, content);
+        if (choiceTexts != null && choiceTexts.Length > 0)
+            TalkManager.Instance.ShowObjectInfo(title, content, onSelected, choiceTexts);
+        else
+            TalkManager.Instance.ShowObjectInfo(title, content);
     }
 
     // ───────── 세이브 ─────────
@@ -184,13 +276,22 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
 
     public string CaptureState()
     {
-        return JsonUtility.ToJson(new ItemTalkSaveData_JCY { completed = _completed });
+        return JsonUtility.ToJson(new ItemTalkSaveData_JCY
+        {
+            completed = _completed,
+            hiddenByChoice = _hiddenByChoice
+        });
     }
 
     public void RestoreState(string json)
     {
         ItemTalkSaveData_JCY data = JsonUtility.FromJson<ItemTalkSaveData_JCY>(json);
         _completed = data.completed;
+        _hiddenByChoice = data.hiddenByChoice;
+
+        // 선택지로 가져가서 숨긴 오브젝트는 불러와도 숨긴 채로
+        if (_hiddenByChoice)
+            gameObject.SetActive(false);
     }
 
 #if UNITY_EDITOR
@@ -205,4 +306,5 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
 public struct ItemTalkSaveData_JCY
 {
     public bool completed;
+    public bool hiddenByChoice;
 }

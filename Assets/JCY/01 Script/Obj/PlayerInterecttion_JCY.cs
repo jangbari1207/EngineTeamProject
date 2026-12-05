@@ -30,6 +30,10 @@ public class PlayerInterecttion_JCY : MonoBehaviour
         if (!Keyboard.current[interactKey].wasPressedThisFrame)
             return;
 
+        // 선택지를 고르는 중에는 다른 오브젝트와 상호작용하지 않는다
+        if (TalkManager.AnySelecting)
+            return;
+
         // 범위 안 오브젝트 전부 받기
         ContactFilter2D filter = new ContactFilter2D();
         filter.SetLayerMask(_whatIsObj);
