@@ -37,6 +37,10 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     private readonly List<Light2D> turnedOffLights = new List<Light2D>();
     private readonly Dictionary<Light2D, float> dimmedGlobalLights = new Dictionary<Light2D, float>();
 
+    // 컷신용 집사 안의 경로 (ButlerDeathCutsceneBuilder_JCY 가 만든 구조)
+    private const string ButlerBodyPath = "Body";
+    private const string ButlerNormalPath = "Body/Normal";
+
     // 컷신 동안 플레이어 고정
     private Transform pinnedTransform;
     private Rigidbody2D pinnedBody;
@@ -86,6 +90,7 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
 
         isPlaying = true;
         BeginCutscene();
+        AttachButlerWalkAnim();
 
         if (hold)
         {
@@ -151,6 +156,32 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         }
 
         SetPlayerPosition(playerTransform, body, target);
+    }
+
+    // 타임라인에 묶인 컷신용 집사(CutsceneButler/Body/Normal/Sprite)에 걷기 애니메이션을 붙인다.
+    // 걷는 방향은 타임라인이 움직이는 Body 를 보고 정한다 (경련 흔들림은 Normal 이라 걷기로 치지 않음)
+    private void AttachButlerWalkAnim()
+    {
+        if (director == null || director.playableAsset == null)
+            return;
+
+        foreach (PlayableBinding output in director.playableAsset.outputs)
+        {
+            if (output.sourceObject == null)
+                continue;
+
+            Animator bound = director.GetGenericBinding(output.sourceObject) as Animator;
+            if (bound == null)
+                continue;
+
+            Transform normal = bound.transform.Find(ButlerNormalPath);
+            if (normal == null)
+                continue;
+
+            SpriteRenderer butlerSprite = normal.GetComponentInChildren<SpriteRenderer>(true);
+            if (butlerSprite != null)
+                ButlerWalkAnim_JCY.AttachTo(butlerSprite.gameObject, bound.transform.Find(ButlerBodyPath));
+        }
     }
 
     // 컷신이 끝날 때까지 플레이어를 지금 자리에 묶어 둔다 (물리 밀림·대시도 막음)
