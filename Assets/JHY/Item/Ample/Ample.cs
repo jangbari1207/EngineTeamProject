@@ -10,18 +10,19 @@ public class Ample : MonoBehaviour, ISaveable_JCY
 
     [SerializeField] private ItemSO match;
     [SerializeField] private ItemSO keyReward;
+    [SerializeField] private AmpleMonsterCutscene plainOpenCutscene;
     [SerializeField] private GameObject choicePanel;
-    [SerializeField] private GameObject matchButton;   // 이제 숨기지 않는다 (기존 연결 유지용)
+    [SerializeField] private GameObject matchButton;   
 
     [Header("그림 (선택)")]
-    [SerializeField] private Image displayImage;       // choicePanel 안의 Image
-    [SerializeField] private Sprite beforeSprite;      // 열기 전 앰플
-    [SerializeField] private Sprite afterPlainSprite;  // 그냥 열었을 때
-    [SerializeField] private Sprite afterMatchSprite;  // 성냥을 사용했을 때
+    [SerializeField] private Image displayImage;     
+    [SerializeField] private Sprite beforeSprite;  
+    [SerializeField] private Sprite afterPlainSprite;  
+    [SerializeField] private Sprite afterMatchSprite;  
     [SerializeField, Min(0f)] private float afterHoldTime = 0.8f;
 
     [Header("안내 문구 (선택)")]
-    [SerializeField] private TMP_Text noticeText;      // choicePanel 안의 Text
+    [SerializeField] private TMP_Text noticeText;     
     [SerializeField] private string needMatchMessage = "성냥이 필요하다.";
     [SerializeField, Min(0f)] private float noticeTime = 1.5f;
 
@@ -32,6 +33,7 @@ public class Ample : MonoBehaviour, ISaveable_JCY
     private bool isPlayerInRange = false;
     private bool opened = false;
     private bool busy = false;
+    private bool cutscenePlaying = false;
     private Coroutine noticeRoutine;
 
     private void Awake()
@@ -49,11 +51,11 @@ public class Ample : MonoBehaviour, ISaveable_JCY
     }
     private void Update()
     {
-        if (Time.timeScale == 0 || opened || IsOpen) return;
+        if (Time.timeScale == 0 || opened || IsOpen || cutscenePlaying) return;
 
         if (isPlayerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
-            if (matchButton != null) matchButton.SetActive(true);   // 성냥이 없어도 보인다
+            if (matchButton != null) matchButton.SetActive(true);  
             busy = false;
             SetImage(beforeSprite);
             SetNotice("");
@@ -62,7 +64,6 @@ public class Ample : MonoBehaviour, ISaveable_JCY
         }
     }
 
-    // 버튼: "도구를 사용한다" → 인벤토리를 열고 플레이어가 직접 성냥을 고른다
     public void OpenWithMatch()
     {
         if (busy) return;
@@ -83,25 +84,24 @@ public class Ample : MonoBehaviour, ISaveable_JCY
         }));
     }
 
-    // 인벤토리를 그냥 닫으면 앰플 선택창으로 돌아온다
     private void OnMatchRequestCanceled()
     {
         choicePanel.SetActive(true);
     }
 
-    // 버튼: "연다"
     public void OpenPlain()
     {
         if (busy) return;
 
         StartCoroutine(ResolveRoutine(afterPlainSprite, () =>
         {
-            Debug.Log("Die");
-            //PlayerHealth.instance.TakeDamage(PlayerHealth.instance.maxHealth);
+            cutscenePlaying = true;  
+            if (plainOpenCutscene == null) plainOpenCutscene = GetComponent<AmpleMonsterCutscene>();
+            if (plainOpenCutscene != null) plainOpenCutscene.Play();
+            else PlayerHealth.instance.Die();
         }));
     }
 
-    // 버튼: 닫기 / 취소
     public void ClosePanel()
     {
         if (busy) return;
@@ -110,7 +110,6 @@ public class Ample : MonoBehaviour, ISaveable_JCY
         SetNotice("");
     }
 
-    // 그림을 바꿔 잠깐 보여 준 뒤 패널을 닫고 결과를 실행한다
     private IEnumerator ResolveRoutine(Sprite afterSprite, System.Action result)
     {
         busy = true;
@@ -155,7 +154,6 @@ public class Ample : MonoBehaviour, ISaveable_JCY
         displayImage.enabled = sprite != null;
     }
 
-    // ───────── 세이브 ─────────
     public string SaveId => saveId;
     public int RestoreOrder => SaveOrder_JCY.WorldObject;
 
@@ -169,7 +167,6 @@ public class Ample : MonoBehaviour, ISaveable_JCY
         FlagSaveData_JCY data = JsonUtility.FromJson<FlagSaveData_JCY>(json);
         opened = data.done;
 
-        // 성냥으로 연 앰플은 사라진 상태로 (성냥 사용 / 열쇠 지급은 인벤토리 세이브에 이미 반영됨)
         if (opened)
             gameObject.SetActive(false);
     }

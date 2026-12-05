@@ -22,7 +22,7 @@ public abstract class AbstractEnemy : MonoBehaviour
     protected virtual void Awake()
     {
         _colliders = GetComponent<Collider2D>();
-        AnimCompo = GetComponentInChildren<Animator>();
+        AnimCompo = GetComponentInChildren<Animator>(true);   // 숨겨진(비활성) 적을 복제해도 Animator를 찾도록
         _pathfinder = new TilePathfinder(wallMap, 256);
     }
 
