@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Reflection;
 using UnityEngine;
 
 public class FirstFloorButlerIntro_JCY : MonoBehaviour
@@ -90,11 +89,10 @@ public class FirstFloorButlerIntro_JCY : MonoBehaviour
 
     private void StartFollowingPlayer(Transform butlerTransform)
     {
-        Helper helper = butlerTransform.GetComponent<Helper>();
         GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (helper == null || player == null)
+        if (player == null)
         {
-            Debug.LogWarning("집사 프리팹의 Helper 또는 Player 참조를 찾지 못했습니다.", this);
+            Debug.LogWarning("Player 참조를 찾지 못해 집사가 따라오지 못합니다.", this);
             return;
         }
 
@@ -114,14 +112,14 @@ public class FirstFloorButlerIntro_JCY : MonoBehaviour
             }
         }
 
-        FieldInfo targetField = typeof(Helper).GetField("_target", BindingFlags.Instance | BindingFlags.NonPublic);
-        if (targetField == null)
-        {
-            Debug.LogWarning("Helper의 _target 필드를 찾지 못했습니다.", helper);
-            return;
-        }
+        // 예전 Helper(대각선으로 미끄러지듯 따라오기)는 끄고, 플레이어가 지나온 길을 그대로 따라가게 한다
+        Helper helper = butlerTransform.GetComponent<Helper>();
+        if (helper != null)
+            helper.enabled = false;
 
-        targetField.SetValue(helper, player.transform);
-        helper.enabled = true;
+        ButlerTrailFollow_JCY follow = butlerTransform.GetComponent<ButlerTrailFollow_JCY>();
+        if (follow == null)
+            follow = butlerTransform.gameObject.AddComponent<ButlerTrailFollow_JCY>();
+        follow.Begin(player.transform);
     }
 }

@@ -168,6 +168,7 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
                 Helper butlerHelper = FindFirstObjectByType<Helper>();
                 if (butlerHelper != null && butlerHelper.enabled)
                     butlerHelper.transform.position = player.transform.position;
+                ButlerTrailFollow_JCY.FindActive()?.WarpTo(player.transform.position);
             }
         }
         else
@@ -186,6 +187,7 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
             Helper butlerHelper = FindFirstObjectByType<Helper>();
             if (butlerHelper != null && butlerHelper.enabled)
                 butlerHelper.transform.position = exitTransform.position;
+            ButlerTrailFollow_JCY.FindActive()?.WarpTo(exitTransform.position);
         }
 
         

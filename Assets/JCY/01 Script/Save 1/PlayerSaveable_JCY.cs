@@ -56,6 +56,7 @@ public class PlayerSaveable_JCY : MonoBehaviour, ISaveable_JCY
         Helper butlerHelper = FindFirstObjectByType<Helper>();
         if (butlerHelper != null && butlerHelper.enabled)
             butlerHelper.transform.position = data.position;
+        ButlerTrailFollow_JCY.FindActive()?.WarpTo(data.position);
 
         // 카메라가 천천히 따라오지 않고 바로 플레이어 위치로 가게
         foreach (CinemachineCamera cam in FindObjectsByType<CinemachineCamera>(FindObjectsSortMode.None))
