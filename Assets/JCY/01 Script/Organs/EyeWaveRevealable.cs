@@ -6,13 +6,36 @@ public sealed class EyeWaveRevealable : MonoBehaviour
 {
     [Header("야간 투시경 색 (파란 계열)")]
     [Tooltip("감지됐을 때 스프라이트에 곱해지는 색")]
-    [SerializeField] private Color nightVisionColor = new Color(0.3f, 0.62f, 1f, 1f);
+    [SerializeField] private Color nightVisionColor = new Color(0.42f, 0.78f, 1f, 1f);
     [Tooltip("감지됐을 때 자식 텍스트 색")]
     [SerializeField] private Color nightVisionTextColor = new Color(0.5f, 0.82f, 1f, 1f);
     [Tooltip("야간 투시경처럼 밝기가 미세하게 떨리는 정도 (0 = 끔)")]
     [SerializeField, Range(0f, 0.5f)] private float flickerStrength = 0.15f;
     [Tooltip("떨림 속도")]
     [SerializeField, Min(0f)] private float flickerSpeed = 14f;
+
+    [Tooltip("본체를 파란 흑백(야간 투시경)으로 바꿀 때 어두운 부분 색")]
+    [SerializeField] private Color nightVisionDark = new Color(0.02f, 0.1f, 0.3f, 1f);
+    [Tooltip("본체를 파란 흑백(야간 투시경)으로 바꿀 때 밝은 부분 색")]
+    [SerializeField] private Color nightVisionLight = new Color(0.7f, 0.95f, 1f, 1f);
+
+    [Header("형광 번짐 / 반짝임")]
+    [Tooltip("스프라이트 둘레로 흐릿하게 번지는 형광 빛 색")]
+    [SerializeField] private Color glowColor = new Color(0.3f, 0.85f, 1f, 1f);
+    [Tooltip("번짐 전체 진하기")]
+    [SerializeField, Range(0f, 2f)] private float glowStrength = 0.62f;
+    [Tooltip("번짐 층 크기들 (원래 크기 = 1). 클수록 멀리 번진다")]
+    [SerializeField] private float[] glowLayerScales = { 1.06f, 1.2f, 1.42f };
+    [Tooltip("층마다 진하기 (glowLayerScales 와 같은 순서)")]
+    [SerializeField] private float[] glowLayerAlphas = { 0.85f, 0.5f, 0.28f };
+    [Tooltip("번짐이 천천히 숨쉬듯 밝아졌다 어두워지는 정도")]
+    [SerializeField, Range(0f, 1f)] private float glowPulseAmount = 0.15f;
+    [SerializeField, Min(0f)] private float glowPulseSpeed = 5f;
+    [Tooltip("가끔 확 밝아지며 반짝이는 정도")]
+    [SerializeField, Range(0f, 2f)] private float sparkleFlash = 0.25f;
+    [SerializeField, Min(0f)] private float sparkleSpeed = 9f;
+
+    [Header("감지 연출 시간")]
     [SerializeField, Min(0f)] private float colorChangeDuration = 3f;
     [SerializeField, Min(0f)] private float holdDuration = 3f;
     [SerializeField, Min(0f)] private float restoreDuration = 3f;
@@ -33,6 +56,12 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     private float revealAmount;
     private Tween revealTween;
     private float flickerSeed;
+    private SpriteRenderer[] glowLayers;
+    private SpriteRenderer bodyLayer;
+    private static Material s_glowMaterial;
+    private static Material s_tintMaterial;
+    private static readonly int DarkColorId = Shader.PropertyToID("_DarkColor");
+    private static readonly int LightColorId = Shader.PropertyToID("_LightColor");
 
     private void Awake()
     {
@@ -59,8 +88,60 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         }
 
         flickerSeed = Random.value * 100f;
+        CreateGlowLayers();
         revealAmount = 0f;
         ApplyReveal(revealAmount);
+    }
+
+    // 본체 위에 파란 흑백 그림을 덮고, 뒤에는 조금씩 크게 복사한 층을 깔아 흐릿하게 번지게 한다
+    private void CreateGlowLayers()
+    {
+        if (s_tintMaterial == null)
+        {
+            Shader tintShader = Resources.Load<Shader>("NightVisionTint_JCY");
+            if (tintShader != null)
+                s_tintMaterial = new Material(tintShader);
+            else
+                Debug.LogWarning("[EyeWaveRevealable] Resources/NightVisionTint_JCY 셰이더가 없어 색 곱하기로만 파랗게 합니다.", this);
+        }
+
+        if (s_tintMaterial != null)
+        {
+            var bodyObject = new GameObject("NightVisionBody");
+            bodyObject.transform.SetParent(spriteRenderer.transform, false);
+            bodyLayer = bodyObject.AddComponent<SpriteRenderer>();
+            bodyLayer.sharedMaterial = s_tintMaterial;
+            bodyLayer.enabled = false;
+            var block = new MaterialPropertyBlock();
+            bodyLayer.GetPropertyBlock(block);
+            block.SetColor(DarkColorId, nightVisionDark);
+            block.SetColor(LightColorId, nightVisionLight);
+            bodyLayer.SetPropertyBlock(block);
+        }
+
+        if (glowLayerScales == null || glowLayerScales.Length == 0) return;
+
+        if (s_glowMaterial == null)
+        {
+            Shader shader = Resources.Load<Shader>("NightVisionGlow_JCY");
+            if (shader == null)
+            {
+                Debug.LogWarning("[EyeWaveRevealable] Resources/NightVisionGlow_JCY 셰이더가 없어 형광 번짐을 끕니다.", this);
+                return;
+            }
+            s_glowMaterial = new Material(shader);
+        }
+
+        glowLayers = new SpriteRenderer[glowLayerScales.Length];
+        for (int i = 0; i < glowLayerScales.Length; i++)
+        {
+            var layerObject = new GameObject($"NightVisionGlow_{i}");
+            layerObject.transform.SetParent(spriteRenderer.transform, false);
+            var layer = layerObject.AddComponent<SpriteRenderer>();
+            layer.sharedMaterial = s_glowMaterial;
+            layer.enabled = false;
+            glowLayers[i] = layer;
+        }
     }
 
     public void Reveal()
@@ -108,23 +189,82 @@ public sealed class EyeWaveRevealable : MonoBehaviour
             .SetLink(gameObject);
     }
 
-    // 보이는 동안에는 매 프레임 밝기를 살짝 흔들어 야간 투시경 화면처럼 보이게 한다
-    private void Update()
+    // 보이는 동안에는 매 프레임 밝기를 흔들고 번짐을 반짝이게 한다.
+    // LateUpdate: Animator 가 스프라이트를 바꾼 뒤에 번짐 층도 같은 그림으로 맞추기 위해
+    private void LateUpdate()
     {
-        if (revealAmount > 0f && flickerStrength > 0f && spriteRenderer != null)
+        if (revealAmount > 0f && spriteRenderer != null)
             ApplyReveal(revealAmount);
     }
 
     private void ApplyReveal(float amount)
     {
+        float time = Application.isPlaying ? Time.time : 0f;
         float brightness = 1f;
-        if (flickerStrength > 0f && Application.isPlaying)
-            brightness -= flickerStrength * Mathf.PerlinNoise(Time.time * flickerSpeed, flickerSeed);
+        if (flickerStrength > 0f)
+            brightness -= flickerStrength * Mathf.PerlinNoise(time * flickerSpeed, flickerSeed);
 
         spriteRenderer.color = Color.Lerp(restingColor, Brighten(nightVisionColor, brightness), amount);
 
         if (childText != null)
             childText.color = Color.Lerp(textRestingColor, Brighten(nightVisionTextColor, brightness), amount);
+
+        ApplyGlow(amount, brightness, time);
+    }
+
+    private void ApplyGlow(float amount, float brightness, float time)
+    {
+        if (bodyLayer != null)
+        {
+            bool bodyVisible = amount > 0.001f && spriteRenderer.sprite != null;
+            bodyLayer.enabled = bodyVisible;
+            if (bodyVisible)
+            {
+                bodyLayer.sprite = spriteRenderer.sprite;
+                bodyLayer.flipX = spriteRenderer.flipX;
+                bodyLayer.flipY = spriteRenderer.flipY;
+                bodyLayer.sortingLayerID = spriteRenderer.sortingLayerID;
+                bodyLayer.sortingOrder = spriteRenderer.sortingOrder + 1;
+                bodyLayer.color = new Color(brightness, brightness, brightness, amount);
+            }
+        }
+
+        if (glowLayers == null) return;
+
+        bool visible = amount > 0.001f && glowStrength > 0f && spriteRenderer.sprite != null;
+        // 숨쉬듯 천천히 + 가끔 확 반짝
+        float pulse = 1f - glowPulseAmount * (0.5f + 0.5f * Mathf.Sin(time * glowPulseSpeed + flickerSeed));
+        float twinkle = Mathf.InverseLerp(0.62f, 0.9f, Mathf.PerlinNoise(time * sparkleSpeed, flickerSeed + 37f));
+        float glowFactor = glowStrength * amount * (pulse * brightness + twinkle * sparkleFlash);
+
+        Sprite sprite = spriteRenderer.sprite;
+        Vector3 center = sprite != null ? sprite.bounds.center : Vector3.zero;
+        if (spriteRenderer.flipX) center.x = -center.x;
+        if (spriteRenderer.flipY) center.y = -center.y;
+
+        for (int i = 0; i < glowLayers.Length; i++)
+        {
+            SpriteRenderer layer = glowLayers[i];
+            if (layer == null) continue;
+            layer.enabled = visible;
+            if (!visible) continue;
+
+            float scale = glowLayerScales[i];
+            // 피벗이 가운데가 아니어도 번짐이 그림 중심에 맞도록 위치를 보정
+            layer.transform.localScale = new Vector3(scale, scale, 1f);
+            layer.transform.localPosition = center * (1f - scale);
+            layer.sprite = sprite;
+            layer.flipX = spriteRenderer.flipX;
+            layer.flipY = spriteRenderer.flipY;
+            layer.sortingLayerID = spriteRenderer.sortingLayerID;
+            // 본체 뒤에 깔아서 그림 디테일은 살리고 테두리 밖으로만 빛이 번지게
+            layer.sortingOrder = spriteRenderer.sortingOrder - 1;
+
+            float layerAlpha = glowLayerAlphas != null && i < glowLayerAlphas.Length ? glowLayerAlphas[i] : 0.3f;
+            Color color = glowColor;
+            color.a = Mathf.Clamp01(layerAlpha * glowFactor);
+            layer.color = color;
+        }
     }
 
     private static Color Brighten(Color color, float brightness)
