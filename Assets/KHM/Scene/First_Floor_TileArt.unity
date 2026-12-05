@@ -83830,6 +83830,8 @@ MonoBehaviour:
   removeCandleFromInventory: 1
   candleItem: {fileID: 0}
   candleItemName: "\uCD1B\uBD88"
+  bgmFromStart: 103
+  bgmFade: 0.5
 --- !u!320 &1416344287
 PlayableDirector:
   m_ObjectHideFlags: 0
@@ -94905,6 +94907,8 @@ MonoBehaviour:
   removeCandleFromInventory: 1
   candleItem: {fileID: 0}
   candleItemName: "\uCD1B\uBD88"
+  bgmFromStart: 103
+  bgmFade: 0.5
 --- !u!320 &1784510043
 PlayableDirector:
   m_ObjectHideFlags: 0
@@ -101933,7 +101937,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2057544243}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -279797,6 +279801,10 @@ PrefabInstance:
     - target: {fileID: 3770102543422396335, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
       propertyPath: m_Name
       value: Hoal_Door
+      objectReference: {fileID: 0}
+    - target: {fileID: 7029744767130212463, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
