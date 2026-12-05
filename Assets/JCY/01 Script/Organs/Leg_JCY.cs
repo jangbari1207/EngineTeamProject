@@ -11,15 +11,9 @@ public class Leg_JCY : IOrgansEffects_JCY
     [SerializeField] private float boostDuration = 4f;      // 몇 초 동안 빨라질지
     [SerializeField] private int usesPerStage = 2;          // 몇 번 쓰면 변형 1단계 올라갈지
 
-    [Header("변형 발현 (화면 아래 붉어짐 + 효과음)")]
+    [Header("변형 발현 효과음")]
     [SerializeField] private AudioClip boneBreakSound;
     [SerializeField, Range(0f, 1f)] private float boneBreakVolume = 1f;
-    [SerializeField] private Color bottomRedColor = new Color(0.5f, 0f, 0f, 1f);
-    [Tooltip("변형 1, 2, 3단계일 때 붉은 영역 높이 (화면 높이 대비 0~1)")]
-    [SerializeField] private float[] bottomRedHeightByDegree = { 0.15f, 0.3f, 0.5f };
-    [Tooltip("변형 1, 2, 3단계일 때 진하기 (0~1)")]
-    [SerializeField] private float[] bottomRedIntensityByDegree = { 0.4f, 0.55f, 0.7f };
-    [SerializeField, Min(0.01f)] private float bottomRedChangeSpeed = 0.5f;
 
     private float _boostTimer;   // 남은 속도 증가 시간
     private int _useCount;       // 지금까지 쓴 횟수
@@ -41,6 +35,19 @@ public class Leg_JCY : IOrgansEffects_JCY
         if (movement == null)
             movement = FindFirstObjectByType<PlayerMovement>();
         ApplySpeedMultiplier();
+        ApplyBottomBorder(false);
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        ApplyBottomBorder(false);
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        BottomBloodBorder.SetDegree(0, false);
     }
 
     private void Update()
@@ -104,7 +111,7 @@ public class Leg_JCY : IOrgansEffects_JCY
 
         if (boneBreakSound != null)
             _audio.PlayOneShot(boneBreakSound, boneBreakVolume);
-        ApplyBottomRed();
+        ApplyBottomBorder(true);
     }
 
     public override void OragonHealth()
@@ -115,7 +122,7 @@ public class Leg_JCY : IOrgansEffects_JCY
         degree--;
         _useCount = 0;
         ApplySpeedMultiplier();
-        ApplyBottomRed();
+        ApplyBottomBorder(false);
     }
 
     protected override void RestoreDegree(int restoredDegree)
@@ -125,19 +132,12 @@ public class Leg_JCY : IOrgansEffects_JCY
         if (movement == null)
             movement = FindFirstObjectByType<PlayerMovement>();
         ApplySpeedMultiplier();
-        ApplyBottomRed(); // 뼈 부러지는 소리는 내지 않음
+        ApplyBottomBorder(false);
     }
 
-    private void ApplyBottomRed()
+    private void ApplyBottomBorder(bool flash)
     {
-        float height = 0f;
-        float intensity = 0f;
-        if (degree > 0)
-        {
-            height = bottomRedHeightByDegree[degree - 1];
-            intensity = bottomRedIntensityByDegree[degree - 1];
-        }
-        BottomRedEdge_JCY.Set(bottomRedColor, intensity, height, bottomRedChangeSpeed);
+        BottomBloodBorder.SetDegree(degree, flash);
     }
 
     private void ApplySpeedMultiplier()

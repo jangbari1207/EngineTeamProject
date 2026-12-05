@@ -141728,6 +141728,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1134168453859669661, guid: 2cea39b0347fbbc41a6c998da3d74805, type: 3}
+      propertyPath: 'alphaByDegree.Array.data[0]'
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1134168453859669661, guid: 2cea39b0347fbbc41a6c998da3d74805, type: 3}
+      propertyPath: 'alphaByDegree.Array.data[1]'
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1134168453859669661, guid: 2cea39b0347fbbc41a6c998da3d74805, type: 3}
+      propertyPath: 'alphaByDegree.Array.data[2]'
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2983967292548688139, guid: 2cea39b0347fbbc41a6c998da3d74805, type: 3}
+      propertyPath: alphaAtFull
+      value: 0.227
+      objectReference: {fileID: 0}
+    - target: {fileID: 2983967292548688139, guid: 2cea39b0347fbbc41a6c998da3d74805, type: 3}
+      propertyPath: deformFlashScale
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 5818985052328663177, guid: 2cea39b0347fbbc41a6c998da3d74805, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -143187,16 +143207,6 @@ MonoBehaviour:
   usesPerStage: 2
   boneBreakSound: {fileID: 0}
   boneBreakVolume: 1
-  bottomRedColor: {r: 0.5, g: 0, b: 0, a: 1}
-  bottomRedHeightByDegree:
-  - 0.15
-  - 0.3
-  - 0.5
-  bottomRedIntensityByDegree:
-  - 0.4
-  - 0.55
-  - 0.7
-  bottomRedChangeSpeed: 0.5
 --- !u!114 &709430387
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190206,9 +190216,10 @@ MonoBehaviour:
   waveSortingLayer: 
   waveSortingOrder: 1000
   bloodTearEffect: {fileID: 1714112673}
-  finalRedOverlayAlpha: 0.3
-  redReturnBaseDuration: 3
-  extraRedReturnDurationPerDeformation: 1
+  borderAlphaAtFirst: 0.1
+  borderAlphaPerDegree: 0.1
+  borderFadeBaseDuration: 3
+  borderFadeExtraPerDegree: 1
 --- !u!114 &1535711373
 MonoBehaviour:
   m_ObjectHideFlags: 0
