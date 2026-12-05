@@ -56,7 +56,6 @@ public class EnemyDirector : MonoBehaviour
 
         timer.Tick();
 
-        // 두리번거리는(Lose) 중에는 추적 시간이 다 돼도 loseTime이 끝날 때까지 기다린다
         if (timer.IsOver && !enemy.IsChasing && !enemy.IsLosing)
         {
             EndChase();
