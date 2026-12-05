@@ -9,7 +9,11 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     [SerializeField, Min(0f)] private float holdDuration = 3f;
     [SerializeField, Min(0f)] private float restoreDuration = 3f;
     [SerializeField] private bool hideUntilDetected = true;
+    [Tooltip("켜면 PhenolphthaleinWall_JCY 로 페놀프탈레인을 벽에 사용한 뒤에만 눈 변형에 보인다")]
     [SerializeField] private bool requiresPhenolphthalein;
+
+    private bool phenolphthaleinApplied;
+    public bool IsPhenolphthaleinApplied => phenolphthaleinApplied;
 
     [Header("자식 텍스트 (TMP)")]
     [Tooltip("비워두면 자식에서 TextMeshPro를 자동으로 찾는다")]
@@ -52,8 +56,8 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     public void Reveal()
     {
         if (spriteRenderer == null) return;
-        if (requiresPhenolphthalein &&
-            (InventoryManager.instance == null || !InventoryManager.instance.HasItem("Phenolphthalein")))
+        // 페놀프탈레인을 가지고만 있는 게 아니라, 벽에 실제로 사용해야 보인다
+        if (requiresPhenolphthalein && !phenolphthaleinApplied)
             return;
 
         revealTween?.Kill();
@@ -65,6 +69,9 @@ public sealed class EyeWaveRevealable : MonoBehaviour
                     .SetLink(gameObject);
             });
     }
+
+    /// <summary>벽에 페놀프탈레인을 사용함 → 이후 눈 변형 파동에 텍스트가 드러난다</summary>
+    public void ApplyPhenolphthalein() => phenolphthaleinApplied = true;
 
     public void ShowInstant()
     {
