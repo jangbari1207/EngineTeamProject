@@ -486,10 +486,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -1335,10 +1331,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -6486,10 +6478,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -8552,10 +8540,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests:
   - {fileID: 11400000, guid: 3318f7cfc88c4b2e9c163f7da9a12267, type: 2}
   tempLockTalkText: {fileID: 11400000, guid: e3645b29d73d3b94aa76e4e1a9c2c406, type: 2}
@@ -10711,10 +10695,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -16888,10 +16868,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -21742,10 +21718,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -21924,10 +21896,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -22118,7 +22086,7 @@ MonoBehaviour:
   tracker: {fileID: 990318248}
   roller: {fileID: 990318250}
   timer: {fileID: 990318249}
-  catchDistance: 0.8
+  catchDistance: 0.9
 --- !u!4 &990318252
 Transform:
   m_ObjectHideFlags: 0
@@ -24214,10 +24182,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -26704,10 +26668,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -81113,10 +81073,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -82929,10 +82885,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -87630,10 +87582,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -95004,10 +94952,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -95934,10 +95878,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -101598,10 +101538,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -102192,10 +102128,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -102849,10 +102781,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 11400000, guid: 9dd1e9b0d4cc4e5a8e5bb0410953b663, type: 2}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -102996,10 +102924,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -103619,10 +103543,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
@@ -279593,10 +279513,6 @@ MonoBehaviour:
   talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
-  passTalkQuest: {fileID: 0}
-  passTalkText: {fileID: 0}
-  blockQuest: {fileID: 0}
-  blockTalkText: {fileID: 0}
   tempLockQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
