@@ -23222,7 +23222,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyUnlock
   unlockedAtStart: 0
-  unlockItem: {fileID: 11400000, guid: cab341b0a08436a47b66eb040cf2253b, type: 2}
+  unlockItem: {fileID: 0}
 --- !u!4 &1058257325
 Transform:
   m_ObjectHideFlags: 0

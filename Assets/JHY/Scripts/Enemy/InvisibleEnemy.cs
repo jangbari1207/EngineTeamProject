@@ -37,7 +37,11 @@ public class InvisibleEnemy : Enemy
         Teleport(transform.position);     
         stateMachine.ChangeState(EnemyType.Patrol);
     }
-
+    public void SetRoutePoints(Transform[] points, int startIndex = 0)
+    {
+        routePoints = points != null ? points : new Transform[0];
+        _routeIndex = routePoints.Length > 0 ? startIndex % routePoints.Length : 0;
+    }
     public void SetAttackVisible(bool on)
     {
         if (_revealable == null) return;
