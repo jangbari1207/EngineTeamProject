@@ -391,6 +391,14 @@ public class TalkManager : MonoSingleton<TalkManager>
         if (dialogue == null)
             yield break;
 
+        // 대사 직전 효과음 (예: "메인홀에서 큰 소리가 들렸어" 앞에 유리 깨지는 소리)
+        if (dialogue.soundBeforeLine != SoundId.None && SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlaySFX(dialogue.soundBeforeLine);
+            if (dialogue.delayAfterSound > 0f)
+                yield return new WaitForSecondsRealtime(dialogue.delayAfterSound);
+        }
+
         yield return ShowTalkRoutine(dialogue.speakerName, dialogue.dialogueText, isLastLine);
     }
 

@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
   speakerName: 필리아
   dialogueText: "갑자기 메인홀에서 큰 소리가 들렸어"
-
+  soundBeforeLine: 40
+  delayAfterSound: 0.6

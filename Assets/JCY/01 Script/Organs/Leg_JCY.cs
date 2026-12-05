@@ -127,7 +127,7 @@ public class Leg_JCY : IOrgansEffects_JCY
 
     protected override void RestoreDegree(int restoredDegree)
     {
-        degree = Mathf.Clamp(restoredDegree, 0, 3);
+        degree = Mathf.Clamp(restoredDegree, 0, MaxDegree);
         _useCount = 0;
         if (movement == null)
             movement = FindFirstObjectByType<PlayerMovement>();
@@ -150,10 +150,9 @@ public class Leg_JCY : IOrgansEffects_JCY
     {
         switch (degree)
         {
+            case 0: return 1f;
             case 1: return 0.8f;
-            case 2: return 0.6f;
-            case 3: return 0.4f;
-            default: return 1f;
+            default: return 0.4f; // 2단계(최종)
         }
     }
 }

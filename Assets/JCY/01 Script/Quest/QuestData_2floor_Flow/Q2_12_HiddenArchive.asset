@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e1bdf82ebeffb4c813d45269e6e59b, type: 3}
+  m_Name: Q2_12_HiddenArchive
+  m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
+  stepNumber: 12
+  questCode: 2F.12
+  content: "열린 틈 너머를 살펴보자."
+  goal: "숨겨진 기록소의 시체에서 별 모양 펜던트를 얻는다."
+  transformationNote: ""
+  npcDialogue: ""
+  requiredItem: {fileID: 11400000, guid: d1f63f4e615a311419961d88a34b9553, type: 2}
+  turnOnIds: []
+  turnOffIds: []

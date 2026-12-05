@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -20,6 +21,13 @@ public class Eye_JCY : IOrgansEffects_JCY
     [SerializeField] private string waveSortingLayer = "";
     [Tooltip("같은 Sorting Layer 안에서의 순서 (클수록 위)")]
     [SerializeField] private int waveSortingOrder = 1000;
+    [Header("눈 변형 쿨타임 / 연속 파동")]
+    [Tooltip("눈 변형 입력 후 다음 입력까지 기다리는 시간 (초)")]
+    [SerializeField, Min(0f)] private float deformCooldown = 3f;
+    [Tooltip("한 번 변형할 때 발사되는 파동 수")]
+    [SerializeField, Min(1)] private int waveBurstCount = 3;
+    [Tooltip("연속 파동 사이 간격 (초)")]
+    [SerializeField, Min(0f)] private float waveBurstInterval = 1f;
     [Header("피눈물 연출 (선택)")]
     [SerializeField] private ParticleSystem bloodTearEffect;
     [Header("변형 화면 효과 (붉은 테두리)")]
@@ -33,6 +41,8 @@ public class Eye_JCY : IOrgansEffects_JCY
     [SerializeField, Min(0f)] private float borderFadeExtraPerDegree = 1f;
 
     private EyeWavePulse wavePulse;
+    private Coroutine waveBurstRoutine;
+    private float nextDeformTime;
     private BloodTearPuddle bloodTearPuddle;
     private float normalLightRadius;
     private Color normalLightColor;
@@ -63,6 +73,16 @@ public class Eye_JCY : IOrgansEffects_JCY
 
     public override void Deformation(int amount)
     {
+        if (amount > 0)
+        {
+            if (Time.time < nextDeformTime)
+            {
+                Debug.Log($"[Eye_JCY] 눈 변형 쿨타임 중: {nextDeformTime - Time.time:0.0}초 남음", this);
+                return;
+            }
+            nextDeformTime = Time.time + deformCooldown;
+        }
+
         if (amount > 0 && degree >= MaxDegree)
         {
             deformationRiskPending = false;
@@ -83,7 +103,7 @@ public class Eye_JCY : IOrgansEffects_JCY
 
             deformationRiskPending = false;
             OragonDamage();
-            wavePulse?.Emit();
+            EmitWave();
             if (bloodTearEffect != null)
             {
                 if (bloodTearPuddle != null)
@@ -108,13 +128,31 @@ public class Eye_JCY : IOrgansEffects_JCY
         }
     }
 
+    /// <summary>파동을 waveBurstInterval 간격으로 waveBurstCount 번 연속 발사</summary>
     public void EmitWave()
     {
         if (wavePulse == null)
             SetupWavePulse();
 
-        Debug.Log("[Eye_JCY] 파장 발사", this);
-        wavePulse.Emit();
+        if (waveBurstRoutine != null)
+            StopCoroutine(waveBurstRoutine);
+        waveBurstRoutine = StartCoroutine(WaveBurst());
+    }
+
+    private IEnumerator WaveBurst()
+    {
+        int count = Mathf.Max(1, waveBurstCount);
+        for (int i = 0; i < count; i++)
+        {
+            if (i > 0 && waveBurstInterval > 0f)
+                yield return new WaitForSeconds(waveBurstInterval);
+
+            if (wavePulse == null)
+                SetupWavePulse();
+            Debug.Log($"[Eye_JCY] 파장 발사 {i + 1}/{count}", this);
+            wavePulse.Emit();
+        }
+        waveBurstRoutine = null;
     }
 
     private void SetupWavePulse()
@@ -136,20 +174,20 @@ public class Eye_JCY : IOrgansEffects_JCY
 
     public override void OragonDamage()
     {
-        degree = Mathf.Clamp(degree + 1, 0, 3);
+        degree = Mathf.Clamp(degree + 1, 0, MaxDegree);
         ApplyDegree();
         TriggerBloodBorder();
     }
 
     public override void OragonHealth()
     {
-        degree = Mathf.Clamp(degree - 1, 0, 3);
+        degree = Mathf.Clamp(degree - 1, 0, MaxDegree);
         ApplyDegree();
     }
 
     protected override void RestoreDegree(int restoredDegree)
     {
-        degree = Mathf.Clamp(restoredDegree, 0, 3);
+        degree = Mathf.Clamp(restoredDegree, 0, MaxDegree);
         deformationRiskPending = false;
         ApplyDegree();
         if (light != null && !isStoryLightRadiusOverridden && normalLightRadius > 0f)
@@ -187,8 +225,8 @@ public class Eye_JCY : IOrgansEffects_JCY
 
     private float GetVisionMultiplier()
     {
-        if (degree >= 3) return 0.5f;
-        if (degree >= 2) return 0.75f;
+        // 0, 1단계 = 그대로 / 2단계(최종) = 절반
+        if (degree >= MaxDegree) return 0.5f;
         return 1f;
     }
 

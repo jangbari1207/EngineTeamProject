@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e1bdf82ebeffb4c813d45269e6e59b, type: 3}
+  m_Name: Q2_05_AmpouleIntro
+  m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
+  stepNumber: 5
+  questCode: 2F.05
+  content: ""
+  goal: "[숨김] 앰플을 발견하면 독백 후 다음 단계로"
+  transformationNote: ""
+  npcDialogue: "유리 안쪽에 열쇠가 보인다. 무언가 마개를 안에서 밀어 올리고 있다."
+  requiredItem: {fileID: 0}
+  turnOnIds: []
+  turnOffIds: []

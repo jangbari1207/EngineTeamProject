@@ -13,6 +13,7 @@ public enum SoundId
     DoorOpen = 1,
     DoorLocked = 2,
     DoorUnlock = 3,       // 열쇠로 잠긴 문을 열 때 (열쇠 넣고 돌리는 소리 이어붙임)
+    DoorKnobTurn = 4,     // 문고리 퍼즐에서 손잡이를 한 번 돌릴 때 (DoorLocked 앞부분만 잘라 냄)
 
     // 캐릭터
     FootstepButler = 10,
@@ -20,6 +21,14 @@ public enum SoundId
 
     // 아이템
     KeyPickup = 30,       // 열쇠 획득
+
+    // 물건
+    AmpouleBreak = 40,    // 앰플(유리병) 깨질 때
+    FrameFall = 41,       // 액자가 떨어질 때
+    LadderPlace = 42,     // 사다리를 설치할 때 (나무 내려놓는 소리)
+
+    // 장기
+    EyePulse = 50,        // 눈 파동이 퍼질 때 (단발성 띵)
 
     // 심장박동
     HeartbeatB = 20,

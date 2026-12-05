@@ -6,6 +6,8 @@ public class QuestTestUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text contentText;
+    [Tooltip("내용이 빈 단계(독백 전 숨김 단계)일 때 끌 오브젝트 (예: 퀘스트 배경 패널). 비워두면 글자만 비운다")]
+    [SerializeField] private GameObject hideWhenEmpty;
 
     private QuestManager questManager;
 
@@ -36,16 +38,21 @@ public class QuestTestUI : MonoBehaviour
         if (questManager == null || titleText == null || contentText == null)
             return;
 
-        titleText.text = "현재 목표";
-
-        if (questManager.steps == null || questManager.currentStep < 0 ||
-            questManager.currentStep >= questManager.steps.Count)
+        string content = string.Empty;
+        if (questManager.steps != null && questManager.currentStep >= 0 &&
+            questManager.currentStep < questManager.steps.Count)
         {
-            contentText.text = string.Empty;
-            return;
+            QuestStepData step = questManager.steps[questManager.currentStep];
+            if (step != null && step.content != null)
+                content = step.content;
         }
 
-        QuestStepData step = questManager.steps[questManager.currentStep];
-        contentText.text = step != null ? step.content : string.Empty;
+        // 내용이 빈 단계는 숨김 단계: 독백이 끝나 다음 단계가 올 때까지 목표를 띄우지 않는다
+        bool hasContent = !string.IsNullOrWhiteSpace(content);
+        titleText.text = hasContent ? "현재 목표" : string.Empty;
+        contentText.text = content;
+
+        if (hideWhenEmpty != null)
+            hideWhenEmpty.SetActive(hasContent);
     }
 }

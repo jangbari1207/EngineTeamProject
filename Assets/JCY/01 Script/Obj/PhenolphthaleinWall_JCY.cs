@@ -14,6 +14,9 @@ public class PhenolphthaleinWall_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
     [Tooltip("눈 변형으로 드러날 텍스트 오브젝트 (requiresPhenolphthalein 켜진 EyeWaveRevealable)")]
     [SerializeField] private EyeWaveRevealable[] revealTargets;
 
+    [Tooltip("용액을 뿌리면 완료할 퀘스트 단계 (예: Q2_07_StrangeWall, 없으면 비워둔다)")]
+    [SerializeField] private QuestStepData questStepOnApplied;
+
     [Tooltip("사용하면 인벤토리에서 1개 소모")]
     [SerializeField] private bool consumeItem = true;
 
@@ -22,6 +25,9 @@ public class PhenolphthaleinWall_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
     [SerializeField] private string saveId;
 
     private bool applied;
+
+    /// <summary>용액을 이미 뿌렸는지</summary>
+    public bool IsApplied => applied;
 
     public void Interaction(PlayerInterecttion_JCY player, FadePanel_JCY fadePanelJcy = null)
     {
@@ -42,6 +48,8 @@ public class PhenolphthaleinWall_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
         ApplyToTargets();
         if (consumeItem)
             InventoryManager.instance.UseItem(phenolphthaleinItem);
+
+        QuestStepUtil_JCY.Complete(questStepOnApplied);
     }
 
     // 아이템 소모 없이 "발라진 상태"만 적용 (불러오기에서도 사용)

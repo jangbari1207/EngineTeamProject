@@ -4,7 +4,15 @@ using UnityEngine;
 
 public sealed class EyeWaveRevealable : MonoBehaviour
 {
-    [SerializeField] private Color revealedColor = new Color(0.55f, 0.9f, 1f, 1f);
+    [Header("야간 투시경 색 (파란 계열)")]
+    [Tooltip("감지됐을 때 스프라이트에 곱해지는 색")]
+    [SerializeField] private Color nightVisionColor = new Color(0.3f, 0.62f, 1f, 1f);
+    [Tooltip("감지됐을 때 자식 텍스트 색")]
+    [SerializeField] private Color nightVisionTextColor = new Color(0.5f, 0.82f, 1f, 1f);
+    [Tooltip("야간 투시경처럼 밝기가 미세하게 떨리는 정도 (0 = 끔)")]
+    [SerializeField, Range(0f, 0.5f)] private float flickerStrength = 0.15f;
+    [Tooltip("떨림 속도")]
+    [SerializeField, Min(0f)] private float flickerSpeed = 14f;
     [SerializeField, Min(0f)] private float colorChangeDuration = 3f;
     [SerializeField, Min(0f)] private float holdDuration = 3f;
     [SerializeField, Min(0f)] private float restoreDuration = 3f;
@@ -21,10 +29,10 @@ public sealed class EyeWaveRevealable : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
     private Color restingColor;
-    private Color textRevealedColor;
-    private float textRestingAlpha;
-    private float revealAmount;   
+    private Color textRestingColor;
+    private float revealAmount;
     private Tween revealTween;
+    private float flickerSeed;
 
     private void Awake()
     {
@@ -45,10 +53,12 @@ public sealed class EyeWaveRevealable : MonoBehaviour
 
         if (childText != null)
         {
-            textRevealedColor = childText.color;
-            textRestingAlpha = hideUntilDetected ? 0f : textRevealedColor.a;
+            textRestingColor = childText.color;
+            if (hideUntilDetected)
+                textRestingColor.a = 0f;
         }
 
+        flickerSeed = Random.value * 100f;
         revealAmount = 0f;
         ApplyReveal(revealAmount);
     }
@@ -98,16 +108,28 @@ public sealed class EyeWaveRevealable : MonoBehaviour
             .SetLink(gameObject);
     }
 
+    // 보이는 동안에는 매 프레임 밝기를 살짝 흔들어 야간 투시경 화면처럼 보이게 한다
+    private void Update()
+    {
+        if (revealAmount > 0f && flickerStrength > 0f && spriteRenderer != null)
+            ApplyReveal(revealAmount);
+    }
+
     private void ApplyReveal(float amount)
     {
-        spriteRenderer.color = Color.Lerp(restingColor, revealedColor, amount);
+        float brightness = 1f;
+        if (flickerStrength > 0f && Application.isPlaying)
+            brightness -= flickerStrength * Mathf.PerlinNoise(Time.time * flickerSpeed, flickerSeed);
+
+        spriteRenderer.color = Color.Lerp(restingColor, Brighten(nightVisionColor, brightness), amount);
 
         if (childText != null)
-        {
-            Color textColor = textRevealedColor;
-            textColor.a = Mathf.Lerp(textRestingAlpha, textRevealedColor.a, amount);
-            childText.color = textColor;
-        }
+            childText.color = Color.Lerp(textRestingColor, Brighten(nightVisionTextColor, brightness), amount);
+    }
+
+    private static Color Brighten(Color color, float brightness)
+    {
+        return new Color(color.r * brightness, color.g * brightness, color.b * brightness, color.a);
     }
 
     private void OnDestroy() => revealTween?.Kill();

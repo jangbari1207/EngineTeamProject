@@ -90,6 +90,12 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
         fallTween = DOTween.Sequence()
             .Join(transform.DOMoveY(transform.position.y - FallOffsetY, fallDuration).SetEase(Ease.InQuad))
             .Join(transform.DORotate(new Vector3(0f, 0f, FallAngleZ), fallDuration).SetEase(Ease.InQuad))
+            .OnComplete(() =>
+            {
+                // 액자가 바닥에 닿는 순간 (불러오기 복원에서는 이 연출을 안 거치므로 소리 안 남)
+                if (SoundManager.Instance != null)
+                    SoundManager.Instance.PlaySFX(SoundId.FrameFall);
+            })
             .SetLink(gameObject);
 
         Debug.Log($"[ViewObject] 가짜 그림이 떨어졌고 {rewardItem.itemName}을 인벤토리에 넣었습니다.", this);

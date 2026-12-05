@@ -2171,7 +2171,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.3, g: 0.62, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -3692,7 +3695,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14270deea8cc8754eb458ec6a21304ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrganHudIcon_JCY
-  organ: {fileID: 0}
+  organ: {fileID: 724453099}
   stages:
   - frames:
     - {fileID: 8610755012748203676, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
@@ -4017,6 +4020,7 @@ RectTransform:
   - {fileID: 135196368}
   - {fileID: 1521883535}
   - {fileID: 1269893744}
+  - {fileID: 420518259}
   m_Father: {fileID: 481852898}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4167,7 +4171,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.3, g: 0.62, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -5105,6 +5112,113 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &420518258
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 420518259}
+  - component: {fileID: 420518261}
+  - component: {fileID: 420518260}
+  - component: {fileID: 420518262}
+  m_Layer: 5
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &420518259
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420518258}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1853164063}
+  - {fileID: 673447673}
+  - {fileID: 1088501167}
+  - {fileID: 1871031133}
+  - {fileID: 448415676}
+  m_Father: {fileID: 370258140}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -199}
+  m_SizeDelta: {x: 300, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &420518260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420518258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.3584906, g: 0.3584906, b: 0.3584906, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &420518261
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420518258}
+  m_CullTransparentMesh: 1
+--- !u!114 &420518262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420518258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 10
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 0
+  m_Spacing: 15
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &423082967
 GameObject:
   m_ObjectHideFlags: 0
@@ -5191,6 +5305,11 @@ MonoBehaviour:
     bobRows: 0.6
     rippleRows: 0.7
     ripplesPerSecond: 5
+    rockRows: 2
+    rockFrequency: 0.6
+    swellRows: 1
+    swellLength: 10
+    swellSpeed: 8
     splashIntervalMin: 1.2
     splashIntervalMax: 3.5
     splashRows: 3
@@ -5477,6 +5596,81 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 441447599}
+  m_CullTransparentMesh: 1
+--- !u!1 &448415675
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 448415676}
+  - component: {fileID: 448415678}
+  - component: {fileID: 448415677}
+  m_Layer: 5
+  m_Name: Image (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &448415676
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 448415675}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 420518259}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 50, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &448415677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 448415675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &448415678
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 448415675}
   m_CullTransparentMesh: 1
 --- !u!1 &450752409
 GameObject:
@@ -5941,7 +6135,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.3, g: 0.62, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -6929,7 +7126,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.3, g: 0.62, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -46075,6 +46275,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 666332138}
   m_CullTransparentMesh: 1
+--- !u!1 &673447672
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 673447673}
+  - component: {fileID: 673447675}
+  - component: {fileID: 673447674}
+  m_Layer: 5
+  m_Name: Image (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &673447673
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673447672}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 420518259}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 50, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &673447674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673447672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &673447675
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673447672}
+  m_CullTransparentMesh: 1
 --- !u!1 &680677048
 GameObject:
   m_ObjectHideFlags: 0
@@ -47096,7 +47371,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.3, g: 0.62, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -47603,6 +47881,9 @@ MonoBehaviour:
   waveThickness: 0.045
   waveSortingLayer: 
   waveSortingOrder: 1000
+  deformCooldown: 3
+  waveBurstCount: 3
+  waveBurstInterval: 1
   bloodTearEffect: {fileID: 1714112673}
   borderAlphaAtFirst: 0.6
   borderAlphaPerDegree: 0.1
@@ -48702,7 +48983,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.3, g: 0.62, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -49033,7 +49317,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.3, g: 0.62, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -50515,7 +50802,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.3, g: 0.62, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -52742,6 +53032,81 @@ MonoBehaviour:
   m_EffectColor: {r: 1, g: 0.9822222, b: 0, a: 0.5}
   m_EffectDistance: {x: 3, y: 3}
   m_UseGraphicAlpha: 1
+--- !u!1 &1088501166
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1088501167}
+  - component: {fileID: 1088501169}
+  - component: {fileID: 1088501168}
+  m_Layer: 5
+  m_Name: Image (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1088501167
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088501166}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 420518259}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 50, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1088501168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088501166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1088501169
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088501166}
+  m_CullTransparentMesh: 1
 --- !u!1 &1093058513
 GameObject:
   m_ObjectHideFlags: 0
@@ -52914,7 +53279,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.3, g: 0.62, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -53267,7 +53635,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.3, g: 0.62, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -64190,7 +64561,6 @@ MonoBehaviour:
   drainPerSecond: 1
   overusePenalty: 10
   currentDeformation: 0
-  maxDeformation: 10
 --- !u!114 &1813585132
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64842,6 +65212,81 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &1853164062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1853164063}
+  - component: {fileID: 1853164065}
+  - component: {fileID: 1853164064}
+  m_Layer: 5
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1853164063
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853164062}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 420518259}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 50, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1853164064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853164062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1853164065
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853164062}
+  m_CullTransparentMesh: 1
 --- !u!1 &1853234479
 GameObject:
   m_ObjectHideFlags: 0
@@ -65095,6 +65540,81 @@ MonoBehaviour:
   emptyBarColor: {r: 0.22, g: 0.2, b: 0.24, a: 1}
   masterBarColor: {r: 0.72, g: 0.22, b: 0.12, a: 1}
   channelBarColor: {r: 0.72, g: 0.47, b: 0.95, a: 1}
+--- !u!1 &1871031132
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1871031133}
+  - component: {fileID: 1871031135}
+  - component: {fileID: 1871031134}
+  m_Layer: 5
+  m_Name: Image (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1871031133
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1871031132}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 420518259}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 50, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1871031134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1871031132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1871031135
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1871031132}
+  m_CullTransparentMesh: 1
 --- !u!1 &1878535569
 GameObject:
   m_ObjectHideFlags: 0
@@ -65580,6 +66100,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestTestUI
   titleText: {fileID: 0}
   contentText: {fileID: 0}
+  hideWhenEmpty: {fileID: 0}
 --- !u!1 &1900000010
 GameObject:
   m_ObjectHideFlags: 0
@@ -67829,13 +68350,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorKnobTurn_JCY
   _leftButton: {fileID: 135196369}
   _rightButton: {fileID: 1521883536}
+  _closeButton: {fileID: 0}
   _turnAngle: 60
   _turnDuration: 0.12
   _holdDuration: 0.08
   _returnDuration: 0.25
   _clickPunch: 0.06
+  _turnSound: 4
   _clickSound: 0
   _returnSound: 0
+  _slots: []
+  _slotRoot: {fileID: 420518259}
+  _answer: RRRLL
+  _judgeDelay: 0.4
+  _panel: {fileID: 0}
+  _doorKnob: {fileID: 0}
+  _door: {fileID: 0}
 --- !u!1 &2085834900
 GameObject:
   m_ObjectHideFlags: 0
@@ -68154,7 +68684,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029e22c6d2a224a44b53489fd746778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeWaveRevealable
-  revealedColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  nightVisionColor: {r: 0.3, g: 0.62, b: 1, a: 1}
+  nightVisionTextColor: {r: 0.5, g: 0.82, b: 1, a: 1}
+  flickerStrength: 0.15
+  flickerSpeed: 14
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3

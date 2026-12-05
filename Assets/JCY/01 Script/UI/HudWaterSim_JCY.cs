@@ -26,6 +26,18 @@ public class HudWaterSettings_JCY
     [Tooltip("초당 잔물결이 생기는 평균 횟수")]
     [Min(0f)] public float ripplesPerSecond = 5f;
 
+    [Header("좌우 흔들림 / 파도 (수면이 __/ 처럼 기울고 옆으로 일렁임)")]
+    [Tooltip("통이 좌우로 흔들흔들 기울 때 수면 양 끝이 오르내리는 높이 (픽셀 줄 수)")]
+    [Min(0f)] public float rockRows = 2f;
+    [Tooltip("초당 좌우로 왔다갔다 하는 횟수 (조금씩 불규칙하게 변함)")]
+    [Min(0.01f)] public float rockFrequency = 0.6f;
+    [Tooltip("수면을 따라 옆으로 밀려가는 파도 높이 (픽셀 줄 수)")]
+    [Min(0f)] public float swellRows = 1f;
+    [Tooltip("파도 한 개의 길이 (픽셀 칸 수)")]
+    [Min(1f)] public float swellLength = 10f;
+    [Tooltip("파도가 옆으로 밀려가는 빠르기 (초당 픽셀 칸 수). 통이 기우는 쪽을 따라 왼쪽 / 오른쪽으로 오간다")]
+    [Min(0f)] public float swellSpeed = 8f;
+
     [Header("첨벙 (가끔 물이 솟구쳤다 떨어짐)")]
     [Tooltip("첨벙 사이 최소 간격 (초)")]
     [Min(0.1f)] public float splashIntervalMin = 1.2f;
@@ -93,7 +105,13 @@ public class HudWaterSim_JCY
     public float Slosh { get; private set; }
     /// <summary>세기 (기력이 줄어든 직후에 커짐)</summary>
     public float Energy { get; private set; } = 1f;
+    /// <summary>좌우 흔들림 값 (-1 ~ 1, 양수 = 오른쪽이 올라감)</summary>
+    public float Rock { get; private set; }
 
+    private readonly float[] simHeights;   // 물리 계산(퍼짐 / 첨벙 / 잔물결)만의 수면 높이
+    private float rockPhase;
+    private float swellOffset;
+    private readonly float seedRock;
     private readonly float[] velocity;
     private readonly float[] accel;
     private readonly Vector2[] dropVelocity = new Vector2[MaxDrops];
@@ -110,12 +128,15 @@ public class HudWaterSim_JCY
     {
         Columns = Mathf.Max(2, columns);
         Heights = new float[Columns];
+        simHeights = new float[Columns];
         velocity = new float[Columns];
         accel = new float[Columns];
 
         seedSlosh = Random.Range(0f, 1000f);
         seedSlosh2 = Random.Range(0f, 1000f);
         seedBob = Random.Range(0f, 1000f);
+        seedRock = Random.Range(0f, 1000f);
+        rockPhase = Random.Range(0f, 2f * Mathf.PI);
         splashTimer = Random.Range(0.3f, 1.2f);
     }
 
@@ -166,9 +187,9 @@ public class HudWaterSim_JCY
         // 기둥끼리 당기는 힘(퍼짐) + 제자리로 돌아오는 힘 + 감쇠 + 흔드는 힘
         for (int i = 0; i < n; i++)
         {
-            float h = Heights[i];
-            float left = Heights[i > 0 ? i - 1 : 0];        // 벽에서는 물결이 반사된다
-            float right = Heights[i < n - 1 ? i + 1 : n - 1];
+            float h = simHeights[i];
+            float left = simHeights[i > 0 ? i - 1 : 0];        // 벽에서는 물결이 반사된다
+            float right = simHeights[i < n - 1 ? i + 1 : n - 1];
             float x = (i + 0.5f) / n * 2f - 1f;
             accel[i] = spread2 * (left + right - 2f * h) - k * h - s.damping * velocity[i] + sloshAccel * x;
         }
@@ -177,8 +198,8 @@ public class HudWaterSim_JCY
         for (int i = 0; i < n; i++)
         {
             velocity[i] += accel[i] * dt;
-            Heights[i] += velocity[i] * dt;
-            meanH += Heights[i];
+            simHeights[i] += velocity[i] * dt;
+            meanH += simHeights[i];
             meanV += velocity[i];
         }
 
@@ -187,9 +208,11 @@ public class HudWaterSim_JCY
         meanV /= n;
         for (int i = 0; i < n; i++)
         {
-            Heights[i] -= meanH;
+            simHeights[i] -= meanH;
             velocity[i] -= meanV;
         }
+
+        ApplyRockAndSwell(dt, s);
 
         // 여기저기 작은 잔물결 (무작위 위치 / 방향 / 세기)
         if (s.ripplesPerSecond > 0f && s.rippleRows > 0f)
@@ -214,6 +237,40 @@ public class HudWaterSim_JCY
         }
 
         StepDrops(dt, s, omega, baseRows);
+    }
+
+    // 통을 좌우로 흔들흔들 기울이고 (수면이 __/ , \__ 로 번갈아 기움)
+    // 수면을 따라 파도가 기우는 쪽으로 밀려갔다 돌아오게 한다. 결과 = 물리 계산 높이 + 이 값 → Heights
+    private void ApplyRockAndSwell(float dt, HudWaterSettings_JCY s)
+    {
+        int n = Columns;
+
+        // 좌우 왕복 : 사인파에 느린 노이즈를 섞어 빠르기 / 크기가 매번 조금씩 달라지게
+        float speedJitter = 1f + 0.35f * Noise(time * 0.23f, seedRock);
+        rockPhase += dt * 2f * Mathf.PI * s.rockFrequency * speedJitter;
+        float rockSize = 0.75f + 0.25f * Noise(time * 0.31f, seedRock + 19.7f);
+        float rock = Mathf.Sin(rockPhase) * rockSize;
+        float rockVelocity = Mathf.Cos(rockPhase); // 지금 기우는 방향으로 파도를 민다
+        Rock = rock;
+
+        swellOffset += dt * s.swellSpeed * rockVelocity;
+        float swellLength = Mathf.Max(1f, s.swellLength);
+
+        float mean = 0f;
+        for (int i = 0; i < n; i++)
+        {
+            float x = (i + 0.5f) / n * 2f - 1f;
+            float tilt = s.rockRows * rock * x;
+            float swell = s.swellRows * Mathf.Sin(2f * Mathf.PI * (i - swellOffset) / swellLength);
+            float extra = (tilt + swell) * Energy;
+            Heights[i] = extra;
+            mean += extra;
+        }
+
+        // 물의 양은 그대로 (파도 때문에 수면 전체가 뜨거나 가라앉지 않게)
+        mean /= n;
+        for (int i = 0; i < n; i++)
+            Heights[i] = simHeights[i] + Heights[i] - mean;
     }
 
     private void Splash(HudWaterSettings_JCY s, float omega, float baseRows)

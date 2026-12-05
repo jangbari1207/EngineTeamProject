@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e1bdf82ebeffb4c813d45269e6e59b, type: 3}
+  m_Name: Q2_06_AmpouleKey
+  m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
+  stepNumber: 6
+  questCode: 2F.06
+  content: "앰플 안에서 열쇠를 꺼내자."
+  goal: "성냥으로 앰플을 가열해 열쇠를 얻는다."
+  transformationNote: ""
+  npcDialogue: ""
+  requiredItem: {fileID: 11400000, guid: 15563d1ce230aad4ea22fd3b2b871384, type: 2}
+  turnOnIds: []
+  turnOffIds: []

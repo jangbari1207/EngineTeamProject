@@ -17,14 +17,15 @@ public abstract class IOrgansEffects_JCY : MonoBehaviour, ISaveable_JCY
     private static readonly List<IOrgansEffects_JCY> s_organs = new List<IOrgansEffects_JCY>();
 
     [Header("기력 (공용 기력에 대한 이 장기의 영향)")]
-    [Tooltip("이 단계 이상이면 공용 기력을 소모")]
-    [SerializeField, Min(1)] private int drainDegree = 3;
+    [Tooltip("이 단계 이상이면 공용 기력을 소모 (최종 단계 2보다 크게 적혀 있어도 2로 취급)")]
+    [SerializeField, Min(1)] private int drainDegree = MaxDegree;
     [Tooltip("drainDegree 이상일 때 공용 기력 초당 소모량 (여러 장기가 동시에 소모하면 합산)")]
     [SerializeField, Min(0f)] private float drainPerSecond = 1f;
     [Tooltip("변형 최고 단계에서 능력을 또 쓰면 깎이는 공용 기력")]
     [SerializeField, Min(0f)] private float overusePenalty = 10f;
 
-    protected const int MaxDegree = 3;
+    // 변형 단계 : 0(기본) / 1 / 2(최종)
+    public const int MaxDegree = 2;
 
     public float Stamina => s_stamina;
     public float MaxStamina => SharedMaxStamina;
@@ -82,7 +83,7 @@ public abstract class IOrgansEffects_JCY : MonoBehaviour, ISaveable_JCY
             if (organ == null) continue;
             int d = organ.CurrentDegree;
             if (d > 0) anyDeformed = true;
-            if (d >= organ.drainDegree)
+            if (d >= Mathf.Min(organ.drainDegree, MaxDegree))
             {
                 drain += organ.drainPerSecond;
                 drainer = organ;

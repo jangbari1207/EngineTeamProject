@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e1bdf82ebeffb4c813d45269e6e59b, type: 3}
+  m_Name: Q2_14_ChaseIntro
+  m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
+  stepNumber: 14
+  questCode: 2F.14
+  content: ""
+  goal: "[숨김] 거대 변형체 등장 독백 후 다음 단계로"
+  transformationNote: ""
+  npcDialogue: "무언가 거대한 것이 움직인다. 숙소로 도망쳐야 해!"
+  requiredItem: {fileID: 0}
+  turnOnIds: []
+  turnOffIds: []

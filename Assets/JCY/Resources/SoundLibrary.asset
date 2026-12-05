@@ -31,3 +31,13 @@ MonoBehaviour:
     sound: {fileID: 11400000, guid: 556738bb396e47549154366300897564, type: 2}
   - id: 30
     sound: {fileID: 11400000, guid: 88bfb9dd88574175bf554964b26f8932, type: 2}
+  - id: 4
+    sound: {fileID: 11400000, guid: f0cbb98c136c9b42dcb14cb372190db9, type: 2}
+  - id: 40
+    sound: {fileID: 11400000, guid: 827ab8f081574e9cab866eb652f998f6, type: 2}
+  - id: 41
+    sound: {fileID: 11400000, guid: 0d7c5881f5e545188ba31deeea0f0ea7, type: 2}
+  - id: 42
+    sound: {fileID: 11400000, guid: 81aefb70dae145eca00b1a81fa09ad31, type: 2}
+  - id: 50
+    sound: {fileID: 11400000, guid: 76911b2995c649f698b7d5911d167d69, type: 2}

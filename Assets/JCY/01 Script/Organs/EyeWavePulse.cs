@@ -1,6 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Expands a trigger around the player while drawing a separate translucent ring.</summary>
+/// <summary>
+/// 플레이어 주변으로 퍼지는 감지 파동. 파동마다 자기 센서(트리거)와 링을 따로 가져서
+/// 여러 파동이 동시에 퍼져도 서로 끊기지 않는다.
+/// </summary>
 public sealed class EyeWavePulse : MonoBehaviour
 {
     private float radius = 7f;
@@ -10,11 +14,18 @@ public sealed class EyeWavePulse : MonoBehaviour
     private string sortingLayerName = "";
     private int sortingOrder = 1000;
     private Transform player;
-    private CircleCollider2D sensor;
-    private LineRenderer ring;
-    private float elapsed;
-    private bool activePulse;
+    private Material ringMaterial;
     private const int RingPoints = 64;
+
+    private sealed class Pulse
+    {
+        public CircleCollider2D sensor;
+        public LineRenderer ring;
+        public float elapsed;
+        public bool active;
+    }
+
+    private readonly List<Pulse> pulses = new List<Pulse>();
 
     /// <param name="ringThickness">파동 선 두께 (월드 단위)</param>
     /// <param name="ringSortingLayer">비우면 가장 위 Sorting Layer 사용</param>
@@ -28,9 +39,8 @@ public sealed class EyeWavePulse : MonoBehaviour
         sortingLayerName = ringSortingLayer;
         sortingOrder = ringSortingOrder;
         FindPlayer();
-        EnsureVisual();
-        EnsureSensor();
-        ApplyRingStyle();
+        foreach (Pulse pulse in pulses)
+            ApplyRingStyle(pulse.ring);
     }
 
     private void FindPlayer()
@@ -40,17 +50,35 @@ public sealed class EyeWavePulse : MonoBehaviour
         if (found != null) player = found.transform;
     }
 
-    private void EnsureSensor()
+    // 쉬고 있는 파동을 재사용하고, 없으면 새로 만든다
+    private Pulse GetFreePulse()
     {
-        if (player == null || sensor != null) return;
-        Transform sensorTransform = player.Find("EyeWaveSensor");
+        foreach (Pulse pulse in pulses)
+        {
+            if (!pulse.active && pulse.sensor != null && pulse.ring != null)
+                return pulse;
+        }
+
+        pulses.RemoveAll(p => p.sensor == null || p.ring == null);
+        Pulse created = CreatePulse(pulses.Count);
+        if (created != null) pulses.Add(created);
+        return created;
+    }
+
+    private Pulse CreatePulse(int index)
+    {
+        if (player == null) return null;
+
+        string sensorName = index == 0 ? "EyeWaveSensor" : $"EyeWaveSensor_{index}";
+        Transform sensorTransform = player.Find(sensorName);
         if (sensorTransform == null)
         {
-            var sensorObject = new GameObject("EyeWaveSensor");
+            var sensorObject = new GameObject(sensorName);
             sensorObject.transform.SetParent(player, false);
             sensorTransform = sensorObject.transform;
         }
-        sensor = sensorTransform.GetComponent<CircleCollider2D>();
+
+        var sensor = sensorTransform.GetComponent<CircleCollider2D>();
         if (sensor == null) sensor = sensorTransform.gameObject.AddComponent<CircleCollider2D>();
         sensor.isTrigger = true;
         sensor.radius = 0.01f;
@@ -61,29 +89,30 @@ public sealed class EyeWavePulse : MonoBehaviour
             body.bodyType = RigidbodyType2D.Kinematic;
             body.gravityScale = 0f;
         }
-        sensorTransform.gameObject.AddComponent<EyeWaveSensorEvents>().Initialize(this);
-    }
+        var events = sensorTransform.GetComponent<EyeWaveSensorEvents>();
+        if (events == null) events = sensorTransform.gameObject.AddComponent<EyeWaveSensorEvents>();
+        events.Initialize(this);
 
-    private void EnsureVisual()
-    {
-        if (ring != null) return;
-        var visual = new GameObject("EyeWaveVisual");
-        visual.transform.SetParent(player != null ? player : transform, false);
-        ring = visual.AddComponent<LineRenderer>();
+        var visual = new GameObject(index == 0 ? "EyeWaveVisual" : $"EyeWaveVisual_{index}");
+        visual.transform.SetParent(player, false);
+        var ring = visual.AddComponent<LineRenderer>();
         // 월드 좌표로 직접 원을 그린다 → 플레이어 스케일에 상관없이 두께가 항상 thickness 그대로
         ring.useWorldSpace = true;
         ring.loop = true;
         ring.positionCount = RingPoints;
         ring.numCapVertices = 4;
-        ring.material = new Material(Shader.Find("Sprites/Default"));
+        if (ringMaterial == null) ringMaterial = new Material(Shader.Find("Sprites/Default"));
+        ring.sharedMaterial = ringMaterial;
         ring.startColor = color;
         ring.endColor = color;
         ring.enabled = false;
-        ApplyRingStyle();
+        ApplyRingStyle(ring);
+
+        return new Pulse { sensor = sensor, ring = ring };
     }
 
     // 두께 / Sorting Layer 적용 (플레이 중 인스펙터 값 바꾸면 Eye_JCY 가 Configure 를 다시 호출)
-    private void ApplyRingStyle()
+    private void ApplyRingStyle(LineRenderer ring)
     {
         if (ring == null) return;
         ring.startWidth = thickness;
@@ -110,52 +139,60 @@ public sealed class EyeWavePulse : MonoBehaviour
     public void Emit()
     {
         FindPlayer();
-        EnsureSensor();
-        EnsureVisual();
-        if (player == null || sensor == null)
+        Pulse pulse = GetFreePulse();
+        if (pulse == null)
         {
             Debug.LogWarning("[EyeWavePulse] Player 태그 오브젝트를 찾지 못해 파장을 발사하지 못했습니다.", this);
             return;
         }
 
-        elapsed = 0f;
-        activePulse = true;
-        sensor.radius = 0.01f;
-        sensor.enabled = true;
-        ring.enabled = true;
-        ring.startColor = color;
-        ring.endColor = color;
-        UpdateRingPositions(0.01f);
+        pulse.elapsed = 0f;
+        pulse.active = true;
+        pulse.sensor.radius = 0.01f;
+        pulse.sensor.enabled = true;
+        pulse.ring.enabled = true;
+        pulse.ring.startColor = color;
+        pulse.ring.endColor = color;
+        UpdateRingPositions(pulse, 0.01f);
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySFX(SoundId.EyePulse);
         Debug.Log($"[EyeWavePulse] 파장 시작: 최대 반경 {radius:0.##}, 확장 시간 {duration:0.##}초", this);
     }
 
     private void Update()
     {
-        if (!activePulse) return;
-        elapsed += Time.deltaTime;
-        float progress = Mathf.Clamp01(elapsed / duration);
-        float currentRadius = radius * progress;
-        if (sensor != null) sensor.radius = currentRadius;
-        if (ring != null)
+        foreach (Pulse pulse in pulses)
         {
-            UpdateRingPositions(currentRadius);
+            if (!pulse.active) continue;
+            if (pulse.sensor == null || pulse.ring == null)
+            {
+                pulse.active = false;
+                continue;
+            }
+
+            pulse.elapsed += Time.deltaTime;
+            float progress = Mathf.Clamp01(pulse.elapsed / duration);
+            float currentRadius = radius * progress;
+            pulse.sensor.radius = currentRadius;
+            UpdateRingPositions(pulse, currentRadius);
             Color faded = color;
             faded.a = color.a * (1f - progress);
-            ring.startColor = faded;
-            ring.endColor = faded;
-        }
-        if (progress >= 1f)
-        {
-            activePulse = false;
-            if (sensor != null) sensor.enabled = false;
-            if (ring != null) ring.enabled = false;
+            pulse.ring.startColor = faded;
+            pulse.ring.endColor = faded;
+
+            if (progress >= 1f)
+            {
+                pulse.active = false;
+                pulse.sensor.enabled = false;
+                pulse.ring.enabled = false;
+            }
         }
     }
 
     // 감지 범위(센서)와 같은 크기의 원을 월드 좌표로 그린다
-    private void UpdateRingPositions(float localRadius)
+    private static void UpdateRingPositions(Pulse pulse, float localRadius)
     {
-        Transform center = sensor != null ? sensor.transform : (player != null ? player : transform);
+        Transform center = pulse.sensor.transform;
         Vector3 scale = center.lossyScale;
         // CircleCollider2D 는 x/y 스케일 중 큰 값으로 반지름이 커지므로 똑같이 맞춘다
         float worldRadius = localRadius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.y));
@@ -164,7 +201,7 @@ public sealed class EyeWavePulse : MonoBehaviour
         for (int i = 0; i < RingPoints; i++)
         {
             float angle = i * Mathf.PI * 2f / RingPoints;
-            ring.SetPosition(i, origin + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * worldRadius);
+            pulse.ring.SetPosition(i, origin + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * worldRadius);
         }
     }
 

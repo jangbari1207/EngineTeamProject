@@ -79,13 +79,14 @@ public class OrganHudPanel_JCY : MonoBehaviour
 
     public enum ShakeMode
     {
-        [InspectorName("기존 (줄어들 때 출렁 + 일렁임)")] Classic,
-        [InspectorName("물결 (통 속 물이 출렁이고 첨벙임)")] Wave,
+        // 저장 값 0 = 물결 (예전 씬에 0 으로 저장돼 있던 HUD 도 물결 방식으로 바뀐다)
+        [InspectorName("물결 (통 속 물이 좌우로 흔들리고 첨벙임)")] Wave = 0,
+        [InspectorName("기존 (줄어들 때 위아래 출렁 + 일렁임)")] Classic = 1,
     }
 
     [Header("흔들림 방식 (플레이 중에 바꿔도 바로 적용)")]
     [Tooltip("기존 = 위의 '기력 출렁임 / 일렁임' 그대로.\n물결 = 통을 가볍게 흔드는 것처럼 수면이 계속 출렁이고 가끔 첨벙 튄다 (아래 '물결 모드' 값 사용)")]
-    [SerializeField] private ShakeMode shakeMode = ShakeMode.Classic;
+    [SerializeField] private ShakeMode shakeMode = ShakeMode.Wave;
 
     [Header("물결 모드 (흔들림 방식 = 물결 일 때만 사용)")]
     [Tooltip("비우면 Resources/HudLiquidWave_JCY 셰이더를 사용")]
@@ -401,7 +402,7 @@ public class OrganHudPanel_JCY : MonoBehaviour
         m.SetColor(DropColorId, water.dropletColor);
 
         if (waveMoveWholeHud)
-            MoveHud(waterSim.Slosh, waterSim.BobWave, waterSim.Energy);
+            MoveHud(Mathf.Clamp(waterSim.Rock + waterSim.Slosh * 0.4f, -1f, 1f), waterSim.BobWave, waterSim.Energy);
         else
             RestoreHudTransform();
     }

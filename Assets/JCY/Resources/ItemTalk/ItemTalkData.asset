@@ -14,284 +14,321 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemTalkSO_JCY
   entries:
   - key: Get_Item
-    objectName: "아이템 획득"
-    region: "공통"
-    content: "{아이템명}{을/를} 얻었다."
-    choices: ""
+    objectName: "\uC544\uC774\uD15C \uD68D\uB4DD"
+    region: "\uACF5\uD1B5"
+    content: "{\uC544\uC774\uD15C\uBA85}{\uC744/\uB97C} \uC5BB\uC5C8\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 1_Parlor_Drawing
-    objectName: "그림"
-    region: "응접실"
-    content: "계단을 올라가고, 올라가고, 올라가고…"
-    choices: ""
+    objectName: "\uADF8\uB9BC"
+    region: "\uC751\uC811\uC2E4"
+    content: "\uACC4\uB2E8\uC744 \uC62C\uB77C\uAC00\uACE0, \uC62C\uB77C\uAC00\uACE0,
+      \uC62C\uB77C\uAC00\uACE0\u2026"
+    choices: 
     hideWhenCompleted: 0
   - key: 1_Parlor_Bed
-    objectName: "침대"
-    region: "응접실"
-    content: "딱딱한 침대."
-    choices: ""
+    objectName: "\uCE68\uB300"
+    region: "\uC751\uC811\uC2E4"
+    content: "\uB531\uB531\uD55C \uCE68\uB300."
+    choices: 
     hideWhenCompleted: 0
   - key: 1_Palor_Soup
-    objectName: "먹다 남은 스프"
-    region: "응접실"
-    content: "차갑게 식은 완두콩 스프"
-    choices: ""
+    objectName: "\uBA39\uB2E4 \uB0A8\uC740 \uC2A4\uD504"
+    region: "\uC751\uC811\uC2E4"
+    content: "\uCC28\uAC11\uAC8C \uC2DD\uC740 \uC644\uB450\uCF69 \uC2A4\uD504"
+    choices: 
     hideWhenCompleted: 0
   - key: 1_Palor_DreamCatcher
-    objectName: "드림 캐쳐"
-    region: "응접실"
-    content: ""
-    choices: ""
+    objectName: "\uB4DC\uB9BC \uCE90\uCCD0"
+    region: "\uC751\uC811\uC2E4"
+    content: 
+    choices: 
     hideWhenCompleted: 0
   - key: 1_MaidRoom_Mirror
-    objectName: "거울"
-    region: "메이드 방"
-    content: "조금 금이 간 거울이다. 어긋난 얼굴이 보인다."
-    choices: ""
+    objectName: "\uAC70\uC6B8"
+    region: "\uBA54\uC774\uB4DC \uBC29"
+    content: "\uC870\uAE08 \uAE08\uC774 \uAC04 \uAC70\uC6B8\uC774\uB2E4. \uC5B4\uAE0B\uB09C
+      \uC5BC\uAD74\uC774 \uBCF4\uC778\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 1_MaidRoom_Window
-    objectName: "창문"
-    region: "메이드 방"
-    content: "불투명하게 만든 유리창"
-    choices: ""
+    objectName: "\uCC3D\uBB38"
+    region: "\uBA54\uC774\uB4DC \uBC29"
+    content: "\uBD88\uD22C\uBA85\uD558\uAC8C \uB9CC\uB4E0 \uC720\uB9AC\uCC3D"
+    choices: 
     hideWhenCompleted: 0
   - key: 1_MaidRoom_Wardrobe
-    objectName: "옷장"
-    region: "메이드 방"
-    content: "잠겨서 열리지 않는다."
-    choices: ""
+    objectName: "\uAC78\uC774"
+    region: "\uBA54\uC774\uB4DC \uBC29"
+    content: "\uBA54\uC774\uB4DC\uC758 \uC637 \uB450 \uBC8C\uC774 \uC804\uBD80 \uAC78\uB824\uC788\uB2E4."
+    choices: 
     hideWhenCompleted: 1
   - key: 1_Storage_Ladder
-    objectName: "사다리"
-    region: "창고"
-    content: "사다리를 발견했다."
-    choices: ""
+    objectName: "\uC0AC\uB2E4\uB9AC"
+    region: "\uCC3D\uACE0"
+    content: "\uC0AC\uB2E4\uB9AC\uB97C \uBC1C\uACAC\uD588\uB2E4."
+    choices: 
     hideWhenCompleted: 1
   - key: 1_Storage_CandleDrawer
-    objectName: "촛불 서랍"
-    region: "창고"
-    content: "서랍 안에서 양초를 발견했다."
-    choices: ""
+    objectName: "\uCD1B\uBD88 \uC11C\uB78D"
+    region: "\uCC3D\uACE0"
+    content: "\uC11C\uB78D \uC548\uC5D0\uC11C \uC591\uCD08\uB97C \uBC1C\uACAC\uD588\uB2E4."
+    choices: 
     hideWhenCompleted: 1
   - key: 1_Storage_Canvas
-    objectName: "천에 싸인 그림"
-    region: "창고"
-    content: "천으로 감싸진 캔버스."
-    choices: "천을 걷어내겠습니까?\n걷어내기 | 그만두기"
+    objectName: "\uCC9C\uC5D0 \uC2F8\uC778 \uADF8\uB9BC"
+    region: "\uCC3D\uACE0"
+    content: "\uCC9C\uC73C\uB85C \uAC10\uC2F8\uC9C4 \uCE94\uBC84\uC2A4."
+    choices: "\uCC9C\uC744 \uAC77\uC5B4\uB0B4\uACA0\uC2B5\uB2C8\uAE4C?\n\uAC77\uC5B4\uB0B4\uAE30
+      | \uADF8\uB9CC\uB450\uAE30"
     hideWhenCompleted: 0
   - key: 1_Storage_Chain
-    objectName: "사슬 더미"
-    region: "창고"
-    content: ""
-    choices: ""
+    objectName: "\uC0AC\uC2AC \uB354\uBBF8"
+    region: "\uCC3D\uACE0"
+    content: 
+    choices: 
     hideWhenCompleted: 0
   - key: 1_Garden_Grass
-    objectName: "잔디"
-    region: "정원"
-    content: "평범한 잔디. 드문 드문 꽃도 보인다."
-    choices: ""
+    objectName: "\uC794\uB514"
+    region: "\uC815\uC6D0"
+    content: "\uD3C9\uBC94\uD55C \uC794\uB514. \uB4DC\uBB38 \uB4DC\uBB38 \uAF43\uB3C4
+      \uBCF4\uC778\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 1_Garden_Wall
-    objectName: "우물"
-    region: "정원"
-    content: ""
-    choices: ""
+    objectName: "\uC6B0\uBB3C"
+    region: "\uC815\uC6D0"
+    content: 
+    choices: 
     hideWhenCompleted: 0
   - key: 1_Garden_Zinnia
-    objectName: "백일홍"
-    region: "정원"
-    content: "백일홍 꽃이다. 가져갈까?"
-    choices: "가져간다 | 그만둔다"
+    objectName: "\uBC31\uC77C\uD64D"
+    region: "\uC815\uC6D0"
+    content: "\uBC31\uC77C\uD64D \uAF43\uC774\uB2E4. \uAC00\uC838\uAC08\uAE4C?"
+    choices: "\uAC00\uC838\uAC04\uB2E4 | \uADF8\uB9CC\uB454\uB2E4"
     hideWhenCompleted: 1
   - key: 1_Caffeteria_Dish
-    objectName: "음식이 놓인 접시"
-    region: "식당"
-    content: "아직 김이 올라오는 요리. 입을 대기도 전에 죽은 걸까."
-    choices: ""
+    objectName: "\uC74C\uC2DD\uC774 \uB193\uC778 \uC811\uC2DC"
+    region: "\uC2DD\uB2F9"
+    content: "\uC544\uC9C1 \uAE40\uC774 \uC62C\uB77C\uC624\uB294 \uC694\uB9AC. \uC785\uC744
+      \uB300\uAE30\uB3C4 \uC804\uC5D0 \uC8FD\uC740 \uAC78\uAE4C."
+    choices: 
     hideWhenCompleted: 0
   - key: 1_Caffeteria_Wine
-    objectName: "포도주"
-    region: "식당"
-    content: "둥근 항아리에 담긴 포도주."
-    choices: ""
+    objectName: "\uD3EC\uB3C4\uC8FC"
+    region: "\uC2DD\uB2F9"
+    content: "\uB465\uADFC \uD56D\uC544\uB9AC\uC5D0 \uB2F4\uAE34 \uD3EC\uB3C4\uC8FC."
+    choices: 
     hideWhenCompleted: 0
   - key: 1_Caffeteria_DeaedBody
-    objectName: "시체"
-    region: "식당"
-    content: "품 속에 은색 열쇠가 보인다."
-    choices: ""
+    objectName: "\uC2DC\uCCB4"
+    region: "\uC2DD\uB2F9"
+    content: "\uD488 \uC18D\uC5D0 \uC740\uC0C9 \uC5F4\uC1E0\uAC00 \uBCF4\uC778\uB2E4."
+    choices: 
     hideWhenCompleted: 1
   - key: 1_MainHall_Pillar
-    objectName: "기둥"
-    region: "메인 홀"
-    content: "거대한 우물이다. 뭔가 오싹한 기운이 느껴진다.."
-    choices: ""
+    objectName: "\uAE30\uB465"
+    region: "\uBA54\uC778 \uD640"
+    content: "\uAC70\uB300\uD55C \uC6B0\uBB3C\uC774\uB2E4. \uBB54\uAC00 \uC624\uC2F9\uD55C
+      \uAE30\uC6B4\uC774 \uB290\uAEF4\uC9C4\uB2E4.."
+    choices: 
     hideWhenCompleted: 0
   - key: 1_MainHall_Statue
-    objectName: "석상"
-    region: "메인 홀"
-    content: ""
-    choices: ""
+    objectName: "\uC11D\uC0C1"
+    region: "\uBA54\uC778 \uD640"
+    content: 
+    choices: 
     hideWhenCompleted: 0
   - key: 1_MainHall_PostBox
-    objectName: "우편함"
-    region: "메인 홀"
-    content: "편지가 드문드문 보이는 우편함."
-    choices: "편지를 꺼낸다 | 그만둔다"
+    objectName: "\uC6B0\uD3B8\uD568"
+    region: "\uBA54\uC778 \uD640"
+    content: "\uD3B8\uC9C0\uAC00 \uB4DC\uBB38\uB4DC\uBB38 \uBCF4\uC774\uB294 \uC6B0\uD3B8\uD568."
+    choices: "\uD3B8\uC9C0\uB97C \uAEBC\uB0B8\uB2E4 | \uADF8\uB9CC\uB454\uB2E4"
     hideWhenCompleted: 0
   - key: 1_MainHall_MainDoor
-    objectName: "대문"
-    region: "메인 홀"
-    content: "굳게 잠겨 열리지 않는다."
-    choices: ""
+    objectName: "\uB300\uBB38"
+    region: "\uBA54\uC778 \uD640"
+    content: "\uAD73\uAC8C \uC7A0\uACA8 \uC5F4\uB9AC\uC9C0 \uC54A\uB294\uB2E4."
+    choices: 
     hideWhenCompleted: 1
   - key: 2_Drawing
-    objectName: "초상화"
-    region: "미술관"
-    content: "이 초상화 6점 중에 가짜가 한 점 있다. 집사의 노트에 비슷한 내용이 있었던 것 같은데.."
-    choices: ""
+    objectName: "\uCD08\uC0C1\uD654"
+    region: "\uBBF8\uC220\uAD00"
+    content: "\uC774 \uCD08\uC0C1\uD654 6\uC810 \uC911\uC5D0 \uAC00\uC9DC\uAC00 \uD55C
+      \uC810 \uC788\uB2E4. \uC9D1\uC0AC\uC758 \uB178\uD2B8\uC5D0 \uBE44\uC2B7\uD55C
+      \uB0B4\uC6A9\uC774 \uC788\uC5C8\uB358 \uAC83 \uAC19\uC740\uB370.."
+    choices: 
     hideWhenCompleted: 1
   - key: 2_ArtStorage_Door
-    objectName: "미술관 창고 문"
-    region: "미술관"
-    content: "잠겨 있다. 문 너머는 미술관 창고인 모양이다."
-    choices: ""
+    objectName: "\uBBF8\uC220\uAD00 \uCC3D\uACE0 \uBB38"
+    region: "\uBBF8\uC220\uAD00"
+    content: "\uC7A0\uACA8 \uC788\uB2E4. \uBB38 \uB108\uBA38\uB294 \uBBF8\uC220\uAD00
+      \uCC3D\uACE0\uC778 \uBAA8\uC591\uC774\uB2E4."
+    choices: 
     hideWhenCompleted: 1
   - key: 2_ArtStorage_Plank
-    objectName: "나무판자"
-    region: "미술관 창고"
-    content: "폭이 넓은 나무판자다. 아직 쓸 만하다."
-    choices: ""
+    objectName: "\uB098\uBB34\uD310\uC790"
+    region: "\uBBF8\uC220\uAD00 \uCC3D\uACE0"
+    content: "\uD3ED\uC774 \uB113\uC740 \uB098\uBB34\uD310\uC790\uB2E4. \uC544\uC9C1
+      \uC4F8 \uB9CC\uD558\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_ArtStorage_Ladder
-    objectName: "사다리"
-    region: "미술관 창고"
-    content: "벽에 기대어 둔 사다리. 들고 옮길 수 있겠다."
-    choices: ""
+    objectName: "\uC0AC\uB2E4\uB9AC"
+    region: "\uBBF8\uC220\uAD00 \uCC3D\uACE0"
+    content: "\uBCBD\uC5D0 \uAE30\uB300\uC5B4 \uB454 \uC0AC\uB2E4\uB9AC. \uB4E4\uACE0
+      \uC62E\uAE38 \uC218 \uC788\uACA0\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_IsolationCorridor_Match
-    objectName: "성냥"
-    region: "격리 복도"
-    content: "아직 쓰지 않은 성냥이 남아 있다."
-    choices: ""
+    objectName: "\uC131\uB0E5"
+    region: "\uACA9\uB9AC \uBCF5\uB3C4"
+    content: "\uC544\uC9C1 \uC4F0\uC9C0 \uC54A\uC740 \uC131\uB0E5\uC774 \uB0A8\uC544
+      \uC788\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_IsolationCorridor_Ampoule
-    objectName: "변형된 앰플"
-    region: "격리 복도"
-    content: "유리 안쪽에 열쇠가 보인다. 무언가 마개를 안에서 밀어 올리고 있다."
-    choices: "연다 | 도구를 사용한다 | 그만둔다"
+    objectName: "\uBCC0\uD615\uB41C \uC570\uD50C"
+    region: "\uACA9\uB9AC \uBCF5\uB3C4"
+    content: "\uC720\uB9AC \uC548\uCABD\uC5D0 \uC5F4\uC1E0\uAC00 \uBCF4\uC778\uB2E4.
+      \uBB34\uC5B8\uAC00 \uB9C8\uAC1C\uB97C \uC548\uC5D0\uC11C \uBC00\uC5B4 \uC62C\uB9AC\uACE0
+      \uC788\uB2E4."
+    choices: "\uC5F0\uB2E4 | \uB3C4\uAD6C\uB97C \uC0AC\uC6A9\uD55C\uB2E4 | \uADF8\uB9CC\uB454\uB2E4"
     hideWhenCompleted: 1
   - key: 2_IntensiveCare_Bed
-    objectName: "병상"
-    region: "집중 치료실"
-    content: "비어 있는 병상. 이불 한쪽이 바닥에 끌린다."
-    choices: ""
+    objectName: "\uBCD1\uC0C1"
+    region: "\uC9D1\uC911 \uCE58\uB8CC\uC2E4"
+    content: "\uBE44\uC5B4 \uC788\uB294 \uBCD1\uC0C1. \uC774\uBD88 \uD55C\uCABD\uC774
+      \uBC14\uB2E5\uC5D0 \uB04C\uB9B0\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_IntensiveCare_Wall
-    objectName: "약품을 뿌리는 벽"
-    region: "집중 치료실"
-    content: "벽의 한 부분만 유난히 깨끗하다. 이 자리만 닦아 낸 것 같다."
-    choices: ""
+    objectName: "\uC57D\uD488\uC744 \uBFCC\uB9AC\uB294 \uBCBD"
+    region: "\uC9D1\uC911 \uCE58\uB8CC\uC2E4"
+    content: "\uBCBD\uC758 \uD55C \uBD80\uBD84\uB9CC \uC720\uB09C\uD788 \uAE68\uB057\uD558\uB2E4.
+      \uC774 \uC790\uB9AC\uB9CC \uB2E6\uC544 \uB0B8 \uAC83 \uAC19\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_LongTermStorage_Door
-    objectName: "장기 보관소 문"
-    region: "집중 치료실"
-    content: "장기 보관소로 이어지는 문이다. 손잡이가 돌아가지 않는다."
-    choices: ""
+    objectName: "\uC7A5\uAE30 \uBCF4\uAD00\uC18C \uBB38"
+    region: "\uC9D1\uC911 \uCE58\uB8CC\uC2E4"
+    content: "\uC7A5\uAE30 \uBCF4\uAD00\uC18C\uB85C \uC774\uC5B4\uC9C0\uB294 \uBB38\uC774\uB2E4.
+      \uC190\uC7A1\uC774\uAC00 \uB3CC\uC544\uAC00\uC9C0 \uC54A\uB294\uB2E4."
+    choices: 
     hideWhenCompleted: 1
   - key: 2_MedicineStorage_Phenolphthalein
-    objectName: "페놀프탈레인 용액병"
-    region: "약품 보관소"
-    content: "페놀프탈레인이라고 적힌 병. 안에는 투명한 액체가 담겨 있다."
-    choices: ""
+    objectName: "\uD398\uB180\uD504\uD0C8\uB808\uC778 \uC6A9\uC561\uBCD1"
+    region: "\uC57D\uD488 \uBCF4\uAD00\uC18C"
+    content: "\uD398\uB180\uD504\uD0C8\uB808\uC778\uC774\uB77C\uACE0 \uC801\uD78C
+      \uBCD1. \uC548\uC5D0\uB294 \uD22C\uBA85\uD55C \uC561\uCCB4\uAC00 \uB2F4\uACA8
+      \uC788\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_ControlRoom_PasswordLock
-    objectName: "숫자 자물쇠"
-    region: "관리실 입구"
-    content: "숫자 네 자리를 맞춰야 열리는 자물쇠다."
-    choices: ""
+    objectName: "\uC22B\uC790 \uC790\uBB3C\uC1E0"
+    region: "\uAD00\uB9AC\uC2E4 \uC785\uAD6C"
+    content: "\uC22B\uC790 \uB124 \uC790\uB9AC\uB97C \uB9DE\uCDB0\uC57C \uC5F4\uB9AC\uB294
+      \uC790\uBB3C\uC1E0\uB2E4."
+    choices: 
     hideWhenCompleted: 1
   - key: 2_ControlRoom_KeyTable
-    objectName: "열쇠 세 개"
-    region: "관리실"
-    content: "열쇠 세 개가 나란히 놓여 있다. 어느 것을 집을까?"
-    choices: ""
+    objectName: "\uC5F4\uC1E0 \uC138 \uAC1C"
+    region: "\uAD00\uB9AC\uC2E4"
+    content: "\uC5F4\uC1E0 \uC138 \uAC1C\uAC00 \uB098\uB780\uD788 \uB193\uC5EC \uC788\uB2E4.
+      \uC5B4\uB290 \uAC83\uC744 \uC9D1\uC744\uAE4C?"
+    choices: 
     hideWhenCompleted: 1
   - key: 2_ControlRoom_ArchiveDoor
-    objectName: "기록 보관소 문"
-    region: "관리실"
-    content: "기록 보관소로 이어지는 문이다. 열쇠가 필요하다."
-    choices: ""
+    objectName: "\uAE30\uB85D \uBCF4\uAD00\uC18C \uBB38"
+    region: "\uAD00\uB9AC\uC2E4"
+    content: "\uAE30\uB85D \uBCF4\uAD00\uC18C\uB85C \uC774\uC5B4\uC9C0\uB294 \uBB38\uC774\uB2E4.
+      \uC5F4\uC1E0\uAC00 \uD544\uC694\uD558\uB2E4."
+    choices: 
     hideWhenCompleted: 1
   - key: 2_Archive_BlankRecord
-    objectName: "빈 기록지"
-    region: "기록 보관소"
-    content: "기록지의 칸이 모두 비어 있다. 날짜조차 없다."
-    choices: ""
+    objectName: "\uBE48 \uAE30\uB85D\uC9C0"
+    region: "\uAE30\uB85D \uBCF4\uAD00\uC18C"
+    content: "\uAE30\uB85D\uC9C0\uC758 \uCE78\uC774 \uBAA8\uB450 \uBE44\uC5B4 \uC788\uB2E4.
+      \uB0A0\uC9DC\uC870\uCC28 \uC5C6\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_Observatory_Telescope
-    objectName: "망원경"
-    region: "천문대"
-    content: "묵직한 망원경이다. 렌즈 너머를 들여다볼까?"
-    choices: ""
+    objectName: "\uB9DD\uC6D0\uACBD"
+    region: "\uCC9C\uBB38\uB300"
+    content: "\uBB35\uC9C1\uD55C \uB9DD\uC6D0\uACBD\uC774\uB2E4. \uB80C\uC988 \uB108\uBA38\uB97C
+      \uB4E4\uC5EC\uB2E4\uBCFC\uAE4C?"
+    choices: 
     hideWhenCompleted: 0
   - key: 2_Observatory_ArmillarySphere
-    objectName: "천구의"
-    region: "천문대"
-    content: "작은 구체를 황동 고리들이 둘러싸고 있다. 책상 위에 놓인 작은 하늘 같다."
-    choices: ""
+    objectName: "\uCC9C\uAD6C\uC758"
+    region: "\uCC9C\uBB38\uB300"
+    content: "\uC791\uC740 \uAD6C\uCCB4\uB97C \uD669\uB3D9 \uACE0\uB9AC\uB4E4\uC774
+      \uB458\uB7EC\uC2F8\uACE0 \uC788\uB2E4. \uCC45\uC0C1 \uC704\uC5D0 \uB193\uC778
+      \uC791\uC740 \uD558\uB298 \uAC19\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_Observatory_StarChart
-    objectName: "별자리 지도"
-    region: "천문대"
-    content: "남색 바탕에 별들이 이어져 있다. 가느다란 선이 별자리를 그린다."
-    choices: ""
+    objectName: "\uBCC4\uC790\uB9AC \uC9C0\uB3C4"
+    region: "\uCC9C\uBB38\uB300"
+    content: "\uB0A8\uC0C9 \uBC14\uD0D5\uC5D0 \uBCC4\uB4E4\uC774 \uC774\uC5B4\uC838
+      \uC788\uB2E4. \uAC00\uB290\uB2E4\uB780 \uC120\uC774 \uBCC4\uC790\uB9AC\uB97C
+      \uADF8\uB9B0\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_Observatory_LensCabinet
-    objectName: "렌즈 보관장"
-    region: "천문대"
-    content: "유리문 너머로 크기가 다른 렌즈들이 보인다."
-    choices: ""
+    objectName: "\uB80C\uC988 \uBCF4\uAD00\uC7A5"
+    region: "\uCC9C\uBB38\uB300"
+    content: "\uC720\uB9AC\uBB38 \uB108\uBA38\uB85C \uD06C\uAE30\uAC00 \uB2E4\uB978
+      \uB80C\uC988\uB4E4\uC774 \uBCF4\uC778\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_HiddenArchive_Entrance
-    objectName: "숨겨진 기록소 입구"
-    region: "숨겨진 기록소 입구"
-    content: "열린 틈 너머로 서가가 보인다."
-    choices: ""
+    objectName: "\uC228\uACA8\uC9C4 \uAE30\uB85D\uC18C \uC785\uAD6C"
+    region: "\uC228\uACA8\uC9C4 \uAE30\uB85D\uC18C \uC785\uAD6C"
+    content: "\uC5F4\uB9B0 \uD2C8 \uB108\uBA38\uB85C \uC11C\uAC00\uAC00 \uBCF4\uC778\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_HiddenArchive_Body
-    objectName: "펜던트를 찬 시체"
-    region: "숨겨진 기록소"
-    content: "시체의 목에 별 모양 펜던트가 걸려 있다."
-    choices: ""
+    objectName: "\uD39C\uB358\uD2B8\uB97C \uCC2C \uC2DC\uCCB4"
+    region: "\uC228\uACA8\uC9C4 \uAE30\uB85D\uC18C"
+    content: "\uC2DC\uCCB4\uC758 \uBAA9\uC5D0 \uBCC4 \uBAA8\uC591 \uD39C\uB358\uD2B8\uAC00
+      \uAC78\uB824 \uC788\uB2E4."
+    choices: 
     hideWhenCompleted: 1
   - key: 2_LastStand_PendantBox
-    objectName: "별 모양 홈이 있는 목함"
-    region: "최후 저지선"
-    content: "시체 곁에 놓인 작은 목함. 뚜껑 한가운데에 별 모양 홈이 파여 있다."
-    choices: ""
+    objectName: "\uBCC4 \uBAA8\uC591 \uD648\uC774 \uC788\uB294 \uBAA9\uD568"
+    region: "\uCD5C\uD6C4 \uC800\uC9C0\uC120"
+    content: "\uC2DC\uCCB4 \uACC1\uC5D0 \uB193\uC778 \uC791\uC740 \uBAA9\uD568. \uB69C\uAED1
+      \uD55C\uAC00\uC6B4\uB370\uC5D0 \uBCC4 \uBAA8\uC591 \uD648\uC774 \uD30C\uC5EC
+      \uC788\uB2E4."
+    choices: 
     hideWhenCompleted: 1
   - key: 2_QuartersStorage_SupplyBox
-    objectName: "나무 상자"
-    region: "숙소 창고"
-    content: "뚜껑이 조금 들린 나무 상자다. 안을 살펴볼 수 있겠다."
-    choices: ""
+    objectName: "\uB098\uBB34 \uC0C1\uC790"
+    region: "\uC219\uC18C \uCC3D\uACE0"
+    content: "\uB69C\uAED1\uC774 \uC870\uAE08 \uB4E4\uB9B0 \uB098\uBB34 \uC0C1\uC790\uB2E4.
+      \uC548\uC744 \uC0B4\uD3B4\uBCFC \uC218 \uC788\uACA0\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_Quarters_DoorKnob
-    objectName: "호실 문손잡이"
-    region: "숙소"
-    content: "문은 잠겨 있다. 손잡이는 양쪽으로 돌아간다."
-    choices: "오른쪽으로 돌린다 | 왼쪽으로 돌린다 | 그만둔다"
+    objectName: "\uD638\uC2E4 \uBB38\uC190\uC7A1\uC774"
+    region: "\uC219\uC18C"
+    content: "\uBB38\uC740 \uC7A0\uACA8 \uC788\uB2E4. \uC190\uC7A1\uC774\uB294 \uC591\uCABD\uC73C\uB85C
+      \uB3CC\uC544\uAC04\uB2E4."
+    choices: "\uC624\uB978\uCABD\uC73C\uB85C \uB3CC\uB9B0\uB2E4 | \uC67C\uCABD\uC73C\uB85C
+      \uB3CC\uB9B0\uB2E4 | \uADF8\uB9CC\uB454\uB2E4"
     hideWhenCompleted: 1
   - key: 2_Quarters_SecretPassage
-    objectName: "비밀 통로 입구"
-    region: "숙소"
-    content: "좁은 통로가 안쪽으로 이어진다. 틈으로 찬 바람이 불어온다."
-    choices: ""
+    objectName: "\uBE44\uBC00 \uD1B5\uB85C \uC785\uAD6C"
+    region: "\uC219\uC18C"
+    content: "\uC881\uC740 \uD1B5\uB85C\uAC00 \uC548\uCABD\uC73C\uB85C \uC774\uC5B4\uC9C4\uB2E4.
+      \uD2C8\uC73C\uB85C \uCC2C \uBC14\uB78C\uC774 \uBD88\uC5B4\uC628\uB2E4."
+    choices: 
     hideWhenCompleted: 0
   - key: 2_SecretPassage_Ladder
-    objectName: "3층으로 올라가는 사다리"
-    region: "비밀 이동 통로"
-    content: "통로 끝의 사다리. 위층까지 이어져 있다."
-    choices: ""
+    objectName: "3\uCE35\uC73C\uB85C \uC62C\uB77C\uAC00\uB294 \uC0AC\uB2E4\uB9AC"
+    region: "\uBE44\uBC00 \uC774\uB3D9 \uD1B5\uB85C"
+    content: "\uD1B5\uB85C \uB05D\uC758 \uC0AC\uB2E4\uB9AC. \uC704\uCE35\uAE4C\uC9C0
+      \uC774\uC5B4\uC838 \uC788\uB2E4."
+    choices: 
     hideWhenCompleted: 0
