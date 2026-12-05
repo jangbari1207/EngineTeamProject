@@ -1,7 +1,5 @@
-using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.UI;
 
 public class Eye_JCY : IOrgansEffects_JCY
 {
@@ -24,20 +22,23 @@ public class Eye_JCY : IOrgansEffects_JCY
     [SerializeField] private int waveSortingOrder = 1000;
     [Header("피눈물 연출 (선택)")]
     [SerializeField] private ParticleSystem bloodTearEffect;
-    [Header("변형 화면 효과")]
-    [SerializeField, Range(0f, 1f)] private float finalRedOverlayAlpha = 0.3f;
-    [SerializeField, Min(0f)] private float redReturnBaseDuration = 3f;
-    [SerializeField, Min(0f)] private float extraRedReturnDurationPerDeformation = 1f;
+    [Header("변형 화면 효과 (붉은 테두리)")]
+    [Tooltip("1단계로 변형될 때 테두리 진하기")]
+    [SerializeField, Range(0f, 1f)] private float borderAlphaAtFirst = 0.6f;
+    [Tooltip("단계가 하나 오를 때마다 더해지는 진하기")]
+    [SerializeField, Range(0f, 0.5f)] private float borderAlphaPerDegree = 0.1f;
+    [Tooltip("1단계로 변형될 때 테두리가 사라지는 데 걸리는 시간 (초)")]
+    [SerializeField, Min(0f)] private float borderFadeBaseDuration = 3f;
+    [Tooltip("단계가 하나 오를 때마다 더해지는 사라지는 시간 (초)")]
+    [SerializeField, Min(0f)] private float borderFadeExtraPerDegree = 1f;
 
     private EyeWavePulse wavePulse;
     private BloodTearPuddle bloodTearPuddle;
     private float normalLightRadius;
-    private Image redOverlay;
-    private GameObject redOverlayCanvas;
-    private Tween redOverlayTween;
-    private int deformationCount;
-
+    private Color normalLightColor;
     public override int CurrentDegree => degree;
+    /// <summary>플레이어 시야 빛 (암전 연출에서 이 빛만 남길 때 사용)</summary>
+    public Light2D StoryLight => light;
 
     private void Update()
     {
@@ -50,11 +51,10 @@ public class Eye_JCY : IOrgansEffects_JCY
     {
         if (light != null)
         {
+            normalLightColor = light.color;
             normalLightRadius = light.pointLightOuterRadius > 0f ? light.pointLightOuterRadius : currentLight;
             light.pointLightOuterRadius = normalLightRadius * GetVisionMultiplier();
         }
-        CreateRedOverlay();
-
         SetupWavePulse();
 
         if (bloodTearEffect != null)
@@ -63,7 +63,6 @@ public class Eye_JCY : IOrgansEffects_JCY
 
     public override void Deformation(int amount)
     {
-        // 이미 최고 단계에서 또 쓰면 파장은 나가지만 기력 페널티
         if (amount > 0 && degree >= MaxDegree)
         {
             deformationRiskPending = false;
@@ -129,7 +128,6 @@ public class Eye_JCY : IOrgansEffects_JCY
         wavePulse.Configure(waveRadius, waveDuration, waveColor, waveThickness, waveSortingLayer, waveSortingOrder);
     }
 
-    // 플레이 중 인스펙터에서 두께 / 레이어 등을 바꾸면 바로 반영
     private void OnValidate()
     {
         if (Application.isPlaying && wavePulse != null)
@@ -139,9 +137,8 @@ public class Eye_JCY : IOrgansEffects_JCY
     public override void OragonDamage()
     {
         degree = Mathf.Clamp(degree + 1, 0, 3);
-        deformationCount++;
         ApplyDegree();
-        TriggerRedOverlay();
+        TriggerBloodBorder();
     }
 
     public override void OragonHealth()
@@ -153,14 +150,11 @@ public class Eye_JCY : IOrgansEffects_JCY
     protected override void RestoreDegree(int restoredDegree)
     {
         degree = Mathf.Clamp(restoredDegree, 0, 3);
-        deformationCount = degree;       // 다음 변형 때 붉은 화면 지속 시간 계산용
         deformationRiskPending = false;
         ApplyDegree();
-        // 시야(빛 반경)를 천천히 줄이지 않고 바로 단계에 맞춤
         if (light != null && !isStoryLightRadiusOverridden && normalLightRadius > 0f)
             light.pointLightOuterRadius = normalLightRadius * GetVisionMultiplier();
 
-        // 변형된 상태면 피눈물도 계속 흐르게 (붉은 화면 번쩍임은 하지 않음)
         if (bloodTearEffect != null && degree > 0)
         {
             if (bloodTearPuddle == null)
@@ -187,28 +181,8 @@ public class Eye_JCY : IOrgansEffects_JCY
 
     private void ApplyDegree()
     {
-        // 두 번째 단계부터 시야를 좁히고, 마지막 단계에서 반경을 절반으로 줄인다.
         if (light != null)
-            light.color = Color.white;
-    }
-
-    private void CreateRedOverlay()
-    {
-        redOverlayCanvas = new GameObject("EyeRedDeformationOverlay");
-        var canvas = redOverlayCanvas.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 1000;
-        var overlayObject = new GameObject("RedOverlay");
-        overlayObject.transform.SetParent(redOverlayCanvas.transform, false);
-        var rect = overlayObject.AddComponent<RectTransform>();
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
-        redOverlay = overlayObject.AddComponent<Image>();
-        redOverlay.color = new Color(1f, 0f, 0f, 0f);
-        redOverlay.raycastTarget = false;
-        redOverlay.enabled = false;
+            light.color = normalLightColor;
     }
 
     private float GetVisionMultiplier()
@@ -218,24 +192,12 @@ public class Eye_JCY : IOrgansEffects_JCY
         return 1f;
     }
 
-    private void TriggerRedOverlay()
+    private void TriggerBloodBorder()
     {
-        if (redOverlay == null) return;
-
-        redOverlayTween?.Kill();
-        redOverlay.enabled = true;
-        redOverlay.color = new Color(1f, 0f, 0f, finalRedOverlayAlpha);
-        float returnDuration = redReturnBaseDuration + (deformationCount - 1) * extraRedReturnDurationPerDeformation;
-        redOverlayTween = redOverlay.DOFade(0f, returnDuration)
-            .SetLink(redOverlayCanvas)
-            .OnComplete(() => redOverlay.enabled = false);
-        Debug.Log($"[Eye_JCY] 화면 붉은 효과 시작: {returnDuration:0.#}초에 걸쳐 원래대로 돌아옵니다.", this);
-    }
-
-    private void OnDestroy()
-    {
-        redOverlayTween?.Kill();
-        if (redOverlayCanvas != null)
-            Destroy(redOverlayCanvas);
+        int step = Mathf.Max(0, degree - 1);
+        float alpha = borderAlphaAtFirst + step * borderAlphaPerDegree;
+        float fade = borderFadeBaseDuration + step * borderFadeExtraPerDegree;
+        DeformationFlashEffect.Play(alpha, fade);
+        Debug.Log($"[Eye_JCY] 붉은 테두리 연출: 진하기 {alpha:0.##}, {fade:0.#}초에 걸쳐 사라짐", this);
     }
 }

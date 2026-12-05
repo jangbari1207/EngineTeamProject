@@ -21,14 +21,28 @@ public class EnemyStateMachine
     }
     public void AddState(EnemyType stateType, EnemyState state)
     {
-        stateDict.Add(stateType, state);
+        try
+        {
+            stateDict.Add(stateType, state);
+        }
+        catch (System.ArgumentException e)
+        {
+            Debug.LogWarning($"[EnemyStateMachine] {stateType} 상태가 이미 등록됨: {e.Message}");
+        }
     }
+
     public void ChangeState(EnemyType stateType)
     {
-        if (CurrentState != null)
-            CurrentState.Exit();
-        CurrentState = stateDict[stateType];
-        if (CurrentState != null)
-            CurrentState.Enter();
+        try
+        {
+            EnemyState next = stateDict[stateType];  
+            if (CurrentState != null) CurrentState.Exit();
+            CurrentState = next;
+            CurrentState?.Enter();
+        }
+        catch (KeyNotFoundException)
+        {
+            Debug.LogError($"[EnemyStateMachine] 등록되지 않은 상태로 전환 시도: {stateType}. 현재 상태 유지");
+        }
     }
 }

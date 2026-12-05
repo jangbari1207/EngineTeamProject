@@ -87,7 +87,6 @@ public class OverusePenaltyBloodEffect : MonoBehaviour
         if (_instance == this) _instance = null;
     }
 
-    // 씬이 바뀌면(사망/재시작 등) 연출 초기화
     private void HandleSceneLoaded(Scene s, LoadSceneMode m) => ResetEffect();
 
     public void ResetEffect()

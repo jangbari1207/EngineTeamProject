@@ -9,7 +9,7 @@ public class PlayerHealth : MonoBehaviour
 
     public int currentHealth;
     public int maxHealth = 20;
-    public TMP_Text health;
+    public TMP_Text health;                // 비워 둬도 됨
 
     private void Awake()
     {
@@ -18,7 +18,7 @@ public class PlayerHealth : MonoBehaviour
     private void Start()
     {
         currentHealth = maxHealth;
-        health.text = "Health : " + currentHealth;
+        UpdateHealthText();
     }
     public const string DeathSceneName = "Death";
     private bool _dead;
@@ -35,13 +35,13 @@ public class PlayerHealth : MonoBehaviour
     }
     private void Update()
     {
-        health.text = "Health : " + currentHealth;
+        UpdateHealthText();
     }
     public void TakeDamage(int damage)
     {
         if (_dead) return;
         currentHealth = Mathf.Max(currentHealth - damage, 0);
-        health.text = "Health : " + currentHealth;
+        UpdateHealthText();
         if (currentHealth <= 0) Die();
     }
     public void Die()
@@ -50,9 +50,14 @@ public class PlayerHealth : MonoBehaviour
         _dead = true;
         SceneManager.LoadScene(DeathSceneName);
     }
+    // 체력 텍스트가 연결돼 있을 때만 갱신한다 (없어도 동작)
+    private void UpdateHealthText()
+    {
+        if (health != null) health.text = "Health : " + currentHealth;
+    }
     public void RestoreHealth(int heal)
     {
         currentHealth = Mathf.Min(currentHealth + heal, maxHealth);
-        health.text = "Health : " + currentHealth;
+        UpdateHealthText();
     }
 }
