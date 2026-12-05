@@ -15,9 +15,14 @@ public class SettingOnoff : MonoBehaviour
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            on = !on;
-            Time.timeScale = on ? 0 : 1;
-            panel.SetActive(on);
+            Set();
         }
+    }
+
+    public void Set()
+    {
+        on = !on;
+        Time.timeScale = on ? 0 : 1;
+        panel.SetActive(on);
     }
 }

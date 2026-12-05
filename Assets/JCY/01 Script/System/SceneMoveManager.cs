@@ -17,6 +17,11 @@ public class SceneMoveManager : MonoSingleton<SceneMoveManager>
         yield return null;
     }
 
+    public void Quit()
+    {
+        Application.Quit();
+    }
+
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
