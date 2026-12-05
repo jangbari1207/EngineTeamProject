@@ -1651,7 +1651,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 59
-      m_TileSpriteIndex: 186
+      m_TileSpriteIndex: 191
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -1671,7 +1671,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 47
-      m_TileSpriteIndex: 185
+      m_TileSpriteIndex: 190
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -2444,20 +2444,20 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: -1887599458, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 4693156729654052538, guid: f717715f06b95e640ac7b975d26dbfef, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
   m_TileMatrixArray:
   - m_RefCount: 25
     m_Data:
@@ -3964,9 +3964,10 @@ MonoBehaviour:
   waveSortingLayer: 
   waveSortingOrder: 1000
   bloodTearEffect: {fileID: 0}
-  finalRedOverlayAlpha: 0.3
-  redReturnBaseDuration: 3
-  extraRedReturnDurationPerDeformation: 1
+  borderAlphaAtFirst: 0.6
+  borderAlphaPerDegree: 0.1
+  borderFadeBaseDuration: 3
+  borderFadeExtraPerDegree: 1
 --- !u!114 &279005330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12512,33 +12513,9 @@ CompositeCollider2D:
   m_EdgeRadius: 0
   m_ColliderPaths:
   - m_Collider: {fileID: 1194874247}
-    m_ColliderPaths:
-    - - X: 380000000
-        Y: 100000000
-      - X: 320000000
-        Y: 100000000
-      - X: 320000000
-        Y: 90000000
-      - X: 380000000
-        Y: 90000000
-    - - X: 400000000
-        Y: -360000000
-      - X: 320000000
-        Y: -360000000
-      - X: 320000000
-        Y: -370000000
-      - X: 400000000
-        Y: -370000000
+    m_ColliderPaths: []
   m_CompositePaths:
-    m_Paths:
-    - - {x: 37.999973, y: 9}
-      - {x: 37.999973, y: 10}
-      - {x: 32, y: 9.99997}
-      - {x: 32.00003, y: 9}
-    - - {x: 39.999973, y: -37}
-      - {x: 39.999973, y: -36}
-      - {x: 32, y: -36.00003}
-      - {x: 32.00003, y: -37}
+    m_Paths: []
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
@@ -13442,7 +13419,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 413578dd14e113b41a3d96e6030a9ffa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FadePanel_JCY
-  duration: 3
+  holdDuration: 1
+  fadeOutDuration: 0.2
 --- !u!114 &1238753606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16370,7 +16348,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6.75
+  orthographic size: 7.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -17544,7 +17522,7 @@ Transform:
   m_GameObject: {fileID: 1858241291}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -17.33, y: 10.81, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18632,16 +18610,6 @@ MonoBehaviour:
   usesPerStage: 2
   boneBreakSound: {fileID: 0}
   boneBreakVolume: 1
-  bottomRedColor: {r: 0.5, g: 0, b: 0, a: 1}
-  bottomRedHeightByDegree:
-  - 0.15
-  - 0.3
-  - 0.5
-  bottomRedIntensityByDegree:
-  - 0.4
-  - 0.55
-  - 0.7
-  bottomRedChangeSpeed: 0.5
 --- !u!114 &2005686367
 MonoBehaviour:
   m_ObjectHideFlags: 0
