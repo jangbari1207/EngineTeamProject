@@ -24404,7 +24404,7 @@ MonoBehaviour:
   waveSortingLayer: 
   waveSortingOrder: 1000
   bloodTearEffect: {fileID: 0}
-  borderAlphaAtFirst: 0.6
+  borderAlphaAtFirst: 0.1
   borderAlphaPerDegree: 0.1
   borderFadeBaseDuration: 3
   borderFadeExtraPerDegree: 1
@@ -333732,7 +333732,7 @@ MonoBehaviour:
   appearPoints: []
   frenzyPoints: []
   invisiblePoints: []
-  isSafeRoom: 1
+  isSafeRoom: 0
   frenzyChance: 50
   encountChance: 10
   chaseTime: 13
@@ -334193,7 +334193,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 100
+  encountChance: 10
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
