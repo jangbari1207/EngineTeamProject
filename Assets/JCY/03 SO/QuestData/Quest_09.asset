@@ -14,12 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 9
   questCode: 1.09
-  content: "메인홀에서 큰 소리가 난 후, 메인홀로 나가보자"
-  goal: ""
-  transformationNote: ""
-  npcDialogue: "메인홀에서 큰 소리가 난 후, 메인홀로 나가보자"
+  content: "\uC18C\uB9AC\uAC00 \uB09C \uC9C0\uC810\uC73C\uB85C \uAC00\uBCF4\uC790."
+  goal: 
+  transformationNote: 
+  npcDialogue: "\uC18C\uB9AC\uAC00 \uB09C \uC9C0\uC810\uC73C\uB85C \uAC00\uBCF4\uC790."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []
-
-

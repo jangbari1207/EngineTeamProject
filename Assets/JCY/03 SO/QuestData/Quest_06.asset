@@ -17,8 +17,7 @@ MonoBehaviour:
   content: "\uC9D1\uC0AC\uAC00 \uC0AC\uB77C\uC84C\uB2E4."
   goal: 
   transformationNote: 
-  npcDialogue: "\uC5B4\uB450\uC6CC\uC11C \uCC3D\uACE0\uC5D0\uC11C \uCD1B\uBD88\uC744
-    \uCC59\uAE34\uB2E4"
+  npcDialogue: "\uCC3D\uACE0\uC5D0\uC11C \uCD1B\uBD88\uC744 \uCC59\uAE34\uB2E4"
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []
