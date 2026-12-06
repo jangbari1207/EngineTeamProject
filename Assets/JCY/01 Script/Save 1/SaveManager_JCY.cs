@@ -100,6 +100,11 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
             return;
         startupLoadHandled = true;
 
+        // 타이틀처럼 플레이어가 없는 씬에서는 아무것도 띄우지 않는다
+        // (타이틀의 Play 는 새 게임, Continue 는 SaveMenuUI_JCY.OpenTitleLoadMenu 로 파일을 고른다)
+        if (loadInProgress || GameObject.FindGameObjectWithTag("Player") == null)
+            return;
+
         // 세이브 파일이 하나라도 있으면 이어하기 / 처음부터 를 물어본다 (고를 때까지 자동 저장 안 함)
         if (askOnStart && HasAnySaveFile())
         {
@@ -173,6 +178,34 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
         Time.timeScale = 1f;
         if (autoSaveOnStart)
             StartSceneAutoSave("게임 시작 (처음부터)");
+    }
+
+    /// <summary>
+    /// 타이틀에서 [Play] 를 눌러 새 게임을 시작할 때 (씬을 넘기기 직전).
+    /// 불러온 데이터·아이템을 비우고, 다음 씬에서 시작 창을 띄우지 않는다.
+    /// 다음 씬이 로드되면 처음 상태가 AutoSave 에 저장된다.
+    /// </summary>
+    public void BeginNewGameFromTitle()
+    {
+        startupLoadHandled = true;
+        startupAutoSaveDone = true;
+        WaitingForStartChoice = false;
+        carryOverPending = false;
+        ClearCache();
+        Time.timeScale = 1f;
+        Debug.Log("[SaveManager_JCY] 타이틀에서 새 게임 시작");
+    }
+
+    /// <summary>
+    /// 타이틀의 [Continue] 세이브창에서 파일을 골랐을 때: 저장된 씬으로 이동해서
+    /// 플레이어 위치·아이템·문 상태 등을 그대로 복원한다.
+    /// </summary>
+    public bool ContinueFromTitle(int slot)
+    {
+        startupLoadHandled = true;
+        WaitingForStartChoice = false;
+        carryOverPending = false;
+        return Load(slot, true);
     }
 
     /// <summary>save_*.json 이 하나라도 있는지</summary>
