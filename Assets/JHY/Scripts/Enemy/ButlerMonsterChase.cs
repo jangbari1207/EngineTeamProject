@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Playables;
 using UnityEngine.Rendering.Universal;
 
 public class ButlerMonsterChase : MonoBehaviour
@@ -41,6 +42,8 @@ public class ButlerMonsterChase : MonoBehaviour
     public ButlerDeathCutscene_JCY[] restoreLightsCutscenes;
     [Tooltip("추격이 끝나면 돌아갈 BGM. 비우면 저택 기본 BGM")]
     public SoundSO afterChaseBgm;
+    [Tooltip("창고에 들어가 추격이 끝나면 눈 변형 발자국을 모두 지운다")]
+    public bool clearFootprintsOnEnd = true;
 
     private Vector3 _lastFeet;
     private bool _hasFeet;
@@ -60,9 +63,21 @@ public class ButlerMonsterChase : MonoBehaviour
         }
     }
 
+    private ButlerDeathCutscene_JCY _cutscene;
+    private PlayableDirector _timeline;
+
     private void LateUpdate()
     {
-        if (_started || butler == null || butler.sprite == null) return;
+        if (_started || butler == null) return;
+
+        // 집사 그림은 컷신 타임라인이 재생되는 동안에만 보인다 (씬에서 꺼 둬도 타임라인이 시작되면 켜짐)
+        if (_cutscene == null) _cutscene = GetComponent<ButlerDeathCutscene_JCY>();
+        if (_timeline == null) _timeline = GetComponent<PlayableDirector>();
+        bool show = _cutscene == null ||
+                    (_cutscene.IsPlaying && (_timeline == null || _timeline.state == PlayState.Playing));
+        if (butler.enabled != show) butler.enabled = show;
+
+        if (butler.sprite == null) return;
 
         Sprite s = butler.sprite;
         Transform t = butler.transform;
@@ -171,6 +186,10 @@ public class ButlerMonsterChase : MonoBehaviour
         }
 
         enemy.chaseSpeed = normalSpeed;
+
+        if (clearFootprintsOnEnd)
+            foreach (EyeFootprintTrail trail in FindObjectsByType<EyeFootprintTrail>(FindObjectsSortMode.None))
+                trail.Clear();
         if (playerEye != null)
         {
             playerEye.RestoreStoryLightRadius();
