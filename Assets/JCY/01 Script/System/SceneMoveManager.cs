@@ -13,6 +13,10 @@ public class SceneMoveManager : MonoSingleton<SceneMoveManager>
 
     public IEnumerator SceneCo(int a)
     {
+        // 떠나기 전 인벤토리를 기억해 두면 다음 씬에서 SaveManager 가 그대로 넣어 준다
+        SaveManager_JCY save = SaveManager_JCY.Instance;
+        if (save != null)
+            save.PrepareSceneChange();
         UnityEngine.SceneManagement.SceneManager.LoadScene(a);
         yield return null;
     }
