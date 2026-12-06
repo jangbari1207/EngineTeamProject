@@ -8338,6 +8338,9 @@ MonoBehaviour:
   bodyText: {fileID: 640733958}
   closeButton: {fileID: 873645465}
   defaultPaper: {fileID: 9042489150052397310, guid: fca2ddceb0df9624c88a480ba0d0f630, type: 3}
+  pageButton: {fileID: 0}
+  pageButtonText: {fileID: 0}
+  hintText: {fileID: 0}
 --- !u!1 &345984823
 GameObject:
   m_ObjectHideFlags: 0
@@ -16056,7 +16059,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &686800227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16425,6 +16428,7 @@ MonoBehaviour:
   overusePenalty: 10
   movement: {fileID: 0}
   degree: 0
+  organsManager: {fileID: 0}
   boostMultiplier: 1.5
   boostDuration: 2
   usesPerStage: 2
@@ -95960,6 +95964,7 @@ MonoBehaviour:
   restoreLightsCutscenes:
   - {fileID: 1784510042}
   afterChaseBgm: {fileID: 0}
+  clearFootprintsOnEnd: 1
 --- !u!1 &1787217655
 GameObject:
   m_ObjectHideFlags: 0
