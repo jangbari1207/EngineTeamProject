@@ -18,6 +18,6 @@ MonoBehaviour:
   goal: "최후 저지선의 목함에 펜던트를 맞춰 숙소 열쇠를 얻는다."
   transformationNote: ""
   npcDialogue: ""
-  requiredItem: {fileID: 11400000, guid: 3583e77af62705240b59bb6b8ff2e4fb, type: 2}
+  requiredItem: {fileID: 11400000, guid: dfc6a1c790625bc4991345e5db23ef75, type: 2}
   turnOnIds: []
   turnOffIds: []
