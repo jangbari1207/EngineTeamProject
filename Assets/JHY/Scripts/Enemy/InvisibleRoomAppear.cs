@@ -3,6 +3,9 @@ using UnityEngine;
 [RequireComponent(typeof(InvisibleEnemy))]
 public class InvisibleRoomAppear : MonoBehaviour
 {
+    [Tooltip("방의 몇 번째 투명적 경로를 맡을지 (0, 1, 2...). Route Editor가 자동으로 채워 준다.")]
+    public int routeSlot = 0;
+
     private InvisibleEnemy _enemy;
 
     private void Awake()
@@ -30,45 +33,36 @@ public class InvisibleRoomAppear : MonoBehaviour
         Enter(room);
     }
 
-    private bool CanSpawnIn(Room room)
+    private Transform[] GetRoute(Room room)
     {
-        return EnemyUnlock.CanAppear
-            && room != null
-            && !room.isSafeRoom
-            && !room.noEncount
-            && room.invisiblePoints != null
-            && room.invisiblePoints.Length > 0;
+        if (!EnemyUnlock.CanAppear || room == null || room.isSafeRoom || room.noEncount) return null;
+        return room.GetInvisibleRoute(routeSlot);
     }
 
     private void Enter(Room room)
     {
-        if (!CanSpawnIn(room))
-        {
-            _enemy.StopFootstep();
-            _enemy.Hide();
-            return;
-        }
-        int idx = FarthestIndex(room, _enemy.tracker.PPosition);
-        if (idx < 0)   
+        Transform[] route = GetRoute(room);
+        int idx = route != null ? FarthestIndex(route, _enemy.tracker.PPosition) : -1;
+        if (idx < 0)
         {
             _enemy.StopFootstep();
             _enemy.Hide();
             return;
         }
 
-        _enemy.SetRoutePoints(room.invisiblePoints, idx + 1);
-        _enemy.Teleport(room.invisiblePoints[idx].position);
+        _enemy.SetRoutePoints(route, idx + 1);
+        _enemy.Teleport(route[idx].position);
         _enemy.stateMachine.ChangeState(EnemyType.Patrol);
     }
 
-    private static int FarthestIndex(Room room, Vector2 playerPos)
+    private static int FarthestIndex(Transform[] points, Vector2 playerPos)
     {
         int best = -1;
         float bestDist = -1f;
 
-        for (int i = 0; i < room.invisiblePoints.Length; i++)
+        for (int i = 0; i < points.Length; i++)
         {
-            Transform p = room.invisiblePoints[i];
+            Transform p = points[i];
             if (p == null) continue;
 
             float d = Vector2.Distance(p.position, playerPos);

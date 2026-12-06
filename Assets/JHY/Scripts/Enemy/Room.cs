@@ -79,6 +79,19 @@ public class Room : MonoBehaviour
         }
         return best;
     }
+    // slot번째 투명적 경로. 기존 invisiblePoints가 있으면 그것이 0번, 자식 InvisibleRoute들이 그 다음 번호.
+    public Transform[] GetInvisibleRoute(int slot)
+    {
+        if (invisiblePoints != null && invisiblePoints.Length > 0)
+        {
+            if (slot == 0) return invisiblePoints;
+            slot--;
+        }
+        InvisibleRoute[] routes = GetComponentsInChildren<InvisibleRoute>();   // 하이어라키 순서
+        if (slot < 0 || slot >= routes.Length) return null;
+        Transform[] pts = routes[slot].routePoints;
+        return (pts != null && pts.Length > 0) ? pts : null;
+    }
     public Vector2 GetAppearPosition(Vector2 playerPos)
     {
         Transform p = FindPoint(playerPos, true);
