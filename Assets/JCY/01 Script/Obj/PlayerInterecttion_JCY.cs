@@ -39,6 +39,10 @@ public class PlayerInterecttion_JCY : MonoBehaviour
         if (TalkManager.AnySelecting)
             return;
 
+        // 세이브창이 열려 있으면 뒤에 있는 오브젝트와 상호작용하지 않는다
+        if (SaveMenuUI_JCY.IsOpen)
+            return;
+
         // 범위 안 오브젝트 전부 받기
         ContactFilter2D filter = new ContactFilter2D();
         filter.SetLayerMask(_whatIsObj);

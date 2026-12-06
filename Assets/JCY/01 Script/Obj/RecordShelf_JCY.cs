@@ -58,6 +58,8 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
     [Tooltip("오브젝트마다 다른 ID (비어 있으면 자동 생성)")]
     [SerializeField] private string saveId;
 
+    [SerializeField] private EnemyDirector _director;
+
     private const int PullIndex = 0;
 
     // 떨어진 기록지의 최종 모습 (ViewObject 액자와 같은 값, 연출과 불러오기에서 같이 사용)
@@ -135,6 +137,8 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
 
         if (!isFakeRecord)
         {
+            _director.StartChaseAt(new Vector3(transform.position.x , transform.position.y - 2, transform.position.z));
+ 
             if (!string.IsNullOrEmpty(wrongDialogue))
                 StartCoroutine(ShowTalkNextFrame(null, wrongDialogue));
             return;

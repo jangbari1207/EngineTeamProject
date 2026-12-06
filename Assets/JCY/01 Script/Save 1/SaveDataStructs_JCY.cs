@@ -71,6 +71,7 @@ public struct DoorSaveData_JCY
     public bool keyUnlocked;
     public bool passwordUnlocked;
     public bool hasPlayedUseDialogue;
+    public bool oneWayPassed;
 }
 
 /// <summary>퀘스트 진행도</summary>
@@ -133,4 +134,12 @@ public struct LadderSaveData_JCY
 public struct FlagSaveData_JCY
 {
     public bool done;
+}
+
+/// <summary>열쇠 테이블 (KeyColorChoice). done 이름이 FlagSaveData 와 같아서 예전 세이브도 그대로 읽힌다</summary>
+[Serializable]
+public struct KeyChoiceSaveData_JCY
+{
+    public bool done;                 // 파란 열쇠를 가져갔는지
+    public List<int> removedWrongKeys; // 잘못 골라서 테이블에서 사라진 열쇠 (wrongKeys 배열 번호)
 }

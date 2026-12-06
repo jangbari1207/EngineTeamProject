@@ -16,7 +16,7 @@ using UnityEngine;
 //  6) 아이템 독백(ItemTalk_JCY)을 판자 / 사다리 / 성냥 / 페놀프탈레인 / 약품 벽 / 빈 기록지에 붙인다
 public static class SecondFloorIsolationSetup_JCY
 {
-    private const string StepFolder = "Assets/JCY/01 Script/Quest/QuestData_2floor_Flow";
+    private const string StepFolder = "Assets/JCY/03 SO/QuestData_2floor_Flow";
     private const string TalkFolder = "Assets/JCY/03 SO/TalkText/2Floor";
     private const string FlowName = "Q2_IsolationFlow";
     private const string BlockerName = "ChasmBlocker";

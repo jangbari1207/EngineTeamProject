@@ -24,6 +24,16 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
     [Header("잠금")]
     public bool _isKey = false;
     [SerializeField] private DoorKnob _knob;
+    [Tooltip("체크: 이 문으로 지나가면 연결된 도착 문(_endDoor)의 잠금이 풀린다.\n반대쪽 문은 잠가 두고, 이쪽(안쪽) 문에 체크하면 '안에서만 열 수 있는 문'이 된다")]
+    [SerializeField] private bool _unlockEndDoorOnUse;
+
+    [Header("일방통행 (이 문에서 먼저 지나가야 반대쪽 문이 열림)")]
+    [Tooltip("체크: 이 문으로 한 번 지나가기 전까지 연결된 도착 문(_endDoor)에서는 열 수 없다.\n이 문(출발 문)에만 체크하면 된다")]
+    [SerializeField] private bool _oneWayStart;
+    [Tooltip("반대쪽 문에서 막혔을 때 대사. 비우면 기본 대사(필리아 - 이 문은 이쪽에선 못 열 거 같아)")]
+    [SerializeField] private TalkTextSO oneWayBlockedTalkText;
+    private bool _oneWayPassed;
+    private const string OneWayBlockedDialogue = "이 문은 이쪽에선 못 열 거 같아";
 
     [Header("열쇠 아이템 (넣으면 열쇠가 있어야 열림)")]
     [Tooltip("인벤토리에 이 아이템이 있으면 1개 소모하고 문이 열린다")]
@@ -69,6 +79,14 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
     private float _openSoundDelayUntil;
 
     public static float _time;
+
+    // 문을 지난 뒤 다음 문을 쓸 수 있을 때까지 (초)
+    private const float ChaseDoorCooldown = 3f;   // 추격 중
+    private const float NormalDoorCooldown = 0.5f; // 평소
+    // 3층 씬(이름에 이 글자가 들어간 씬)에서는 추격 중 쿨타임을 이 값으로 나눈다
+    private const string ThirdFloorSceneKeyword = "Third_Floor";
+    private const float ThirdFloorChaseCooldownDivisor = 3f;
+
     private bool hasPlayedUseDialogue;
     private bool isPlayingUnlockDialogue;
 
@@ -92,6 +110,9 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         {
             return;
         }
+
+        if (TryBlockOneWay())
+            return;
 
         if (TryTempLockForCurrentQuest())
             return;
@@ -147,6 +168,14 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         }
 
         PlayOpenSound();
+
+        // 일방통행 출발 문으로 지나갔으면 이제 반대쪽 문에서도 올 수 있다
+        if (_oneWayStart)
+            _oneWayPassed = true;
+
+        // 안쪽에서 열었으면 반대쪽 문도 열어 둔다
+        if (_unlockEndDoorOnUse && _endDoor != null)
+            _endDoor.UnlockFromOtherSide();
 
         if (fadePanelJcy != null)
         {
@@ -207,15 +236,23 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
 
         if (GameManager.Instance._enemyManager._isChase)
         {
-            _time = Time.time + 3f;
+            _time = Time.time + GetChaseDoorCooldown();
             Transform chaseDestination = _endDoor != null ? _endDoor._doorTfm : _doorTfm;
             if (chaseDestination != null)
                 GameManager.Instance._enemyManager.PlayerMove(chaseDestination);
         }
         else
         {
-             _time = Time.time + 0.5f;
+             _time = Time.time + NormalDoorCooldown;
         }
+    }
+
+    // 추격 중 문 쿨타임. 3층이면 3초 / 3 = 1초
+    private float GetChaseDoorCooldown()
+    {
+        string sceneName = gameObject.scene.name;
+        bool isThirdFloor = !string.IsNullOrEmpty(sceneName) && sceneName.Contains(ThirdFloorSceneKeyword);
+        return isThirdFloor ? ChaseDoorCooldown / ThirdFloorChaseCooldownDivisor : ChaseDoorCooldown;
     }
 
     public void UnlockWithPassword(PlayerInterecttion_JCY player, FadePanel_JCY fadePanelJcy = null)
@@ -264,6 +301,14 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
     {
         _keyUnlocked = true;
         _isKey = false;
+    }
+
+    /// <summary>반대쪽(연결된 문)에서 열었을 때 잠금·열쇠·비밀번호를 모두 푼다. 퀘스트 임시 잠금은 그대로 둔다</summary>
+    public void UnlockFromOtherSide()
+    {
+        _isKey = false;
+        _keyUnlocked = true;
+        _passwordUnlocked = true;
     }
 
     private void TryShowUseDialogue()
@@ -351,6 +396,29 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
                 TalkManager.Instance.ShowTalk(talk);
             else
                 TalkManager.Instance.ShowTalk(LockedSpeakerName, LockedDialogue);
+        }
+        return true;
+    }
+
+    // 연결된 문이 일방통행 출발 문인데 아직 그쪽으로 지나가지 않았으면 막는다
+    private bool TryBlockOneWay()
+    {
+        if (_endDoor == null || !_endDoor._oneWayStart || _endDoor._oneWayPassed)
+            return false;
+
+        PlayLockedSound();
+
+        TalkTextSO talk = oneWayBlockedTalkText != null ? oneWayBlockedTalkText : _endDoor.oneWayBlockedTalkText;
+        if (TalkManager.Instance != null)
+        {
+            if (talk != null)
+                TalkManager.Instance.ShowTalk(talk);
+            else
+                TalkManager.Instance.ShowTalk(LockedSpeakerName, OneWayBlockedDialogue);
+        }
+        else
+        {
+            Debug.Log($"{name}: {OneWayBlockedDialogue}", this);
         }
         return true;
     }
@@ -454,7 +522,8 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
             isLocked = _isKey,
             keyUnlocked = _keyUnlocked,
             passwordUnlocked = _passwordUnlocked,
-            hasPlayedUseDialogue = hasPlayedUseDialogue
+            hasPlayedUseDialogue = hasPlayedUseDialogue,
+            oneWayPassed = _oneWayPassed
         });
     }
 
@@ -465,6 +534,7 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         _keyUnlocked = data.keyUnlocked;
         _passwordUnlocked = data.passwordUnlocked;
         hasPlayedUseDialogue = data.hasPlayedUseDialogue;
+        _oneWayPassed = data.oneWayPassed;
         isPlayingUnlockDialogue = false;
     }
 

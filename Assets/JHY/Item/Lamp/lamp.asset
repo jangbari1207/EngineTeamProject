@@ -16,5 +16,5 @@ MonoBehaviour:
   statToChange: 0
   category: 0
   amountToChangeStat: 0
-  sprite: {fileID: 5512229777280450303, guid: 8dae5a167e02bd94393d1984597be43c, type: 3}
+  sprite: {fileID: 21300000, guid: bfe4a34875c449fd92cf10ca31e96427, type: 3}
   itemDescription: "\uC8FC\uBCC0\uC744 \uBC1D\uD600\uC904 \uCD1B\uBD88\uC774\uB2E4."
