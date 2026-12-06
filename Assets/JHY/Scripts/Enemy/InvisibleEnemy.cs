@@ -12,7 +12,7 @@ public class InvisibleEnemy : Enemy
     public float showTime = 0.5f;           
     public float attackFadeOut = 0.5f;      
     public float attackCooldown = 1f;      
-    public int damage = 1;
+    public int damage = 10;   // 맞으면 기력(HP) 감소량
 
     [Header("식별 신호")]
     public AudioSource footstepSound;     
