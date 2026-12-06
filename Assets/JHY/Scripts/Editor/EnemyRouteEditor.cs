@@ -8,8 +8,9 @@ using UnityEngine.Tilemaps;
 // 씬 뷰에서 마우스로 찍어서 적의 이동 경로(Transform[])를 만드는 툴.
 //  - 광란형(FrenzyEnemy.patrolPoints), 투명 적(InvisibleEnemy.routePoints),
 //    방(Room.appearPoints / Room.frenzyPoints) 전부 같은 방식으로 편집된다.
+//  - 방에는 투명적 경로를 여러 개 둘 수 있다. [+ 투명적 경로 추가] 버튼으로 하나씩 늘린다.
+//    경로 #0, #1, #2... 는 routeSlot 이 같은 투명적이 맡는다. (부족하면 버튼 한 번으로 복제)
 //  - 찍은 점은 대상 오브젝트 밑에 자식 GameObject로 생성되고 배열에 순서대로 들어간다.
-//    => 기존 런타임 코드는 하나도 안 바꿔도 그대로 동작한다.
 //  - 모든 조작은 Ctrl+Z로 되돌릴 수 있다.
 //
 // 조작법
@@ -23,22 +24,47 @@ public class EnemyRouteEditor : EditorWindow
     private const float PointRadius = 0.18f;   // 점 표시 크기(월드 단위)
     private const float PickRadius = 0.28f;    // 클릭 인식 범위(월드 단위)
 
-    private Component _target;
-    private string[] _fieldNames = new string[0];
-    private int _fieldIndex;
+    // 편집 가능한 경로 하나 (어떤 컴포넌트의 어떤 배열인지)
+    private class Entry
+    {
+        public Component comp;
+        public string field;
+        public string label;
+        public int slot = -1;   // 투명적 경로면 번호, 아니면 -1
+    }
+
+    private static readonly Color[] SlotColors =
+    {
+        new Color(0.3f, 0.9f, 1f), new Color(1f, 0.4f, 0.8f), new Color(0.5f, 1f, 0.4f),
+        new Color(1f, 0.6f, 0.2f), new Color(0.7f, 0.6f, 1f), new Color(1f, 1f, 0.4f),
+    };
+
+    private readonly List<Entry> _entries = new List<Entry>();
+    private int _entryIndex;
+    private Room _room;                 // 선택한 오브젝트가 속한 방 (없으면 null)
+    private Component _owner;           // 방이 아닐 때의 대상 컴포넌트
     private bool _editing;
     private bool _snapToCell = false;   // 기본: 클릭한 위치 그대로 (켜면 칸 중앙 스냅)
     private bool _loopPreview = true;
+    private bool _showOtherRoutes = true;
     private int _selected = -1;
     private Tilemap _snapMap;
     private Vector2 _scroll;
+    private bool _suppressSelection;
+
+    private Entry Cur
+    {
+        get { return (_entryIndex >= 0 && _entryIndex < _entries.Count) ? _entries[_entryIndex] : null; }
+    }
+    private Component Target { get { return Cur != null ? Cur.comp : null; } }
+    private string CurField { get { return Cur != null ? Cur.field : null; } }
 
     [MenuItem("Tools/Enemy Route Editor")]
     private static void Open()
     {
         EnemyRouteEditor win = GetWindow<EnemyRouteEditor>();
         win.titleContent = new GUIContent("Route Editor");
-        win.minSize = new Vector2(280f, 320f);
+        win.minSize = new Vector2(300f, 360f);
         win.Show();
     }
 
@@ -46,6 +72,7 @@ public class EnemyRouteEditor : EditorWindow
     {
         SceneView.duringSceneGui += OnSceneGUI;
         Selection.selectionChanged += OnSelectionChanged;
+        Undo.undoRedoPerformed += OnUndoRedo;
         OnSelectionChanged();
     }
 
@@ -53,29 +80,97 @@ public class EnemyRouteEditor : EditorWindow
     {
         SceneView.duringSceneGui -= OnSceneGUI;
         Selection.selectionChanged -= OnSelectionChanged;
+        Undo.undoRedoPerformed -= OnUndoRedo;
+    }
+
+    private void OnUndoRedo()
+    {
+        // 경로 추가/삭제를 되돌리면 목록을 다시 만든다
+        Rebuild(_room, Target);
+        Repaint();
+        SceneView.RepaintAll();
     }
 
     // ───────────────────────────── 대상 찾기 ─────────────────────────────
 
     private void OnSelectionChanged()
     {
+        if (_suppressSelection) return;
+
         GameObject go = Selection.activeGameObject;
         if (go == null) return;
 
-        // 선택한 오브젝트(또는 부모)에서 Transform[] 필드를 가진 컴포넌트를 찾는다.
-        Component found = FindRouteComponent(go);
-        if (found == null && go.transform.parent != null)
-            found = FindRouteComponent(go.transform.parent.gameObject);
+        // 위로 올라가며 경로 배열을 가진 가장 가까운 컴포넌트를 찾는다 (점, 컨테이너를 선택해도 OK)
+        Component direct = null;
+        for (Transform t = go.transform; t != null && direct == null; t = t.parent)
+            direct = FindRouteComponent(t.gameObject);
 
-        if (found != null && found != _target)
+        Room room = go.GetComponentInParent<Room>();
+
+        // 적 오브젝트는 방 안에 있더라도 자기 경로를 편집한다
+        if (direct != null && !(direct is Room) && !(direct is InvisibleRoute)) room = null;
+
+        if (room == null && direct == null) return;
+        if (room == _room && room != null && (direct == null || direct == Target || direct is Room))
         {
-            _target = found;
-            _fieldNames = GetTransformArrayFields(found);
-            _fieldIndex = 0;
-            _selected = -1;
-            _snapMap = FindSnapMap(found);
+            Repaint();
+            return;   // 같은 방 안에서 점만 바꿔 선택한 경우: 현재 편집 대상을 유지
         }
+        if (room == null && direct == Target)
+        {
+            Repaint();
+            return;
+        }
+
+        Rebuild(room, direct);
         Repaint();
+    }
+
+    private void Rebuild(Room room, Component prefer)
+    {
+        Entry prev = Cur;
+        _entries.Clear();
+        _room = room;
+        _owner = room != null ? null : prefer;
+
+        if (room != null)
+        {
+            foreach (string f in GetTransformArrayFields(room))
+            {
+                if (f == "invisiblePoints") continue;   // 아래에서 투명적 경로로 따로 넣는다
+                _entries.Add(new Entry { comp = room, field = f, label = f });
+            }
+
+            int slot = 0;
+            if (room.invisiblePoints != null && room.invisiblePoints.Length > 0)
+            {
+                _entries.Add(new Entry { comp = room, field = "invisiblePoints", label = "투명적 경로 #0 (기존 invisiblePoints)", slot = 0 });
+                slot = 1;
+            }
+            foreach (InvisibleRoute r in room.GetComponentsInChildren<InvisibleRoute>())
+            {
+                _entries.Add(new Entry { comp = r, field = "routePoints", label = "투명적 경로 #" + slot + "  (" + r.name + ")", slot = slot });
+                slot++;
+            }
+        }
+        else if (prefer != null)
+        {
+            foreach (string f in GetTransformArrayFields(prefer))
+                _entries.Add(new Entry { comp = prefer, field = f, label = f });
+        }
+
+        // 어느 경로를 열지 고른다: 직접 선택한 것 > 직전에 보던 것 > 0번
+        int idx = -1;
+        if (prefer != null && !(prefer is Room)) idx = _entries.FindIndex(e => e.comp == prefer);
+        if (idx < 0 && prev != null) idx = _entries.FindIndex(e => e.comp == prev.comp && e.field == prev.field);
+        int newIndex = Mathf.Max(idx, 0);
+
+        if (prev == null || Cur == null || newIndex != _entryIndex || _entries.Count == 0 || _entries[newIndex].comp != prev.comp)
+            _selected = -1;
+        _entryIndex = newIndex;
+
+        if (Target != null) _snapMap = FindSnapMap(Target);
+        SceneView.RepaintAll();
     }
 
     private static Component FindRouteComponent(GameObject go)
@@ -125,6 +220,9 @@ public class EnemyRouteEditor : EditorWindow
             Tilemap map = p.objectReferenceValue as Tilemap;
             if (map != null) return map;
         }
+        // 방/경로처럼 wallMap이 없으면 씬의 적이 쓰는 격자를 빌려 온다.
+        AbstractEnemy anyEnemy = Object.FindFirstObjectByType<AbstractEnemy>(FindObjectsInactive.Include);
+        if (anyEnemy != null && anyEnemy.wallMap != null) return anyEnemy.wallMap;
         return Object.FindFirstObjectByType<Tilemap>();
     }
 
@@ -135,32 +233,72 @@ public class EnemyRouteEditor : EditorWindow
         _scroll = EditorGUILayout.BeginScrollView(_scroll);
 
         EditorGUILayout.HelpBox(
-            "1) 적(또는 방)을 선택\n2) 편집할 배열 고르기\n3) [경로 찍기 시작] 누르고 씬 뷰 클릭",
+            "1) 적 또는 방을 선택\n2) 편집할 경로 고르기 (방은 [+ 투명적 경로 추가]로 여러 개)\n3) [경로 찍기 시작] 누르고 씬 뷰 클릭",
             MessageType.None);
 
-        _target = (Component)EditorGUILayout.ObjectField("대상", _target, typeof(Component), true);
+        // 대상 직접 지정
+        Component shown = _room != null ? (Component)_room : _owner;
+        Component picked = (Component)EditorGUILayout.ObjectField("대상", shown, typeof(Component), true);
+        if (picked != shown)
+        {
+            // GameObject를 끌어다 놓으면 Transform이 들어오므로, 경로 배열을 가진 컴포넌트로 바꿔 준다
+            Component comp = picked;
+            if (picked != null)
+            {
+                Component found = FindRouteComponent(picked.gameObject);
+                if (found != null) comp = found;
+            }
+            Room r = null;
+            if (comp is Room) r = (Room)comp;
+            else if (comp is InvisibleRoute) r = comp.GetComponentInParent<Room>();
+            Rebuild(r, comp);
+            if (comp == null) _owner = null;
+        }
 
-        if (_target == null)
+        // 목록이 깨졌으면(Undo, 삭제 등) 다시 만든다
+        if (_entries.Exists(e => e.comp == null)) Rebuild(_room, null);
+
+        if (_room == null && _owner == null)
         {
             EditorGUILayout.LabelField("FrenzyEnemy / InvisibleEnemy / Room 을 선택하세요.");
             EditorGUILayout.EndScrollView();
             return;
         }
 
-        if (_fieldNames.Length == 0) _fieldNames = GetTransformArrayFields(_target);
-        if (_fieldNames.Length == 0)
+        if (_room != null) DrawInvisibleSection();
+
+        if (_entries.Count == 0)
         {
-            EditorGUILayout.HelpBox("이 컴포넌트에는 Transform[] 경로 배열이 없습니다.", MessageType.Warning);
+            EditorGUILayout.HelpBox("이 대상에는 Transform[] 경로 배열이 없습니다.", MessageType.Warning);
             EditorGUILayout.EndScrollView();
             return;
         }
 
-        _fieldIndex = EditorGUILayout.Popup("경로 배열", Mathf.Clamp(_fieldIndex, 0, _fieldNames.Length - 1), _fieldNames);
+        EditorGUILayout.Space();
+        string[] labels = _entries.ConvertAll(e => e.label).ToArray();
+        int newIdx = EditorGUILayout.Popup("편집할 경로", Mathf.Clamp(_entryIndex, 0, labels.Length - 1), labels);
+        if (newIdx != _entryIndex)
+        {
+            _entryIndex = newIdx;
+            _selected = -1;
+            _snapMap = FindSnapMap(Target);
+            SceneView.RepaintAll();
+        }
+
+        if (Cur.comp is InvisibleRoute)
+        {
+            if (GUILayout.Button("이 투명적 경로 삭제"))
+            {
+                DeleteInvisibleRoute((InvisibleRoute)Cur.comp);
+                GUIUtility.ExitGUI();
+            }
+        }
 
         EditorGUILayout.Space();
         _snapMap = (Tilemap)EditorGUILayout.ObjectField("격자(스냅용)", _snapMap, typeof(Tilemap), true);
         _snapToCell = EditorGUILayout.Toggle("칸 중앙으로 스냅", _snapToCell);
         _loopPreview = EditorGUILayout.Toggle("마지막→처음 선 보기", _loopPreview);
+        if (_room != null) _showOtherRoutes = EditorGUILayout.Toggle("다른 투명적 경로도 보기", _showOtherRoutes);
 
         EditorGUILayout.Space();
         GUI.backgroundColor = _editing ? new Color(1f, 0.5f, 0.5f) : Color.white;
@@ -178,8 +316,8 @@ public class EnemyRouteEditor : EditorWindow
                 MessageType.Info);
         }
 
-        SerializedObject so = new SerializedObject(_target);
-        SerializedProperty arr = so.FindProperty(_fieldNames[Mathf.Clamp(_fieldIndex, 0, _fieldNames.Length - 1)]);
+        SerializedObject so = new SerializedObject(Target);
+        SerializedProperty arr = so.FindProperty(CurField);
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("점 개수: " + (arr != null ? arr.arraySize : 0));
@@ -220,14 +358,134 @@ public class EnemyRouteEditor : EditorWindow
         EditorGUILayout.EndScrollView();
     }
 
+    // 방을 골랐을 때: 투명적 경로 개수 / 추가 버튼 / 투명적 마리 수 검사
+    private void DrawInvisibleSection()
+    {
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("투명적", EditorStyles.boldLabel);
+
+        int routeCount = _entries.FindAll(e => e.slot >= 0).Count;
+        EditorGUILayout.LabelField("이 방의 투명적 경로: " + routeCount + "개");
+
+        GUI.backgroundColor = new Color(0.6f, 1f, 0.6f);
+        if (GUILayout.Button("+ 투명적 경로 추가", GUILayout.Height(26f)))
+        {
+            AddInvisibleRoute();
+            GUIUtility.ExitGUI();
+        }
+        GUI.backgroundColor = Color.white;
+
+        if (routeCount == 0) return;
+
+        // 경로 #0..#(n-1)을 맡을 투명적이 씬에 있는지 검사
+        InvisibleRoomAppear[] all = Object.FindObjectsByType<InvisibleRoomAppear>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        HashSet<int> have = new HashSet<int>();
+        foreach (InvisibleRoomAppear a in all) have.Add(a.routeSlot);
+
+        List<int> missing = new List<int>();
+        for (int s = 0; s < routeCount; s++)
+            if (!have.Contains(s)) missing.Add(s);
+
+        if (missing.Count == 0)
+        {
+            EditorGUILayout.HelpBox("투명적 " + routeCount + "마리가 이 방에 나옵니다.", MessageType.Info);
+            return;
+        }
+
+        if (all.Length == 0)
+        {
+            EditorGUILayout.HelpBox("씬에 InvisibleRoomAppear가 붙은 투명적이 없습니다. 먼저 하나 배치하세요.", MessageType.Warning);
+            return;
+        }
+
+        EditorGUILayout.HelpBox("경로 #" + string.Join(", #", missing) + " 를 맡을 투명적이 없어서 그 경로는 비어 있게 됩니다.", MessageType.Warning);
+        if (GUILayout.Button("투명적 복제해서 채우기 (" + missing.Count + "마리)", GUILayout.Height(24f)))
+        {
+            FillMissingEnemies(all[0], missing);
+            GUIUtility.ExitGUI();
+        }
+    }
+
+    private void AddInvisibleRoute()
+    {
+        if (_room == null) return;
+
+        int n = _room.GetComponentsInChildren<InvisibleRoute>(true).Length;
+        GameObject go = new GameObject("InvisibleRoute_" + n);
+        Undo.RegisterCreatedObjectUndo(go, "Add Invisible Route");
+        Undo.SetTransformParent(go.transform, _room.transform, "Add Invisible Route");
+        go.transform.localPosition = Vector3.zero;
+        InvisibleRoute route = Undo.AddComponent<InvisibleRoute>(go);
+
+        Rebuild(_room, route);
+        _editing = true;   // 바로 찍을 수 있게
+        EditorUtility.SetDirty(_room);
+        Repaint();
+    }
+
+    private void DeleteInvisibleRoute(InvisibleRoute route)
+    {
+        if (!EditorUtility.DisplayDialog("투명적 경로 삭제", route.name + " 와 그 점들을 모두 지웁니다.", "지우기", "취소")) return;
+
+        Undo.DestroyObjectImmediate(route.gameObject);
+        Rebuild(_room, null);
+        if (_room != null) EditorUtility.SetDirty(_room);
+        Repaint();
+    }
+
+    private void FillMissingEnemies(InvisibleRoomAppear source, List<int> missing)
+    {
+        Object[] prevSelection = Selection.objects;
+        Room keepRoom = _room;
+        Component keepTarget = Target;
+
+        _suppressSelection = true;
+        try
+        {
+            foreach (int slot in missing)
+            {
+                // Ctrl+D 와 같은 복제 (프리팹 연결, 씬 참조 그대로 유지)
+                Selection.activeGameObject = source.gameObject;
+                Unsupported.DuplicateGameObjectsUsingPasteboard();
+                GameObject dup = Selection.activeGameObject;
+
+                if (dup == null || dup == source.gameObject)
+                {
+                    dup = Instantiate(source.gameObject, source.transform.parent);
+                    Undo.RegisterCreatedObjectUndo(dup, "Duplicate Invisible Enemy");
+                }
+
+                InvisibleRoomAppear a = dup.GetComponent<InvisibleRoomAppear>();
+                Undo.RecordObject(a, "Set Route Slot");
+                a.routeSlot = slot;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(a);
+
+                Undo.RecordObject(dup, "Rename Invisible Enemy");
+                dup.name = source.gameObject.name + "_Slot" + slot;
+                EditorUtility.SetDirty(dup);
+            }
+        }
+        finally
+        {
+            Selection.objects = prevSelection;
+            _suppressSelection = false;
+        }
+
+        Rebuild(keepRoom, keepTarget);
+        Debug.Log("[RouteEditor] 투명적 " + missing.Count + "마리를 복제했습니다. (routeSlot: " + string.Join(", ", missing) + ")");
+        Repaint();
+    }
+
     // ───────────────────────────── 씬 뷰 ─────────────────────────────
 
     private void OnSceneGUI(SceneView view)
     {
-        if (_target == null || _fieldNames.Length == 0) return;
+        if (Target == null || CurField == null) return;
 
-        SerializedObject so = new SerializedObject(_target);
-        SerializedProperty arr = so.FindProperty(_fieldNames[Mathf.Clamp(_fieldIndex, 0, _fieldNames.Length - 1)]);
+        if (_room != null && _showOtherRoutes) DrawOtherInvisibleRoutes();
+
+        SerializedObject so = new SerializedObject(Target);
+        SerializedProperty arr = so.FindProperty(CurField);
         if (arr == null) return;
 
         DrawRoute(arr);
@@ -281,6 +539,40 @@ public class EnemyRouteEditor : EditorWindow
         e.Use();
     }
 
+    // 지금 편집 중이 아닌 투명적 경로들을 흐리게 그린다 (겹치는지 보기 쉽게)
+    private void DrawOtherInvisibleRoutes()
+    {
+        GUIStyle label = new GUIStyle(EditorStyles.boldLabel);
+
+        for (int k = 0; k < _entries.Count; k++)
+        {
+            Entry en = _entries[k];
+            if (en.slot < 0 || k == _entryIndex || en.comp == null) continue;
+
+            SerializedProperty arr = new SerializedObject(en.comp).FindProperty(en.field);
+            if (arr == null) continue;
+
+            List<Vector3> pts = new List<Vector3>();
+            for (int i = 0; i < arr.arraySize; i++)
+            {
+                Transform t = arr.GetArrayElementAtIndex(i).objectReferenceValue as Transform;
+                if (t != null) pts.Add(t.position);
+            }
+            if (pts.Count == 0) continue;
+
+            Color c = SlotColors[en.slot % SlotColors.Length];
+            c.a = 0.4f;
+            Handles.color = c;
+            for (int i = 0; i < pts.Count - 1; i++)
+                Handles.DrawAAPolyLine(3f, pts[i], pts[i + 1]);
+            if (pts.Count > 1) Handles.DrawDottedLine(pts[pts.Count - 1], pts[0], 4f);
+            foreach (Vector3 p in pts) Handles.DrawSolidDisc(p, Vector3.forward, PointRadius * 0.6f);
+
+            label.normal.textColor = c;
+            Handles.Label(pts[0] + new Vector3(0f, PointRadius * 2f, 0f), "#" + en.slot, label);
+        }
+    }
+
     private void DrawRoute(SerializedProperty arr)
     {
         List<Vector3> pts = new List<Vector3>();
@@ -291,7 +583,8 @@ public class EnemyRouteEditor : EditorWindow
         }
         if (pts.Count == 0) return;
 
-        Handles.color = _editing ? new Color(1f, 0.8f, 0.2f) : new Color(0.3f, 0.9f, 1f);
+        Color baseColor = (Cur != null && Cur.slot >= 0) ? SlotColors[Cur.slot % SlotColors.Length] : new Color(0.3f, 0.9f, 1f);
+        Handles.color = _editing ? new Color(1f, 0.8f, 0.2f) : baseColor;
         for (int i = 0; i < pts.Count - 1; i++)
             Handles.DrawAAPolyLine(4f, pts[i], pts[i + 1]);
 
@@ -356,19 +649,19 @@ public class EnemyRouteEditor : EditorWindow
     private Transform GetContainer(string fieldName)
     {
         string name = "Route_" + fieldName;
-        Transform found = _target.transform.Find(name);
+        Transform found = Target.transform.Find(name);
         if (found != null) return found;
 
         GameObject go = new GameObject(name);
         Undo.RegisterCreatedObjectUndo(go, "Create Route Container");
-        Undo.SetTransformParent(go.transform, _target.transform, "Parent Route Container");
-        go.transform.position = _target.transform.position;
+        Undo.SetTransformParent(go.transform, Target.transform, "Parent Route Container");
+        go.transform.position = Target.transform.position;
         return go.transform;
     }
 
     private void InsertPoint(SerializedObject so, SerializedProperty arr, int index, Vector3 pos)
     {
-        string field = _fieldNames[Mathf.Clamp(_fieldIndex, 0, _fieldNames.Length - 1)];
+        string field = CurField;
         Transform parent = GetContainer(field);
 
         GameObject go = new GameObject(field + "_" + arr.arraySize);
@@ -439,6 +732,9 @@ public class EnemyRouteEditor : EditorWindow
         foreach (GameObject g in kill) Undo.DestroyObjectImmediate(g);
         _selected = -1;
         MarkDirty();
+
+        // 기존 invisiblePoints를 비우면 번호가 당겨지므로 목록을 다시 만든다
+        if (_room != null) Rebuild(_room, Target);
     }
 
     private void SnapAll(SerializedObject so, SerializedProperty arr)
@@ -482,7 +778,7 @@ public class EnemyRouteEditor : EditorWindow
 
     private void Rename(SerializedObject so, SerializedProperty arr)
     {
-        string field = _fieldNames[Mathf.Clamp(_fieldIndex, 0, _fieldNames.Length - 1)];
+        string field = CurField;
         for (int i = 0; i < arr.arraySize; i++)
         {
             Transform t = arr.GetArrayElementAtIndex(i).objectReferenceValue as Transform;
@@ -496,7 +792,7 @@ public class EnemyRouteEditor : EditorWindow
 
     private void MarkDirty()
     {
-        EditorUtility.SetDirty(_target);
+        EditorUtility.SetDirty(Target);
         SceneView.RepaintAll();
         Repaint();
     }
