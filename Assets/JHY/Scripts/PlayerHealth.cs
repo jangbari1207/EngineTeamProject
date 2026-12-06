@@ -9,7 +9,7 @@ public class PlayerHealth : MonoBehaviour
 
     public int currentHealth;
     public int maxHealth = 20;
-    public TMP_Text health;                // 비워 둬도 됨
+    public TMP_Text health;              
 
     private void Awake()
     {
@@ -25,15 +25,21 @@ public class PlayerHealth : MonoBehaviour
 
     private void OnEnable()
     {
-        InvisibleEnemy.PlayerHit += TakeDamage;   // 투명 적: HP 감소
-        EnemyDirector.PlayerCaught += Die;        // 추적/광란형 적: 닿으면 즉사
+        InvisibleEnemy.PlayerHit += OnInvisibleHit;  
+        EnemyDirector.PlayerCaught += Die;      
         IOrgansEffects_JCY.OnOrganExhausted += OnStaminaExhausted;
     }
     private void OnDisable()
     {
-        InvisibleEnemy.PlayerHit -= TakeDamage;
+        InvisibleEnemy.PlayerHit -= OnInvisibleHit;
         EnemyDirector.PlayerCaught -= Die;
         IOrgansEffects_JCY.OnOrganExhausted -= OnStaminaExhausted;
+    }
+
+    private void OnInvisibleHit(int damage)
+    {
+        if (_dead) return;
+        IOrgansEffects_JCY.DamageSharedStamina(damage);
     }
 
     private void OnStaminaExhausted(IOrgansEffects_JCY cause)
@@ -57,7 +63,6 @@ public class PlayerHealth : MonoBehaviour
         _dead = true;
         SceneManager.LoadScene(DeathSceneName);
     }
-    // 체력 텍스트가 연결돼 있을 때만 갱신한다 (없어도 동작)
     private void UpdateHealthText()
     {
         if (health != null) health.text = "Health : " + currentHealth;
