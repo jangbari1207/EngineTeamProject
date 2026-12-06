@@ -14,10 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 20
   questCode: 2F.20
-  content: ""
-  goal: "[숨김] 통로 붕괴 후 독백, 다리 변형 획득"
-  transformationNote: "다리 변형 획득"
-  npcDialogue: "윽… 통로가 무너졌다. 다리를 다친 것 같아… 그런데 다리에 이상한 감각이 퍼진다."
+  content: 
+  goal: "[\uC228\uAE40] \uD1B5\uB85C \uBD95\uAD34 \uD6C4 \uB3C5\uBC31, \uB2E4\uB9AC
+    \uBCC0\uD615 \uD68D\uB4DD"
+  transformationNote: "\uB2E4\uB9AC \uBCC0\uD615 \uD68D\uB4DD"
+  npcDialogue: "\uC73D\u2026 \uD1B5\uB85C\uAC00 \uBB34\uB108\uC84C\uB2E4. \uB2E4\uB9AC\uB97C
+    \uB2E4\uCE5C \uAC83 \uAC19\uC544\u2026 \uB2E4\uB9AC\uC5D0 \uBB54\uAC00 \uC790\uB77C\uB098\uB294
+    \uAE30\uBD84\uC778\uB370.."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

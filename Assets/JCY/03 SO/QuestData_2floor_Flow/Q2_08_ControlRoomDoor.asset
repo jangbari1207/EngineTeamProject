@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 8
   questCode: 2F.08
-  content: "찾은 단서로 관리실 문을 열어보자."
-  goal: "4자리 자물쇠를 풀고 관리실에 들어간다."
-  transformationNote: ""
-  npcDialogue: ""
+  content: "\uCC3E\uC740 \uB2E8\uC11C\uB85C \uAD00\uB9AC\uC2E4 \uBB38\uC744 \uC5F4\uC5B4\uBCF4\uC790."
+  goal: "4\uC790\uB9AC \uC790\uBB3C\uC1E0\uB97C \uD480\uACE0 \uAD00\uB9AC\uC2E4\uC5D0
+    \uB4E4\uC5B4\uAC04\uB2E4."
+  transformationNote: 
+  npcDialogue: "\uAD00\uB9AC\uC2E4\uB85C \uB4E4\uC5B4\uC654\uC5B4."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

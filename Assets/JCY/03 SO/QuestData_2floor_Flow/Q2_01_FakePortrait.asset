@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 1
   questCode: 2F.01
-  content: "미술관에서 가짜 초상화를 찾아내자."
-  goal: "가짜 초상화 뒤의 열쇠를 얻는다."
-  transformationNote: ""
-  npcDialogue: ""
+  content: "\uBBF8\uC220\uAD00\uC5D0\uC11C \uAC00\uC9DC \uCD08\uC0C1\uD654\uB97C
+    \uCC3E\uC544\uB0B4\uC790."
+  goal: "\uAC00\uC9DC \uCD08\uC0C1\uD654 \uB4A4\uC758 \uC5F4\uC1E0\uB97C \uC5BB\uB294\uB2E4."
+  transformationNote: 
+  npcDialogue: "\uC5F4\uC1E0\uB97C \uD558\uB098 \uC5BB\uC5C8\uB2E4."
   requiredItem: {fileID: 11400000, guid: 7be25ac71f8178b479f3c71aecca3118, type: 2}
   turnOnIds: []
   turnOffIds: []

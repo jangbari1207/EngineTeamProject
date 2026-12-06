@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 2
   questCode: 2F.02
-  content: "미술관 창고를 둘러보자."
-  goal: "창고에서 사다리를 챙긴다."
-  transformationNote: ""
-  npcDialogue: ""
+  content: "\uBBF8\uC220\uAD00 \uCC3D\uACE0\uB97C \uB458\uB7EC\uBCF4\uC790."
+  goal: "\uCC3D\uACE0\uC5D0\uC11C \uC0AC\uB2E4\uB9AC\uB97C \uCC59\uAE34\uB2E4."
+  transformationNote: 
+  npcDialogue: "\uAF64 \uAE34 \uC0AC\uB2E4\uB9AC\uC57C."
   requiredItem: {fileID: 11400000, guid: 062f9a6761bf3a847938262a571e5c82, type: 2}
-  turnOnIds: 
+  turnOnIds:
   - Panja
   turnOffIds: []

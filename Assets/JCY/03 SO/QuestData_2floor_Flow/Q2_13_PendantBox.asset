@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 13
   questCode: 2F.13
-  content: "펜던트를 맞출 곳을 찾아보자."
-  goal: "최후 저지선의 목함에 펜던트를 맞춰 숙소 열쇠를 얻는다."
-  transformationNote: ""
-  npcDialogue: ""
+  content: "\uD39C\uB358\uD2B8\uB97C \uB9DE\uCD9C \uACF3\uC744 \uCC3E\uC544\uBCF4\uC790."
+  goal: "\uCD5C\uD6C4 \uC800\uC9C0\uC120\uC758 \uBAA9\uD568\uC5D0 \uD39C\uB358\uD2B8\uB97C
+    \uB9DE\uCDB0 \uC219\uC18C \uC5F4\uC1E0\uB97C \uC5BB\uB294\uB2E4."
+  transformationNote: 
+  npcDialogue: "'\uC219\uC18C'\uB77C\uACE0 \uAC01\uC778\uB418\uC5B4 \uC788\uC5B4."
   requiredItem: {fileID: 11400000, guid: dfc6a1c790625bc4991345e5db23ef75, type: 2}
   turnOnIds: []
   turnOffIds: []

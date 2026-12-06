@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 21
   questCode: 2F.21
-  content: "통로 끝의 사다리로 3층에 올라가자."
-  goal: "사다리를 타고 3층으로 올라간다."
-  transformationNote: ""
-  npcDialogue: ""
+  content: "\uD1B5\uB85C \uB05D\uC758 \uC0AC\uB2E4\uB9AC\uB85C 3\uCE35\uC5D0 \uC62C\uB77C\uAC00\uC790."
+  goal: "\uC0AC\uB2E4\uB9AC\uB97C \uD0C0\uACE0 3\uCE35\uC73C\uB85C \uC62C\uB77C\uAC04\uB2E4."
+  transformationNote: 
+  npcDialogue: "\uC774 \uB354\uB7EC\uC6B4 \uACF3\uC744 \uC774 \uC804\uC5D0\uB3C4
+    \uC624\uAC04 \uC0AC\uB78C\uC774 \uC788\uB2E4\uACE0?"
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []
