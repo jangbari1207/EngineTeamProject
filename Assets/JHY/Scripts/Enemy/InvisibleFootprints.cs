@@ -10,7 +10,8 @@ public class InvisibleFootprints : MonoBehaviour
     public float showTime = 4f;
     public float fadeOutTime = 2f;
     public float teleportDistance = 1.5f;
-    public int sortingOrder = -1;
+    public string sortingLayer = "Agent";  
+    public int sortingOrder = -1;          
 
     private InvisibleEnemy _enemy;
     private Vector2 _lastPos;
@@ -55,6 +56,7 @@ public class InvisibleFootprints : MonoBehaviour
 
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = footprintSprite;
+        sr.sortingLayerName = sortingLayer;
         sr.sortingOrder = sortingOrder;
 
         DOTween.ToAlpha(() => sr.color, c => sr.color = c, 0f, fadeOutTime)

@@ -136,7 +136,7 @@ MonoBehaviour:
   showTime: 0.5
   attackFadeOut: 0.5
   attackCooldown: 1
-  damage: 1
+  damage: 10
   footstepSound: {fileID: 0}
   walkPitch: 1
 --- !u!114 &321864513795892672
