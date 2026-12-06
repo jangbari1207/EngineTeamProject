@@ -36,6 +36,8 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
 
     [Header("비밀번호")]
     [SerializeField] private bool _isPassword;
+    [Tooltip("이 문의 비밀번호. 비워두면 비밀번호 UI에 적힌 기본 비밀번호를 쓴다")]
+    [SerializeField] private string _password;
     [SerializeField] private bool _passwordUnlocked;
     [SerializeField] private PasswordDoorUI passwordDoorUI;
 
@@ -67,6 +69,9 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
     public static float _time;
     private bool hasPlayedUseDialogue;
     private bool isPlayingUnlockDialogue;
+
+    /// <summary>문에 정한 비밀번호 (비어 있으면 비밀번호 UI의 기본값 사용)</summary>
+    public string Password => _password != null ? _password.Trim() : string.Empty;
 
     public void SetLocked(bool locked)
     {

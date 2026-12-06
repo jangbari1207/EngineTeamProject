@@ -35,6 +35,21 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     [SerializeField, Range(0f, 2f)] private float sparkleFlash = 0.25f;
     [SerializeField, Min(0f)] private float sparkleSpeed = 9f;
 
+    [Header("평소 테두리 일렁임 (감지 전에도 살짝 보이게)")]
+    [Tooltip("완전히 투명하지 않고, 테두리에 파란 빛이 희미하게 일렁인다.\n" +
+             "페놀프탈레인이 필요한 오브젝트는 벽에 사용한 뒤에만 보인다")]
+    [SerializeField] private Color idleOutlineColor = new Color(0.26f, 0.6f, 0.84f, 1f);
+    [Tooltip("테두리 진하기 (작을수록 희미함)")]
+    [SerializeField, Range(0f, 1f)] private float idleOutlineAlpha = 0.025f;
+    [Tooltip("테두리 두께 (그림 픽셀 단위)")]
+    [SerializeField, Min(0.1f)] private float idleOutlineThickness = 0.5f;
+    [Tooltip("테두리가 물결처럼 흔들리는 정도 (그림 픽셀 단위, 0 = 안 흔들림)")]
+    [SerializeField, Min(0f)] private float idleWaveAmount = 0.5f;
+    [Tooltip("일렁이는 속도")]
+    [SerializeField, Min(0f)] private float idleWaveSpeed = 0.5f;
+    [Tooltip("테두리 밝기가 천천히 오르내리는 정도")]
+    [SerializeField, Range(0f, 1f)] private float idlePulseAmount = 0.015f;
+
     [Header("감지 연출 시간")]
     [SerializeField, Min(0f)] private float colorChangeDuration = 3f;
     [SerializeField, Min(0f)] private float holdDuration = 3f;
@@ -58,10 +73,16 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     private float flickerSeed;
     private SpriteRenderer[] glowLayers;
     private SpriteRenderer bodyLayer;
+    private SpriteRenderer outlineLayer;
     private static Material s_glowMaterial;
     private static Material s_tintMaterial;
+    private static Material s_outlineMaterial;
     private static readonly int DarkColorId = Shader.PropertyToID("_DarkColor");
     private static readonly int LightColorId = Shader.PropertyToID("_LightColor");
+    private static readonly int ThicknessId = Shader.PropertyToID("_Thickness");
+    private static readonly int WaveAmpId = Shader.PropertyToID("_WaveAmp");
+    private static readonly int WaveSpeedId = Shader.PropertyToID("_WaveSpeed");
+    private static readonly int SeedId = Shader.PropertyToID("_Seed");
 
     private void Awake()
     {
@@ -89,6 +110,7 @@ public sealed class EyeWaveRevealable : MonoBehaviour
 
         flickerSeed = Random.value * 100f;
         CreateGlowLayers();
+        CreateOutlineLayer();
         revealAmount = 0f;
         ApplyReveal(revealAmount);
     }
@@ -144,6 +166,35 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         }
     }
 
+    // 감지 전에도 테두리만 희미하게 일렁이도록 맨 위에 테두리 전용 층을 하나 깐다
+    private void CreateOutlineLayer()
+    {
+        if (s_outlineMaterial == null)
+        {
+            Shader shader = Resources.Load<Shader>("NightVisionOutline_JCY");
+            if (shader == null)
+            {
+                Debug.LogWarning("[EyeWaveRevealable] Resources/NightVisionOutline_JCY 셰이더가 없어 테두리 일렁임을 끕니다.", this);
+                return;
+            }
+            s_outlineMaterial = new Material(shader);
+        }
+
+        var outlineObject = new GameObject("NightVisionIdleOutline");
+        outlineObject.transform.SetParent(spriteRenderer.transform, false);
+        outlineLayer = outlineObject.AddComponent<SpriteRenderer>();
+        outlineLayer.sharedMaterial = s_outlineMaterial;
+        outlineLayer.enabled = false;
+
+        var block = new MaterialPropertyBlock();
+        outlineLayer.GetPropertyBlock(block);
+        block.SetFloat(ThicknessId, idleOutlineThickness);
+        block.SetFloat(WaveAmpId, idleWaveAmount);
+        block.SetFloat(WaveSpeedId, idleWaveSpeed);
+        block.SetFloat(SeedId, flickerSeed);
+        outlineLayer.SetPropertyBlock(block);
+    }
+
     public void Reveal()
     {
         if (spriteRenderer == null) return;
@@ -193,8 +244,12 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     // LateUpdate: Animator 가 스프라이트를 바꾼 뒤에 번짐 층도 같은 그림으로 맞추기 위해
     private void LateUpdate()
     {
-        if (revealAmount > 0f && spriteRenderer != null)
+        if (spriteRenderer == null) return;
+
+        if (revealAmount > 0f)
             ApplyReveal(revealAmount);
+        else if (outlineLayer != null)
+            ApplyIdleOutline(0f, Application.isPlaying ? Time.time : 0f);
     }
 
     private void ApplyReveal(float amount)
@@ -210,6 +265,32 @@ public sealed class EyeWaveRevealable : MonoBehaviour
             childText.color = Color.Lerp(textRestingColor, Brighten(nightVisionTextColor, brightness), amount);
 
         ApplyGlow(amount, brightness, time);
+        ApplyIdleOutline(amount, time);
+    }
+
+    // 감지 전 테두리: 감지될수록(amount → 1) 사라지고 본래 형광 연출로 넘어간다
+    private void ApplyIdleOutline(float amount, float time)
+    {
+        if (outlineLayer == null) return;
+
+        // 페놀프탈레인이 필요한 오브젝트는 벽에 사용하기 전까지 테두리도 안 보인다
+        bool allowed = !requiresPhenolphthalein || phenolphthaleinApplied;
+        float fade = 1f - amount;
+        bool visible = allowed && fade > 0.001f && idleOutlineAlpha > 0f && spriteRenderer.sprite != null;
+        outlineLayer.enabled = visible;
+        if (!visible) return;
+
+        outlineLayer.sprite = spriteRenderer.sprite;
+        outlineLayer.flipX = spriteRenderer.flipX;
+        outlineLayer.flipY = spriteRenderer.flipY;
+        outlineLayer.sortingLayerID = spriteRenderer.sortingLayerID;
+        outlineLayer.sortingOrder = spriteRenderer.sortingOrder + 2;
+
+        // 천천히 숨쉬듯 밝아졌다 어두워짐
+        float pulse = 1f - idlePulseAmount * Mathf.PerlinNoise(time * 1.5f, flickerSeed + 71f);
+        Color color = idleOutlineColor;
+        color.a = Mathf.Clamp01(idleOutlineAlpha * pulse * fade);
+        outlineLayer.color = color;
     }
 
     private void ApplyGlow(float amount, float brightness, float time)

@@ -29,6 +29,7 @@ public sealed class PasswordDoorUI : MonoBehaviour
 
     [Header("비밀번호 / 메시지")]
     [SerializeField] private TMP_Text messageText;
+    [Tooltip("기본 비밀번호. 문(Door_JCY)에 비밀번호를 적어두면 그 문은 문 쪽 비밀번호를 쓴다")]
     [SerializeField] private string correctPassword = "5745";
     [SerializeField] private string promptMessage = "비밀번호를 입력하세요.";
     [SerializeField] private string wrongPasswordMessage = "비밀번호가 틀렸습니다.";
@@ -51,7 +52,16 @@ public sealed class PasswordDoorUI : MonoBehaviour
     private float previousTimeScale = 1f;
     private bool isOpen;
 
-    private string Password => correctPassword != null ? correctPassword.Trim() : string.Empty;
+    // 지금 연 문에 비밀번호가 있으면 그것, 없으면 UI 기본 비밀번호
+    private string Password
+    {
+        get
+        {
+            if (currentDoor != null && currentDoor.Password.Length > 0)
+                return currentDoor.Password;
+            return correctPassword != null ? correctPassword.Trim() : string.Empty;
+        }
+    }
 
     private void Awake()
     {
