@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 7
   questCode: 2.07
-  content: "약품 보관소에서 페놀프탈레인 용액을 찾는다."
-  goal: "약품 보관소에서 페놀프탈레인 용액을 획득한다."
+  content: "약품 보관소에서 페놀프탈레인 용액을 찾자."
+  goal: "약품 보관소에서 페놀프탈레인 용액을 얻는다."
   transformationNote: ""
-  npcDialogue: "약품 보관소에서 페놀프탈레인 용액을 찾는다."
+  npcDialogue: "약품 보관소에서 페놀프탈레인 용액을 찾자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

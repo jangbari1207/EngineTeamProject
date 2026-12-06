@@ -211,7 +211,8 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
                 if (fallSound != SoundId.None && SoundManager.Instance != null)
                     SoundManager.Instance.PlaySFX(fallSound);
             })
-            .SetLink(fallingRecord.gameObject);
+            .SetLink(fallingRecord.gameObject)
+            .SetUpdate(true);   // 바로 이어지는 독백 대사가 시간을 멈춰도 끝까지 떨어지게
     }
 
     private void OnDisable()

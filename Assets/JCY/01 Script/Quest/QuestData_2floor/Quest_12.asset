@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 12
   questCode: 2.12
-  content: "천문대 망원경 퍼즐"
-  goal: "망원경 퍼즐을 해결한다."
+  content: "천문대 망원경을 살펴보자."
+  goal: "천문대 망원경 퍼즐을 푼다."
   transformationNote: ""
-  npcDialogue: "천문대 망원경 퍼즐"
+  npcDialogue: "천문대 망원경을 살펴보자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

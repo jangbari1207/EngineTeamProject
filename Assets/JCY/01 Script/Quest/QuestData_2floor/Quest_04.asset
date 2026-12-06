@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 4
   questCode: 2.04
-  content: "변형된 엠플안에 있는 열쇠를 얻자"
-  goal: "변형된 엠플에서 열쇠를 획득한다."
+  content: "변형된 앰플 안의 열쇠를 꺼내자."
+  goal: "성냥으로 앰플을 가열해 깨뜨리고 열쇠를 꺼낸다."
   transformationNote: ""
-  npcDialogue: "변형된 엠플안에 있는 열쇠를 얻자"
+  npcDialogue: "변형된 앰플 안의 열쇠를 꺼내자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

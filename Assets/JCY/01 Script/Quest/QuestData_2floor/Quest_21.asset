@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 21
   questCode: 2.21
-  content: "통로가 무너지며 다리 부상을 입는다 - 다리 변형을 얻는다"
-  goal: "다리 부상을 입고 다리 변형을 얻는다."
+  content: "무너진 통로를 지나가자."
+  goal: "통로가 무너지며 다리를 다치고 다리 변형을 얻는다."
   transformationNote: "다리 변형 획득"
-  npcDialogue: "통로가 무너지며 다리 부상을 입는다 - 다리 변형을 얻는다"
+  npcDialogue: "무너진 통로를 지나가자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 16
   questCode: 2.16
-  content: "거대 변형체를 피해 숙소로 도주"
-  goal: "거대 변형체를 피해 숙소로 도망친다."
+  content: "거대 변형체를 피해 숙소로 도망치자."
+  goal: "거대 변형체를 피해 숙소까지 도망친다."
   transformationNote: ""
-  npcDialogue: "거대 변형체를 피해 숙소로 도주"
+  npcDialogue: "거대 변형체를 피해 숙소로 도망치자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

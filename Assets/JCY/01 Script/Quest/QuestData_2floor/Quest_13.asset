@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 13
   questCode: 2.13
-  content: "숨겨진 기록소 개방"
+  content: "숨겨진 기록소를 개방하자."
   goal: "숨겨진 기록소를 연다."
   transformationNote: ""
-  npcDialogue: "숨겨진 기록소 개방"
+  npcDialogue: "숨겨진 기록소를 개방하자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

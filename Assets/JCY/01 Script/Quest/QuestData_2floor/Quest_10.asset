@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 10
   questCode: 2.10
-  content: "열쇠로 기록 보관소로 향하는 문을 연다."
-  goal: "열쇠를 사용해 기록 보관소 문을 연다."
+  content: "기록 보관소로 향하는 문을 열자."
+  goal: "관리실 열쇠로 기록 보관소 문을 연다."
   transformationNote: ""
-  npcDialogue: "열쇠로 기록 보관소로 향하는 문을 연다."
+  npcDialogue: "기록 보관소로 향하는 문을 열자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

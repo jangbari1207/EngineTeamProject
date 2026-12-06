@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 6
   questCode: 2.06
-  content: "장기 보관소로 이어지는 문을 열자"
-  goal: "장기 보관소로 이어지는 문을 연다."
+  content: "장기 보관소로 이어지는 문을 열자."
+  goal: "앰플 열쇠로 장기 보관소 문을 연다."
   transformationNote: ""
-  npcDialogue: "장기 보관소로 이어지는 문을 열자"
+  npcDialogue: "장기 보관소로 이어지는 문을 열자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

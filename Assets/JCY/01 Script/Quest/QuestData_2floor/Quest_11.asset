@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 11
   questCode: 2.11
-  content: "기록 보관소에서 빈 기록 확인"
+  content: "기록 보관소에서 빈 기록을 찾자."
   goal: "기록 보관소에서 빈 기록을 확인한다."
   transformationNote: ""
-  npcDialogue: "기록 보관소에서 빈 기록 확인"
+  npcDialogue: "기록 보관소에서 빈 기록을 찾자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 8
   questCode: 2.08
-  content: "집중 치료실 벽에 페놀프탈레인 용액을 뿌리고 눈 변형을 사용해 관리실 4자리 자물쇠 비밀번호를 얻는다."
-  goal: "벽에 용액을 뿌린 뒤 눈 변형을 사용해 비밀번호를 확인한다."
+  content: "벽에 페놀프탈레인 용액을 뿌려보자."
+  goal: "벽에 용액을 뿌리고 눈 변형으로 관리실 자물쇠 비밀번호를 알아낸다."
   transformationNote: "눈 변형 사용"
-  npcDialogue: "집중 치료실 벽에 페놀프탈레인 용액을 뿌리고 눈 변형을 사용해 관리실 4자리 자물쇠 비밀번호를 얻는다."
+  npcDialogue: "벽에 페놀프탈레인 용액을 뿌려보자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

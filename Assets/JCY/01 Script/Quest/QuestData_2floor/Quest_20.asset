@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 20
   questCode: 2.20
-  content: "비밀 이동 통로로 이동한다"
-  goal: "비밀 이동 통로에 진입한다."
+  content: "비밀 통로로 이동하자."
+  goal: "비밀 이동 통로로 들어간다."
   transformationNote: ""
-  npcDialogue: "비밀 이동 통로로 이동한다"
+  npcDialogue: "비밀 통로로 이동하자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

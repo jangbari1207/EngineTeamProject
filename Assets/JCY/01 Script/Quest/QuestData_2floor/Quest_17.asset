@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 17
   questCode: 2.17
-  content: "숙소 창고에서 아이템을 얻는다"
-  goal: "숙소 창고에서 아이템을 획득한다."
+  content: "숙소 창고를 둘러보자."
+  goal: "숙소 창고에서 아이템을 얻는다."
   transformationNote: ""
-  npcDialogue: "숙소 창고에서 아이템을 얻는다"
+  npcDialogue: "숙소 창고를 둘러보자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

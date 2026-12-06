@@ -8,6 +8,8 @@ public class PlayerInterecttion_JCY : MonoBehaviour
     [SerializeField] private QuestStepData panjaAndLadderQuest;
     [SerializeField] private ItemSO panjaItem;
     [SerializeField] private ItemSO ladderItem;
+    [Tooltip("판자·사다리와 함께 챙겨야 하는 아이템 (비우면 판자·사다리만 확인)")]
+    [SerializeField] private ItemSO matchItem;
     [SerializeField] private FadePanel_JCY _fade;
     [SerializeField] private float _diectRange = 1f;
     [Tooltip("상호작용 / 설명 보기 공용 키")]
@@ -157,10 +159,6 @@ public class PlayerInterecttion_JCY : MonoBehaviour
 
     private void Interact(Collider2D col, IObject_JCY obj)
     {
-        // 이름이 "Ladder (1)"처럼 번호가 붙어도 인식되게 앞부분으로 비교
-        string interactedName = col.gameObject.name;
-        bool interactedWithPanjaOrLadder = interactedName.StartsWith("Panja") || interactedName.StartsWith("Ladder");
-
         QuestMaidDarknessSequence_JCY maidSequence = FindFirstObjectByType<QuestMaidDarknessSequence_JCY>();
         maidSequence?.TryHandleDeskInteraction(col.gameObject);
 
@@ -177,13 +175,14 @@ public class PlayerInterecttion_JCY : MonoBehaviour
         // 2.01(가짜 초상화 찾기)은 Quest_01의 requiredItem(ArtKey)을 얻으면 QuestManager가 자동 완료한다
         QuestManager manager = QuestManager.instance;
 
-        if (interactedWithPanjaOrLadder && panjaAndLadderQuest != null &&
+        if (panjaAndLadderQuest != null &&
             manager != null && manager.steps != null &&
             manager.currentStep >= 0 && manager.currentStep < manager.steps.Count &&
             manager.steps[manager.currentStep] == panjaAndLadderQuest &&
             InventoryManager.instance != null && panjaItem != null && ladderItem != null &&
             InventoryManager.instance.HasItem(panjaItem) &&
-            InventoryManager.instance.HasItem(ladderItem))
+            InventoryManager.instance.HasItem(ladderItem) &&
+            (matchItem == null || InventoryManager.instance.HasItem(matchItem)))
             manager.ReportSignal(panjaAndLadderQuest);
     }
 }

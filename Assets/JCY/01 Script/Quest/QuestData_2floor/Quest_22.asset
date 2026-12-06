@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 22
   questCode: 2.22
-  content: "통로의 끝에서 3층으로 사다리를 타고 올라간다"
-  goal: "사다리를 타고 3층으로 올라간다."
+  content: "사다리를 타고 3층으로 올라가자."
+  goal: "통로 끝의 사다리를 타고 3층으로 올라간다."
   transformationNote: ""
-  npcDialogue: "통로의 끝에서 3층으로 사다리를 타고 올라간다"
+  npcDialogue: "사다리를 타고 3층으로 올라가자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

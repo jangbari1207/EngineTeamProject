@@ -43,6 +43,10 @@ public class TalkManager : MonoSingleton<TalkManager>
     [Tooltip("선택지가 떠 있는 동안 게임을 멈춘다 (플레이어 이동 막기)")]
     [SerializeField] private bool pauseWhileSelecting = true;
 
+    [Header("일시정지")]
+    [Tooltip("대사창이 떠 있는 동안 Time.timeScale 을 0 으로 해서 적·연출 등 게임 전체를 멈춘다")]
+    [SerializeField] private bool pauseWhileTalking = true;
+
     public bool IsSelecting
     {
         get => _isSelecting;
@@ -57,7 +61,55 @@ public class TalkManager : MonoSingleton<TalkManager>
     public static bool AnySelecting { get; private set; }
 
     private Action<int> _onSelected;
-    private float _timeScaleBeforeSelection = 1f;
+
+    private bool _pausedByTalk;
+    private float _timeScaleBeforePause = 1f;
+
+    private bool ShouldPause => (pauseWhileTalking && _isDisplay) || (pauseWhileSelecting && IsSelecting);
+
+    /// <summary>
+    /// 대사와 상관없이 게임을 멈추는 창(인벤토리·설정·확대보기·문고리)이 열려 있는지.
+    /// 이런 창이 열려 있으면 대사가 끝나도 시간을 되돌리지 않고, 대사 진행도 같이 멈춘다.
+    /// </summary>
+    public static bool IsOtherPauseOpen()
+    {
+        return (InventoryManager.instance != null && InventoryManager.instance.IsMenuOpen) ||
+               ViewObject.IsOpen || DoorKnob.IsOpen || SettingOnoff.AnyOn;
+    }
+
+    /// <summary>
+    /// 대사 진행(글자 출력, 다음 줄 대기, 등장 애니메이션)에 쓰는 시간.
+    /// 대사 중에는 Time.timeScale 이 0 이라 실제 시간을 쓰고, 다른 창이 게임을 멈춘 동안은 0.
+    /// </summary>
+    public static float TalkDeltaTime => IsOtherPauseOpen() ? 0f : Time.unscaledDeltaTime;
+
+    /// <summary>
+    /// 대사창이나 선택지가 떠 있으면 Time.timeScale 을 0 으로 묶어 두고, 둘 다 닫히면 원래 값으로 되돌린다.
+    /// 대사 중에 인벤토리 등이 닫히며 timeScale 을 1 로 바꿔도 다시 0 으로 만든다.
+    /// </summary>
+    private void RefreshPause()
+    {
+        if (ShouldPause)
+        {
+            if (!_pausedByTalk)
+            {
+                _timeScaleBeforePause = Time.timeScale > 0f ? Time.timeScale : 1f;
+                _pausedByTalk = true;
+            }
+
+            if (Time.timeScale != 0f)
+                Time.timeScale = 0f;
+            return;
+        }
+
+        if (!_pausedByTalk)
+            return;
+
+        _pausedByTalk = false;
+        // 인벤토리·설정창 등이 아직 열려 있으면 그 창이 닫힐 때 시간을 되돌린다
+        if (!IsOtherPauseOpen())
+            Time.timeScale = _timeScaleBeforePause;
+    }
 
     private bool _isFastMode;
     private bool _isDialogue;
@@ -105,7 +157,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         {
             if (!wasDisplayed)
                 talkPanel.localScale = Vector3.zero;
-            talkPanel.DOScale(1, duration).SetEase(Ease.OutQuart);
+            talkPanel.DOScale(1, duration).SetEase(Ease.OutQuart).SetUpdate(true);   // timeScale 0 이어도 재생
         }
     }
 
@@ -119,8 +171,14 @@ public class TalkManager : MonoSingleton<TalkManager>
     {
         if (speedButton != null)
             speedButton.onClick.RemoveListener(ToggleFastMode);
-        CloseSelection();   // 멈춰 둔 게임 시간 되돌리기
+        CloseSelection();
         AnyDisplaying = false;
+        // 대사 중에 씬이 바뀌어도 멈춰 둔 게임 시간이 남지 않게 되돌린다
+        if (_pausedByTalk)
+        {
+            _pausedByTalk = false;
+            Time.timeScale = _timeScaleBeforePause;
+        }
         base.OnDestroy();
     }
 
@@ -167,6 +225,7 @@ public class TalkManager : MonoSingleton<TalkManager>
     {
         AnyDisplaying = _isDisplay;
         LockPlayerMovement();
+        RefreshPause();
 
         // 선택지는 버튼으로만 고른다 (Space 로 대사창이 닫히지 않게)
         if (IsSelecting)
@@ -241,11 +300,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         IsSelecting = true;
         SetSelectionVisible(true);
 
-        if (pauseWhileSelecting)
-        {
-            _timeScaleBeforeSelection = Time.timeScale;
-            Time.timeScale = 0f;
-        }
+        RefreshPause();
 
         return true;
     }
@@ -259,8 +314,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         _onSelected = null;
         SetSelectionVisible(false);
 
-        if (pauseWhileSelecting)
-            Time.timeScale = _timeScaleBeforeSelection > 0f ? _timeScaleBeforeSelection : 1f;
+        RefreshPause();
 
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject(null);
@@ -325,6 +379,7 @@ public class TalkManager : MonoSingleton<TalkManager>
 
         bool wasDisplayed = _isDisplay;
         _isDisplay = true;
+        RefreshPause();
         OpenPanel(wasDisplayed);
         yield return WaitAppear();
 
@@ -333,7 +388,8 @@ public class TalkManager : MonoSingleton<TalkManager>
             description,
             0.06f,
             () => CurrentSpeedMultiplier,
-            () => _skipTypingRequested);
+            () => _skipTypingRequested,
+            () => TalkDeltaTime);
 
         _isTyping = false;
         _skipTypingRequested = false;
@@ -380,6 +436,7 @@ public class TalkManager : MonoSingleton<TalkManager>
 
         bool wasDisplayed = _isDisplay;
         _isDisplay = true;
+        RefreshPause();
         OpenPanel(wasDisplayed);
         yield return WaitAppear();
 
@@ -388,7 +445,8 @@ public class TalkManager : MonoSingleton<TalkManager>
             description,
             0.06f,
             () => CurrentSpeedMultiplier,
-            () => _skipTypingRequested);
+            () => _skipTypingRequested,
+            () => TalkDeltaTime);
 
         _isTyping = false;
         _skipTypingRequested = false;
@@ -450,6 +508,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         descTxt.maxVisibleCharacters = int.MaxValue;
         bool wasDisplayed = _isDisplay;
         _isDisplay = true;
+        RefreshPause();
         if (UseAppearAnim)
         {
             OpenPanel(wasDisplayed);
@@ -463,7 +522,8 @@ public class TalkManager : MonoSingleton<TalkManager>
             dialogue,
             0.06f,
             () => CurrentSpeedMultiplier,
-            () => _skipTypingRequested);
+            () => _skipTypingRequested,
+            () => TalkDeltaTime);
         _isTyping = false;
         _skipTypingRequested = false;
     }
@@ -474,7 +534,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         float delay = Mathf.Max(0f, normalDelay);
         while (elapsed < delay && !_advanceRequested && _isDisplay)
         {
-            elapsed += Time.deltaTime * CurrentSpeedMultiplier;
+            elapsed += TalkDeltaTime * CurrentSpeedMultiplier;   // 대사 중엔 timeScale 0 이라 실제 시간 사용
             yield return null;
         }
 
@@ -493,6 +553,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         talkPanel.localScale = new Vector3(0, 0, 0);
         _isDisplay = false;
         AnyDisplaying = false;
+        RefreshPause();
     }
 
     public void TalkStart(string title = null , string desc = null)
@@ -504,7 +565,7 @@ public class TalkManager : MonoSingleton<TalkManager>
 
         if (_isDisplay)
         {
-            talkPanel.DOScale(0, duration).SetEase(Ease.OutQuart);
+            talkPanel.DOScale(0, duration).SetEase(Ease.OutQuart).SetUpdate(true);
         }
         else
         {

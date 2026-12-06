@@ -15,7 +15,7 @@ MonoBehaviour:
   stepNumber: 2
   questCode: 2.02
   content: "미술관 창고를 둘러보자."
-  goal: "미술관 창고를 조사한다."
+  goal: "미술관 창고에서 사다리와 성냥을 챙긴다."
   transformationNote: ""
   npcDialogue: "미술관 창고를 둘러보자."
   requiredItem: {fileID: 0}

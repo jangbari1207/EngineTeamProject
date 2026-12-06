@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 3
   questCode: 2.03
-  content: "격리 복도를 지나가."
-  goal: "격리 복도를 통과한다."
+  content: "격리 복도로 나가보자."
+  goal: "미술관에서 판자, 사다리, 성냥을 모두 챙긴 뒤 격리 복도로 나간다."
   transformationNote: ""
-  npcDialogue: "격리 복도를 지나가."
+  npcDialogue: "격리 복도로 나가보자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

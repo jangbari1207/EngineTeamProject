@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 1
   questCode: 2.01
-  content: "미술관에서 가짜 초상화를 찾아내자"
-  goal: "가짜 초상화를 찾아낸다."
+  content: "미술관에서 가짜 초상화를 찾아내자."
+  goal: "초상화 6개 중 가짜 초상화를 찾아낸다."
   transformationNote: ""
-  npcDialogue: "미술관에서 가짜 초상화를 찾아내자"
+  npcDialogue: "미술관에서 가짜 초상화를 찾아내자."
   requiredItem: {fileID: 11400000, guid: 7be25ac71f8178b479f3c71aecca3118, type: 2}
   turnOnIds: []
   turnOffIds: []

@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 14
   questCode: 2.14
-  content: "숨겨진 기록서에서 시체 발견 - 별모양 팬던트 획득"
-  goal: "시체를 발견하고 별모양 팬던트를 획득한다."
+  content: "숨겨진 기록소를 둘러보자."
+  goal: "숨겨진 기록소에서 시체를 발견하고 별 모양 펜던트를 얻는다."
   transformationNote: ""
-  npcDialogue: "숨겨진 기록서에서 시체 발견 - 별모양 팬던트 획득"
+  npcDialogue: "숨겨진 기록소를 둘러보자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

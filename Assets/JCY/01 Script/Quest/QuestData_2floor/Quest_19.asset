@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 19
   questCode: 2.19
-  content: "각 호실을 조사한다 - 마지막 호실로 진입한다"
-  goal: "각 호실을 조사하고 마지막 호실에 들어간다."
+  content: "각 호실을 조사하자."
+  goal: "각 호실을 조사하고 마지막 호실로 들어간다."
   transformationNote: ""
-  npcDialogue: "각 호실을 조사한다 - 마지막 호실로 진입한다"
+  npcDialogue: "각 호실을 조사하자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

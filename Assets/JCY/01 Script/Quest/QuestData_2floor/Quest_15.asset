@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 15
   questCode: 2.15
-  content: "최후 저지선 시체의 목함에 팬던트를 맞추어 숙소 열쇠를 얻는다"
-  goal: "목함에 팬던트를 맞춰 숙소 열쇠를 얻는다."
+  content: "시체의 목함에 펜던트를 맞춰보자."
+  goal: "최후 저지선 시체의 목함에 펜던트를 맞춰 숙소 열쇠를 얻는다."
   transformationNote: ""
-  npcDialogue: "최후 저지선 시체의 목함에 팬던트를 맞추어 숙소 열쇠를 얻는다"
+  npcDialogue: "시체의 목함에 펜던트를 맞춰보자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

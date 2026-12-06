@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 5
   questCode: 2.05
-  content: "집중 치료실을 조사하자"
-  goal: "집중 치료실을 조사한다."
+  content: "수상한 벽을 둘러보자."
+  goal: "집중 치료실의 수상한 벽을 조사한다."
   transformationNote: ""
-  npcDialogue: "집중 치료실을 조사하자"
+  npcDialogue: "수상한 벽을 둘러보자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

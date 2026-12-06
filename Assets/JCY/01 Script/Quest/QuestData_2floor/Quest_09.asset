@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 9
   questCode: 2.09
-  content: "관리실 열쇠 3개 중 함정이 없는 하나를 고른다."
-  goal: "틀린 열쇠를 고르면 변형체가 나타난다."
+  content: "관리실 열쇠 중 올바른 하나를 고르자."
+  goal: "관리실 열쇠 3개 중 함정이 없는 열쇠를 고른다."
   transformationNote: ""
-  npcDialogue: "관리실 열쇠 3개 중 함정이 없는 하나를 고른다."
+  npcDialogue: "관리실 열쇠 중 올바른 하나를 고르자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

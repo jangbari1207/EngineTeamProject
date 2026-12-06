@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 18
   questCode: 2.18
-  content: "호실 진입을 위한 퍼즐을 해결한다"
-  goal: "호실 진입 퍼즐을 해결한다."
+  content: "호실로 들어갈 방법을 찾자."
+  goal: "호실 진입 퍼즐을 푼다."
   transformationNote: ""
-  npcDialogue: "호실 진입을 위한 퍼즐을 해결한다"
+  npcDialogue: "호실로 들어갈 방법을 찾자."
   requiredItem: {fileID: 0}
   turnOnIds: []
   turnOffIds: []

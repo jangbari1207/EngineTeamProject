@@ -10,7 +10,8 @@ public class TextTypewriter : MonoSingleton<TextTypewriter>
         string message,
         float secondsPerCharacter = 0.06f,
         Func<float> speedMultiplier = null,
-        Func<bool> skipTyping = null)
+        Func<bool> skipTyping = null,
+        Func<float> deltaTime = null)   // 비우면 Time.deltaTime. 대사창은 timeScale 0 에서도 진행되게 따로 넘긴다
     {
         if (target == null)
             yield break;
@@ -37,7 +38,8 @@ public class TextTypewriter : MonoSingleton<TextTypewriter>
                 }
 
                 float multiplier = speedMultiplier != null ? Mathf.Max(0.01f, speedMultiplier()) : 1f;
-                elapsed += Time.deltaTime * multiplier;
+                float dt = deltaTime != null ? deltaTime() : Time.deltaTime;
+                elapsed += dt * multiplier;
                 yield return null;
             }
 

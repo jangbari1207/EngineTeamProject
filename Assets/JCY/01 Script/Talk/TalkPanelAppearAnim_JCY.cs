@@ -183,7 +183,7 @@ public class TalkPanelAppearAnim_JCY : MonoBehaviour
         {
             yield return null;
             float mul = speed != null ? Mathf.Max(0.01f, speed()) : 1f;
-            elapsed += Time.deltaTime * mul;
+            elapsed += TalkManager.TalkDeltaTime * mul;   // 대사 중엔 timeScale 0 이라 실제 시간 사용
             int index = Mathf.FloorToInt(elapsed / total * frames.Length);
             ShowFrame(Mathf.Min(index, frames.Length - 1));
         }
