@@ -75,6 +75,7 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     private Player player;
     private bool isPlaying;
     private int runningTalkCount;
+    private bool talkBusy;
     private readonly List<Light2D> turnedOffLights = new List<Light2D>();
     private readonly Dictionary<Light2D, float> dimmedGlobalLights = new Dictionary<Light2D, float>();
 
@@ -89,6 +90,22 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     private RigidbodyConstraints2D savedConstraints;
 
     public bool IsPlaying => isPlaying;
+
+    // 타임라인이 끝나는 순간의 플레이어 빛 (타임라인이 멈추면 원래 값으로 돌아가므로, 추격전이 이어받을 때 쓴다)
+    public bool HasEndLight { get; private set; }
+    public float EndLightRadius { get; private set; }
+    public float EndLightIntensity { get; private set; }
+
+    private void RememberEndLight()
+    {
+        if (director == null || director.state != PlayState.Playing ||
+            playerEye == null || playerEye.StoryLight == null)
+            return;
+
+        HasEndLight = true;
+        EndLightRadius = playerEye.StoryLight.pointLightOuterRadius;
+        EndLightIntensity = playerEye.StoryLight.intensity;
+    }
     public static bool AnyPlaying { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -182,7 +199,10 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
 
         while (runningTalkCount > 0 ||
                (director.state == PlayState.Playing && director.time < director.duration))
+        {
+            RememberEndLight();
             yield return null;
+        }
 
         if (director.state == PlayState.Playing)
             director.Stop();
@@ -526,6 +546,10 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         runningTalkCount++;
         SetTimelineSpeed(0);
 
+        while (talkBusy)
+            yield return null;
+        talkBusy = true;
+
         InventoryManager inventory = InventoryManager.instance;
         LetterItemSO_JCY note = marker.note;
         if (note != null && inventory != null && !inventory.HasItem(note))
@@ -557,8 +581,10 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         else
             Debug.LogWarning("집사 사망 컷신: 노트를 읽을 수 없어(노트/인벤토리/편지 화면 없음) 기다리지 않고 넘어갑니다.", this);
 
-        SetTimelineSpeed(1);
+        talkBusy = false;
         runningTalkCount--;
+        if (runningTalkCount == 0)
+            SetTimelineSpeed(1);
     }
 
     private IEnumerator TalkRoutine(CutsceneTalkMarker_JCY talk)
@@ -568,6 +594,11 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         if (paused)
             SetTimelineSpeed(0);
 
+        // 마커 두 개가 한 프레임에 같이 지나가도 대사창을 같이 쓰지 않게 차례로 띄운다
+        while (talkBusy)
+            yield return null;
+        talkBusy = true;
+
         TalkManager talkManager = TalkManager.Instance;
         if (talkManager != null)
         {
@@ -576,9 +607,10 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
             talkManager.CloseTalk();
         }
 
-        if (paused)
-            SetTimelineSpeed(1);
+        talkBusy = false;
         runningTalkCount--;
+        if (runningTalkCount == 0)
+            SetTimelineSpeed(1);
     }
 
     // director.Pause() 는 애니메이션이 기본값으로 풀려버려서 속도만 0 으로 멈춘다
@@ -600,5 +632,6 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
             AnyPlaying = false;
         }
         runningTalkCount = 0;
+        talkBusy = false;
     }
 }
