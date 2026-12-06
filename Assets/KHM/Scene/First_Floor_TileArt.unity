@@ -16026,7 +16026,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &686800227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83800,6 +83800,7 @@ MonoBehaviour:
   globalLightIntensity: 0
   delayAfterBlackout: 1.5
   moveToHoldPointDuration: 0.3
+  holdFacing: {x: 0, y: 1}
   screenBlackout: 1
   screenBlackoutDuration: 1
   screenFadeOutDuration: 0.3
@@ -94876,6 +94877,7 @@ MonoBehaviour:
   globalLightIntensity: 0
   delayAfterBlackout: 1.5
   moveToHoldPointDuration: 0.3
+  holdFacing: {x: 0, y: 1}
   screenBlackout: 1
   screenBlackoutDuration: 1
   screenFadeOutDuration: 0.3
@@ -101919,7 +101921,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2057544243}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -103998,8 +104000,9 @@ MonoBehaviour:
   triggerRadius: 1.5
   holdPlayerAtPoint: 1
   useHoldPosition: 1
-  holdPosition: {x: 3, y: 1}
+  holdPosition: {x: 8.09, y: 3.43}
   holdArriveRadius: 0.5
+  startPosition: {x: 3, y: 1}
 --- !u!61 &2111000003
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -279782,6 +279785,10 @@ PrefabInstance:
     - target: {fileID: 3770102543422396335, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
       propertyPath: m_Name
       value: Hoal_Door
+      objectReference: {fileID: 0}
+    - target: {fileID: 7029744767130212463, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

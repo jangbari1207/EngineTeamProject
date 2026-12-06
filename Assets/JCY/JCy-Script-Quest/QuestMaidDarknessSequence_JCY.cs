@@ -24,6 +24,8 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
     private bool canTakeLamp;
     private bool lampTaken;
     private readonly List<Light2D> turnedOffLights = new List<Light2D>();
+    private ButlerTrailFollow_JCY butlerFollow;
+    private Helper butlerHelper;
 
     public bool TryHandleDeskInteraction(GameObject target)
     {
@@ -42,12 +44,13 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
                 return false;
 
             hasStarted = true;
-            ButlerTrailFollow_JCY butlerFollow = FindFirstObjectByType<ButlerTrailFollow_JCY>();
+            // 집사는 바로 숨기지 않고 따라오기만 멈춘다. 어두워진 뒤에 사라진다 (PlaySequence)
+            butlerFollow = FindFirstObjectByType<ButlerTrailFollow_JCY>();
             if (butlerFollow != null)
-                butlerFollow.gameObject.SetActive(false);
-            Helper butlerHelper = FindFirstObjectByType<Helper>();
+                butlerFollow.enabled = false;
+            butlerHelper = FindFirstObjectByType<Helper>();
             if (butlerHelper != null)
-                butlerHelper.gameObject.SetActive(false);
+                butlerHelper.enabled = false;
 
             StartCoroutine(PlaySequence(manager));
             return true;
@@ -71,16 +74,15 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
         if (!manager.ReportSignal(questStep4))
             yield break;
 
-        Helper butlerHelper = FindFirstObjectByType<Helper>();
-        if (butlerHelper != null)
-            butlerHelper.enabled = false;
-        ButlerTrailFollow_JCY butlerFollow = FindFirstObjectByType<ButlerTrailFollow_JCY>();
-        if (butlerFollow != null)
-            butlerFollow.enabled = false;
-
         if (playerEye != null)
             playerEye.OverrideStoryLightRadius(darknessRadius);
         TurnOffSceneLights();
+
+        // 어두워진 다음에 집사가 사라진다
+        if (butlerFollow != null)
+            butlerFollow.gameObject.SetActive(false);
+        if (butlerHelper != null)
+            butlerHelper.gameObject.SetActive(false);
 
         float darknessStartedAt = Time.time;
         yield return PlayLine(talkManager, darknessLine);

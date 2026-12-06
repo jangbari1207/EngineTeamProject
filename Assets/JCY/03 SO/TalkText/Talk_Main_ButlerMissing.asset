@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
   speakerName: "\uD544\uB9AC\uC544"
   dialogueLines:
-  - "\uC774\uC81C \uB2E4\uC2DC \uBC1D\uC544\uC84C\uAE34\uD55C\uB370 \uC9D1\uC0AC\uB294
-    \uC5B4\uB514\uAC14\uC9C0?"
+  - "\uC9D1\uC0AC\uB2D8? \uC124\uB9C8 \uC544\uC9C1\uB3C4 \uC5B4\uB514 \uC228\uC5B4\uACC4\uC2E0\uAC74\uAC00\uC694...?"
+  - "\uBB54\uAC00 \uC774\uC0C1\uD574. "
   delayBetweenLines: 1.5
   dialogueText: 
   soundBeforeLine: 0
