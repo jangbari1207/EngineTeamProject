@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3e15bd62d9c8464a94874125baef48c, type: 3}
+  m_Name: SFX_MatchBurn
+  m_EditorClassIdentifier: Assembly-CSharp::SoundSO
+  type: 1
+  clips:
+  - {fileID: 8300000, guid: 34a42920b56b453e922b4c7e5d8b52f8, type: 3}
+  volume: 0.9
+  pitch: 1
+  pitchRandom: 0
+  loop: 0
+  cooldown: 0.2
+  minDistance: 2
+  maxDistance: 12
