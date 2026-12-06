@@ -8,6 +8,52 @@ public class OragansManager_JCY : MonoBehaviour
     public Eye_JCY _eye;
     [SerializeField] private Leg_JCY _leg;
 
+    [Header("눈 변형 해금")]
+    [Tooltip("이 노트를 읽어야 눈 변형(Q)을 쓸 수 있다. 비우면 처음부터 쓸 수 있다")]
+    [SerializeField] private LetterItemSO_JCY eyeUnlockNote;
+
+    private bool eyeUnlocked;
+
+    public bool EyeUnlocked => eyeUnlockNote == null || eyeUnlocked;
+
+    public void UnlockEye()
+    {
+        if (eyeUnlocked)
+            return;
+        eyeUnlocked = true;
+        Debug.Log("[OragansManager_JCY] 눈 변형 해금", this);
+    }
+
+    private void OnEnable()
+    {
+        LetterUI_JCY.Opened += OnLetterOpened;
+    }
+
+    private void OnDisable()
+    {
+        LetterUI_JCY.Opened -= OnLetterOpened;
+    }
+
+    private void OnLetterOpened(LetterItemSO_JCY letter)
+    {
+        if (eyeUnlockNote != null && letter == eyeUnlockNote)
+            UnlockEye();
+    }
+
+    // 불러오기 등으로 노트를 이미 가지고 있으면 해금 (컷신 중에는 노트를 읽어야만 해금)
+    private bool TryUnlockEye()
+    {
+        if (EyeUnlocked)
+            return true;
+        if (ButlerDeathCutscene_JCY.AnyPlaying)
+            return false;
+
+        InventoryManager inventory = InventoryManager.instance;
+        if (inventory != null && inventory.HasItem(eyeUnlockNote))
+            UnlockEye();
+        return eyeUnlocked;
+    }
+
     [Header("디버그")]
     [SerializeField] private bool showStaminaDebug = true;
 
@@ -23,7 +69,7 @@ public class OragansManager_JCY : MonoBehaviour
             _hart.Deformation(1);
         }
         
-        if (Keyboard.current.qKey.wasPressedThisFrame)
+        if (Keyboard.current.qKey.wasPressedThisFrame && TryUnlockEye())
         { 
             _eye.Deformation(1);
         }

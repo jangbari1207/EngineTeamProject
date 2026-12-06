@@ -22619,6 +22619,10 @@ PrefabInstance:
       propertyPath: wallMap
       value: 
       objectReference: {fileID: 1194874251}
+    - target: {fileID: 3192650056205129782, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: chaseSpeed
+      value: 4.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -27544,6 +27548,10 @@ PrefabInstance:
       propertyPath: wallMap
       value: 
       objectReference: {fileID: 1194874251}
+    - target: {fileID: 3192650056205129782, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: chaseSpeed
+      value: 4.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -31372,6 +31380,10 @@ PrefabInstance:
       propertyPath: wallMap
       value: 
       objectReference: {fileID: 1194874251}
+    - target: {fileID: 3192650056205129782, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: chaseSpeed
+      value: 4.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -40800,6 +40812,10 @@ PrefabInstance:
       propertyPath: wallMap
       value: 
       objectReference: {fileID: 1194874251}
+    - target: {fileID: 3192650056205129782, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: chaseSpeed
+      value: 4.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -316386,7 +316402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcdaafae74e087d48b231ded40e47fb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  _speed: 4.6
+  _speed: 4.5
 --- !u!114 &1293211367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -330880,6 +330896,10 @@ PrefabInstance:
       propertyPath: wallMap
       value: 
       objectReference: {fileID: 1194874251}
+    - target: {fileID: 3192650056205129782, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
+      propertyPath: chaseSpeed
+      value: 4.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -336417,7 +336437,7 @@ MonoBehaviour:
   tracker: {fileID: 1981888299}
   roller: {fileID: 1981888301}
   timer: {fileID: 1981888300}
-  catchDistance: 0.9
+  catchDistance: 1
 --- !u!4 &1981888303
 Transform:
   m_ObjectHideFlags: 0
@@ -391778,6 +391798,7 @@ MonoBehaviour:
   _hart: {fileID: 0}
   _eye: {fileID: 279005329}
   _leg: {fileID: 0}
+  eyeUnlockNote: {fileID: 0}
   showStaminaDebug: 1
 --- !u!1 &2121270350 stripped
 GameObject:

@@ -23,6 +23,7 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
     private Action onRequestCancel;
 
     public bool IsRequesting => requestedItem != null;
+    public bool IsMenuOpen => menuActivated;
 
     private void Awake()
     {
