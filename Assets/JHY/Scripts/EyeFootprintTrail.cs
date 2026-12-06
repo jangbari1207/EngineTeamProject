@@ -2,10 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// 눈 변형 파동에만 보이는 발자국 길.
-// segments 의 점들을 이은 선을 따라 stepDistance 마다 발자국을 찍는다.
-// 문으로 순간이동하는 곳은 구간(segment)을 나눠서 적는다 (구간 사이에는 발자국을 잇지 않음).
-// 이 오브젝트를 선택하면 Scene 뷰에 점(노란 원)과 발자국이 찍힐 자리(하늘색)가 보이고, 점을 마우스로 끌어 옮길 수 있다.
 public class EyeFootprintTrail : MonoBehaviour
 {
     [Serializable]
@@ -15,6 +11,9 @@ public class EyeFootprintTrail : MonoBehaviour
         public Vector2[] points = new Vector2[0];
     }
 
+    [Tooltip("발자국 프리팹 (SpriteRenderer, BoxCollider2D, EyeWaveRevealable)")]
+    [SerializeField] private EyeWaveRevealable footprintPrefab;
+    [Tooltip("비우면 프리팹의 그림을 그대로 쓴다")]
     [SerializeField] private Sprite footprintSprite;
     [SerializeField] private Segment[] segments = new Segment[0];
 
@@ -26,7 +25,8 @@ public class EyeFootprintTrail : MonoBehaviour
     [SerializeField] private Vector2 colliderSize = new Vector2(0.6f, 0.9f);
 
     [Header("그리기 순서")]
-    [SerializeField] private string sortingLayerName = "Default";
+    [Tooltip("타일에 가려지지 않도록 가장 위 레이어(Never)에 그린다")]
+    [SerializeField] private string footprintSortingLayer = "Never";
     [SerializeField] private int sortingOrder = 1;
 
     [SerializeField] private bool spawnOnStart = true;
@@ -42,13 +42,15 @@ public class EyeFootprintTrail : MonoBehaviour
     public void Spawn()
     {
         Clear();
-        if (footprintSprite == null)
+        if (footprintPrefab == null)
+        {
+            Debug.LogWarning("[EyeFootprintTrail] Footprint Prefab 이 비어 있어 발자국을 찍지 않습니다.", this);
             return;
+        }
 
         ForEachStep(CreateFootprint);
     }
 
-    // 선을 따라 stepDistance 마다 (위치, 방향) 을 넘겨준다
     private void ForEachStep(Action<Vector2, Vector2> onStep)
     {
         if (segments == null)
@@ -90,23 +92,26 @@ public class EyeFootprintTrail : MonoBehaviour
 
     private void CreateFootprint(Vector2 position, Vector2 dir)
     {
-        var go = new GameObject("EyeFootprint");
+        GameObject go = Instantiate(footprintPrefab, transform).gameObject;
+        go.name = "EyeFootprint";
         go.layer = gameObject.layer;
-        go.transform.SetParent(transform, false);
         go.transform.position = new Vector3(position.x, position.y, transform.position.z);
         go.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + angleOffset);
         go.transform.localScale = new Vector3(footprintScale, footprintScale, 1f);
 
-        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = footprintSprite;
-        sr.sortingLayerName = sortingLayerName;
-        sr.sortingOrder = sortingOrder;
+        SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
+        if (sr != null)
+        {
+            if (footprintSprite != null)
+                sr.sprite = footprintSprite;
+            sr.sortingLayerName = footprintSortingLayer;
+            sr.sortingOrder = sortingOrder;
+        }
 
-        BoxCollider2D box = go.AddComponent<BoxCollider2D>();
-        box.isTrigger = true;
-        box.size = colliderSize;
+        BoxCollider2D box = go.GetComponent<BoxCollider2D>();
+        if (box != null)
+            box.size = colliderSize;
 
-        go.AddComponent<EyeWaveRevealable>();
         spawned.Add(go);
     }
 
@@ -128,7 +133,6 @@ public class EyeFootprintTrail : MonoBehaviour
             }
         }
 
-        // 발자국이 찍힐 자리 미리보기
         Gizmos.color = new Color(0.3f, 0.85f, 1f, 0.9f);
         ForEachStep((pos, dir) =>
         {
