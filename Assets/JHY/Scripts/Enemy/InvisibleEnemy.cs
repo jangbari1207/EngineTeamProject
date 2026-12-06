@@ -107,10 +107,11 @@ public class InvisibleEnemy : Enemy
     }
 
    
-    private void OnCollisionStay2D(Collision2D collision)
+    // 콜라이더가 isTrigger 이므로 충돌 대신 트리거로 플레이어와 닿았는지 본다
+    private void OnTriggerStay2D(Collider2D other)
     {
         if (Time.time < _nextAttackTime) return;
-        if (collision.collider.GetComponentInParent<Player>() == null) return;
+        if (other.GetComponentInParent<Player>() == null) return;
 
         TryHit();
         StartCooldown();
