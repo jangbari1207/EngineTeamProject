@@ -151,6 +151,10 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
         if (!TryGetLine(out string title, out string content, ignoreCompletion))
             return;
 
+        // 아이템을 얻는 순간(ignoreCompletion)의 독백은 주인공이 말하는 것이므로 제목은 주인공 이름
+        if (ignoreCompletion)
+            title = TalkManager.PlayerName;
+
         // 아이템을 얻는 순간(ignoreCompletion)에는 선택지 없이 독백만
         if (isSelect && !ignoreCompletion && TryGetChoiceTexts(out string[] choiceTexts))
             Request(title, content, OnChoiceSelected, choiceTexts);

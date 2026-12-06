@@ -37,7 +37,7 @@ public sealed class EyeWaveRevealable : MonoBehaviour
 
     [Header("평소 테두리 일렁임 (감지 전에도 살짝 보이게)")]
     [Tooltip("완전히 투명하지 않고, 테두리에 파란 빛이 희미하게 일렁인다.\n" +
-             "페놀프탈레인이 필요한 오브젝트는 벽에 사용한 뒤에만 보인다")]
+             "스프라이트가 없고 글자만 있으면 글자 자리에 흐릿한 파란 빛이 일렁인다")]
     [SerializeField] private Color idleOutlineColor = new Color(0.26f, 0.6f, 0.84f, 1f);
     [Tooltip("끄면 감지 전에는 테두리도 안 보인다.\n" +
              "적(Enemy)이 붙은 오브젝트는 이 값과 상관없이 항상 안 보인다 (투명 상태로 돌아다니는 적)")]
@@ -52,6 +52,16 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     [SerializeField, Min(0f)] private float idleWaveSpeed = 0.5f;
     [Tooltip("테두리 밝기가 천천히 오르내리는 정도")]
     [SerializeField, Range(0f, 1f)] private float idlePulseAmount = 0.24f;
+    [Tooltip("켜면 페놀프탈레인을 벽에 쓰기 전에도 파란 일렁임은 보인다 (글자는 사용 후에만 보임)")]
+    [SerializeField] private bool idleBeforePhenolphthalein = true;
+
+    [Header("글자만 있는 오브젝트 (스프라이트 없음)")]
+    [Tooltip("스프라이트 없이 글자만 있을 때, 글자 자리에 흐릿한 파란 빛이 일렁인다 (글자 자체는 안 보임)")]
+    [SerializeField, Range(0f, 1f)] private float idleHazeAlpha = 0.25f;
+    [Tooltip("글자 영역보다 얼마나 크게 번질지 (1 = 글자 크기)")]
+    [SerializeField, Min(1f)] private float idleHazePadding = 1.5f;
+    [Tooltip("일렁일 때 크기가 늘었다 줄었다 하는 정도")]
+    [SerializeField, Range(0f, 0.5f)] private float idleHazeWobble = 0.1f;
 
     [Header("감지 연출 시간")]
     [SerializeField, Min(0f)] private float colorChangeDuration = 3f;
@@ -63,6 +73,11 @@ public sealed class EyeWaveRevealable : MonoBehaviour
 
     private bool phenolphthaleinApplied;
     public bool IsPhenolphthaleinApplied => phenolphthaleinApplied;
+    public bool RequiresPhenolphthalein => requiresPhenolphthalein;
+
+    private bool hasBeenRevealed;
+    /// <summary>눈 변형 파동으로 한 번이라도 완전히 드러났는지 (페놀프탈레인이 필요하면 사용 뒤에만 켜짐)</summary>
+    public bool HasBeenRevealed => hasBeenRevealed;
 
     [Header("자식 텍스트 (TMP)")]
     [Tooltip("비워두면 자식에서 TextMeshPro를 자동으로 찾는다")]
@@ -89,6 +104,16 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     private static readonly int UVRectId = Shader.PropertyToID("_UVRect");
     private const float GamePixelsPerUnit = 64f;
     private MaterialPropertyBlock outlineBlock;
+
+    // 글자만 있는 오브젝트용: 글자 자리에 까는 흐릿한 파란 덩어리
+    private static Sprite s_hazeSprite;
+    private SpriteRenderer hazeLayer;
+    private Vector3 hazeCenter;
+    private Vector2 hazeSize;
+
+    // 일렁임이 따라 그릴 모양: 스프라이트가 있으면 그것, 없으면 글자 자리의 흐릿한 덩어리
+    private Sprite IdleSourceSprite =>
+        spriteRenderer.sprite != null ? spriteRenderer.sprite : (hazeLayer != null ? hazeLayer.sprite : null);
 
     private void Awake()
     {
@@ -118,10 +143,25 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         if (GetComponentInParent<Enemy>() != null)
             showIdleOutline = false;
 
+        // 글자만 있는 오브젝트는 글자가 바닥/벽 타일에 가려지지 않게 본체와 같은 정렬 레이어 맨 위로 올린다
+        if (childText != null && spriteRenderer.sprite == null)
+        {
+            Renderer textRenderer = childText.GetComponent<Renderer>();
+            if (textRenderer != null)
+            {
+                textRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+                textRenderer.sortingOrder = spriteRenderer.sortingOrder + 3;
+            }
+        }
+
         flickerSeed = Random.value * 100f;
         CreateGlowLayers();
         if (showIdleOutline)
+        {
+            if (spriteRenderer.sprite == null && childText != null)
+                CreateTextHaze();
             CreateOutlineLayer();
+        }
         revealAmount = 0f;
         ApplyReveal(revealAmount);
     }
@@ -192,11 +232,81 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         }
 
         var outlineObject = new GameObject("NightVisionIdleOutline");
-        outlineObject.transform.SetParent(spriteRenderer.transform, false);
+        // 글자만 있으면 흐릿한 덩어리를 따라 같이 일렁이도록 그 밑에 둔다
+        Transform parent = hazeLayer != null ? hazeLayer.transform : spriteRenderer.transform;
+        outlineObject.transform.SetParent(parent, false);
         outlineLayer = outlineObject.AddComponent<SpriteRenderer>();
         outlineLayer.sharedMaterial = s_outlineMaterial;
         outlineLayer.enabled = false;
         outlineBlock = new MaterialPropertyBlock();
+    }
+
+    // 스프라이트 없이 글자만 있는 오브젝트: 글자 자리에 흐릿한 파란 덩어리를 깔아 '뭔가 있다'는 느낌만 준다
+    private void CreateTextHaze()
+    {
+        if (s_glowMaterial == null)
+        {
+            Shader shader = Resources.Load<Shader>("NightVisionGlow_JCY");
+            if (shader == null)
+            {
+                Debug.LogWarning("[EyeWaveRevealable] Resources/NightVisionGlow_JCY 셰이더가 없어 글자 자리 일렁임을 끕니다.", this);
+                return;
+            }
+            s_glowMaterial = new Material(shader);
+        }
+
+        // 글자 색이 투명이어도 글자 영역 크기는 구할 수 있다
+        childText.ForceMeshUpdate();
+        Bounds bounds = childText.textBounds;
+        if (bounds.size.x < 0.001f || bounds.size.y < 0.001f)
+        {
+            Rect rect = childText.rectTransform.rect;
+            bounds = new Bounds(rect.center, rect.size);
+        }
+
+        hazeCenter = new Vector3(bounds.center.x, bounds.center.y, 0f);
+        hazeSize = new Vector2(bounds.size.x, bounds.size.y) * idleHazePadding;
+
+        var hazeObject = new GameObject("NightVisionIdleHaze");
+        hazeObject.transform.SetParent(childText.transform, false);
+        hazeObject.transform.localPosition = hazeCenter;
+        hazeObject.transform.localScale = new Vector3(hazeSize.x, hazeSize.y, 1f);
+        hazeLayer = hazeObject.AddComponent<SpriteRenderer>();
+        hazeLayer.sharedMaterial = s_glowMaterial;
+        hazeLayer.sprite = GetHazeSprite();
+        hazeLayer.enabled = false;
+    }
+
+    // 가운데는 차 있고 가장자리로 갈수록 흐려지는 둥근 그림 (1유닛 크기)
+    private static Sprite GetHazeSprite()
+    {
+        if (s_hazeSprite != null) return s_hazeSprite;
+
+        const int size = 64;
+        var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+        {
+            name = "NightVisionIdleHaze",
+            wrapMode = TextureWrapMode.Clamp,
+            filterMode = FilterMode.Bilinear
+        };
+        var pixels = new Color32[size * size];
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float dx = (x + 0.5f) / size * 2f - 1f;
+                float dy = (y + 0.5f) / size * 2f - 1f;
+                float distance = Mathf.Sqrt(dx * dx + dy * dy);
+                float alpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 0.9f, distance));
+                pixels[y * size + x] = new Color32(255, 255, 255, (byte)(alpha * 255f));
+            }
+        }
+        texture.SetPixels32(pixels);
+        texture.Apply();
+
+        s_hazeSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+        s_hazeSprite.name = "NightVisionIdleHaze";
+        return s_hazeSprite;
     }
 
     // 두께 / 흔들림을 셰이더에 넘긴다. 매 프레임 불러서 플레이 중 Inspector 값을 바꿔도 바로 반영된다
@@ -267,6 +377,10 @@ public sealed class EyeWaveRevealable : MonoBehaviour
             {
                 revealAmount = value;
                 ApplyReveal(value);
+                // 거의 다 드러난 순간 = 플레이어가 글자를 확인함 (퀘스트 완료 조건에서 쓴다)
+                // 파동을 연달아 써서 트윈이 다시 시작돼도 걸리도록 끝(OnComplete)이 아니라 값으로 본다
+                if (value >= 0.9f)
+                    hasBeenRevealed = true;
             }, target, duration)
             .SetLink(gameObject);
     }
@@ -279,7 +393,7 @@ public sealed class EyeWaveRevealable : MonoBehaviour
 
         if (revealAmount > 0f)
             ApplyReveal(revealAmount);
-        else if (outlineLayer != null)
+        else if (outlineLayer != null || hazeLayer != null)
             ApplyIdleOutline(0f, Application.isPlaying ? Time.time : 0f);
     }
 
@@ -302,24 +416,53 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     // 감지 전 테두리: 감지될수록(amount → 1) 사라지고 본래 형광 연출로 넘어간다
     private void ApplyIdleOutline(float amount, float time)
     {
+        if (outlineLayer == null && hazeLayer == null) return;
+
+        // idleBeforePhenolphthalein 를 끄면 페놀프탈레인을 벽에 사용하기 전까지 일렁임도 안 보인다
+        bool allowed = idleBeforePhenolphthalein || !requiresPhenolphthalein || phenolphthaleinApplied;
+        float fade = 1f - amount;
+        Sprite source = IdleSourceSprite;
+        bool visible = allowed && fade > 0.001f && source != null;
+
+        // 천천히 숨쉬듯 밝아졌다 어두워짐
+        float pulse = 1f - idlePulseAmount * Mathf.PerlinNoise(time * 1.5f, flickerSeed + 71f);
+
+        if (hazeLayer != null)
+        {
+            bool hazeVisible = visible && idleHazeAlpha > 0f;
+            hazeLayer.enabled = hazeVisible;
+            if (hazeVisible)
+            {
+                // 크기와 위치가 물결처럼 천천히 흔들린다
+                float speed = Mathf.Max(0.05f, idleWaveSpeed) * 2f;
+                float wobbleX = Mathf.PerlinNoise(time * speed, flickerSeed + 13f) - 0.5f;
+                float wobbleY = Mathf.PerlinNoise(time * speed, flickerSeed + 29f) - 0.5f;
+                Transform hazeTransform = hazeLayer.transform;
+                hazeTransform.localScale = new Vector3(hazeSize.x * (1f + idleHazeWobble * 2f * wobbleX),
+                                                       hazeSize.y * (1f + idleHazeWobble * 2f * wobbleY), 1f);
+                hazeTransform.localPosition = hazeCenter + new Vector3(wobbleY * hazeSize.x, wobbleX * hazeSize.y, 0f) * idleHazeWobble * 0.3f;
+
+                hazeLayer.sortingLayerID = spriteRenderer.sortingLayerID;
+                hazeLayer.sortingOrder = spriteRenderer.sortingOrder + 1;
+                Color hazeColor = idleOutlineColor;
+                hazeColor.a = Mathf.Clamp01(idleHazeAlpha * pulse * fade);
+                hazeLayer.color = hazeColor;
+            }
+        }
+
         if (outlineLayer == null) return;
 
-        // 페놀프탈레인이 필요한 오브젝트는 벽에 사용하기 전까지 테두리도 안 보인다
-        bool allowed = !requiresPhenolphthalein || phenolphthaleinApplied;
-        float fade = 1f - amount;
-        bool visible = allowed && fade > 0.001f && idleOutlineAlpha > 0f && spriteRenderer.sprite != null;
-        outlineLayer.enabled = visible;
-        if (!visible) return;
+        bool outlineVisible = visible && idleOutlineAlpha > 0f;
+        outlineLayer.enabled = outlineVisible;
+        if (!outlineVisible) return;
 
-        outlineLayer.sprite = spriteRenderer.sprite;
+        outlineLayer.sprite = source;
         outlineLayer.flipX = spriteRenderer.flipX;
         outlineLayer.flipY = spriteRenderer.flipY;
         outlineLayer.sortingLayerID = spriteRenderer.sortingLayerID;
         outlineLayer.sortingOrder = spriteRenderer.sortingOrder + 2;
-        UpdateOutlineProperties(spriteRenderer.sprite);
+        UpdateOutlineProperties(source);
 
-        // 천천히 숨쉬듯 밝아졌다 어두워짐
-        float pulse = 1f - idlePulseAmount * Mathf.PerlinNoise(time * 1.5f, flickerSeed + 71f);
         Color color = idleOutlineColor;
         color.a = Mathf.Clamp01(idleOutlineAlpha * pulse * fade);
         outlineLayer.color = color;

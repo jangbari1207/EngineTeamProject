@@ -74,14 +74,22 @@ public class TalkManager : MonoSingleton<TalkManager>
     public static bool IsOtherPauseOpen()
     {
         return (InventoryManager.instance != null && InventoryManager.instance.IsMenuOpen) ||
-               ViewObject.IsOpen || DoorKnob.IsOpen || SettingOnoff.AnyOn;
+               ViewObject.IsOpen || DoorKnob.IsOpen || SettingOnoff.AnyOn || SaveMenuUI_JCY.IsOpen;
     }
 
     /// <summary>
     /// 대사 진행(글자 출력, 다음 줄 대기, 등장 애니메이션)에 쓰는 시간.
     /// 대사 중에는 Time.timeScale 이 0 이라 실제 시간을 쓰고, 다른 창이 게임을 멈춘 동안은 0.
     /// </summary>
-    public static float TalkDeltaTime => IsOtherPauseOpen() ? 0f : Time.unscaledDeltaTime;
+    public static float TalkDeltaTime =>
+        !_confirmOverOtherWindows && IsOtherPauseOpen() ? 0f : Time.unscaledDeltaTime;
+
+    [Header("정렬 (설정창 700 < 세이브창 800 < 대사창 900)")]
+    [Tooltip("TalkCanvas 의 Sorting Order. 시작할 때 이 값으로 맞춘다 (설정창·세이브창보다 위)")]
+    [SerializeField] private int talkCanvasSortingOrder = 900;
+
+    // 확인창은 인벤토리 등이 열린 채로 뜨므로, 그동안은 대사 진행을 멈추지 않는다
+    private static bool _confirmOverOtherWindows;
 
     /// <summary>
     /// 대사창이나 선택지가 떠 있으면 Time.timeScale 을 0 으로 묶어 두고, 둘 다 닫히면 원래 값으로 되돌린다.
@@ -173,6 +181,7 @@ public class TalkManager : MonoSingleton<TalkManager>
             speedButton.onClick.RemoveListener(ToggleFastMode);
         CloseSelection();
         AnyDisplaying = false;
+        _confirmOverOtherWindows = false;
         // 대사 중에 씬이 바뀌어도 멈춰 둔 게임 시간이 남지 않게 되돌린다
         if (_pausedByTalk)
         {
@@ -261,6 +270,16 @@ public class TalkManager : MonoSingleton<TalkManager>
     {
         talkPanel.localScale = new Vector3(0, 0, 0);
         SetSelectionVisible(false);
+
+        Canvas talkCanvas = GetTalkCanvas();
+        if (talkCanvas != null)
+            talkCanvas.sortingOrder = talkCanvasSortingOrder;
+    }
+
+    private Canvas GetTalkCanvas()
+    {
+        Canvas canvas = talkPanel != null ? talkPanel.GetComponentInParent<Canvas>(true) : null;
+        return canvas != null ? canvas.rootCanvas : null;
     }
 
     public bool Selection(Action<int> onSelected, params string[] choices)
@@ -407,6 +426,45 @@ public class TalkManager : MonoSingleton<TalkManager>
 
         if (_isDisplay)
             CloseTalk();
+
+        if (chosen >= 0)
+            onSelected?.Invoke(chosen);
+    }
+
+    /// <summary>
+    /// 인벤토리·퍼즐 창 등이 열려 있어도 그 위에 선택지 독백을 띄운다 (예: "모든 탭을 닫으시겠습니까?").
+    /// 다른 대사나 선택지가 떠 있으면 띄우지 않고 false.
+    /// onSelected 는 대사창이 닫힌 뒤 고른 번호로 불린다.
+    /// </summary>
+    public bool ShowConfirm(string title, string question, Action<int> onSelected, params string[] choices)
+    {
+        if (_isDisplay || IsSelecting || _confirmOverOtherWindows || choices == null || choices.Length == 0)
+            return false;
+
+        StartCoroutine(ShowConfirmRoutine(title, question, onSelected, choices));
+        return true;
+    }
+
+    private IEnumerator ShowConfirmRoutine(string title, string question, Action<int> onSelected, string[] choices)
+    {
+        Canvas canvas = GetTalkCanvas();
+        int previousOrder = canvas != null ? canvas.sortingOrder : 0;
+
+        int chosen = -1;
+        _confirmOverOtherWindows = true;
+        if (canvas != null)
+            canvas.sortingOrder = Mathf.Max(previousOrder, talkCanvasSortingOrder);
+
+        try
+        {
+            yield return ShowObjectInfoWithSelectionRoutine(title, question, i => chosen = i, choices);
+        }
+        finally
+        {
+            _confirmOverOtherWindows = false;
+            if (canvas != null)
+                canvas.sortingOrder = previousOrder;
+        }
 
         if (chosen >= 0)
             onSelected?.Invoke(chosen);

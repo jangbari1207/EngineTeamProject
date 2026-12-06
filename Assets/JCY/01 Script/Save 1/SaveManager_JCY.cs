@@ -26,22 +26,41 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
     [SerializeField] private bool reloadSceneOnLoad = true;
 
     [Header("자동 저장 / 이어하기")]
-    [Tooltip("게임(플레이)을 끌 때 현재 씬 번호 + 플레이어 위치 등을 자동 저장. 플레이어가 없는 씬(타이틀/사망 화면)에서는 저장 안 함")]
+    [Tooltip("AutoSave 는 아래 세 때에만 한다 (세이브창·F5 로는 덮어쓰지 않음).\n" +
+             "플레이어가 없는 씬(타이틀/사망 화면)에서는 저장 안 함")]
+    [SerializeField] private bool autoSaveOnStart = true;
+    [Tooltip("씬을 로드할 때마다 (문으로 이동, 세이브 불러오기 포함) 로드가 끝난 뒤 자동 저장")]
+    [SerializeField] private bool autoSaveOnSceneLoad = true;
+    [Tooltip("게임(플레이)을 끌 때 자동 저장")]
     [SerializeField] private bool autoSaveOnQuit = true;
-    [Tooltip("게임을 켤 때 자동 저장 파일이 있으면 저장된 씬으로 이동 후 끄기 전 상태로 복원")]
+    [Tooltip("게임을 켤 때 세이브 파일이 하나라도 있으면 세이브창(시작 모드)을 띄워 이어하기 / 처음부터 를 고르게 한다.\n" +
+             "끄면 아래 Auto Load On Start 대로 AutoSave 를 바로 이어한다")]
+    [SerializeField] private bool askOnStart = true;
+    [Tooltip("(Ask On Start 를 껐을 때) 게임을 켤 때 자동 저장 파일이 있으면 저장된 씬으로 이동 후 끄기 전 상태로 복원")]
     [SerializeField] private bool autoLoadOnStart = true;
     [SerializeField, Min(0)] private int autoSaveSlot = 0;
 
     [Header("디버그 (F5 저장 / F9 불러오기)")]
     [SerializeField] private bool debugHotkeys = true;
-    [SerializeField, Min(0)] private int debugSlot = 0;
+    [Tooltip("AutoSave 슬롯과 같으면 F5 저장은 막힌다 (AutoSave 는 시작·씬 로드·종료 때만)")]
+    [SerializeField, Min(0)] private int debugSlot = 1;
 
     // 마지막으로 불러오거나 저장한 데이터 (id → json). 다른 씬 오브젝트 데이터도 유지된다.
     private readonly Dictionary<string, string> cachedStates = new Dictionary<string, string>();
     private float playTime;
     private Coroutine applyRoutine;
+    private Coroutine sceneAutoSaveRoutine;
+    // 세이브 불러오기로 씬을 바꾸는 중 (이때는 복원이 끝난 뒤 저장해야 해서 일반 씬 로드 저장을 건너뜀)
+    private bool loadInProgress;
+
+    /// <summary>세이브를 불러와 복원하는 중인지 (복원이 끝나면 false)</summary>
+    public bool IsLoading => loadInProgress;
 
     public float PlayTime => playTime;
+    public int AutoSaveSlot => autoSaveSlot;
+
+    /// <summary>게임 시작 창에서 이어하기 / 처음부터 를 아직 안 골랐는지</summary>
+    public bool WaitingForStartChoice { get; private set; }
 
     public static event Action<int> OnSaved;  // 저장 완료 (slot)
     public static event Action<int> OnLoaded; // 불러오기 + 복원 완료 (slot)
@@ -63,35 +82,121 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
         base.Awake();
     }
 
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += HandleSceneLoadedForAutoSave;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= HandleSceneLoadedForAutoSave;
+    }
+
+    // ── AutoSave 는 게임 시작 / 씬 로드 / 종료 세 때에만 ──
+
     private void Start()
     {
         if (startupLoadHandled)
             return;
         startupLoadHandled = true;
 
+        // 세이브 파일이 하나라도 있으면 이어하기 / 처음부터 를 물어본다 (고를 때까지 자동 저장 안 함)
+        if (askOnStart && HasAnySaveFile())
+        {
+            Debug.Log("[SaveManager_JCY] 세이브 파일이 있어 시작 창을 띄웁니다 (이어하기 / 처음부터)");
+            WaitingForStartChoice = true;
+            SaveMenuUI_JCY.OpenStartMenu();
+            return;
+        }
+
         if (autoLoadOnStart && HasSave(autoSaveSlot))
         {
             Debug.Log($"[SaveManager_JCY] 자동 이어하기 (slot {autoSaveSlot})");
             // 방금 켠 씬은 이미 처음 상태라서, 저장된 씬과 같으면 다시 로드하지 않고 바로 복원
-            Load(autoSaveSlot, false);
+            // (복원이 끝나면 ApplyNextFrame 에서 시작 자동 저장)
+            if (Load(autoSaveSlot, false))
+                return;
+        }
+
+        // 이어할 세이브가 없으면 오브젝트 초기화가 끝난 다음 프레임에 시작 상태를 저장
+        startupAutoSaveDone = true;
+        if (autoSaveOnStart)
+            StartSceneAutoSave("게임 시작");
+    }
+
+    private void HandleSceneLoadedForAutoSave(Scene scene, LoadSceneMode mode)
+    {
+        // 게임을 켰을 때의 첫 씬은 Start 에서, 세이브 불러오기는 복원이 끝난 뒤에 따로 저장한다
+        if (!startupLoadHandled || loadInProgress || mode == LoadSceneMode.Additive)
+            return;
+        if (!autoSaveOnSceneLoad || Instance != this)
+            return;
+
+        StartSceneAutoSave("씬 로드");
+    }
+
+    private void StartSceneAutoSave(string reason)
+    {
+        if (sceneAutoSaveRoutine != null)
+            StopCoroutine(sceneAutoSaveRoutine);
+        sceneAutoSaveRoutine = StartCoroutine(AutoSaveNextFrame(reason));
+    }
+
+    // 새 씬 오브젝트들의 Awake/Start 가 끝난 뒤에 저장해야 처음 상태가 제대로 들어간다
+    private IEnumerator AutoSaveNextFrame(string reason)
+    {
+        yield return null;
+        sceneAutoSaveRoutine = null;
+        AutoSave(reason);
+    }
+
+    // ── 시작 창 (SaveMenuUI_JCY 시작 모드) 에서 고른 결과 ──
+
+    /// <summary>시작 창에서 파일을 골랐을 때: 그 세이브로 이어하기</summary>
+    public bool ContinueFromStart(int slot)
+    {
+        WaitingForStartChoice = false;
+        // 방금 켠 씬은 처음 상태라서, 저장된 씬과 같으면 다시 로드하지 않고 바로 복원
+        if (Load(slot, false))
+            return true;
+
+        WaitingForStartChoice = true;
+        return false;
+    }
+
+    /// <summary>시작 창에서 [처음부터] 를 골랐을 때: 지금 씬 그대로 새로 시작하고 시작 상태를 AutoSave 에 저장</summary>
+    public void StartNewGame()
+    {
+        WaitingForStartChoice = false;
+        ClearCache();
+        startupAutoSaveDone = true;
+        Time.timeScale = 1f;
+        if (autoSaveOnStart)
+            StartSceneAutoSave("게임 시작 (처음부터)");
+    }
+
+    /// <summary>save_*.json 이 하나라도 있는지</summary>
+    public bool HasAnySaveFile()
+    {
+        try
+        {
+            return Directory.Exists(Application.persistentDataPath) &&
+                   Directory.GetFiles(Application.persistentDataPath, FilePrefix + "*" + FileExtension).Length > 0;
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"[SaveManager_JCY] 세이브 폴더 확인 실패 : {e.Message}");
+            return false;
         }
     }
 
     protected override void OnApplicationQuit()
     {
-        if (autoSaveOnQuit)
+        // 시작 창에서 아직 안 골랐으면 처음 상태로 AutoSave 를 덮어쓰지 않는다
+        if (autoSaveOnQuit && !WaitingForStartChoice)
             AutoSave("종료");
         base.OnApplicationQuit();
     }
-
-#if !UNITY_EDITOR
-    // 모바일에서 홈 버튼으로 나가면 OnApplicationQuit 이 안 불릴 수 있어서
-    private void OnApplicationPause(bool paused)
-    {
-        if (paused && autoSaveOnQuit)
-            AutoSave("일시정지");
-    }
-#endif
 
     private void AutoSave(string reason)
     {
@@ -113,7 +218,12 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
             return;
 
         if (Keyboard.current.f5Key.wasPressedThisFrame)
-            Save(debugSlot);
+        {
+            if (debugSlot == autoSaveSlot)
+                Debug.LogWarning($"[SaveManager_JCY] F5 저장 건너뜀: slot {debugSlot} 은 AutoSave 칸이라 시작·씬 로드·종료 때만 저장됩니다. Debug Slot 을 바꿔 주세요.");
+            else
+                Save(debugSlot);
+        }
 
         if (Keyboard.current.f9Key.wasPressedThisFrame)
             Load(debugSlot);
@@ -211,7 +321,24 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
     }
 
     /// <param name="reloadSameScene">저장된 씬이 지금 씬과 같을 때도 다시 로드할지</param>
+    /// <returns>불러오기를 시작했으면 true. 파일이 없거나 깨졌거나 도중에 예외가 나면 false</returns>
     public bool Load(int slot, bool reloadSameScene)
+    {
+        try
+        {
+            return LoadInternal(slot, reloadSameScene);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"[SaveManager_JCY] 불러오기 실패 (slot {slot}) : {e}");
+            // 반쯤 진행된 상태가 남지 않게 되돌린다
+            SceneManager.sceneLoaded -= HandleSceneLoadedForLoad;
+            loadInProgress = false;
+            return false;
+        }
+    }
+
+    private bool LoadInternal(int slot, bool reloadSameScene)
     {
         if (!TryReadSaveFile(slot, out SaveData_JCY data))
             return false;
@@ -231,21 +358,35 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
             return false;
         }
 
-        cachedStates.Clear();
+        // 새 값을 먼저 다 모은 뒤에 바꿔 넣는다 (도중에 예외가 나도 지금 캐시는 그대로)
+        Dictionary<string, string> loadedStates = new Dictionary<string, string>();
         if (data.entries != null)
         {
             foreach (SaveEntry_JCY entry in data.entries)
             {
                 if (!string.IsNullOrEmpty(entry.id))
-                    cachedStates[entry.id] = entry.json;
+                    loadedStates[entry.id] = entry.json;
             }
         }
+
+        cachedStates.Clear();
+        foreach (KeyValuePair<string, string> pair in loadedStates)
+            cachedStates[pair.Key] = pair.Value;
         playTime = data.playTime;
 
         // 인벤토리 / UI 가 열린 채로 불러오면 timeScale 0 이 남을 수 있음
         Time.timeScale = 1f;
 
         bool needLoad = !sameScene || (reloadSameScene && canLoadScene);
+
+        // 다른 씬 로드 자동 저장이 대기 중이면 불러온 상태를 덮어쓰지 않게 취소
+        if (sceneAutoSaveRoutine != null)
+        {
+            StopCoroutine(sceneAutoSaveRoutine);
+            sceneAutoSaveRoutine = null;
+        }
+        loadInProgress = true;
+
         if (needLoad)
         {
             pendingLoadSlot = slot;
@@ -289,7 +430,15 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
     private void HandleSceneLoadedForLoad(Scene scene, LoadSceneMode mode)
     {
         SceneManager.sceneLoaded -= HandleSceneLoadedForLoad;
-        StartApply(pendingLoadSlot);
+        try
+        {
+            StartApply(pendingLoadSlot);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"[SaveManager_JCY] 씬 로드 후 복원 시작 실패 (slot {pendingLoadSlot}) : {e}");
+            loadInProgress = false;
+        }
     }
 
     private void StartApply(int slot)
@@ -303,11 +452,45 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
     private IEnumerator ApplyNextFrame(int slot)
     {
         yield return null;
-        ApplyCachedStates();
-        applyRoutine = null;
+
+        bool restored = false;
+        try
+        {
+            ApplyCachedStates();
+            restored = true;
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"[SaveManager_JCY] 불러온 상태 복원 실패 (slot {slot}) : {e}");
+        }
+        finally
+        {
+            applyRoutine = null;
+            loadInProgress = false;
+        }
+
+        if (!restored)
+            yield break;
+
         Debug.Log($"[SaveManager_JCY] 불러오기 완료 (slot {slot})");
-        OnLoaded?.Invoke(slot);
+        try
+        {
+            OnLoaded?.Invoke(slot);
+        }
+        catch (Exception e)
+        {
+            // 불러오기를 기다리던 다른 스크립트에서 난 오류 (불러오기 자체는 끝났음)
+            Debug.LogError($"[SaveManager_JCY] OnLoaded 처리 중 오류 (slot {slot}) : {e}");
+        }
+
+        // 불러오기도 씬 로드라서 복원이 끝난 지금 상태를 AutoSave 에 기록 (게임 시작 때 이어하기도 여기서 저장)
+        bool fromStartup = slot == autoSaveSlot && !startupAutoSaveDone;
+        startupAutoSaveDone = true;
+        if (fromStartup ? autoSaveOnStart : autoSaveOnSceneLoad)
+            AutoSave(fromStartup ? "게임 시작" : "씬 로드(불러오기)");
     }
+
+    private bool startupAutoSaveDone;
 
     /// <summary>캐시에 있는 값을 현재 씬의 ISaveable_JCY 들에게 RestoreOrder 순서대로 적용</summary>
     public void ApplyCachedStates()

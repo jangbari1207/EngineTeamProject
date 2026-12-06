@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -21,7 +22,7 @@ public class QuestIntroTalk_JCY : MonoBehaviour
     [Tooltip("이 독백이 끝나면 완료할 (숨김) 단계")]
     [SerializeField] private QuestStepData introStep;
     [SerializeField] private StartMode startMode = StartMode.TriggerEnter;
-    [Tooltip("순서대로 보여 줄 독백")]
+    [Tooltip("퀘스트 시작 대사 표(QuestStartTalkData)에 이 단계 대사가 없을 때만 쓰는 독백 (표가 우선)")]
     [SerializeField] private TalkTextSO[] lines;
     [SerializeField, Min(0f)] private float delayBetweenLines = 3f;
     [Tooltip("다른 대사창이 닫히길 기다리는 최대 시간(초)")]
@@ -30,6 +31,9 @@ public class QuestIntroTalk_JCY : MonoBehaviour
 
     private bool playerInRange;
     private bool playing;
+
+    /// <summary>이 독백이 맡은 (숨김) 단계</summary>
+    public QuestStepData IntroStep => introStep;
 
     private void Update()
     {
@@ -66,8 +70,9 @@ public class QuestIntroTalk_JCY : MonoBehaviour
     private IEnumerator PlayRoutine()
     {
         TalkManager talkManager = TalkManager.Instance;
+        List<TalkTextSO> talks = GetTalks();
 
-        if (talkManager != null && lines != null && lines.Length > 0)
+        if (talkManager != null && talks.Count > 0)
         {
             // 다른 대사·선택지·멈춤이 끝날 때까지 잠깐 기다린다 (대화를 덮어쓰지 않게)
             float waited = 0f;
@@ -78,32 +83,27 @@ public class QuestIntroTalk_JCY : MonoBehaviour
                 yield return null;
             }
 
-            int last = LastLineIndex();
-            for (int i = 0; i <= last; i++)
-            {
-                if (lines[i] == null)
-                    continue;
-
-                bool isLastLine = i == last;
-                yield return talkManager.ShowTalkRoutine(lines[i], isLastLine);
-
-                if (!isLastLine)
-                    yield return talkManager.WaitForNextLine(delayBetweenLines);
-            }
-
-            yield return talkManager.WaitForNextLine(1.5f);
-            talkManager.CloseTalk();
+            yield return QuestStartTalkPlayer_JCY.PlayTalks(talkManager, talks, delayBetweenLines);
         }
 
         QuestStepUtil_JCY.Complete(introStep);
         playing = false;
     }
 
-    private int LastLineIndex()
+    // 퀘스트 시작 대사 표에 이 단계 대사가 있으면 그걸, 없으면 Lines 칸을 쓴다
+    private List<TalkTextSO> GetTalks()
     {
-        for (int i = lines.Length - 1; i >= 0; i--)
-            if (lines[i] != null)
-                return i;
-        return -1;
+        QuestStartTalkSO_JCY data = QuestStartTalkSO_JCY.Default;
+        if (data != null && data.TryGetTalks(introStep, out List<TalkTextSO> fromTable))
+            return fromTable;
+
+        List<TalkTextSO> result = new List<TalkTextSO>();
+        if (lines != null)
+        {
+            foreach (TalkTextSO line in lines)
+                if (line != null)
+                    result.Add(line);
+        }
+        return result;
     }
 }

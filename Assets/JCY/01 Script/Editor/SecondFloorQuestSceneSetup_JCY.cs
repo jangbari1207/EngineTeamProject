@@ -13,7 +13,7 @@ using UnityEngine;
 // 씬에서 찾지 못한 대상은 Console 에 경고로 알려 준다.
 public static class SecondFloorQuestSceneSetup_JCY
 {
-    private const string StepFolder = "Assets/JCY/01 Script/Quest/QuestData_2floor_Flow";
+    private const string StepFolder = "Assets/JCY/03 SO/QuestData_2floor_Flow";
     private const string TalkFolder = "Assets/JCY/03 SO/TalkText/2Floor";
     private const string RootName = "Quest2F_Flow";
 
@@ -81,7 +81,7 @@ public static class SecondFloorQuestSceneSetup_JCY
                 ample.transform.position, new Vector2(7f, 7f));
         else Warn("Ample 이 없어 Q2_05 를 연결하지 못했습니다.");
 
-        // Q2_07 이상한 벽 (페놀프탈레인)
+        // Q2_07 이상한 벽 (페놀프탈레인): 벽에 뿌린 뒤 눈 변형으로 글자까지 확인해야 완료 (Wait For Text Reveal 기본 켜짐)
         PhenolphthaleinWall_JCY wall = Find<PhenolphthaleinWall_JCY>();
         if (wall != null)
             AddCompleter(root, "07_StrangeWall", Step(steps, "Q2_07"), QuestStepCompleter_JCY.Condition.WallApplied,
