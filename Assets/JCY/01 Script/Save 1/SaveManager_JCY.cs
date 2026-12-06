@@ -291,6 +291,11 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
             return;
         }
 
+        // 층 이동은 이미 플레이 중이라는 뜻. 층 씬에서 바로 플레이하면 SaveManager 가 이 순간 처음 만들어지는데,
+        // 그대로 두면 '게임 시작' 처리로 여겨 새 씬에 아이템을 안 넣거나 시작 창을 띄운다
+        startupLoadHandled = true;
+        startupAutoSaveDone = true;
+
         try
         {
             CaptureSceneToCache();

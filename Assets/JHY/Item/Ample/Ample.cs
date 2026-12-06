@@ -17,9 +17,13 @@ public class Ample : MonoBehaviour, ISaveable_JCY
     [Header("그림 (선택)")]
     [SerializeField] private Image displayImage;     
     [SerializeField] private Sprite beforeSprite;  
-    [SerializeField] private Sprite afterPlainSprite;  
-    [SerializeField] private Sprite afterMatchSprite;  
+    [SerializeField] private Sprite afterPlainSprite;
     [SerializeField, Min(0f)] private float afterHoldTime = 0.8f;
+
+    [Header("성냥 사용 연출 (화면 페이드)")]
+    [SerializeField, Min(0f)] private float fadeInTime = 0.5f;
+    [SerializeField, Min(0f)] private float fadeBlackTime = 0.3f;
+    [SerializeField, Min(0f)] private float fadeOutTime = 0.5f;
 
     [Header("안내 문구 (선택)")]
     [SerializeField] private TMP_Text noticeText;     
@@ -72,16 +76,28 @@ public class Ample : MonoBehaviour, ISaveable_JCY
         InventoryManager.instance.BeginItemRequest(match, OnMatchSelected, OnMatchRequestCanceled);
     }
 
+    // 그림을 바꾸지 않고 화면 페이드를 한 번 재생한다. 아이템 교환은 화면이 어두워진 순간에 한다
     private void OnMatchSelected()
     {
-        choicePanel.SetActive(true);
-        StartCoroutine(ResolveRoutine(afterMatchSprite, () =>
-        {
-            opened = true;
-            InventoryManager.instance.UseItem(match);
-            InventoryManager.instance.AddItem(keyReward, 1);
-            gameObject.SetActive(false);
-        }));
+        busy = true;   // 페이드 중에는 Esc 로 닫거나 다시 열 수 없다
+        SetNotice("");
+        SoundManager.Instance.PlaySFX(SoundId.MatchBurn);
+
+        FadePanel_JCY fade = FindFirstObjectByType<FadePanel_JCY>(FindObjectsInactive.Include);
+        if (fade != null)
+            fade.FadeInOut(fadeInTime, fadeBlackTime, fadeOutTime, FinishMatchOpen);
+        else
+            FinishMatchOpen();
+    }
+
+    private void FinishMatchOpen()
+    {
+        busy = false;
+        ClosePanel();
+        opened = true;
+        InventoryManager.instance.UseItem(match);
+        InventoryManager.instance.AddItem(keyReward, 1);
+        gameObject.SetActive(false);
     }
 
     private void OnMatchRequestCanceled()

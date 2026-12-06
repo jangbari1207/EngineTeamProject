@@ -50,6 +50,7 @@ public static class QuestWalkthroughTest_JCY
 
             var owners = new List<string>();
             if (step.requiredItem != null) owners.Add($"아이템 {step.requiredItem.name}");
+            if (FindGatherOwner(step) != null) owners.Add("판자·사다리·성냥 모으기(PlayerInterecttion)");
             foreach (QuestStepCompleter_JCY c in completers)
                 if (GetField<QuestStepData>(c, "step") == step)
                     owners.Add($"{c.name}({GetField<object>(c, "condition")}){CompleterProblem(c)}");
@@ -224,6 +225,18 @@ public static class QuestWalkthroughTest_JCY
             return;
         }
 
+        // 판자 + 사다리 + 성냥을 모두 가져야 끝나는 단계
+        PlayerInterecttion_JCY gather = FindGatherOwner(step);
+        if (gather != null && InventoryManager.instance != null)
+        {
+            foreach (string field in new[] { "panjaItem", "ladderItem", "matchItem" })
+            {
+                ItemSO need = GetField<ItemSO>(gather, field);
+                if (need != null && !InventoryManager.instance.HasItem(need))
+                    InventoryManager.instance.AddItem(need, 1);
+            }
+        }
+
         foreach (QuestStepCompleter_JCY c in UnityEngine.Object.FindObjectsByType<QuestStepCompleter_JCY>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
             if (GetField<QuestStepData>(c, "step") != step) continue;
@@ -257,6 +270,13 @@ public static class QuestWalkthroughTest_JCY
         foreach (QuestIntroTalk_JCY intro in UnityEngine.Object.FindObjectsByType<QuestIntroTalk_JCY>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             if (intro.IntroStep == step && intro.TryGetComponent(out Collider2D col) && col.isTrigger)
                 MovePlayerTo(col.bounds.center);
+    }
+
+    // 이 단계를 아이템 모으기로 완료시키는 PlayerInterecttion_JCY (없으면 null)
+    private static PlayerInterecttion_JCY FindGatherOwner(QuestStepData step)
+    {
+        PlayerInterecttion_JCY player = UnityEngine.Object.FindFirstObjectByType<PlayerInterecttion_JCY>(FindObjectsInactive.Include);
+        return player != null && GetField<QuestStepData>(player, "panjaAndLadderQuest") == step ? player : null;
     }
 
     private static void UnlockDoor(Door_JCY door)

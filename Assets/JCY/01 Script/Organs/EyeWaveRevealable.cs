@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -83,6 +84,12 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     [Tooltip("비워두면 자식에서 TextMeshPro를 자동으로 찾는다")]
     [SerializeField] private TMP_Text childText;
 
+    // 숨겨진 상호작용 오브젝트: 안 보일 때는 Default, 이만큼 드러난 동안에만 Object 레이어 (상호작용 가능)
+    private const float InteractableRevealAmount = 0.1f;
+    private readonly List<GameObject> interactTargets = new List<GameObject>();
+    private int shownLayer;
+    private int hiddenLayer;
+
     private SpriteRenderer spriteRenderer;
     private Color restingColor;
     private Color textRestingColor;
@@ -162,8 +169,34 @@ public sealed class EyeWaveRevealable : MonoBehaviour
                 CreateTextHaze();
             CreateOutlineLayer();
         }
+        if (hideUntilDetected)
+            CollectInteractTargets();
         revealAmount = 0f;
         ApplyReveal(revealAmount);
+    }
+
+    // PlayerInterecttion_JCY 는 Object 레이어의 콜라이더만 찾으므로, 상호작용이 달린 콜라이더만 레이어를 바꾼다
+    private void CollectInteractTargets()
+    {
+        shownLayer = LayerMask.NameToLayer("Object");
+        hiddenLayer = LayerMask.NameToLayer("Default");
+        if (shownLayer < 0) return;
+
+        foreach (Collider2D col in GetComponentsInChildren<Collider2D>(true))
+        {
+            if (col.TryGetComponent(out IObject_JCY _) || col.TryGetComponent(out IObjectDescription_JCY _))
+                interactTargets.Add(col.gameObject);
+        }
+    }
+
+    private void UpdateInteractLayer(float amount)
+    {
+        int layer = amount > InteractableRevealAmount ? shownLayer : hiddenLayer;
+        foreach (GameObject target in interactTargets)
+        {
+            if (target != null && target.layer != layer)
+                target.layer = layer;
+        }
     }
 
     // 본체 위에 파란 흑백 그림을 덮고, 뒤에는 조금씩 크게 복사한 층을 깔아 흐릿하게 번지게 한다
@@ -411,6 +444,7 @@ public sealed class EyeWaveRevealable : MonoBehaviour
 
         ApplyGlow(amount, brightness, time);
         ApplyIdleOutline(amount, time);
+        UpdateInteractLayer(amount);
     }
 
     // 감지 전 테두리: 감지될수록(amount → 1) 사라지고 본래 형광 연출로 넘어간다

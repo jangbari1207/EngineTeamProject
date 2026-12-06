@@ -26,6 +26,7 @@ public enum SoundId
     AmpouleBreak = 40,    // 앰플(유리병) 깨질 때
     FrameFall = 41,       // 액자가 떨어질 때
     LadderPlace = 42,     // 사다리를 설치할 때 (나무 내려놓는 소리)
+    MatchBurn = 43,       // 성냥을 긋고 불꽃이 타들어가는 소리
 
     // 장기
     EyePulse = 50,        // 눈 파동이 퍼질 때 (단발성 띵)

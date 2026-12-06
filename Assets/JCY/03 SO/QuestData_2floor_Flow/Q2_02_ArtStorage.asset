@@ -18,7 +18,7 @@ MonoBehaviour:
   goal: "창고에서 사다리를 챙긴다."
   transformationNote: ""
   npcDialogue: ""
-  requiredItem: {fileID: 11400000, guid: 062f9a6761bf3a847938262a571e5c82, type: 2}
+  requiredItem: {fileID: 0}
   turnOnIds: 
   - Panja
   turnOffIds: []
