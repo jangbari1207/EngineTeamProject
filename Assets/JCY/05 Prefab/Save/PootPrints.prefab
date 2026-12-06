@@ -194,8 +194,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -385,8 +385,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -581,8 +581,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -772,8 +772,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -963,8 +963,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -1149,8 +1149,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -1340,8 +1340,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -1531,8 +1531,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -1722,8 +1722,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -1913,8 +1913,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -2109,8 +2109,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -2300,8 +2300,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -2491,8 +2491,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -2677,8 +2677,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -2868,8 +2868,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -3059,8 +3059,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -3250,8 +3250,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -3441,8 +3441,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -3632,8 +3632,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -3823,8 +3823,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -4014,8 +4014,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -4205,8 +4205,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -4396,8 +4396,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -4587,8 +4587,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -4783,8 +4783,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -4974,8 +4974,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -5160,8 +5160,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -5351,8 +5351,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -5547,8 +5547,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -5738,8 +5738,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -5924,8 +5924,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -6120,8 +6120,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -6311,8 +6311,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -6497,8 +6497,8 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24

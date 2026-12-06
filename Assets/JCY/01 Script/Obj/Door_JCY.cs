@@ -51,6 +51,8 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
     [Header("특정 퀘스트 동안 임시로 잠김")]
     [Tooltip("지금 진행 중인 퀘스트가 이 목록에 있으면 잠긴 문처럼 열리지 않는다. 퀘스트가 넘어가면 다시 열린다.\n연결된 도착 문(_endDoor)에 넣어도 이 문까지 같이 잠긴다")]
     [SerializeField] private QuestStepData[] tempLockQuests;
+    [Tooltip("이 목록의 퀘스트를 끝낼 때까지 잠긴다 (그 퀘스트 전에도, 진행 중에도). 끝나면 열린다")]
+    [SerializeField] private QuestStepData[] lockUntilDoneQuests;
     [Tooltip("임시로 잠겼을 때 대사. 비우면 기본 대사(필리아 - 이 문은 잠겨있는 것 같아)")]
     [SerializeField] private TalkTextSO tempLockTalkText;
 
@@ -284,7 +286,32 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
 
     /// <summary>지금 퀘스트 때문에 임시로 잠겨 있는지 (이 문 또는 연결된 도착 문의 목록 기준)</summary>
     public bool IsTempLocked =>
-        IsCurrentQuestIn(tempLockQuests) || (_endDoor != null && IsCurrentQuestIn(_endDoor.tempLockQuests));
+        OwnTempLocked || (_endDoor != null && _endDoor.OwnTempLocked);
+
+    // 이 문 자신의 목록만 본 임시 잠금
+    private bool OwnTempLocked => IsCurrentQuestIn(tempLockQuests) || IsNotDoneYet(lockUntilDoneQuests);
+
+    // 목록 중 하나라도 아직 끝나지 않았으면 true (퀘스트가 단계 목록에 없으면 무시)
+    private static bool IsNotDoneYet(QuestStepData[] quests)
+    {
+        if (quests == null || quests.Length == 0)
+            return false;
+
+        QuestManager manager = QuestManager.instance;
+        if (manager == null || manager.steps == null)
+            return false;
+
+        foreach (QuestStepData quest in quests)
+        {
+            if (quest == null)
+                continue;
+
+            int index = manager.steps.IndexOf(quest);
+            if (index >= 0 && manager.currentStep <= index)
+                return true;
+        }
+        return false;
+    }
 
     private static bool IsCurrentQuestIn(QuestStepData[] quests)
     {
@@ -315,7 +342,7 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         PlayLockedSound();
 
         TalkTextSO talk = tempLockTalkText;
-        if (talk == null && _endDoor != null && IsCurrentQuestIn(_endDoor.tempLockQuests))
+        if (talk == null && _endDoor != null && _endDoor.OwnTempLocked)
             talk = _endDoor.tempLockTalkText;
 
         if (TalkManager.Instance != null)

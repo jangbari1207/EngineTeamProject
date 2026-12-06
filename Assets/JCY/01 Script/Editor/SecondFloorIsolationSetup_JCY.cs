@@ -7,22 +7,24 @@ using UnityEngine;
 
 // Tools > JCY > 2층 격리 복도 연결
 // 열린 2층 씬(Second_Floor_tileArt_JCY)에 "미술관 → 격리 복도" 구간을 연결한다. 여러 번 눌러도 안전하다.
-//  1) QuestManager 단계: Quest_03(격리 복도로 나가보자) 뒤에 Quest_03_1(사다리를 놓아 건너가자)을 끼워 넣는다
-//  2) 판자 + 사다리 + 성냥을 모두 챙기면 Quest_02 가 끝나도록 PlayerInterecttion 에 성냥을 연결한다
-//  3) Quest_02 동안 미술관 문(Art_Door*)은 임시 잠금 → "아직 더 챙길 게 남아있는 것 같아." 독백
-//  4) 격리 복도 끊긴 길 근처에 도착하면 독백("뛰어 넘어가기엔 거리가 너무 멀어..") 후 Quest_03 완료,
-//     사다리를 놓아 끊긴 길이 사라지면 Quest_03_1 완료
+//  1) QuestManager 단계: Q2_03_BridgeIntro(끊긴 복도 도착) 뒤에 Q2_04_CrossBridge(사다리로 건너기)를 끼워 넣는다
+//  2) 판자 + 사다리 + 성냥을 모두 챙기면 Q2_02_ArtStorage 가 끝나도록 PlayerInterecttion 에 성냥을 연결한다
+//  3) Q2_02_ArtStorage 동안 미술관 문(Art_Door*)은 임시 잠금 → "아직 더 챙길 게 남아있는 것 같아." 독백
+//  4) 격리 복도 끊긴 길 근처에 도착하면 독백("뛰어 넘어가기엔 거리가 너무 멀어..") 후 Q2_03_BridgeIntro 완료,
+//     사다리를 놓아 끊긴 길이 사라지면 Q2_04_CrossBridge 완료
 //  5) 사다리를 놓은 뒤에도 사다리 폭만큼만 지나갈 수 있게, 사다리 위아래에 막는 콜라이더를 만든다
 //  6) 아이템 독백(ItemTalk_JCY)을 판자 / 사다리 / 성냥 / 페놀프탈레인 / 약품 벽 / 빈 기록지에 붙인다
 public static class SecondFloorIsolationSetup_JCY
 {
-    private const string StepFolder = "Assets/JCY/01 Script/Quest/QuestData_2floor";
+    private const string StepFolder = "Assets/JCY/01 Script/Quest/QuestData_2floor_Flow";
     private const string TalkFolder = "Assets/JCY/03 SO/TalkText/2Floor";
     private const string FlowName = "Q2_IsolationFlow";
     private const string BlockerName = "ChasmBlocker";
 
-    // 사다리를 지나는 폭(캐릭터 콜라이더 높이 1 보다 조금 넉넉하게). 사다리 그림 중심 기준 위아래 절반씩
-    private const float WalkHalfHeight = 0.6f;
+    // 사다리를 놓은 뒤 플레이어가 지나갈 수 있는 길의 높이 범위 (끊긴 길 위치 기준 y).
+    // 캐릭터 콜라이더 높이(1)보다 넉넉하게 열고, 몸통이 사다리 위로 오도록 위쪽으로 조금 올려 둔다
+    private const float WalkMinY = -0.3f;
+    private const float WalkMaxY = 1.5f;
 
     private static readonly StringBuilder Report = new StringBuilder();
     private static int _warnings;
@@ -40,12 +42,12 @@ public static class SecondFloorIsolationSetup_JCY
             return;
         }
 
-        QuestStepData q02 = LoadStep("Quest_02");
-        QuestStepData q03 = LoadStep("Quest_03");
-        QuestStepData q031 = LoadStep("Quest_03_1");
+        QuestStepData q02 = LoadStep("Q2_02_ArtStorage");
+        QuestStepData q03 = LoadStep("Q2_03_BridgeIntro");
+        QuestStepData q031 = LoadStep("Q2_04_CrossBridge");
         if (q02 == null || q03 == null || q031 == null)
         {
-            EditorUtility.DisplayDialog("2층 격리 복도 연결", $"{StepFolder} 에서 Quest_02 / Quest_03 / Quest_03_1 을 찾지 못했습니다.", "확인");
+            EditorUtility.DisplayDialog("2층 격리 복도 연결", $"{StepFolder} 에서 Q2_02_ArtStorage / Q2_03_BridgeIntro / Q2_04_CrossBridge 를 찾지 못했습니다.", "확인");
             return;
         }
 
@@ -78,21 +80,21 @@ public static class SecondFloorIsolationSetup_JCY
 
         if (manager.steps.Contains(q031))
         {
-            Log("Quest_03_1 은 이미 단계 목록에 있음");
+            Log("Q2_04_CrossBridge 은 이미 단계 목록에 있음");
             return;
         }
 
         int index = manager.steps.IndexOf(q03);
         if (index < 0)
         {
-            Warn("QuestManager 단계 목록에 Quest_03 이 없어 Quest_03_1 을 넣지 못했습니다.");
+            Warn("QuestManager 단계 목록에 Q2_03_BridgeIntro 이 없어 Q2_04_CrossBridge 을 넣지 못했습니다.");
             return;
         }
 
         Undo.RecordObject(manager, "2층 격리 복도 연결");
         manager.steps.Insert(index + 1, q031);
         EditorUtility.SetDirty(manager);
-        Log($"단계 목록 {index + 1}번 자리에 Quest_03_1 추가");
+        Log($"단계 목록 {index + 1}번 자리에 Q2_04_CrossBridge 추가");
     }
 
     // ───────── 2) 판자 + 사다리 + 성냥 ─────────
@@ -109,12 +111,12 @@ public static class SecondFloorIsolationSetup_JCY
 
         SerializedObject so = new SerializedObject(player);
         so.FindProperty("matchItem").objectReferenceValue = match;
-        // 판자·사다리 신호가 Quest_02 에서 오도록 (이미 그렇게 연결돼 있으면 그대로)
+        // 판자·사다리 신호가 Q2_02_ArtStorage 에서 오도록 (이미 그렇게 연결돼 있으면 그대로)
         SerializedProperty quest = so.FindProperty("panjaAndLadderQuest");
         if (quest.objectReferenceValue == null)
             quest.objectReferenceValue = q02;
         so.ApplyModifiedProperties();
-        Log("판자 + 사다리 + 성냥을 모두 가지면 Quest_02 완료");
+        Log("판자 + 사다리 + 성냥을 모두 가지면 Q2_02_ArtStorage 완료");
     }
 
     // ───────── 3) 미술관 문 임시 잠금 ─────────
@@ -141,7 +143,7 @@ public static class SecondFloorIsolationSetup_JCY
         }
 
         if (count == 0) Warn("이름이 Art_Door 로 시작하는 문을 찾지 못했습니다.");
-        else Log($"미술관 문 {count}개: Quest_02 동안 임시 잠금 + 독백");
+        else Log($"미술관 문 {count}개: Q2_02_ArtStorage 동안 임시 잠금 + 독백");
     }
 
     // ───────── 4) 격리 복도 도착 독백 / 단계 완료 ─────────
@@ -186,7 +188,7 @@ public static class SecondFloorIsolationSetup_JCY
         compSo.FindProperty("target").objectReferenceValue = cutRoad.gameObject;
         compSo.ApplyModifiedPropertiesWithoutUndo();
 
-        Log($"{FlowName}: 도착하면 독백 후 Quest_03 완료, 사다리를 놓으면 Quest_03_1 완료");
+        Log($"{FlowName}: 도착하면 독백 후 Q2_03_BridgeIntro 완료, 사다리를 놓으면 Q2_04_CrossBridge 완료");
     }
 
     // ───────── 5) 사다리 폭만큼만 지나가기 ─────────
@@ -194,6 +196,7 @@ public static class SecondFloorIsolationSetup_JCY
     // 끊긴 길 오브젝트는 사다리를 놓으면 통째로 꺼져서(자식 콜라이더 포함) 구덩이 전체가 걸어 다닐 수 있게 된다.
     // 그래서 꺼지지 않는 별도 오브젝트에, 사다리 위·아래 구덩이를 막는 콜라이더를 둔다.
     // 구덩이 범위(씬 값): 끊긴 길 위치 기준 x +0.7 ~ +5.7, y -2.7 ~ +2.4 / 사다리 그림 중심은 끊긴 길 위치
+    // 지나가는 길은 y WalkMinY ~ WalkMaxY (위아래 막이 그 바깥을 막는다)
     private static void SetupLadderWalkway(CutRoadForLadder cutRoad)
     {
         GameObject old = GameObject.Find(BlockerName);
@@ -207,10 +210,13 @@ public static class SecondFloorIsolationSetup_JCY
         const float left = 0.7f;
         const float width = 5.0f;
 
-        AddBlocker(go, new Vector2(left + width / 2f, (WalkHalfHeight + 2.4f) / 2f), new Vector2(width, 2.4f - WalkHalfHeight));
-        AddBlocker(go, new Vector2(left + width / 2f, -(WalkHalfHeight + 2.7f) / 2f), new Vector2(width, 2.7f - WalkHalfHeight));
+        const float holeTop = 2.4f;
+        const float holeBottom = -2.7f;
 
-        Log($"{BlockerName}: 사다리 위아래 구덩이를 막음 (지나가는 폭 {WalkHalfHeight * 2f}) — 위치·크기는 씬에서 조절");
+        AddBlocker(go, new Vector2(left + width / 2f, (WalkMaxY + holeTop) / 2f), new Vector2(width, holeTop - WalkMaxY));
+        AddBlocker(go, new Vector2(left + width / 2f, (holeBottom + WalkMinY) / 2f), new Vector2(width, WalkMinY - holeBottom));
+
+        Log($"{BlockerName}: 사다리 위아래 구덩이를 막음 (지나가는 길 y {WalkMinY} ~ {WalkMaxY}) — 위치·크기는 씬에서 조절");
     }
 
     private static void AddBlocker(GameObject go, Vector2 offset, Vector2 size)
