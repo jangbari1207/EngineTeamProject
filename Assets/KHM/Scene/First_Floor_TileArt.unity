@@ -20664,37 +20664,36 @@ MonoBehaviour:
   segments:
   - label: "\uBA54\uC778\uD640 (\u2192 Hoal_Door_2)"
     points:
-    - {x: 8.09, y: 3.43}
-    - {x: 3.5, y: 2.5}
-    - {x: -1.5, y: 2.5}
-    - {x: -2.5, y: 4.5}
-  - label: "\uCE74\uD398 (\u2192 Door_Cafe2)"
+    - {x: 7.9, y: 2.9}
+    - {x: 3, y: 0.6}
+    - {x: 3.5, y: -2.4}
+    - {x: 9.5, y: -2.6}
+  - label: "\uBA54\uC778\uD640 (\u2192 Hoal_Door_2)"
     points:
-    - {x: -24.5, y: -0.5}
-    - {x: -25.5, y: 19.5}
-  - label: "Way \uBCF5\uB3C4 (\u2192 Door_Geust_2)"
+    - {x: 30.8, y: -22.1}
+    - {x: 36.7, y: -22}
+    - {x: 36.8, y: -11.4}
+    - {x: 32, y: -7}
+  - label: "\uBA54\uC778\uD640 (\u2192 Hoal_Door_2)"
     points:
-    - {x: -10.5, y: 23.5}
-    - {x: 2.5, y: 23.5}
-    - {x: 2.5, y: 31.5}
-  - label: "\uC548\uCABD \uBCF5\uB3C4 (Door_Geust_2 (1) \u2192 Door_Geust_2 (4))"
+    - {x: 32.5, y: 7.9}
+    - {x: 32.1, y: 17.6}
+  - label: "\uBA54\uC778\uD640 (\u2192 Hoal_Door_2)"
     points:
-    - {x: 2.5, y: 42.5}
-    - {x: 5.5, y: 44.5}
-    - {x: 16.5, y: 45.5}
-    - {x: 16.5, y: 52.5}
-    - {x: 29.5, y: 52.5}
-  - label: "Guest (3) \uBC29 (\u2192 Door_Cafe2 (5))"
+    - {x: 16.8, y: 23}
+    - {x: 3.5, y: 22.9}
+    - {x: 3, y: 31.9}
+  - label: "\uBA54\uC778\uD640 (\u2192 Hoal_Door_2)"
     points:
-    - {x: 34.5, y: 83.5}
-    - {x: 37.5, y: 86.5}
-    - {x: 41.5, y: 86.5}
-  - label: "\uCC3D\uACE0 Guest (4) (\u2192 LampDesk)"
+    - {x: 3.1, y: 43.5}
+    - {x: 15.7, y: 45.3}
+  - label: "\uBA54\uC778\uD640 (\u2192 Hoal_Door_2)"
     points:
-    - {x: 61.5, y: 85.5}
-    - {x: 67.5, y: 85.5}
-    - {x: 70.5, y: 82.5}
-    - {x: 71.5, y: 82.5}
+    - {x: 16, y: 49.1}
+    - {x: 16.3, y: 52.2}
+    - {x: 27, y: 51.8}
+    - {x: 27.1, y: 41.4}
+    - {x: 36.5, y: 41.9}
   stepDistance: 1.1
   footprintScale: 1
   angleOffset: -90
@@ -95160,6 +95159,11 @@ MonoBehaviour:
   chaseBgm: {fileID: 8300000, guid: a0ca5e827dbf070489afa9e925d3408b, type: 3}
   chaseBgmVolume: 0.7
   bgmFadeTime: 1
+  playerEye: {fileID: 0}
+  lightShrinkDelay: 2
+  lightShrinkDuration: 1
+  chaseLightRadius: 3
+  chaseSpeed: 4.3
 --- !u!1 &1787217655
 GameObject:
   m_ObjectHideFlags: 0

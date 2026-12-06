@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class ButlerMonsterChase : MonoBehaviour
 {
@@ -26,7 +27,11 @@ public class ButlerMonsterChase : MonoBehaviour
     [Header("추격 중 시야 / 적 속도 (추격이 끝나면 원래대로)")]
     [Tooltip("비우면 씬에서 찾음")]
     public Eye_JCY playerEye;
-    [Tooltip("컷신이 끝난 뒤부터 추격이 끝날 때까지 플레이어 빛 반경")]
+    [Tooltip("변신이 끝나고 이 시간(초)이 지나면 플레이어 빛 반경이 줄어든다")]
+    public float lightShrinkDelay = 2f;
+    [Tooltip("빛 반경이 줄어드는 데 걸리는 시간 (초)")]
+    public float lightShrinkDuration = 1f;
+    [Tooltip("줄어든 뒤 추격이 끝날 때까지 플레이어 빛 반경")]
     public float chaseLightRadius = 3f;
     [Tooltip("이 추격전 동안의 적 추격 속도")]
     public float chaseSpeed = 4.3f;
@@ -56,7 +61,8 @@ public class ButlerMonsterChase : MonoBehaviour
         butler.gameObject.SetActive(false);
 
         if (playerEye == null) playerEye = FindFirstObjectByType<Eye_JCY>();
-        if (playerEye != null) playerEye.OverrideStoryLightRadius(chaseLightRadius);
+        if (playerEye != null) HoldCutsceneLight();
+        if (playerEye != null) StartCoroutine(ShrinkLight());
 
         Vector3 pos = EnemyEmergeFx.EnemyPositionFromFeet(director.enemy, feet);
         StartCoroutine(ChaseAfterDelay(pos));
@@ -102,13 +108,49 @@ public class ButlerMonsterChase : MonoBehaviour
             StartCoroutine(PlayChaseBgm());
     }
 
+    private bool _lightHeld;
+    private float _normalIntensity;
+
+    // 컷신이 끝날 때의 빛을 그대로 이어받아 갑자기 넓어지지 않게 한다
+    private void HoldCutsceneLight()
+    {
+        ButlerDeathCutscene_JCY cutscene = GetComponent<ButlerDeathCutscene_JCY>();
+        Light2D storyLight = playerEye.StoryLight;
+        if (cutscene == null || !cutscene.HasEndLight || storyLight == null) return;
+
+        _lightHeld = true;
+        _normalIntensity = storyLight.intensity;
+        playerEye.OverrideStoryLightRadius(cutscene.EndLightRadius);
+        storyLight.intensity = cutscene.EndLightIntensity;
+    }
+
+    private IEnumerator ShrinkLight()
+    {
+        yield return new WaitForSeconds(lightShrinkDelay);
+
+        Light2D storyLight = playerEye.StoryLight;
+        if (storyLight == null) yield break;
+        float from = storyLight.pointLightOuterRadius;
+        for (float t = 0f; t < lightShrinkDuration; t += Time.deltaTime)
+        {
+            playerEye.OverrideStoryLightRadius(Mathf.Lerp(from, chaseLightRadius, t / lightShrinkDuration));
+            yield return null;
+        }
+        playerEye.OverrideStoryLightRadius(chaseLightRadius);
+    }
+
     private IEnumerator RestoreAfterChase(Enemy enemy, float normalSpeed)
     {
         while (director.IsChasing)
             yield return null;
 
         enemy.chaseSpeed = normalSpeed;
-        if (playerEye != null) playerEye.RestoreStoryLightRadius();
+        if (playerEye != null)
+        {
+            playerEye.RestoreStoryLightRadius();
+            if (_lightHeld && playerEye.StoryLight != null)
+                playerEye.StoryLight.intensity = _normalIntensity;
+        }
     }
 
     private IEnumerator PlayChaseBgm()

@@ -5,7 +5,7 @@ using UnityEngine;
 // 눈 변형 파동에만 보이는 발자국 길.
 // segments 의 점들을 이은 선을 따라 stepDistance 마다 발자국을 찍는다.
 // 문으로 순간이동하는 곳은 구간(segment)을 나눠서 적는다 (구간 사이에는 발자국을 잇지 않음).
-// 점 위치는 Scene 뷰에서 이 오브젝트를 선택하면 노란 선으로 보인다.
+// 이 오브젝트를 선택하면 Scene 뷰에 점(노란 원)과 발자국이 찍힐 자리(하늘색)가 보이고, 점을 마우스로 끌어 옮길 수 있다.
 public class EyeFootprintTrail : MonoBehaviour
 {
     [Serializable]
@@ -42,7 +42,16 @@ public class EyeFootprintTrail : MonoBehaviour
     public void Spawn()
     {
         Clear();
-        if (footprintSprite == null || segments == null)
+        if (footprintSprite == null)
+            return;
+
+        ForEachStep(CreateFootprint);
+    }
+
+    // 선을 따라 stepDistance 마다 (위치, 방향) 을 넘겨준다
+    private void ForEachStep(Action<Vector2, Vector2> onStep)
+    {
+        if (segments == null)
             return;
 
         foreach (Segment segment in segments)
@@ -63,7 +72,7 @@ public class EyeFootprintTrail : MonoBehaviour
                 float t = carried;
                 while (t <= length)
                 {
-                    CreateFootprint(a + dir * t, dir);
+                    onStep(a + dir * t, dir);
                     t += stepDistance;
                 }
                 carried = t - length;
@@ -118,5 +127,14 @@ public class EyeFootprintTrail : MonoBehaviour
                     Gizmos.DrawLine(segment.points[i], segment.points[i + 1]);
             }
         }
+
+        // 발자국이 찍힐 자리 미리보기
+        Gizmos.color = new Color(0.3f, 0.85f, 1f, 0.9f);
+        ForEachStep((pos, dir) =>
+        {
+            Vector2 side = new Vector2(-dir.y, dir.x) * 0.15f;
+            Gizmos.DrawLine(pos - side, pos + side);
+            Gizmos.DrawLine(pos, pos + dir * 0.3f);
+        });
     }
 }
