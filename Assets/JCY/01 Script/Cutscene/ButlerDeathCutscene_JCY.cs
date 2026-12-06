@@ -89,6 +89,13 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     private RigidbodyConstraints2D savedConstraints;
 
     public bool IsPlaying => isPlaying;
+    public static bool AnyPlaying { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        AnyPlaying = false;
+    }
 
     private void Reset()
     {
@@ -127,6 +134,7 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
             yield break;
 
         isPlaying = true;
+        AnyPlaying = true;
         BeginCutscene();
         AttachButlerWalkAnim();
 
@@ -195,6 +203,7 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
             RestoreSceneLights();
 
         isPlaying = false;
+        AnyPlaying = false;
 
         if (respawnStorageCandle)
         {
@@ -241,9 +250,19 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     // 들고 있던 촛불도 꺼진 것으로 보고 인벤토리에서 하나 뺀다
     private void RemoveCandleFromInventory()
     {
+        ItemSlot slot = FindCandleSlot();
+        if (slot == null)
+            return;
+
+        slot.RemoveOne();
+        InventoryManager.instance.RefreshSlotVisuals();
+    }
+
+    private ItemSlot FindCandleSlot()
+    {
         InventoryManager inventory = InventoryManager.instance;
         if (inventory == null || inventory.itemSlot == null)
-            return;
+            return null;
 
         foreach (ItemSlot slot in inventory.itemSlot)
         {
@@ -253,13 +272,10 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
             bool isCandle = candleItem != null
                 ? slot.itemData == candleItem
                 : !string.IsNullOrWhiteSpace(candleItemName) && slot.itemData.itemName == candleItemName;
-            if (!isCandle)
-                continue;
-
-            slot.RemoveOne();
-            inventory.RefreshSlotVisuals();
-            return;
+            if (isCandle)
+                return slot;
         }
+        return null;
     }
 
     private IEnumerator RespawnStorageCandleAfterDelay()
@@ -500,6 +516,49 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
     {
         if (notification is CutsceneTalkMarker_JCY talk && talk.line != null)
             StartCoroutine(TalkRoutine(talk));
+        else if (notification is CutsceneNoteMarker_JCY note)
+            StartCoroutine(NoteRoutine(note));
+    }
+
+    // 노트를 주고 대답한 뒤, 플레이어가 인벤토리에서 노트를 열었다 닫을 때까지 타임라인을 멈춘다
+    private IEnumerator NoteRoutine(CutsceneNoteMarker_JCY marker)
+    {
+        runningTalkCount++;
+        SetTimelineSpeed(0);
+
+        InventoryManager inventory = InventoryManager.instance;
+        LetterItemSO_JCY note = marker.note;
+        if (note != null && inventory != null && !inventory.HasItem(note))
+        {
+            if (inventory.AddItem(note, 1) > 0)
+                Debug.LogWarning("집사 사망 컷신: 인벤토리가 가득 차서 노트를 넣지 못했습니다.", this);
+        }
+
+        TalkManager talkManager = TalkManager.Instance;
+        if (talkManager != null && marker.replyLine != null)
+        {
+            yield return talkManager.ShowTalkRoutine(marker.replyLine, true);
+            yield return talkManager.WaitForNextLine(marker.replyHoldTime);
+            talkManager.CloseTalk();
+        }
+
+        bool canRead = note != null && inventory != null && inventory.HasItem(note) &&
+                       FindFirstObjectByType<LetterUI_JCY>(FindObjectsInactive.Include) != null;
+        if (canRead)
+        {
+            while (LetterUI_JCY.CurrentLetter != note)
+                yield return null;
+            while (LetterUI_JCY.IsOpen)
+                yield return null;
+            if (marker.waitInventoryClosed)
+                while (inventory != null && inventory.IsMenuOpen)
+                    yield return null;
+        }
+        else
+            Debug.LogWarning("집사 사망 컷신: 노트를 읽을 수 없어(노트/인벤토리/편지 화면 없음) 기다리지 않고 넘어갑니다.", this);
+
+        SetTimelineSpeed(1);
+        runningTalkCount--;
     }
 
     private IEnumerator TalkRoutine(CutsceneTalkMarker_JCY talk)
@@ -538,6 +597,7 @@ public class ButlerDeathCutscene_JCY : MonoBehaviour, INotificationReceiver
         {
             EndCutscene();
             isPlaying = false;
+            AnyPlaying = false;
         }
         runningTalkCount = 0;
     }
