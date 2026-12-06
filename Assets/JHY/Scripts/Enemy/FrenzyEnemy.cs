@@ -58,10 +58,11 @@ public class FrenzyEnemy : Enemy
         _home = pos;
         _lostTrack = false;           
     }
-    public void SetPatrolPoints(Transform[] points)
+    // startIndex: 처음 향할 점 (소환된 점의 다음 번호부터 순환하도록 RoomAppear가 넘겨 준다)
+    public void SetPatrolPoints(Transform[] points, int startIndex = 0)
     {
         patrolPoints = points != null ? points : new Transform[0];
-        _patrolIndex = 0;
+        _patrolIndex = patrolPoints.Length > 0 ? startIndex % patrolPoints.Length : 0;
     }
     public bool SeesPlayer()
     {
@@ -75,7 +76,16 @@ public class FrenzyEnemy : Enemy
     public void Patrol()
     {
         Vector2 dest = _home;
-        if (patrolPoints.Length > 0) dest = patrolPoints[_patrolIndex].position;
+        if (patrolPoints.Length > 0)
+        {
+            Transform target = patrolPoints[_patrolIndex];
+            if (target == null)   // 빈 점은 건너뛴다
+            {
+                _patrolIndex = (_patrolIndex + 1) % patrolPoints.Length;
+                return;
+            }
+            dest = target.position;
+        }
 
         // 칸 중앙이 아니라 찍은 좌표 그대로 직선으로 이동한다
         Vector3 exact = new Vector3(dest.x, dest.y, transform.position.z);

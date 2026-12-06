@@ -110,6 +110,16 @@ public abstract class IOrgansEffects_JCY : MonoBehaviour, ISaveable_JCY
         CheckExhausted(this);
     }
 
+    public static void DamageSharedStamina(float amount)
+    {
+        if (s_exhausted || amount <= 0f)
+            return;
+
+        s_stamina = Mathf.Clamp(s_stamina - amount, 0f, SharedMaxStamina);
+        Debug.Log($"피해 → 공용 기력 -{amount:0} (남은 기력 {s_stamina:0.0})");
+        CheckExhausted(s_organs.Count > 0 ? s_organs[0] : null);   
+    }
+
     private static void CheckExhausted(IOrgansEffects_JCY cause)
     {
         if (s_exhausted || s_stamina > 0f)
