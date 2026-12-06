@@ -11,6 +11,8 @@ public class OragansManager_JCY : MonoBehaviour
     [Header("눈 변형 해금")]
     [Tooltip("이 노트를 읽어야 눈 변형(Q)을 쓸 수 있다. 비우면 처음부터 쓸 수 있다")]
     [SerializeField] private LetterItemSO_JCY eyeUnlockNote;
+    [Tooltip("눈 변형이 해금될 때 같이 켜지는 오브젝트 (기력 HUD 등). 해금 전에는 꺼 둔다")]
+    [SerializeField] private GameObject[] showOnEyeUnlock;
 
     private bool eyeUnlocked;
 
@@ -22,6 +24,23 @@ public class OragansManager_JCY : MonoBehaviour
             return;
         eyeUnlocked = true;
         Debug.Log("[OragansManager_JCY] 눈 변형 해금", this);
+        RefreshUnlockObjects();
+    }
+
+    private void Start()
+    {
+        RefreshUnlockObjects();
+    }
+
+    private void RefreshUnlockObjects()
+    {
+        if (showOnEyeUnlock == null)
+            return;
+
+        bool show = EyeUnlocked;
+        foreach (GameObject target in showOnEyeUnlock)
+            if (target != null && target.activeSelf != show)
+                target.SetActive(show);
     }
 
     private void OnEnable()
@@ -40,7 +59,6 @@ public class OragansManager_JCY : MonoBehaviour
             UnlockEye();
     }
 
-    // 불러오기 등으로 노트를 이미 가지고 있으면 해금 (컷신 중에는 노트를 읽어야만 해금)
     private bool TryUnlockEye()
     {
         if (EyeUnlocked)
@@ -60,6 +78,9 @@ public class OragansManager_JCY : MonoBehaviour
     private void Update()
     {
         IOrgansEffects_JCY.TickSharedStamina(Time.deltaTime);
+
+        if (!EyeUnlocked)
+            TryUnlockEye();
 
         if (Keyboard.current == null)
             return;

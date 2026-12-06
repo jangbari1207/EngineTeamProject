@@ -36,9 +36,29 @@ public class ButlerMonsterChase : MonoBehaviour
     [Tooltip("이 추격전 동안의 적 추격 속도")]
     public float chaseSpeed = 4.3f;
 
+    [Header("추격이 끝나면")]
+    [Tooltip("추격이 끝나면 이 컷신들이 끈 저택 조명을 다시 켠다")]
+    public ButlerDeathCutscene_JCY[] restoreLightsCutscenes;
+    [Tooltip("추격이 끝나면 돌아갈 BGM. 비우면 저택 기본 BGM")]
+    public SoundSO afterChaseBgm;
+
     private Vector3 _lastFeet;
     private bool _hasFeet;
     private bool _started;
+    private bool _chasing;
+    private Coroutine _shrinkRoutine;
+    private Collider2D _endArea;
+
+    private void Update()
+    {
+        if (!_chasing || endRoom == null || director == null || !director.IsChasing) return;
+        if (_endArea == null) _endArea = endRoom.GetComponent<Collider2D>();
+        if (_endArea != null && director.tracker != null && _endArea.OverlapPoint(director.tracker.PPosition))
+        {
+            Debug.Log($"[ButlerMonsterChase] 플레이어가 끝 방({endRoom.name})에 있음 → 추격 종료", this);
+            director.EndChase();
+        }
+    }
 
     private void LateUpdate()
     {
@@ -62,7 +82,7 @@ public class ButlerMonsterChase : MonoBehaviour
 
         if (playerEye == null) playerEye = FindFirstObjectByType<Eye_JCY>();
         if (playerEye != null) HoldCutsceneLight();
-        if (playerEye != null) StartCoroutine(ShrinkLight());
+        if (playerEye != null) _shrinkRoutine = StartCoroutine(ShrinkLight());
 
         Vector3 pos = EnemyEmergeFx.EnemyPositionFromFeet(director.enemy, feet);
         StartCoroutine(ChaseAfterDelay(pos));
@@ -74,10 +94,8 @@ public class ButlerMonsterChase : MonoBehaviour
         enemy.transform.position = pos;
         enemy.SetVisible(true);
 
-        // 기다리는 동안 다른 등장(확률 등장)이 끼어들지 않게 잠시 끈다
         director.enabled = false;
 
-        // 기다리는 동안 Idle 재생 (적 Animator 에는 Idle 상태가 없어서 직접 프레임을 돌린다)
         SpriteRenderer visual = EnemyEmergeFx.Visual(enemy);
         Animator animator = enemy.AnimCompo;
         bool playIdle = visual != null && idleFrames != null && idleFrames.Length > 0;
@@ -102,6 +120,7 @@ public class ButlerMonsterChase : MonoBehaviour
         float normalSpeed = enemy.chaseSpeed;
         enemy.chaseSpeed = chaseSpeed;
         director.StartChaseAt(pos, endRoom);
+        _chasing = true;
         StartCoroutine(RestoreAfterChase(enemy, normalSpeed));
 
         if (chaseBgm != null)
@@ -111,7 +130,6 @@ public class ButlerMonsterChase : MonoBehaviour
     private bool _lightHeld;
     private float _normalIntensity;
 
-    // 컷신이 끝날 때의 빛을 그대로 이어받아 갑자기 넓어지지 않게 한다
     private void HoldCutsceneLight()
     {
         ButlerDeathCutscene_JCY cutscene = GetComponent<ButlerDeathCutscene_JCY>();
@@ -144,45 +162,51 @@ public class ButlerMonsterChase : MonoBehaviour
         while (director.IsChasing)
             yield return null;
 
+        _chasing = false;
+
+        if (_shrinkRoutine != null)
+        {
+            StopCoroutine(_shrinkRoutine);
+            _shrinkRoutine = null;
+        }
+
         enemy.chaseSpeed = normalSpeed;
         if (playerEye != null)
         {
             playerEye.RestoreStoryLightRadius();
             if (_lightHeld && playerEye.StoryLight != null)
                 playerEye.StoryLight.intensity = _normalIntensity;
+            Debug.Log($"[ButlerMonsterChase] 추격 종료 → 시야 복구 (반경 {(playerEye.StoryLight != null ? playerEye.StoryLight.pointLightOuterRadius : 0f):0.##})", this);
         }
+
+        int restored = 0;
+        if (restoreLightsCutscenes != null)
+        {
+            foreach (ButlerDeathCutscene_JCY cutscene in restoreLightsCutscenes)
+            {
+                if (cutscene == null) continue;
+                cutscene.RestoreSceneLights();
+                restored++;
+            }
+        }
+        Debug.Log($"[ButlerMonsterChase] 추격 종료 → 저택 조명 복구 (컷신 {restored}개)", this);
     }
 
     private IEnumerator PlayChaseBgm()
     {
-        // 기존 BGM(저택 환경음 등)은 끄고, 추격이 끝나면 되돌린다
         SoundManager manager = SoundManager.Instance;
-        SoundSO previousBgm = manager != null ? manager.CurrentBGM : null;
-        if (manager != null) manager.StopBGM(bgmFadeTime);
+        if (manager == null) yield break;
 
-        AudioSource bgm = MakeSource(chaseBgm, 0f, true);
-        for (float t = 0f; t < bgmFadeTime; t += Time.deltaTime)
-        {
-            bgm.volume = chaseBgmVolume * t / bgmFadeTime;
-            yield return null;
-        }
-        bgm.volume = chaseBgmVolume;
+        SoundSO previousBgm = afterChaseBgm != null ? afterChaseBgm : DefaultBgm_JCY.GetFallback(manager);
+        manager.PlayBGM(chaseBgm, bgmFadeTime, chaseBgmVolume);
 
         while (director.IsChasing)
             yield return null;
 
-        for (float t = 0f; t < bgmFadeTime; t += Time.deltaTime)
-        {
-            bgm.volume = chaseBgmVolume * (1f - t / bgmFadeTime);
-            yield return null;
-        }
-        Destroy(bgm.gameObject);
-
-        if (manager != null)
-        {
-            if (previousBgm == null) previousBgm = DefaultBgm_JCY.GetFallback(manager);
-            if (previousBgm != null) manager.PlayBGM(previousBgm, bgmFadeTime);
-        }
+        if (previousBgm != null)
+            manager.PlayBGM(previousBgm, bgmFadeTime * 2f);  
+        else
+            manager.StopBGM(bgmFadeTime);
     }
 
     private AudioSource MakeSource(AudioClip clip, float volume, bool loop)

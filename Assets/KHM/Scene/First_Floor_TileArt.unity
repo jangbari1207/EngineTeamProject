@@ -479,6 +479,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -1324,6 +1325,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -3091,7 +3093,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6.03125
+  orthographic size: 5.625
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -6598,6 +6600,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -8661,6 +8664,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -10816,6 +10820,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -16030,7 +16035,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &686800227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17109,6 +17114,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -18882,6 +18888,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: c4ce1da6c6267c947862ded533af61ba, type: 3}
   m_PrefabInstance: {fileID: 792740782}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &797658540
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 797658541}
+  - component: {fileID: 797658543}
+  - component: {fileID: 797658542}
+  m_Layer: 5
+  m_Name: StaminaBack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &797658541
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797658540}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 803121931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 40.000015, y: -40}
+  m_SizeDelta: {x: 120, y: 172}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &797658542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797658540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.18, g: 0.16, b: 0.2, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -5534655827996631269, guid: 22bd65d2c65596845ba224f1cae34933, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &797658543
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797658540}
+  m_CullTransparentMesh: 1
 --- !u!1 &798314161
 GameObject:
   m_ObjectHideFlags: 0
@@ -19033,6 +19114,121 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!1 &803121930
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 803121931}
+  - component: {fileID: 803121932}
+  m_Layer: 5
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &803121931
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803121930}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1408285682}
+  - {fileID: 1147190284}
+  - {fileID: 797658541}
+  - {fileID: 2043715662}
+  - {fileID: 876898415}
+  - {fileID: 1679946803}
+  - {fileID: 1357959093}
+  m_Father: {fileID: 1247864624}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -40, y: -40}
+  m_SizeDelta: {x: 372, y: 228}
+  m_Pivot: {x: 1, y: 1}
+--- !u!114 &803121932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803121930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7b4b050dac91dd41a915c87bbe9703a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrganHudPanel_JCY
+  organ: {fileID: 1535711372}
+  pixelScale: 4
+  margin: {x: 40, y: 40}
+  staminaEmptyColor: {r: 0.18, g: 0.16, b: 0.2, a: 1}
+  diamondFilledColor: {r: 0.78, g: 0.09, b: 0.23, a: 1}
+  snapStaminaToPixels: 1
+  staminaSlosh: 1
+  sloshAmplitude: 1.5
+  sloshFrequency: 3
+  sloshDamping: 3
+  staminaShimmer: 1
+  shimmerShader: {fileID: 0}
+  shimmerDarkColor: {r: 0.32, g: 0.02, b: 0.07, a: 0.85}
+  shimmerLightColor: {r: 1, g: 0.55, b: 0.55, a: 0.5}
+  shimmerIdle: 0.35
+  shimmerDrainBoost: 0.4
+  shimmerLowStaminaBoost: 0.3
+  shimmerSpeed: 0.8
+  shimmerSpeedBoost: 2.5
+  shimmerDrainFade: 0.8
+  shimmerFps: 12
+  shakeMode: 0
+  waveShader: {fileID: 0}
+  water:
+    strength: 1
+    speed: 1
+    sloshRows: 1.5
+    sloshFrequency: 0.45
+    bobRows: 0.6
+    rippleRows: 0.7
+    ripplesPerSecond: 5
+    rockRows: 2
+    rockFrequency: 0.6
+    swellRows: 1
+    swellLength: 10
+    swellSpeed: 8
+    splashIntervalMin: 1.2
+    splashIntervalMax: 3.5
+    splashRows: 3
+    splashWidth: 3
+    dropletChance: 0.65
+    maxDropletsPerSplash: 2
+    dropletRows: 4
+    gravity: 70
+    spreadSpeed: 22
+    stiffness: 30
+    damping: 1.4
+    drainBoost: 1.2
+    drainDamping: 1.5
+    surfaceColor: {r: 1, g: 0.6, b: 0.6, a: 0.6}
+    dropletColor: {r: 1, g: 0.5, b: 0.5, a: 0.5}
+  waveFps: 0
+  waveMoveWholeHud: 0
+  waveHudBobPixels: 1
+  waveHudTiltDegrees: 1.5
+  eyeIcon: {fileID: 1147190285}
+  staminaFill: {fileID: 2043715663}
+  diamonds:
+  - {fileID: 1679946804}
+  - {fileID: 1357959094}
 --- !u!1001 &806666302
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20546,6 +20742,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 873645463}
   m_CullTransparentMesh: 1
+--- !u!1 &876898414
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 876898415}
+  - component: {fileID: 876898417}
+  - component: {fileID: 876898416}
+  m_Layer: 5
+  m_Name: Vine
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &876898415
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 876898414}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 803121931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 44.000015, y: -24}
+  m_SizeDelta: {x: 164, y: 192}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &876898416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 876898414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 8686074322158535795, guid: 22bd65d2c65596845ba224f1cae34933, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &876898417
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 876898414}
+  m_CullTransparentMesh: 1
 --- !u!1001 &879142686
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20660,6 +20931,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8820c82eca5b47a2a179e2ef8f8cdc1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeFootprintTrail
+  footprintPrefab: {fileID: 1000000005, guid: b3087c3ccee84ed38adff99d219fe068, type: 3}
   footprintSprite: {fileID: 21300000, guid: f316070e8d6d4b809edba5db6a4e74e3, type: 3}
   segments:
   - label: "\uBA54\uC778\uD640 (\u2192 Hoal_Door_2)"
@@ -20698,7 +20970,7 @@ MonoBehaviour:
   footprintScale: 1
   angleOffset: -90
   colliderSize: {x: 0.6, y: 0.9}
-  sortingLayerName: Default
+  footprintSortingLayer: Never
   sortingOrder: 1
   spawnOnStart: 1
 --- !u!1 &881223656
@@ -22159,6 +22431,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -22337,6 +22610,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -24627,6 +24901,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -25790,6 +26065,133 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraSection
   size: {x: 9.76, y: 6.46}
+--- !u!1 &1147190283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1147190284}
+  - component: {fileID: 1147190287}
+  - component: {fileID: 1147190286}
+  - component: {fileID: 1147190285}
+  m_Layer: 5
+  m_Name: Eye
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1147190284
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147190283}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 803121931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 224, y: -36.000008}
+  m_SizeDelta: {x: 120, y: 120}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &1147190285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147190283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14270deea8cc8754eb458ec6a21304ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrganHudIcon_JCY
+  organ: {fileID: 0}
+  stages:
+  - frames:
+    - {fileID: 8610755012748203676, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    - {fileID: -4397014284224987910, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    - {fileID: 8902895112988051346, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    - {fileID: 1429696085523279654, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    durations:
+    - 2.76
+    - 0.06
+    - 0.1
+    - 0.08
+  - frames:
+    - {fileID: 547463246212949101, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    - {fileID: 4375700148665532620, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    - {fileID: 250448969879639829, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    - {fileID: 4482285831144099345, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    durations:
+    - 2.76
+    - 0.06
+    - 0.1
+    - 0.08
+  - frames:
+    - {fileID: -69683888037653146, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    - {fileID: -588018890299659988, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    - {fileID: 7355192739701200837, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    - {fileID: 7121505587487339174, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+    durations:
+    - 2.76
+    - 0.06
+    - 0.1
+    - 0.08
+  frameDurations:
+  - 2.76
+  - 0.06
+  - 0.1
+  - 0.08
+  loop: 1
+  useUnscaledTime: 1
+--- !u!114 &1147190286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147190283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 8610755012748203676, guid: 6d8ebfd0f87697e4f8c82a19d4da3266, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1147190287
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147190283}
+  m_CullTransparentMesh: 1
 --- !u!1 &1154732779
 GameObject:
   m_ObjectHideFlags: 0
@@ -27005,6 +27407,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 11400000, guid: c0e5d5fed8a24948a541677f4b827325, type: 2}
@@ -62435,6 +62838,108 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1247864620
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1247864624}
+  - component: {fileID: 1247864623}
+  - component: {fileID: 1247864622}
+  - component: {fileID: 1247864621}
+  m_Layer: 5
+  m_Name: OragonCanvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1247864621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247864620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1247864622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247864620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &1247864623
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247864620}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!224 &1247864624
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247864620}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 803121931}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &1250591036
 GameObject:
   m_ObjectHideFlags: 0
@@ -81411,6 +81916,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -82591,6 +83097,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: 619ac46f4e0fd6442a5754c0ca8ae2d1, type: 3}
   m_PrefabInstance: {fileID: 1347289890}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1357959092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1357959093}
+  - component: {fileID: 1357959095}
+  - component: {fileID: 1357959094}
+  m_Layer: 5
+  m_Name: Diamond_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1357959093
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357959092}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 803121931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 292, y: -192}
+  m_SizeDelta: {x: 20, y: 20}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &1357959094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357959092}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.78, g: 0.09, b: 0.23, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1357959095
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357959092}
+  m_CullTransparentMesh: 1
 --- !u!1 &1360815572
 GameObject:
   m_ObjectHideFlags: 0
@@ -83086,6 +83667,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -83742,6 +84324,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: c4ce1da6c6267c947862ded533af61ba, type: 3}
   m_PrefabInstance: {fileID: 1407988344}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1408285681
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1408285682}
+  - component: {fileID: 1408285684}
+  - component: {fileID: 1408285683}
+  m_Layer: 5
+  m_Name: Frame
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1408285682
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408285681}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 803121931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 195.99998, y: -12}
+  m_SizeDelta: {x: 164, y: 208}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &1408285683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408285681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 6813651278475755369, guid: 22bd65d2c65596845ba224f1cae34933, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1408285684
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408285681}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1415569916
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -83895,12 +84552,12 @@ MonoBehaviour:
   screenFadeOutDuration: 0.3
   lightsOffAfterFinish: 1
   keepPlayerLightAfterFinish: 1
-  respawnStorageCandle: 1
+  respawnStorageCandle: 0
   storageCandle: {fileID: 0}
   storageCandleQuantity: 1
   storageCandleRespawnDelay: 0
   relightStorageCandle: 1
-  removeCandleFromInventory: 1
+  removeCandleFromInventory: 0
   candleItem: {fileID: 0}
   candleItemName: "\uCD1B\uBD88"
   bgmFromStart: 103
@@ -85599,6 +86256,8 @@ MonoBehaviour:
   _eye: {fileID: 1535711372}
   _leg: {fileID: 709430386}
   eyeUnlockNote: {fileID: 11400000, guid: 156d00750df34e8e8c8353d27b7e9d02, type: 2}
+  showOnEyeUnlock:
+  - {fileID: 1247864620}
   showStaminaDebug: 1
 --- !u!4 &1509601683
 Transform:
@@ -87931,6 +88590,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -90722,6 +91382,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: c4ce1da6c6267c947862ded533af61ba, type: 3}
   m_PrefabInstance: {fileID: 1676506205}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1679946802
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1679946803}
+  - component: {fileID: 1679946805}
+  - component: {fileID: 1679946804}
+  m_Layer: 5
+  m_Name: Diamond_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1679946803
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679946802}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 803121931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 256, y: -192}
+  m_SizeDelta: {x: 20, y: 20}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &1679946804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679946802}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.78, g: 0.09, b: 0.23, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1679946805
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679946802}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1680279351
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94973,12 +95708,12 @@ MonoBehaviour:
   screenFadeOutDuration: 0.3
   lightsOffAfterFinish: 1
   keepPlayerLightAfterFinish: 1
-  respawnStorageCandle: 1
+  respawnStorageCandle: 0
   storageCandle: {fileID: 0}
   storageCandleQuantity: 1
   storageCandleRespawnDelay: 0
   relightStorageCandle: 1
-  removeCandleFromInventory: 1
+  removeCandleFromInventory: 0
   candleItem: {fileID: 0}
   candleItemName: "\uCD1B\uBD88"
   bgmFromStart: 103
@@ -95164,6 +95899,9 @@ MonoBehaviour:
   lightShrinkDuration: 1
   chaseLightRadius: 3
   chaseSpeed: 4.3
+  restoreLightsCutscenes:
+  - {fileID: 1784510042}
+  afterChaseBgm: {fileID: 0}
 --- !u!1 &1787217655
 GameObject:
   m_ObjectHideFlags: 0
@@ -95367,6 +96105,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -96293,6 +97032,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -101684,6 +102424,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2035523002}
   m_CullTransparentMesh: 1
+--- !u!1 &2043715661
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2043715662}
+  - component: {fileID: 2043715664}
+  - component: {fileID: 2043715663}
+  m_Layer: 5
+  m_Name: StaminaFill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2043715662
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043715661}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 803121931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 40.000015, y: -40}
+  m_SizeDelta: {x: 120, y: 172}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &2043715663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043715661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -5534655827996631269, guid: 22bd65d2c65596845ba224f1cae34933, type: 3}
+  m_Type: 3
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 1
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2043715664
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043715661}
+  m_CullTransparentMesh: 1
 --- !u!1001 &2044798889
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -101974,6 +102789,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -102564,6 +103380,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -103217,6 +104034,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -103360,6 +104178,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -103979,6 +104798,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -279955,6 +280775,7 @@ MonoBehaviour:
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
+  _password: 
   _passwordUnlocked: 0
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
@@ -280544,6 +281365,7 @@ SceneRoots:
   - {fileID: 1323950313}
   - {fileID: 1042024111}
   - {fileID: 990318252}
+  - {fileID: 1247864624}
   - {fileID: 686800230}
   - {fileID: 294079831}
   - {fileID: 444234067}
