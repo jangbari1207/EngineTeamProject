@@ -93,6 +93,11 @@ public class Ample : MonoBehaviour, ISaveable_JCY
     {
         if (busy) return;
 
+        // 그냥 열면 몬스터에게 죽으므로, 열기 직전 상태를 저장해 둔다 (죽은 뒤 이어하면 앰플을 열기 전으로 돌아감)
+        SaveManager_JCY saveManager = SaveManager_JCY.Instance;
+        if (saveManager != null)
+            saveManager.SaveBeforeDeathTrap("앰플 열기 전");
+
         StartCoroutine(ResolveRoutine(afterPlainSprite, () =>
         {
             cutscenePlaying = true;  
