@@ -21123,7 +21123,7 @@ MonoBehaviour:
   footprintScale: 1
   angleOffset: -90
   colliderSize: {x: 0.6, y: 0.9}
-  footprintSortingLayer: Never
+  footprintSortingLayer: item
   sortingOrder: 1
   spawnOnStart: 1
 --- !u!1 &881223656
@@ -86414,6 +86414,7 @@ MonoBehaviour:
   showOnEyeUnlock:
   - {fileID: 1247864620}
   showOnLegUnlock: []
+  legUnlockedAtStart: 0
   showStaminaDebug: 1
 --- !u!4 &1509601683
 Transform:

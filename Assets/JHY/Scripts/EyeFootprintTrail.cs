@@ -25,8 +25,8 @@ public class EyeFootprintTrail : MonoBehaviour
     [SerializeField] private Vector2 colliderSize = new Vector2(0.6f, 0.9f);
 
     [Header("그리기 순서")]
-    [Tooltip("타일에 가려지지 않도록 가장 위 레이어(Never)에 그린다")]
-    [SerializeField] private string footprintSortingLayer = "Never";
+    [Tooltip("타일·가구 위, 플레이어(Agent) 아래인 item 레이어에 그린다")]
+    [SerializeField] private string footprintSortingLayer = "item";
     [SerializeField] private int sortingOrder = 1;
 
     [SerializeField] private bool spawnOnStart = true;

@@ -19842,8 +19842,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f22fcba16889c747bd05ee7570f7063, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LegHudIcon_JCY
-  leg: {fileID: 0}
-  movement: {fileID: 0}
+  leg: {fileID: 2005686366}
+  movement: {fileID: 1293211366}
   stages:
   - idle:
       frames:
@@ -37424,7 +37424,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryOrganIcons
   organsManager: {fileID: 2120386048}
-  eye: {fileID: 0}
+  eye: {fileID: 853136088}
   leg: {fileID: 2005686366}
   eyeSlot: {fileID: 1945229}
   eyeImage: {fileID: 724235884}
@@ -634529,7 +634529,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7b4b050dac91dd41a915c87bbe9703a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrganHudPanel_JCY
-  organ: {fileID: 0}
+  organ: {fileID: 853136088}
   pixelScale: 4
   margin: {x: 40, y: 40}
   staminaEmptyColor: {r: 0.18, g: 0.16, b: 0.2, a: 1}
