@@ -27,11 +27,18 @@ public class PlayerHealth : MonoBehaviour
     {
         InvisibleEnemy.PlayerHit += TakeDamage;   // 투명 적: HP 감소
         EnemyDirector.PlayerCaught += Die;        // 추적/광란형 적: 닿으면 즉사
+        IOrgansEffects_JCY.OnOrganExhausted += OnStaminaExhausted;
     }
     private void OnDisable()
     {
         InvisibleEnemy.PlayerHit -= TakeDamage;
         EnemyDirector.PlayerCaught -= Die;
+        IOrgansEffects_JCY.OnOrganExhausted -= OnStaminaExhausted;
+    }
+
+    private void OnStaminaExhausted(IOrgansEffects_JCY cause)
+    {
+        Die();
     }
     private void Update()
     {
