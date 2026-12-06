@@ -1,0 +1,80 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "state": {
+    "interview_id": "01a24af7-52e6-7d12-ae2d-f8ec1361e237",
+    "type": "brownfield",
+    "initial_idea": "현재 게임에 반영되었거나 반영 예정인 시스템만 남긴 기획서",
+    "rounds": [
+      {
+        "round": 1,
+        "question": "바케모노 제목이 있는 12월 6일 문서를 기준으로 정리할까요?",
+        "answer": "12월 6일 문서를 기준으로 작업해줘",
+        "ambiguity_before": 0.29,
+        "ambiguity_after": 0.08,
+        "scores": {
+          "goal": 1,
+          "constraints": 0.84,
+          "criteria": 0.9,
+          "context": 0.9
+        }
+      }
+    ],
+    "current_ambiguity": 0.08,
+    "threshold": 0.2,
+    "codebase_context": "빌드 등록 씬 5개, 프리팹 참조, 1층 퀘스트 15개, 2층 Q2 흐름, 장기·적·인벤토리·퍼즐·저장 코드와 원문 대조",
+    "challenge_modes_used": [],
+    "ontology_snapshots": [
+      {
+        "round": 1,
+        "entities": [
+          {
+            "name": "시스템",
+            "type": "게임 규칙",
+            "fields": [
+              "플레이어 행동",
+              "조건",
+              "결과",
+              "반영 상태"
+            ],
+            "relationships": [
+              "씬에 연결됨",
+              "기획 문서에 정의됨"
+            ]
+          },
+          {
+            "name": "기획 문서",
+            "type": "근거",
+            "fields": [
+              "판본",
+              "페이지"
+            ],
+            "relationships": [
+              "시스템 규칙을 정의함"
+            ]
+          },
+          {
+            "name": "씬",
+            "type": "구현 근거",
+            "fields": [
+              "이름",
+              "참조",
+              "진행 단계"
+            ],
+            "relationships": [
+              "시스템과 퀘스트를 연결함"
+            ]
+          }
+        ],
+        "new_entities": [
+          "시스템",
+          "기획 문서",
+          "씬"
+        ],
+        "stability_ratio": null
+      }
+    ],
+    "status": "complete",
+    "result": "https://app.notion.com/p/42ef2999e1d781a99c5fd948a48f21fd"
+  }
+}
