@@ -13,6 +13,7 @@ Shader "JCY/NightVisionOutline"
         _WaveFreq ("Wave Frequency", Float) = 25
         _WaveSpeed ("Wave Speed", Float) = 3
         _Seed ("Seed", Float) = 0
+        _UVRect ("Sprite UV Rect (xMin, yMin, xMax, yMax)", Vector) = (0, 0, 1, 1)
     }
 
     SubShader
@@ -45,6 +46,7 @@ Shader "JCY/NightVisionOutline"
             float _WaveFreq;
             float _WaveSpeed;
             float _Seed;
+            float4 _UVRect;
 
             struct appdata
             {
@@ -69,10 +71,10 @@ Shader "JCY/NightVisionOutline"
                 return o;
             }
 
-            // 그림 바깥은 투명으로 본다 (그림이 가장자리까지 꽉 차 있어도 테두리가 생기도록)
+            // 그림 칸 바깥은 투명으로 본다 (그림이 가장자리까지 꽉 차 있거나, 시트에서 잘라 쓴 스프라이트여도 테두리가 생기도록)
             float SampleAlpha(float2 uv)
             {
-                if (uv.x < 0 || uv.y < 0 || uv.x > 1 || uv.y > 1)
+                if (uv.x < _UVRect.x || uv.y < _UVRect.y || uv.x > _UVRect.z || uv.y > _UVRect.w)
                     return 0;
                 return tex2D(_MainTex, uv).a;
             }
@@ -81,10 +83,12 @@ Shader "JCY/NightVisionOutline"
             {
                 float t = _Time.y * _WaveSpeed + _Seed;
                 float2 texel = _MainTex_TexelSize.xy;
+                // 그림 칸 안에서의 위치 (0~1). 물결 / 반짝임 무늬가 그림 크기에 맞게 퍼지도록
+                float2 local = (i.uv - _UVRect.xy) / max(_UVRect.zw - _UVRect.xy, 0.0001);
 
                 // 일렁임: 위치마다 다르게 흔들리는 물결로 읽는 위치를 살짝 비튼다
-                float2 wobble = float2(sin(i.uv.y * _WaveFreq + t),
-                                       cos(i.uv.x * _WaveFreq * 1.3 + t * 0.8)) * _WaveAmp * texel;
+                float2 wobble = float2(sin(local.y * _WaveFreq + t),
+                                       cos(local.x * _WaveFreq * 1.3 + t * 0.8)) * _WaveAmp * texel;
                 float2 uv = i.uv + wobble;
 
                 float center = SampleAlpha(uv);
@@ -105,7 +109,7 @@ Shader "JCY/NightVisionOutline"
                 float edge = saturate(maxA * (1 - center) + center * (1 - minA));
 
                 // 테두리를 따라 밝기가 흘러가듯 바뀐다
-                float shimmer = 0.55 + 0.45 * sin((i.uv.x + i.uv.y) * _WaveFreq * 2 - t * 2);
+                float shimmer = 0.55 + 0.45 * sin((local.x + local.y) * _WaveFreq * 2 - t * 2);
 
                 return fixed4(i.color.rgb, edge * shimmer * i.color.a);
             }

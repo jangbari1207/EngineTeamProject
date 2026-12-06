@@ -40,15 +40,15 @@ public sealed class EyeWaveRevealable : MonoBehaviour
              "페놀프탈레인이 필요한 오브젝트는 벽에 사용한 뒤에만 보인다")]
     [SerializeField] private Color idleOutlineColor = new Color(0.26f, 0.6f, 0.84f, 1f);
     [Tooltip("테두리 진하기 (작을수록 희미함)")]
-    [SerializeField, Range(0f, 1f)] private float idleOutlineAlpha = 0.025f;
-    [Tooltip("테두리 두께 (그림 픽셀 단위)")]
-    [SerializeField, Min(0.1f)] private float idleOutlineThickness = 0.5f;
-    [Tooltip("테두리가 물결처럼 흔들리는 정도 (그림 픽셀 단위, 0 = 안 흔들림)")]
+    [SerializeField, Range(0f, 1f)] private float idleOutlineAlpha = 0.65f;
+    [Tooltip("테두리 두께 (게임 픽셀 = 1/64 유닛 단위. 그림 해상도나 Scale 과 상관없이 같은 굵기)")]
+    [SerializeField, Min(0.1f)] private float idleOutlineThickness = 3f;
+    [Tooltip("테두리가 물결처럼 흔들리는 정도 (게임 픽셀 = 1/64 유닛 단위, 0 = 안 흔들림)")]
     [SerializeField, Min(0f)] private float idleWaveAmount = 0.5f;
     [Tooltip("일렁이는 속도")]
     [SerializeField, Min(0f)] private float idleWaveSpeed = 0.5f;
     [Tooltip("테두리 밝기가 천천히 오르내리는 정도")]
-    [SerializeField, Range(0f, 1f)] private float idlePulseAmount = 0.015f;
+    [SerializeField, Range(0f, 1f)] private float idlePulseAmount = 0.24f;
 
     [Header("감지 연출 시간")]
     [SerializeField, Min(0f)] private float colorChangeDuration = 3f;
@@ -83,6 +83,9 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     private static readonly int WaveAmpId = Shader.PropertyToID("_WaveAmp");
     private static readonly int WaveSpeedId = Shader.PropertyToID("_WaveSpeed");
     private static readonly int SeedId = Shader.PropertyToID("_Seed");
+    private static readonly int UVRectId = Shader.PropertyToID("_UVRect");
+    private const float GamePixelsPerUnit = 64f;
+    private MaterialPropertyBlock outlineBlock;
 
     private void Awake()
     {
@@ -185,14 +188,34 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         outlineLayer = outlineObject.AddComponent<SpriteRenderer>();
         outlineLayer.sharedMaterial = s_outlineMaterial;
         outlineLayer.enabled = false;
+        outlineBlock = new MaterialPropertyBlock();
+    }
 
-        var block = new MaterialPropertyBlock();
-        outlineLayer.GetPropertyBlock(block);
-        block.SetFloat(ThicknessId, idleOutlineThickness);
-        block.SetFloat(WaveAmpId, idleWaveAmount);
-        block.SetFloat(WaveSpeedId, idleWaveSpeed);
-        block.SetFloat(SeedId, flickerSeed);
-        outlineLayer.SetPropertyBlock(block);
+    // 두께 / 흔들림을 셰이더에 넘긴다. 매 프레임 불러서 플레이 중 Inspector 값을 바꿔도 바로 반영된다
+    private void UpdateOutlineProperties(Sprite sprite)
+    {
+        // 게임 픽셀(1/64 유닛) → 그림 픽셀로 바꾼다. 큰 그림을 Scale 로 줄여 써도 같은 굵기가 되도록
+        Vector3 scale = outlineLayer.transform.lossyScale;
+        float worldScale = Mathf.Max(0.0001f, (Mathf.Abs(scale.x) + Mathf.Abs(scale.y)) * 0.5f);
+        float texelsPerGamePixel = sprite.pixelsPerUnit / GamePixelsPerUnit / worldScale;
+
+        // 여러 그림이 든 시트에서 잘라 쓴 스프라이트면 그 칸 밖은 투명으로 보게 칸 범위를 넘긴다
+        Vector4 uvRect = new Vector4(0f, 0f, 1f, 1f);
+        Texture2D texture = sprite.texture;
+        if (texture != null && !(sprite.packed && sprite.packingMode == SpritePackingMode.Tight))
+        {
+            Rect r = sprite.textureRect;
+            uvRect = new Vector4(r.xMin / texture.width, r.yMin / texture.height,
+                                 r.xMax / texture.width, r.yMax / texture.height);
+        }
+
+        outlineLayer.GetPropertyBlock(outlineBlock);
+        outlineBlock.SetFloat(ThicknessId, idleOutlineThickness * texelsPerGamePixel);
+        outlineBlock.SetFloat(WaveAmpId, idleWaveAmount * texelsPerGamePixel);
+        outlineBlock.SetFloat(WaveSpeedId, idleWaveSpeed);
+        outlineBlock.SetFloat(SeedId, flickerSeed);
+        outlineBlock.SetVector(UVRectId, uvRect);
+        outlineLayer.SetPropertyBlock(outlineBlock);
     }
 
     public void Reveal()
@@ -285,6 +308,7 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         outlineLayer.flipY = spriteRenderer.flipY;
         outlineLayer.sortingLayerID = spriteRenderer.sortingLayerID;
         outlineLayer.sortingOrder = spriteRenderer.sortingOrder + 2;
+        UpdateOutlineProperties(spriteRenderer.sprite);
 
         // 천천히 숨쉬듯 밝아졌다 어두워짐
         float pulse = 1f - idlePulseAmount * Mathf.PerlinNoise(time * 1.5f, flickerSeed + 71f);
