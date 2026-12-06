@@ -26,13 +26,22 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
     [SerializeField] private bool reloadSceneOnLoad = true;
 
     [Header("자동 저장 / 이어하기")]
-    [Tooltip("AutoSave 는 아래 세 때에만 한다 (세이브창·F5 로는 덮어쓰지 않음).\n" +
+    [Tooltip("AutoSave 는 아래 때에만 한다 (시작·씬 로드·종료·사망·일정 시간마다. 세이브창·F5 로는 덮어쓰지 않음).\n" +
              "플레이어가 없는 씬(타이틀/사망 화면)에서는 저장 안 함")]
     [SerializeField] private bool autoSaveOnStart = true;
     [Tooltip("씬을 로드할 때마다 (문으로 이동, 세이브 불러오기 포함) 로드가 끝난 뒤 자동 저장")]
     [SerializeField] private bool autoSaveOnSceneLoad = true;
     [Tooltip("게임(플레이)을 끌 때 자동 저장")]
     [SerializeField] private bool autoSaveOnQuit = true;
+    [Tooltip("플레이하는 동안 일정 시간마다 자동 저장 (설정창·세이브창처럼 게임이 멈춘 시간은 세지 않는다)")]
+    [SerializeField] private bool autoSaveOnInterval = true;
+    [Tooltip("자동 저장 간격 (초). 60 = 1분")]
+    [SerializeField, Min(5f)] private float autoSaveIntervalSeconds = 60f;
+    [Tooltip("플레이어가 죽는 순간(사망 씬으로 넘어가기 직전) 자동 저장.\n" +
+             "이때 플레이어를 잡은 Enemy 도 같이 기록해서, 이 AutoSave 로 이어하면 그 Enemy 를 지운다 (DeathRespawn_JCY)")]
+    [SerializeField] private bool autoSaveOnDeath = true;
+    [Tooltip("(체력 소진처럼 Enemy 에게 직접 잡히지 않은 사망) 이 거리 안에 있는 Enemy 만 범인으로 본다")]
+    [SerializeField, Min(0f)] private float indirectKillerRange = 8f;
     [Tooltip("게임을 켤 때 세이브 파일이 하나라도 있으면 세이브창(시작 모드)을 띄워 이어하기 / 처음부터 를 고르게 한다.\n" +
              "끄면 아래 Auto Load On Start 대로 AutoSave 를 바로 이어한다")]
     [SerializeField] private bool askOnStart = true;
@@ -93,14 +102,106 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
     private void OnEnable()
     {
         SceneManager.sceneLoaded += HandleSceneLoadedForAutoSave;
+        EnemyDirector.PlayerCaught += HandlePlayerCaught;
+        IOrgansEffects_JCY.OnOrganExhausted += HandleOrganExhausted;
     }
 
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= HandleSceneLoadedForAutoSave;
+        EnemyDirector.PlayerCaught -= HandlePlayerCaught;
+        IOrgansEffects_JCY.OnOrganExhausted -= HandleOrganExhausted;
     }
 
-    // ── AutoSave 는 게임 시작 / 씬 로드 / 종료 세 때에만 ──
+    // ── AutoSave 는 게임 시작 / 씬 로드 / 종료 / 사망 / 일정 시간마다(기본 1분) ──
+
+    // ── 사망 : 사망 씬으로 넘어가기 직전에 지금 상태를 AutoSave 에 저장 ──
+    // PlayerHealth.Die 가 LoadScene 을 불러도 현재 씬은 이번 프레임이 끝날 때까지 남아 있어서 여기서 저장할 수 있다.
+
+    // 한 번 죽으면 같은 씬에서 또 저장하지 않음 (잡힘 + 체력 소진이 겹쳐도 한 번만). 다음 씬 로드 때 풀림
+    private bool deathSaved;
+
+    // 주기 자동 저장용 (플레이한 시간)
+    private float intervalTimer;
+
+    private void HandlePlayerCaught()
+    {
+        SaveOnDeath("사망(잡힘)", float.PositiveInfinity);
+    }
+
+    private void HandleOrganExhausted(IOrgansEffects_JCY cause)
+    {
+        // 기력이 0 인 채로 저장하면 이어하자마자 또 죽으므로, 이 사망만 기력을 가득 채워서 저장한다
+        SaveOnDeath("사망(체력 소진)", indirectKillerRange, true);
+    }
+
+    /// <summary>
+    /// 되돌릴 수 없는 사망 함정(예: 앰플을 그냥 여는 것) 을 실행하기 "직전" 에 부른다.
+    /// 지금 상태를 AutoSave 에 저장해 두고, 이 씬에서는 죽는 순간의 사망 저장을 막는다
+    /// → 죽은 뒤 이어하기를 하면 함정을 건드리기 전 상태로 돌아간다. (씬을 다시 로드하면 풀림)
+    /// </summary>
+    public void SaveBeforeDeathTrap(string reason)
+    {
+        if (!autoSaveOnDeath || deathSaved || loadInProgress || WaitingForStartChoice)
+            return;
+        if (Instance != this)
+            return;
+
+        // 이 시점엔 아직 아무도 플레이어를 잡지 않았으므로 지난 범인 기록은 지운다
+        cachedStates.Remove(DeathRespawn_JCY.SaveId);
+        AutoSave(reason);
+        deathSaved = true;
+    }
+
+    private void SaveOnDeath(string reason, float killerRange, bool refillStamina = false)
+    {
+        if (!autoSaveOnDeath || deathSaved || loadInProgress || WaitingForStartChoice)
+            return;
+        if (Instance != this)
+            return;
+        if (GameObject.FindGameObjectWithTag("Player") == null)
+            return;
+
+        deathSaved = true;
+
+        // 저장되는 기력(장기 상태에 같이 들어감)을 먼저 채운다. 이 값이 AutoSave 에 그대로 기록된다
+        if (refillStamina)
+            IOrgansEffects_JCY.ResetSharedStamina();
+
+        // 플레이어를 잡은 Enemy 를 AutoSave 에 같이 넣는다 (이어하면 그 Enemy 를 지움)
+        try
+        {
+            string killer = DeathRespawn_JCY.CaptureKiller(killerRange);
+            if (killer != null)
+                cachedStates[DeathRespawn_JCY.SaveId] = killer;
+            else
+                cachedStates.Remove(DeathRespawn_JCY.SaveId);
+        }
+        catch (Exception e)
+        {
+            cachedStates.Remove(DeathRespawn_JCY.SaveId);
+            Debug.LogError($"[SaveManager_JCY] 플레이어를 잡은 Enemy 기록 실패 : {e}");
+        }
+
+        AutoSave(reason);
+    }
+
+    // 불러오기로 되살아난 직후, 기록된 범인 Enemy 를 지운다 (한 번만 — 이어서 저장하는 AutoSave 에는 남지 않음)
+    private void RemoveDeathKiller()
+    {
+        if (!cachedStates.TryGetValue(DeathRespawn_JCY.SaveId, out string killerJson))
+            return;
+
+        cachedStates.Remove(DeathRespawn_JCY.SaveId);
+        try
+        {
+            DeathRespawn_JCY.RemoveKiller(killerJson);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"[SaveManager_JCY] 플레이어를 잡은 Enemy 제거 실패 : {e}");
+        }
+    }
 
     private void Start()
     {
@@ -139,6 +240,8 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
 
     private void HandleSceneLoadedForAutoSave(Scene scene, LoadSceneMode mode)
     {
+        deathSaved = false;
+
         // 게임을 켰을 때의 첫 씬은 Start 에서, 세이브 불러오기는 복원이 끝난 뒤에 따로 저장한다
         if (!startupLoadHandled || loadInProgress || mode == LoadSceneMode.Additive)
             return;
@@ -307,12 +410,41 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
         }
 
         Debug.Log($"[SaveManager_JCY] {reason} 자동 저장");
+        intervalTimer = 0f;
         Save(autoSaveSlot);
+    }
+
+    // 플레이하는 동안 autoSaveIntervalSeconds 마다 AutoSave (게임이 멈춰 있는 동안은 세지 않음)
+    private void UpdateIntervalAutoSave()
+    {
+        if (!autoSaveOnInterval || !startupLoadHandled || loadInProgress || WaitingForStartChoice || deathSaved)
+        {
+            intervalTimer = 0f;
+            return;
+        }
+
+        // 설정창·세이브창·대화 등으로 시간이 멈춘 동안에는 세지 않는다
+        if (Time.timeScale <= 0f || SaveMenuUI_JCY.IsOpen)
+            return;
+
+        intervalTimer += Time.deltaTime;
+        if (intervalTimer < autoSaveIntervalSeconds)
+            return;
+
+        // 새 씬을 막 열었거나 플레이어가 없는 씬(타이틀·사망 화면)이면 조용히 다음 기회로
+        if (sceneAutoSaveRoutine != null || GameObject.FindGameObjectWithTag("Player") == null)
+        {
+            intervalTimer = 0f;
+            return;
+        }
+
+        AutoSave("주기");
     }
 
     private void Update()
     {
         playTime += Time.unscaledDeltaTime;
+        UpdateIntervalAutoSave();
 
         if (!debugHotkeys || Keyboard.current == null)
             return;
@@ -575,6 +707,7 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
             yield break;
 
         Debug.Log($"[SaveManager_JCY] 불러오기 완료 (slot {slot})");
+        RemoveDeathKiller();
         try
         {
             OnLoaded?.Invoke(slot);
