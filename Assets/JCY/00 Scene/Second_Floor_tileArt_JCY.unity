@@ -526,7 +526,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -1202,6 +1202,7 @@ MonoBehaviour:
   door: {fileID: 1075724399}
   item: {fileID: 0}
   wall: {fileID: 0}
+  waitForTextReveal: 1
   actorTag: Player
 --- !u!1 &53254893
 GameObject:
@@ -3717,6 +3718,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KeyColorChoice_JCY
   blueKeyItem: {fileID: 11400000, guid: 4fe1351dd4f3f9a4fbe686532c5b2e0c, type: 2}
   pickupSound: 30
+  wrongKeys: []
+  enemyDirector: {fileID: 0}
+  spawnPoint: {fileID: 0}
   saveId: Second_Floor_tileArt_JCY_Square_fb7d4bc1
 --- !u!114 &172018792
 MonoBehaviour:
@@ -3749,6 +3753,9 @@ MonoBehaviour:
   rewardItem: {fileID: 0}
   knocksToFall: 3
   fallDuration: 0.4
+  spawnMonsterOnTouch: 0
+  enemyDirector: {fileID: 0}
+  spawnRoom: {fileID: 0}
   saveId: Second_Floor_tileArt_JCY_Square_57bfc057
 --- !u!61 &172018794
 BoxCollider2D:
@@ -5119,11 +5126,16 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
+  showIdleOutline: 1
   idleOutlineAlpha: 0.65
   idleOutlineThickness: 3
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
+  idleBeforePhenolphthalein: 1
+  idleHazeAlpha: 0.25
+  idleHazePadding: 1.5
+  idleHazeWobble: 0.1
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -5195,6 +5207,9 @@ MonoBehaviour:
   rewardItem: {fileID: 11400000, guid: 7be25ac71f8178b479f3c71aecca3118, type: 2}
   knocksToFall: 3
   fallDuration: 0.4
+  spawnMonsterOnTouch: 0
+  enemyDirector: {fileID: 0}
+  spawnRoom: {fileID: 0}
   saveId: Second_Floor_tileArt_JCY_Picture (1)_e1afa79d
 --- !u!212 &223778661
 SpriteRenderer:
@@ -5406,6 +5421,9 @@ MonoBehaviour:
   bodyText: {fileID: 1445325560}
   closeButton: {fileID: 1957333068}
   defaultPaper: {fileID: 9042489150052397310, guid: fca2ddceb0df9624c88a480ba0d0f630, type: 3}
+  pageButton: {fileID: 0}
+  pageButtonText: {fileID: 0}
+  hintText: {fileID: 0}
 --- !u!1 &231179789
 GameObject:
   m_ObjectHideFlags: 0
@@ -9840,7 +9858,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 1
@@ -10370,6 +10388,10 @@ PrefabInstance:
     - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
       propertyPath: chaseTime
       value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: encountChance
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
       propertyPath: appearPoints.Array.size
@@ -12127,7 +12149,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -13162,11 +13184,16 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
+  showIdleOutline: 1
   idleOutlineAlpha: 0.65
   idleOutlineThickness: 3
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
+  idleBeforePhenolphthalein: 1
+  idleHazeAlpha: 0.25
+  idleHazePadding: 1.5
+  idleHazeWobble: 0.1
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -16384,7 +16411,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -16530,6 +16557,7 @@ MonoBehaviour:
   door: {fileID: 0}
   item: {fileID: 0}
   wall: {fileID: 0}
+  waitForTextReveal: 1
   actorTag: Player
 --- !u!61 &566311375
 BoxCollider2D:
@@ -16923,11 +16951,16 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
+  showIdleOutline: 1
   idleOutlineAlpha: 0.65
   idleOutlineThickness: 3
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
+  idleBeforePhenolphthalein: 1
+  idleHazeAlpha: 0.25
+  idleHazePadding: 1.5
+  idleHazeWobble: 0.1
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -18359,6 +18392,7 @@ MonoBehaviour:
   door: {fileID: 0}
   item: {fileID: 0}
   wall: {fileID: 0}
+  waitForTextReveal: 1
   actorTag: Player
 --- !u!61 &619307488
 BoxCollider2D:
@@ -19779,11 +19813,16 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
+  showIdleOutline: 1
   idleOutlineAlpha: 0.65
   idleOutlineThickness: 3
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
+  idleBeforePhenolphthalein: 1
+  idleHazeAlpha: 0.25
+  idleHazePadding: 1.5
+  idleHazeWobble: 0.1
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -20585,6 +20624,7 @@ MonoBehaviour:
   door: {fileID: 0}
   item: {fileID: 0}
   wall: {fileID: 0}
+  waitForTextReveal: 1
   actorTag: Player
 --- !u!61 &721548268
 BoxCollider2D:
@@ -20901,7 +20941,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -21307,6 +21347,7 @@ MonoBehaviour:
   door: {fileID: 0}
   item: {fileID: 0}
   wall: {fileID: 0}
+  waitForTextReveal: 1
   actorTag: Player
 --- !u!114 &762230052
 MonoBehaviour:
@@ -22426,11 +22467,16 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
+  showIdleOutline: 1
   idleOutlineAlpha: 0.65
   idleOutlineThickness: 3
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
+  idleBeforePhenolphthalein: 1
+  idleHazeAlpha: 0.25
+  idleHazePadding: 1.5
+  idleHazeWobble: 0.1
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -22502,6 +22548,9 @@ MonoBehaviour:
   rewardItem: {fileID: 0}
   knocksToFall: 3
   fallDuration: 0.4
+  spawnMonsterOnTouch: 0
+  enemyDirector: {fileID: 0}
+  spawnRoom: {fileID: 0}
   saveId: "Second_Floor_tileArt_JCY_\uAE30\uB85D\uC9C0_539e0048"
 --- !u!212 &815015753
 SpriteRenderer:
@@ -22700,7 +22749,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 1
@@ -24185,7 +24234,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -24554,7 +24603,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -25026,7 +25075,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -26482,11 +26531,16 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
+  showIdleOutline: 1
   idleOutlineAlpha: 0.65
   idleOutlineThickness: 3
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
+  idleBeforePhenolphthalein: 1
+  idleHazeAlpha: 0.25
+  idleHazePadding: 1.5
+  idleHazeWobble: 0.1
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -28057,7 +28111,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 1
@@ -30914,7 +30968,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -31665,7 +31719,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -32691,11 +32745,16 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
+  showIdleOutline: 1
   idleOutlineAlpha: 0.65
   idleOutlineThickness: 3
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
+  idleBeforePhenolphthalein: 1
+  idleHazeAlpha: 0.25
+  idleHazePadding: 1.5
+  idleHazeWobble: 0.1
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -35116,11 +35175,16 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
+  showIdleOutline: 1
   idleOutlineAlpha: 0.65
   idleOutlineThickness: 3
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
+  idleBeforePhenolphthalein: 1
+  idleHazeAlpha: 0.25
+  idleHazePadding: 1.5
+  idleHazeWobble: 0.1
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -35987,6 +36051,7 @@ MonoBehaviour:
   door: {fileID: 504279742}
   item: {fileID: 0}
   wall: {fileID: 0}
+  waitForTextReveal: 1
   actorTag: Player
 --- !u!1 &1303562667
 GameObject:
@@ -37623,7 +37688,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -38217,7 +38282,7 @@ MonoBehaviour:
   - {fileID: 1981742568}
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -38377,6 +38442,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SettingOnoff
   panel: {fileID: 134257366}
   on: 0
+  canvasSortingOrder: 700
 --- !u!114 &1387438210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38552,7 +38618,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -39221,6 +39287,7 @@ MonoBehaviour:
   door: {fileID: 0}
   item: {fileID: 0}
   wall: {fileID: 1253166828}
+  waitForTextReveal: 1
   actorTag: Player
 --- !u!1001 &1426151058
 PrefabInstance:
@@ -41074,7 +41141,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -41465,6 +41532,7 @@ MonoBehaviour:
   door: {fileID: 1839651656}
   item: {fileID: 0}
   wall: {fileID: 0}
+  waitForTextReveal: 1
   actorTag: Player
 --- !u!1 &1516190408
 GameObject:
@@ -42716,7 +42784,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 1
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -43238,6 +43306,7 @@ MonoBehaviour:
   door: {fileID: 2049170763}
   item: {fileID: 0}
   wall: {fileID: 0}
+  waitForTextReveal: 1
   actorTag: Player
 --- !u!1001 &1570016944
 PrefabInstance:
@@ -44815,7 +44884,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -45168,7 +45237,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -47735,7 +47804,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 1
@@ -50254,7 +50323,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -54545,7 +54614,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -54973,7 +55042,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -56020,7 +56089,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -56817,7 +56886,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 1
@@ -57401,7 +57470,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 1
@@ -60321,7 +60390,7 @@ MonoBehaviour:
   - {fileID: 1665144896}
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -60566,7 +60635,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -60802,7 +60871,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 0
@@ -62260,6 +62329,8 @@ MonoBehaviour:
   _leg: {fileID: 0}
   eyeUnlockNote: {fileID: 0}
   showOnEyeUnlock: []
+  showOnLegUnlock: []
+  legUnlockedAtStart: 0
   showStaminaDebug: 1
 --- !u!1 &2121270350 stripped
 GameObject:
@@ -62299,11 +62370,16 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
+  showIdleOutline: 1
   idleOutlineAlpha: 0.65
   idleOutlineThickness: 3
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
+  idleBeforePhenolphthalein: 1
+  idleHazeAlpha: 0.25
+  idleHazePadding: 1.5
+  idleHazeWobble: 0.1
   colorChangeDuration: 3
   holdDuration: 3
   restoreDuration: 3
@@ -62428,7 +62504,7 @@ MonoBehaviour:
   invisiblePoints: []
   isSafeRoom: 0
   frenzyChance: 50
-  encountChance: 10
+  encountChance: 5
   chaseTime: 13
   spawnDelay: 3
   noEncount: 1
@@ -62649,6 +62725,7 @@ MonoBehaviour:
   door: {fileID: 0}
   item: {fileID: 0}
   wall: {fileID: 0}
+  waitForTextReveal: 1
   actorTag: Player
 --- !u!1 &2127037195
 GameObject:
