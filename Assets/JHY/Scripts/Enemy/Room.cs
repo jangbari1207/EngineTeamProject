@@ -92,6 +92,19 @@ public class Room : MonoBehaviour
         Transform[] pts = routes[slot].routePoints;
         return (pts != null && pts.Length > 0) ? pts : null;
     }
+    // slot번째 광란형 경로. 기존 frenzyPoints가 있으면 그것이 0번, 자식 FrenzyRoute들이 그 다음 번호.
+    public Transform[] GetFrenzyRoute(int slot)
+    {
+        if (frenzyPoints != null && frenzyPoints.Length > 0)
+        {
+            if (slot == 0) return frenzyPoints;
+            slot--;
+        }
+        FrenzyRoute[] routes = GetComponentsInChildren<FrenzyRoute>();   // 하이어라키 순서
+        if (slot < 0 || slot >= routes.Length) return null;
+        Transform[] pts = routes[slot].routePoints;
+        return (pts != null && pts.Length > 0) ? pts : null;
+    }
     public Vector2 GetAppearPosition(Vector2 playerPos)
     {
         Transform p = FindPoint(playerPos, true);
