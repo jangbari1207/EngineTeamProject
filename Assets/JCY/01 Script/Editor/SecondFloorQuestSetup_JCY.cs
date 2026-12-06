@@ -22,7 +22,7 @@ public static class SecondFloorQuestSetup_JCY
         }
 
         List<QuestStepData> steps = AssetDatabase.FindAssets("t:QuestStepData", new[] { StepFolder })
-            .Select(AssetDatabase.GUIDToAssetPath)
+            .Select(guid => AssetDatabase.GUIDToAssetPath(guid))
             .OrderBy(path => System.IO.Path.GetFileName(path), System.StringComparer.Ordinal)
             .Select(path => AssetDatabase.LoadAssetAtPath<QuestStepData>(path))
             .Where(step => step != null)

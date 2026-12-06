@@ -8,6 +8,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
+// Player.Update(입력 → 이동 방향) 다음에 돌아야 대사창이 떠 있는 동안 이동을 덮어써서 막을 수 있다
+[DefaultExecutionOrder(100)]
 public class TalkManager : MonoSingleton<TalkManager>
 {
     public const string PlayerName = "필리아";
@@ -122,10 +124,51 @@ public class TalkManager : MonoSingleton<TalkManager>
         base.OnDestroy();
     }
 
+    [Header("이동 막기")]
+    [Tooltip("대사창(TalkPanel)이 떠 있는 동안 플레이어가 움직이지 못하게 한다")]
+    [SerializeField] private bool lockPlayerWhileTalking = true;
+
+    private Player _player;
+    private bool _playerLocked;
+
+    /// <summary>
+    /// 대사창이 떠 있으면 Player.Update 가 넣은 이동 방향을 0 으로 덮어쓴다 (걷는 애니메이션도 멈춤).
+    /// 바라보는 방향은 그대로 둔다. 대사창이 닫히면 다음 프레임부터 원래대로 입력을 받는다.
+    /// </summary>
+    private void LockPlayerMovement()
+    {
+        bool shouldLock = lockPlayerWhileTalking && (_isDisplay || IsSelecting);
+        if (!shouldLock)
+        {
+            _playerLocked = false;
+            return;
+        }
+
+        if (_player == null)
+            _player = FindAnyObjectByType<Player>();
+        if (_player == null)
+            return;
+
+        if (_player.MoveCompo != null)
+        {
+            _player.MoveCompo.SetDir(Vector2.zero);
+            // 막 잠글 때 미끄러지지 않게 속도도 바로 0 (대시 중이면 대시는 끝까지 간다)
+            if (!_playerLocked && _player.MoveCompo.RbCompo != null && !_player.MoveCompo.IsDashing)
+                _player.MoveCompo.RbCompo.linearVelocity = Vector2.zero;
+        }
+
+        if (_player.AnimCompo != null)
+            _player.AnimCompo.SetAnimation(Vector2.zero);
+
+        _playerLocked = true;
+    }
+
     private void Update()
     {
         AnyDisplaying = _isDisplay;
+        LockPlayerMovement();
 
+        // 선택지는 버튼으로만 고른다 (Space 로 대사창이 닫히지 않게)
         if (IsSelecting)
             return;
 

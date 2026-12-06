@@ -89,6 +89,13 @@ public class DoorKnobTurn_JCY : MonoBehaviour
 
         if (_door == null && _doorKnob != null)
             _door = _doorKnob.GetComponent<Door_JCY>();
+        if (_door == null && _doorKnob != null)
+        {
+            // DoorKnob(JHY)의 private door 칸을 그대로 쓴다
+            var doorField = typeof(DoorKnob).GetField("door",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            _door = doorField?.GetValue(_doorKnob) as Door_JCY;
+        }
 
         if (_closeButton == null && _panel != null)
             _closeButton = FindButtonInPanel("X");

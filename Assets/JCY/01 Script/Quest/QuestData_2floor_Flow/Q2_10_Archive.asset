@@ -15,7 +15,7 @@ MonoBehaviour:
   stepNumber: 10
   questCode: 2F.10
   content: "기록 보관소를 살펴보자."
-  goal: "빈 기록지를 확인한다."
+  goal: "빈 기록지를 확인해 숨겨진 문을 연다."
   transformationNote: ""
   npcDialogue: ""
   requiredItem: {fileID: 0}

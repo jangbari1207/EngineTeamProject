@@ -15,7 +15,7 @@ MonoBehaviour:
   stepNumber: 9
   questCode: 2F.09
   content: "열쇠를 쓸 곳을 찾아보자."
-  goal: "함정이 없는 열쇠로 기록 보관소 문을 연다."
+  goal: "관리실에서 고른 열쇠로 기록 보관소에 들어간다."
   transformationNote: ""
   npcDialogue: ""
   requiredItem: {fileID: 0}

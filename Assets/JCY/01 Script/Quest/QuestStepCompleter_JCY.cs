@@ -19,6 +19,8 @@ public class QuestStepCompleter_JCY : MonoBehaviour
         DoorUnlocked,
         [Tooltip("item 을 가지고 있으면")]
         HasItem,
+        [Tooltip("wall 에 페놀프탈레인을 뿌렸으면")]
+        WallApplied,
         [Tooltip("다른 스크립트·UnityEvent 에서 Complete() 를 부를 때만")]
         Manual
     }
@@ -30,6 +32,7 @@ public class QuestStepCompleter_JCY : MonoBehaviour
     [SerializeField] private GameObject target;
     [SerializeField] private Door_JCY door;
     [SerializeField] private ItemSO item;
+    [SerializeField] private PhenolphthaleinWall_JCY wall;
     [SerializeField] private string actorTag = "Player";
 
     private bool playerInRange;
@@ -55,6 +58,8 @@ public class QuestStepCompleter_JCY : MonoBehaviour
                 return target != null && target.activeInHierarchy;
             case Condition.DoorUnlocked:
                 return door != null && !door.IsLocked;
+            case Condition.WallApplied:
+                return wall != null && wall.IsApplied;
             case Condition.HasItem:
                 return item != null && InventoryManager.instance != null && InventoryManager.instance.HasItem(item);
             default:

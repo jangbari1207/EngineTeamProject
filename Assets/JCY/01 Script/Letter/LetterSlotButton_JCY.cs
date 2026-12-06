@@ -1,3 +1,4 @@
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,6 +24,8 @@ public class LetterSlotButton_JCY : MonoBehaviour
     {
         if (slot == null) return;
 
+        KeepIconAspect(slot);
+
         bool isLetter = slot.itemData is LetterItemSO_JCY && slot.quantity > 0;
         LetterSlotButton_JCY binder = slot.GetComponent<LetterSlotButton_JCY>();
 
@@ -35,6 +38,22 @@ public class LetterSlotButton_JCY : MonoBehaviour
         {
             binder.Unbind();
         }
+    }
+
+    // ItemSlot 의 아이콘 Image (private 필드라 이름으로 찾는다)
+    private static readonly FieldInfo ItemImageField =
+        typeof(ItemSlot).GetField("itemImage", BindingFlags.NonPublic | BindingFlags.Instance);
+
+    /// <summary>
+    /// 아이템 스프라이트가 정사각형이 아니어도(예: 편지 50×32) 슬롯 칸에 맞춰 늘어나지 않게 비율을 지킨다.
+    /// </summary>
+    private static void KeepIconAspect(ItemSlot slot)
+    {
+        if (ItemImageField != null && ItemImageField.GetValue(slot) is Image icon && icon != null)
+            icon.preserveAspect = true;
+
+        if (slot.itemDescriptionImage != null)
+            slot.itemDescriptionImage.preserveAspect = true;
     }
 
     private void Bind(ItemSlot target)
