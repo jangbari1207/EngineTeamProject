@@ -4978,8 +4978,9 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  showIdleOutline: 1
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -7817,7 +7818,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 3.2, y: -1.6500001}
+  m_Offset: {x: 3.2, y: -1.5}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -7827,7 +7828,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5, y: 2.1}
+  m_Size: {x: 5, y: 2.4}
   m_EdgeRadius: 0
 --- !u!61 &324160108
 BoxCollider2D:
@@ -7863,7 +7864,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 3.2, y: 1.5}
+  m_Offset: {x: 3.2, y: 1.95}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -7873,7 +7874,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5, y: 1.8000001}
+  m_Size: {x: 5, y: 0.9}
   m_EdgeRadius: 0
 --- !u!4 &324160109
 Transform:
@@ -12794,8 +12795,9 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  showIdleOutline: 1
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -16579,8 +16581,9 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  showIdleOutline: 1
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -19242,8 +19245,9 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  showIdleOutline: 1
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -21000,7 +21004,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dc3f625f6d62cc4789adae5abc90f7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepCompleter_JCY
-  step: {fileID: 11400000, guid: e28c693a221940fce9c096430a79430c, type: 2}
+  step: {fileID: 11400000, guid: 33073761cf4092548b8585f12fc6a5fe, type: 2}
   condition: 1
   target: {fileID: 1446744082}
   door: {fileID: 0}
@@ -21019,7 +21023,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 091d10049373f69408b0fcfe67afd4c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestIntroTalk_JCY
-  introStep: {fileID: 11400000, guid: f4d836fa2dcf1aa4c9671cd80f5275f1, type: 2}
+  introStep: {fileID: 11400000, guid: ecc62db7e44ac214aa271e5d0a5f4fb2, type: 2}
   startMode: 0
   lines:
   - {fileID: 11400000, guid: c92cae1a3b9630b13e8c560d9a426145, type: 2}
@@ -21997,8 +22001,9 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  showIdleOutline: 1
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -26122,8 +26127,9 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  showIdleOutline: 1
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -31118,7 +31124,15 @@ PrefabInstance:
     - target: {fileID: 3745452063652201662, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
       propertyPath: 'tempLockQuests.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: c8b6486426d397242b6205e56306e32c, type: 2}
+      objectReference: {fileID: 11400000, guid: ed940e6ef74ad504b8a075a41e30538c, type: 2}
+    - target: {fileID: 3745452063652201662, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
+      propertyPath: lockUntilDoneQuests.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3745452063652201662, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
+      propertyPath: 'lockUntilDoneQuests.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ed940e6ef74ad504b8a075a41e30538c, type: 2}
     - target: {fileID: 3770102543422396335, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
       propertyPath: m_Name
       value: Art_Door (2)
@@ -31951,8 +31965,9 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  showIdleOutline: 1
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -34193,8 +34208,9 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  showIdleOutline: 1
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24
@@ -34688,7 +34704,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ee24633bc5f85f43b7e3b795672bc4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInterecttion_JCY
-  panjaAndLadderQuest: {fileID: 11400000, guid: c8b6486426d397242b6205e56306e32c, type: 2}
+  panjaAndLadderQuest: {fileID: 11400000, guid: ed940e6ef74ad504b8a075a41e30538c, type: 2}
   panjaItem: {fileID: 11400000, guid: faa38ab21990d524d82dfa2cde4a9eec, type: 2}
   ladderItem: {fileID: 11400000, guid: 062f9a6761bf3a847938262a571e5c82, type: 2}
   matchItem: {fileID: 11400000, guid: 84191475d0d618c4285ac447571aeeeb, type: 2}
@@ -38319,12 +38335,20 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 84c8d95d0c688ca3c53453eb1b99b736, type: 2}
     - target: {fileID: 2374021779289127093, guid: 9fdf89e4953befc4badd5e560f3b4d18, type: 3}
       propertyPath: tempLockQuests.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2374021779289127093, guid: 9fdf89e4953befc4badd5e560f3b4d18, type: 3}
       propertyPath: 'tempLockQuests.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: c8b6486426d397242b6205e56306e32c, type: 2}
+      objectReference: {fileID: 11400000, guid: ed940e6ef74ad504b8a075a41e30538c, type: 2}
+    - target: {fileID: 2374021779289127093, guid: 9fdf89e4953befc4badd5e560f3b4d18, type: 3}
+      propertyPath: lockUntilDoneQuests.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2374021779289127093, guid: 9fdf89e4953befc4badd5e560f3b4d18, type: 3}
+      propertyPath: 'lockUntilDoneQuests.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ed940e6ef74ad504b8a075a41e30538c, type: 2}
     - target: {fileID: 2421732423146356929, guid: 9fdf89e4953befc4badd5e560f3b4d18, type: 3}
       propertyPath: m_LocalPosition.x
       value: -98.59
@@ -50022,7 +50046,19 @@ PrefabInstance:
     - target: {fileID: 3745452063652201662, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
       propertyPath: 'tempLockQuests.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: c8b6486426d397242b6205e56306e32c, type: 2}
+      objectReference: {fileID: 11400000, guid: ed940e6ef74ad504b8a075a41e30538c, type: 2}
+    - target: {fileID: 3745452063652201662, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
+      propertyPath: lockUntilDoneQuests.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3745452063652201662, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
+      propertyPath: 'lockUntilDoneQuests.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 3cc5189864928a64a8c8378514fc99e9, type: 2}
+    - target: {fileID: 3745452063652201662, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
+      propertyPath: 'lockUntilDoneQuests.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ed940e6ef74ad504b8a075a41e30538c, type: 2}
     - target: {fileID: 3770102543422396335, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
       propertyPath: m_Name
       value: Art_Door (1)
@@ -61125,8 +61161,9 @@ MonoBehaviour:
   sparkleFlash: 0.25
   sparkleSpeed: 9
   idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
-  idleOutlineAlpha: 0.65
-  idleOutlineThickness: 3
+  showIdleOutline: 1
+  idleOutlineAlpha: 0.2
+  idleOutlineThickness: 2
   idleWaveAmount: 0.5
   idleWaveSpeed: 0.5
   idlePulseAmount: 0.24

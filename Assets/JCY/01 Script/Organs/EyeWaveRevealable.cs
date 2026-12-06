@@ -39,10 +39,13 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     [Tooltip("완전히 투명하지 않고, 테두리에 파란 빛이 희미하게 일렁인다.\n" +
              "페놀프탈레인이 필요한 오브젝트는 벽에 사용한 뒤에만 보인다")]
     [SerializeField] private Color idleOutlineColor = new Color(0.26f, 0.6f, 0.84f, 1f);
+    [Tooltip("끄면 감지 전에는 테두리도 안 보인다.\n" +
+             "적(Enemy)이 붙은 오브젝트는 이 값과 상관없이 항상 안 보인다 (투명 상태로 돌아다니는 적)")]
+    [SerializeField] private bool showIdleOutline = true;
     [Tooltip("테두리 진하기 (작을수록 희미함)")]
-    [SerializeField, Range(0f, 1f)] private float idleOutlineAlpha = 0.65f;
+    [SerializeField, Range(0f, 1f)] private float idleOutlineAlpha = 0.2f;
     [Tooltip("테두리 두께 (게임 픽셀 = 1/64 유닛 단위. 그림 해상도나 Scale 과 상관없이 같은 굵기)")]
-    [SerializeField, Min(0.1f)] private float idleOutlineThickness = 3f;
+    [SerializeField, Min(0.1f)] private float idleOutlineThickness = 2f;
     [Tooltip("테두리가 물결처럼 흔들리는 정도 (게임 픽셀 = 1/64 유닛 단위, 0 = 안 흔들림)")]
     [SerializeField, Min(0f)] private float idleWaveAmount = 0.5f;
     [Tooltip("일렁이는 속도")]
@@ -111,9 +114,14 @@ public sealed class EyeWaveRevealable : MonoBehaviour
                 textRestingColor.a = 0f;
         }
 
+        // 투명 상태로 돌아다니는 적은 평소 테두리(실루엣)가 보이면 안 된다
+        if (GetComponentInParent<Enemy>() != null)
+            showIdleOutline = false;
+
         flickerSeed = Random.value * 100f;
         CreateGlowLayers();
-        CreateOutlineLayer();
+        if (showIdleOutline)
+            CreateOutlineLayer();
         revealAmount = 0f;
         ApplyReveal(revealAmount);
     }

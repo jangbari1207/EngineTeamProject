@@ -27,6 +27,9 @@ public class PlayerInterecttion_JCY : MonoBehaviour
 
     public void Update()
     {
+        // 판자·사다리·성냥은 어떤 방법으로 얻든 다 모이면 바로 퀘스트 완료
+        CheckGatherQuest();
+
         if (Keyboard.current == null) return;
 
         if (!Keyboard.current[interactKey].wasPressedThisFrame)
@@ -114,6 +117,9 @@ public class PlayerInterecttion_JCY : MonoBehaviour
 
         if (gainedItem != null)
         {
+            // 이 독백이 "얻었다" 알림을 대신하므로 ItemChangeNotice_JCY 가 또 띄우지 않게 한다
+            ItemChangeNotice_JCY.MarkGainHandled(gainedItem);
+
             // 아이템을 얻는 그 순간은 완료 처리와 겹쳐도 전용 독백을 보여준다
             if (itemTalk != null && itemTalk.HasLine(true))
                 itemTalk.ShowWhenReady(true);
@@ -172,17 +178,26 @@ public class PlayerInterecttion_JCY : MonoBehaviour
 
         ShowItemTalk(col, FindGainedItem());
 
-        // 2.01(가짜 초상화 찾기)은 Quest_01의 requiredItem(ArtKey)을 얻으면 QuestManager가 자동 완료한다
-        QuestManager manager = QuestManager.instance;
+        CheckGatherQuest();
+    }
 
-        if (panjaAndLadderQuest != null &&
-            manager != null && manager.steps != null &&
-            manager.currentStep >= 0 && manager.currentStep < manager.steps.Count &&
-            manager.steps[manager.currentStep] == panjaAndLadderQuest &&
-            InventoryManager.instance != null && panjaItem != null && ladderItem != null &&
-            InventoryManager.instance.HasItem(panjaItem) &&
-            InventoryManager.instance.HasItem(ladderItem) &&
-            (matchItem == null || InventoryManager.instance.HasItem(matchItem)))
-            manager.ReportSignal(panjaAndLadderQuest);
+    // 2.01(가짜 초상화 찾기)은 Quest_01의 requiredItem(ArtKey)을 얻으면 QuestManager가 자동 완료한다.
+    // 2.02(미술관 창고 둘러보기)는 판자 + 사다리 + 성냥을 모두 가지고 있을 때만 완료된다.
+    private void CheckGatherQuest()
+    {
+        QuestManager manager = QuestManager.instance;
+        InventoryManager inventory = InventoryManager.instance;
+
+        if (panjaAndLadderQuest == null || manager == null || inventory == null ||
+            manager.steps == null || manager.currentStep < 0 || manager.currentStep >= manager.steps.Count ||
+            manager.steps[manager.currentStep] != panjaAndLadderQuest)
+            return;
+
+        if (panjaItem == null || ladderItem == null ||
+            !inventory.HasItem(panjaItem) || !inventory.HasItem(ladderItem) ||
+            (matchItem != null && !inventory.HasItem(matchItem)))
+            return;
+
+        manager.ReportSignal(panjaAndLadderQuest);
     }
 }

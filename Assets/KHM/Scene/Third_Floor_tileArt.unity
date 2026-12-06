@@ -618082,7 +618082,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ee24633bc5f85f43b7e3b795672bc4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInterecttion_JCY
-  panjaAndLadderQuest: {fileID: 11400000, guid: c8b6486426d397242b6205e56306e32c, type: 2}
+  panjaAndLadderQuest: {fileID: 11400000, guid: ed940e6ef74ad504b8a075a41e30538c, type: 2}
   panjaItem: {fileID: 11400000, guid: faa38ab21990d524d82dfa2cde4a9eec, type: 2}
   ladderItem: {fileID: 11400000, guid: 062f9a6761bf3a847938262a571e5c82, type: 2}
   _fade: {fileID: 1238753605}

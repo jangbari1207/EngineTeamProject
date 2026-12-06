@@ -14,6 +14,9 @@ public class ItemTalkSO_JCY : ScriptableObject
     /// <summary>아이템을 얻으면 기본으로 나오는 독백의 Key</summary>
     public const string GetItemKey = "Get_Item";
 
+    /// <summary>아이템을 소모하면 기본으로 나오는 독백의 Key (데이터에 없으면 "{아이템명}{을/를} 소모했다.")</summary>
+    public const string UseItemKey = "Use_Item";
+
     /// <summary>내용 안에서 아이템 이름으로 바뀌는 자리</summary>
     public const string ItemNameToken = "{아이템명}";
 
@@ -93,6 +96,16 @@ public class ItemTalkSO_JCY : ScriptableObject
         string template = GetContent(GetItemKey);
         if (string.IsNullOrEmpty(template))
             template = ItemNameToken + ObjectJosaToken + " 얻었다.";
+
+        return FillItemName(template, itemName);
+    }
+
+    /// <summary>"Use_Item" 내용에 아이템 이름과 조사를 채워 넣은 문장</summary>
+    public string FormatUseItem(string itemName)
+    {
+        string template = GetContent(UseItemKey);
+        if (string.IsNullOrEmpty(template))
+            template = ItemNameToken + ObjectJosaToken + " 소모했다.";
 
         return FillItemName(template, itemName);
     }

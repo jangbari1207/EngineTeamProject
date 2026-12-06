@@ -218,6 +218,22 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
 
         // 획득 독백은 주인공이 말하는 것이므로 제목은 주인공 이름
         Request(TalkManager.PlayerName, line);
+
+        // 같은 획득을 ItemChangeNotice_JCY 가 또 띄우지 않게 알려 둔다
+        ItemChangeNotice_JCY.MarkGainHandled(item);
+    }
+
+    public static void ShowUseItem(ItemSO item)
+    {
+        if (item == null)
+            return;
+
+        ItemTalkSO_JCY data = ItemTalkSO_JCY.Default;
+        string line = data != null
+            ? data.FormatUseItem(item.itemName)
+            : ItemTalkSO_JCY.FillItemName(ItemTalkSO_JCY.ItemNameToken + ItemTalkSO_JCY.ObjectJosaToken + " 소모했다.", item.itemName);
+
+        Request(TalkManager.PlayerName, line);
     }
 
     // ───────── 띄우기 (공용) ─────────
@@ -226,6 +242,13 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
     private const float MaxWaitOtherTalk = 3f;
 
     private static string _lastContent;
+
+    // 이 클래스가 띄운 독백이 끝나기 전에 다음 독백이 덮어쓰지 않도록 한 번에 하나씩 (예: 성냥 소모 → 열쇠 획득)
+    private const float MaxOwnTalkSeconds = 20f;
+    private static bool _showing;
+    private static float _showingSince;
+
+    private static bool OwnTalkInProgress => _showing && Time.unscaledTime - _showingSince < MaxOwnTalkSeconds;
 
     // 오브젝트가 주운 뒤 꺼져도 되도록 코루틴은 TalkManager 에서 돌린다
     private static void Request(string title, string content,
@@ -251,24 +274,42 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
         // 그림 보기 창 / 선택지 창(게임 정지)이 닫힐 때까지
         yield return new WaitUntil(() => !ViewObject.IsOpen && Time.timeScale > 0f);
 
-        // 다른 대사가 떠 있으면 끝날 때까지 기다리고, 너무 오래 걸리면 건너뛴다 (대화를 덮어쓰지 않게)
-        float waited = 0f;
-        while (TalkManager.Instance != null && TalkManager.Instance._isDisplay)
-        {
-            waited += Time.unscaledDeltaTime;
-            if (waited > MaxWaitOtherTalk)
-                yield break;
+        // 앞서 이 클래스가 띄운 독백이 끝날 때까지 줄 선다
+        while (OwnTalkInProgress)
             yield return null;
+        _showing = true;
+        _showingSince = Time.unscaledTime;
+
+        try
+        {
+            // 다른 대사가 떠 있으면 끝날 때까지 기다리고, 너무 오래 걸리면 건너뛴다 (대화를 덮어쓰지 않게)
+            float waited = 0f;
+            while (TalkManager.Instance != null && TalkManager.Instance._isDisplay)
+            {
+                waited += Time.unscaledDeltaTime;
+                if (waited > MaxWaitOtherTalk)
+                    yield break;
+                yield return null;
+            }
+
+            if (TalkManager.Instance == null)
+                yield break;
+
+            _lastContent = content;
+            if (choiceTexts != null && choiceTexts.Length > 0)
+                TalkManager.Instance.ShowObjectInfo(title, content, onSelected, choiceTexts);
+            else
+                TalkManager.Instance.ShowObjectInfo(title, content);
+
+            // 이 독백이 닫힐 때까지 다음 독백은 기다린다
+            yield return null;
+            while (TalkManager.Instance != null && TalkManager.Instance._isDisplay)
+                yield return null;
         }
-
-        if (TalkManager.Instance == null)
-            yield break;
-
-        _lastContent = content;
-        if (choiceTexts != null && choiceTexts.Length > 0)
-            TalkManager.Instance.ShowObjectInfo(title, content, onSelected, choiceTexts);
-        else
-            TalkManager.Instance.ShowObjectInfo(title, content);
+        finally
+        {
+            _showing = false;
+        }
     }
 
     // ───────── 세이브 ─────────
