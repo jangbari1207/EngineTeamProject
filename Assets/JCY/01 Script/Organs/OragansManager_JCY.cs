@@ -13,6 +13,8 @@ public class OragansManager_JCY : MonoBehaviour
     [SerializeField] private LetterItemSO_JCY eyeUnlockNote;
     [Tooltip("눈 변형이 해금될 때 같이 켜지는 오브젝트 (기력 HUD 등). 해금 전에는 꺼 둔다")]
     [SerializeField] private GameObject[] showOnEyeUnlock;
+    [Tooltip("켜 두면 이 씬에서는 눈을 쓸 수 없다 (3층처럼 눈이 다리로 바뀐 씬)")]
+    [SerializeField] private bool eyeDisabled;
 
     [Header("다리 변형 해금 (3스테이지에 올라갈 때 UnlockLeg() 호출)")]
     [Tooltip("다리 변형이 해금될 때 같이 켜지는 오브젝트. 해금 전에는 꺼 둔다")]
@@ -23,7 +25,7 @@ public class OragansManager_JCY : MonoBehaviour
     private bool eyeUnlocked;
     private bool legUnlocked;
 
-    public bool EyeUnlocked => eyeUnlockNote == null || eyeUnlocked;
+    public bool EyeUnlocked => !eyeDisabled && (eyeUnlockNote == null || eyeUnlocked);
     public bool LegUnlocked => legUnlocked;
     public Leg_JCY Leg => _leg;
 
@@ -90,6 +92,8 @@ public class OragansManager_JCY : MonoBehaviour
 
     private bool TryUnlockEye()
     {
+        if (eyeDisabled || _eye == null)
+            return false;
         if (EyeUnlocked)
             return true;
         if (ButlerDeathCutscene_JCY.AnyPlaying)
@@ -114,7 +118,7 @@ public class OragansManager_JCY : MonoBehaviour
         if (Keyboard.current == null)
             return;
 
-        if (Keyboard.current.tKey.wasPressedThisFrame)
+        if (Keyboard.current.tKey.wasPressedThisFrame && _hart != null)
         {
             _hart.Deformation(1);
         }
