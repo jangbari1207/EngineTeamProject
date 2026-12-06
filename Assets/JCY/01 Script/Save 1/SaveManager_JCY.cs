@@ -40,6 +40,11 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
     [SerializeField] private bool autoLoadOnStart = true;
     [SerializeField, Min(0)] private int autoSaveSlot = 0;
 
+    [Header("층 이동 (다른 씬으로 넘어갈 때)")]
+    [Tooltip("층을 옮길 때 인벤토리 아이템을 새 씬으로 가지고 간다.\n" +
+             "씬을 넘기는 코드에서 LoadScene 전에 PrepareSceneChange() 를 불러야 한다 (SceneMoveManager, LadderFor3F)")]
+    [SerializeField] private bool carryInventoryOnSceneChange = true;
+
     [Header("디버그 (F5 저장 / F9 불러오기)")]
     [SerializeField] private bool debugHotkeys = true;
     [Tooltip("AutoSave 슬롯과 같으면 F5 저장은 막힌다 (AutoSave 는 시작·씬 로드·종료 때만)")]
@@ -52,6 +57,9 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
     private Coroutine sceneAutoSaveRoutine;
     // 세이브 불러오기로 씬을 바꾸는 중 (이때는 복원이 끝난 뒤 저장해야 해서 일반 씬 로드 저장을 건너뜀)
     private bool loadInProgress;
+    // PrepareSceneChange 로 떠나기 전 인벤토리를 기억해 둠 → 다음 씬이 로드되면 넣어 준다
+    private bool carryOverPending;
+    private const string InventorySaveId = "Inventory"; // InventoryManager.SaveId
 
     /// <summary>세이브를 불러와 복원하는 중인지 (복원이 끝나면 false)</summary>
     public bool IsLoading => loadInProgress;
@@ -129,25 +137,77 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
         // 게임을 켰을 때의 첫 씬은 Start 에서, 세이브 불러오기는 복원이 끝난 뒤에 따로 저장한다
         if (!startupLoadHandled || loadInProgress || mode == LoadSceneMode.Additive)
             return;
-        if (!autoSaveOnSceneLoad || Instance != this)
+        if (Instance != this)
             return;
 
-        StartSceneAutoSave("씬 로드");
+        bool carry = carryOverPending;
+        carryOverPending = false;
+        if (!carry && !autoSaveOnSceneLoad)
+            return;
+
+        // 인벤토리를 먼저 넣고 나서 저장해야 AutoSave 에 빈 인벤토리가 들어가지 않는다
+        StartSceneAutoSave("씬 로드", carry, autoSaveOnSceneLoad);
     }
 
-    private void StartSceneAutoSave(string reason)
+    private void StartSceneAutoSave(string reason, bool carryInventory = false, bool save = true)
     {
         if (sceneAutoSaveRoutine != null)
             StopCoroutine(sceneAutoSaveRoutine);
-        sceneAutoSaveRoutine = StartCoroutine(AutoSaveNextFrame(reason));
+        sceneAutoSaveRoutine = StartCoroutine(AutoSaveNextFrame(reason, carryInventory, save));
     }
 
-    // 새 씬 오브젝트들의 Awake/Start 가 끝난 뒤에 저장해야 처음 상태가 제대로 들어간다
-    private IEnumerator AutoSaveNextFrame(string reason)
+    // 새 씬 오브젝트들의 Awake/Start 가 끝난 뒤에 넣고 저장해야 처음 상태가 제대로 들어간다
+    private IEnumerator AutoSaveNextFrame(string reason, bool carryInventory, bool save)
     {
         yield return null;
         sceneAutoSaveRoutine = null;
-        AutoSave(reason);
+
+        if (carryInventory)
+            RestoreCarriedInventory();
+        if (save)
+            AutoSave(reason);
+    }
+
+    // ── 층 이동 때 아이템 유지 ──
+
+    /// <summary>
+    /// 다른 씬으로 넘어가기 직전에 부른다 (LoadScene 바로 전).
+    /// 지금 씬 상태를 기억해 두고, 다음 씬이 로드되면 인벤토리 아이템을 그대로 넣어 준다.
+    /// </summary>
+    public void PrepareSceneChange()
+    {
+        try
+        {
+            CaptureSceneToCache();
+            carryOverPending = carryInventoryOnSceneChange;
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"[SaveManager_JCY] 씬 이동 전 상태 기억 실패 : {e}");
+        }
+    }
+
+    private void RestoreCarriedInventory()
+    {
+        InventoryManager inventory = InventoryManager.instance;
+        if (inventory == null)
+            return; // 사망 화면처럼 인벤토리가 없는 씬 (기억한 아이템은 캐시에 그대로 남는다)
+
+        if (!cachedStates.TryGetValue(InventorySaveId, out string json) || string.IsNullOrEmpty(json))
+            return;
+
+        try
+        {
+            InventorySaveData_JCY data = JsonUtility.FromJson<InventorySaveData_JCY>(json);
+            // 바닥에 버린 아이템은 이전 층 자리라서 새 층에는 만들지 않는다 (가진 아이템만)
+            data.droppedItems = new List<DroppedItemSaveData_JCY>();
+            ((ISaveable_JCY)inventory).RestoreState(JsonUtility.ToJson(data));
+            Debug.Log($"[SaveManager_JCY] 층 이동: 인벤토리 아이템 {data.items?.Count ?? 0}칸 유지");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"[SaveManager_JCY] 층 이동 후 인벤토리 넣기 실패 : {e}");
+        }
     }
 
     // ── 시작 창 (SaveMenuUI_JCY 시작 모드) 에서 고른 결과 ──
@@ -386,6 +446,8 @@ public class SaveManager_JCY : MonoSingleton<SaveManager_JCY>
             sceneAutoSaveRoutine = null;
         }
         loadInProgress = true;
+        // 세이브를 불러오면 세이브 안의 인벤토리가 맞으므로 층 이동 때 기억한 것은 버린다
+        carryOverPending = false;
 
         if (needLoad)
         {

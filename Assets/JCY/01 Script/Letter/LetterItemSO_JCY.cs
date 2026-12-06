@@ -15,6 +15,21 @@ public class LetterItemSO_JCY : ItemSO
     [TextArea(8, 30)]
     public string letterBody;
 
+    [Tooltip("두 번째 장부터의 내용. 한 칸이라도 넣으면 편지 화면에 '다음 장' 버튼이 생긴다")]
+    [TextArea(8, 30)]
+    public string[] nextPages;
+
     [Tooltip("이 편지만 다른 편지지를 쓰고 싶을 때 (비워 두면 편지 화면의 기본 편지지)")]
     public Sprite paperSprite;
+
+    /// <summary>전체 장 수 (첫 장 letterBody + nextPages)</summary>
+    public int PageCount => 1 + (nextPages != null ? nextPages.Length : 0);
+
+    /// <summary>index 번째 장 내용 (0 = 첫 장)</summary>
+    public string GetPage(int index)
+    {
+        if (index <= 0 || nextPages == null || index > nextPages.Length)
+            return letterBody;
+        return nextPages[index - 1];
+    }
 }
