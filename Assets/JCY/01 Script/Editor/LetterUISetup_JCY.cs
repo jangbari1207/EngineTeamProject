@@ -30,10 +30,31 @@ public static class LetterUISetup_JCY
         {
             SerializedObject eso = new SerializedObject(existing);
             if (paper != null) eso.FindProperty("defaultPaper").objectReferenceValue = paper;
+
+            // 예전에 만든 편지 화면에는 장 넘기기 버튼이 없으므로 붙여 준다
+            bool addedPageButton = false;
+            if (eso.FindProperty("pageButton").objectReferenceValue == null)
+            {
+                Image existingPaper = eso.FindProperty("paperImage").objectReferenceValue as Image;
+                TMP_Text existingBody = eso.FindProperty("bodyText").objectReferenceValue as TMP_Text;
+                if (existingPaper != null)
+                {
+                    Button pageButton = LetterUI_JCY.CreatePageButton(existingPaper.transform,
+                        existingBody != null ? existingBody.font : AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath),
+                        existingBody != null ? existingBody.color : InkColor, out TMP_Text pageLabel);
+                    Undo.RegisterCreatedObjectUndo(pageButton.gameObject, "장 넘기기 버튼 만들기");
+                    eso.FindProperty("pageButton").objectReferenceValue = pageButton;
+                    eso.FindProperty("pageButtonText").objectReferenceValue = pageLabel;
+                    addedPageButton = true;
+                }
+            }
+
             eso.ApplyModifiedProperties();
             Selection.activeGameObject = existing.gameObject;
             EditorSceneManager.MarkSceneDirty(existing.gameObject.scene);
-            Debug.Log("이미 편지 화면이 있어서 기본 편지지만 다시 넣었습니다.", existing);
+            Debug.Log(addedPageButton
+                ? "이미 편지 화면이 있어서 기본 편지지를 다시 넣고 장 넘기기 버튼을 붙였습니다."
+                : "이미 편지 화면이 있어서 기본 편지지만 다시 넣었습니다.", existing);
             return;
         }
 
@@ -86,6 +107,9 @@ public static class LetterUISetup_JCY
         body.lineSpacing = 20f;
         body.text = "편지 내용";
 
+        // 장 넘기기 버튼 (여러 장인 편지에서만 보임)
+        Button pageBtn = LetterUI_JCY.CreatePageButton(paperGo.transform, font, InkColor, out TMP_Text pageBtnLabel);
+
         // 닫기 안내
         TextMeshProUGUI hint = NewText("Hint", panel.transform, font,
             new Vector2(0f, 0.005f), new Vector2(1f, 0.05f), TextAlignmentOptions.Center, 12, 22);
@@ -100,6 +124,9 @@ public static class LetterUISetup_JCY
         so.FindProperty("bodyText").objectReferenceValue = body;
         so.FindProperty("closeButton").objectReferenceValue = closeButton;
         so.FindProperty("defaultPaper").objectReferenceValue = paper;
+        so.FindProperty("pageButton").objectReferenceValue = pageBtn;
+        so.FindProperty("pageButtonText").objectReferenceValue = pageBtnLabel;
+        so.FindProperty("hintText").objectReferenceValue = hint;
         so.ApplyModifiedPropertiesWithoutUndo();
 
         root.transform.SetAsLastSibling();   // 인벤토리보다 위에 그려지게
