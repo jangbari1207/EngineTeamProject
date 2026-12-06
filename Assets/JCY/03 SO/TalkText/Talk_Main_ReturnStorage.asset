@@ -12,11 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8f3ee406174b61954f3a23a9c8ce14, type: 3}
   m_Name: Talk_Main_ReturnStorage
   m_EditorClassIdentifier: Assembly-CSharp::TalkTextSO
-  speakerName: "필리아"
+  speakerName: "\uD544\uB9AC\uC544"
   dialogueLines:
-  - "아까 촛불을 챙겼던 창고야."
-  - "여기라면 남은 촛불이 있을지도 몰라."
+  - .....
+  - "\uC9D1\uC0AC\uB2D8...?"
+  - "\uC9D1\uC0AC\uB2D8\uC774 \uC65C...?"
+  - "\uC77C\uB2E8 \uC774 \uC9D1\uC5D0\uC11C \uB098\uAC00\uC57C\uACA0\uC5B4."
+  - "\uB2E4\uC74C \uCE35\uC73C\uB85C \uAC00\uBCF4\uC790."
   delayBetweenLines: 1.5
-  dialogueText:
+  dialogueText: 
   soundBeforeLine: 0
   delayAfterSound: 0

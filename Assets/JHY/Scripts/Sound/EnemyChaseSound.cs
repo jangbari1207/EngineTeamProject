@@ -1,10 +1,5 @@
 using UnityEngine;
 
-// EnemyDirector와 같은 오브젝트(또는 아무 곳)에 붙인다. 기존 적 코드는 수정하지 않고
-// director.IsChasing / enemy.IsVisibleNow 를 지켜보다가 소리를 낸다.
-// - 추적 시작: 추적 BGM으로 전환 (끝나면 원래 BGM으로 복귀)
-// - 적이 실제로 나타나는 순간: 등장 효과음 (적 위치 기준)
-// - 추적 중: 심장박동 같은 반복 소리 (선택)
 public class EnemyChaseSound : MonoBehaviour
 {
     public EnemyDirector director;
@@ -59,7 +54,8 @@ public class EnemyChaseSound : MonoBehaviour
     private void OnChaseStart()
     {
         SoundManager sm = SoundManager.Instance;
-        if (sm.CurrentBGM != chaseBGM) _bgmBeforeChase = sm.CurrentBGM;
+        if (InvisibleEnemyBGM.IsPlaying) _bgmBeforeChase = InvisibleEnemyBGM.HandOver();
+        else if (sm.CurrentBGM != chaseBGM) _bgmBeforeChase = sm.CurrentBGM;
         if (chaseBGM != null) sm.PlayBGM(chaseBGM, chaseFadeIn);
         if (chaseLoop != null) sm.PlayLoop(LoopKey, chaseLoop, 0.5f);
     }
@@ -78,8 +74,7 @@ public class EnemyChaseSound : MonoBehaviour
 
     private void OnCaught()
     {
-        // 잡히면 곧바로 Death 씬으로 넘어가므로 추적 BGM을 빠르게 끊는다 (잡힘 효과음은 PlayerSoundEvents)
-        _caught = true;   // 이후 Update에서 추적 시작/종료 소리를 다시 내지 않게
+        _caught = true;   
         if (SoundManager.Instance == null) return;
         SoundManager.Instance.StopBGM(0.3f);
         SoundManager.Instance.StopLoop(LoopKey, 0f);

@@ -14,9 +14,28 @@ public class OragansManager_JCY : MonoBehaviour
     [Tooltip("눈 변형이 해금될 때 같이 켜지는 오브젝트 (기력 HUD 등). 해금 전에는 꺼 둔다")]
     [SerializeField] private GameObject[] showOnEyeUnlock;
 
+    [Header("다리 변형 해금 (3스테이지에 올라갈 때 UnlockLeg() 호출)")]
+    [Tooltip("다리 변형이 해금될 때 같이 켜지는 오브젝트. 해금 전에는 꺼 둔다")]
+    [SerializeField] private GameObject[] showOnLegUnlock;
+    [Tooltip("켜 두면 이 씬은 다리를 얻은 상태로 시작한다 (3스테이지 이후 씬)")]
+    [SerializeField] private bool legUnlockedAtStart;
+
     private bool eyeUnlocked;
+    private bool legUnlocked;
 
     public bool EyeUnlocked => eyeUnlockNote == null || eyeUnlocked;
+    public bool LegUnlocked => legUnlocked;
+    public Leg_JCY Leg => _leg;
+
+    // 3스테이지 진입 시 호출 (LegUnlockTrigger, UnityEvent, 다른 스크립트 어디서든)
+    public void UnlockLeg()
+    {
+        if (legUnlocked)
+            return;
+        legUnlocked = true;
+        Debug.Log("[OragansManager_JCY] 다리 변형 해금", this);
+        RefreshUnlockObjects();
+    }
 
     public void UnlockEye()
     {
@@ -27,6 +46,12 @@ public class OragansManager_JCY : MonoBehaviour
         RefreshUnlockObjects();
     }
 
+    private void Awake()
+    {
+        if (legUnlockedAtStart)
+            legUnlocked = true;
+    }
+
     private void Start()
     {
         RefreshUnlockObjects();
@@ -34,11 +59,15 @@ public class OragansManager_JCY : MonoBehaviour
 
     private void RefreshUnlockObjects()
     {
-        if (showOnEyeUnlock == null)
-            return;
+        SetActiveAll(showOnEyeUnlock, EyeUnlocked);
+        SetActiveAll(showOnLegUnlock, LegUnlocked);
+    }
 
-        bool show = EyeUnlocked;
-        foreach (GameObject target in showOnEyeUnlock)
+    private static void SetActiveAll(GameObject[] targets, bool show)
+    {
+        if (targets == null)
+            return;
+        foreach (GameObject target in targets)
             if (target != null && target.activeSelf != show)
                 target.SetActive(show);
     }

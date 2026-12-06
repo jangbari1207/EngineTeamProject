@@ -14,13 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestStepData
   stepNumber: 11
   questCode: 1.11
-  content: "집사가 사망했다"
-  goal: ""
-  transformationNote: ""
-  npcDialogue: "집사가 사망했다"
+  content: "\uB2E4\uC74C \uCE35\uC73C\uB85C \uC62C\uB77C\uAC04\uB2E4"
+  goal: 
+  transformationNote: 
+  npcDialogue: "\uB2E4\uC74C \uCE35\uC73C\uB85C \uC62C\uB77C\uAC04\uB2E4"
   requiredItem: {fileID: 0}
   turnOnIds:
   - Key1
   turnOffIds: []
-
-

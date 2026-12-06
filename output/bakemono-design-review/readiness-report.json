@@ -1,0 +1,29 @@
+{
+  "interview_id": "01a24af7-52e6-7d12-ae2d-f8ec1361e237",
+  "status": "ready",
+  "type": "brownfield",
+  "final_ambiguity": 0.08,
+  "threshold": 0.2,
+  "rounds": 1,
+  "weakest_dimension": "Constraint Clarity",
+  "recommended_next_action": "execute",
+  "artifacts": {
+    "spec": "clarified-spec.md",
+    "state": "interview-state.json"
+  },
+  "handoff": {
+    "handoff_type": "clarified-spec",
+    "ready_for_execution": true,
+    "spec_path": "clarified-spec.md",
+    "ambiguity": 0.08,
+    "project_type": "brownfield",
+    "acceptance_criteria_count": 3,
+    "core_entities": [
+      "시스템",
+      "기획 문서",
+      "씬"
+    ],
+    "execution_status": "delivered",
+    "result": "https://app.notion.com/p/42ef2999e1d781a99c5fd948a48f21fd"
+  }
+}

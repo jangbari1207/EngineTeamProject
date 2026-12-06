@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 321864513795892672}
   - component: {fileID: 7883249207421748818}
   - component: {fileID: 3708914668479885367}
+  - component: {fileID: 8371518002549932149}
   m_Layer: 15
   m_Name: InvisibleEnemy
   m_TagString: Untagged
@@ -68,7 +69,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -136,7 +137,7 @@ MonoBehaviour:
   showTime: 0.5
   attackFadeOut: 0.5
   attackCooldown: 1
-  damage: 1
+  damage: 10
   footstepSound: {fileID: 0}
   walkPitch: 1
 --- !u!114 &321864513795892672
@@ -171,6 +172,12 @@ MonoBehaviour:
   glowPulseSpeed: 5
   sparkleFlash: 0.25
   sparkleSpeed: 9
+  idleOutlineColor: {r: 0.26, g: 0.6, b: 0.84, a: 1}
+  idleOutlineAlpha: 0.65
+  idleOutlineThickness: 3
+  idleWaveAmount: 0.5
+  idleWaveSpeed: 0.5
+  idlePulseAmount: 0.24
   colorChangeDuration: 0.5
   holdDuration: 2
   restoreDuration: 0.5
@@ -189,6 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1192f55c8f598294198cdf989cfdfcf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InvisibleRoomAppear
+  routeSlot: 0
 --- !u!114 &3708914668479885367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207,7 +215,24 @@ MonoBehaviour:
   showTime: 4
   fadeOutTime: 2
   teleportDistance: 1.5
+  sortingLayer: Agent
   sortingOrder: -1
+--- !u!114 &8371518002549932149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421892625016681837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a994d603caef0a843a09f49fcb637ab2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InvisibleEnemyBGM
+  bgm: {fileID: 11400000, guid: 631d711b836dca9418ef3f292934baac, type: 2}
+  keepTime: 5
+  fadeIn: 0.5
+  fadeOut: 2
 --- !u!1 &7167631890356493380
 GameObject:
   m_ObjectHideFlags: 0
