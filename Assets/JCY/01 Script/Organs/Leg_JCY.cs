@@ -5,6 +5,8 @@ public class Leg_JCY : IOrgansEffects_JCY
 {
     [SerializeField] private PlayerMovement movement;
     [SerializeField] private int degree;
+    [Tooltip("해금 여부를 확인할 매니저. 비우면 씬에서 찾는다. 해금 전에는 Shift를 눌러도 아무 일도 없다")]
+    [SerializeField] private OragansManager_JCY organsManager;
 
     [Header("속도 증가 (Shift 누르면 잠깐 빨라짐)")]
     [SerializeField] private float boostMultiplier = 1.8f;  // 몇 배 빨라질지
@@ -34,9 +36,24 @@ public class Leg_JCY : IOrgansEffects_JCY
     {
         if (movement == null)
             movement = FindFirstObjectByType<PlayerMovement>();
+        if (organsManager == null)
+            organsManager = FindMyManager();
         ApplySpeedMultiplier();
         ApplyBottomBorder(false);
     }
+
+    // 씬에 매니저가 여러 개여도, 이 다리를 _leg 로 가진 매니저를 우선으로 쓴다
+    private OragansManager_JCY FindMyManager()
+    {
+        OragansManager_JCY[] all = FindObjectsByType<OragansManager_JCY>(FindObjectsSortMode.None);
+        foreach (OragansManager_JCY m in all)
+            if (m.Leg == this)
+                return m;
+        return all.Length > 0 ? all[0] : null;
+    }
+
+    // 3스테이지에서 해금되기 전에는 다리 능력을 못 쓴다 (매니저가 없으면 막지 않음)
+    private bool CanUseAbility => organsManager == null || organsManager.LegUnlocked;
 
     protected override void OnEnable()
     {
@@ -57,7 +74,7 @@ public class Leg_JCY : IOrgansEffects_JCY
 
         // Shift를 누른 순간 + 이미 사용 중이 아닐 때만 사용 (사용 중엔 다시 못 씀)
         bool shiftDown = Keyboard.current.leftShiftKey.wasPressedThisFrame || Keyboard.current.rightShiftKey.wasPressedThisFrame;
-        if (shiftDown && IsBoosting == false)
+        if (shiftDown && IsBoosting == false && CanUseAbility)
         {
             StartBoost();
         }
