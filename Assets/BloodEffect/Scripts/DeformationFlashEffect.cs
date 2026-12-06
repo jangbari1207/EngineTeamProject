@@ -4,8 +4,9 @@ using UnityEngine.UI;
 
 public class DeformationFlashEffect : MonoBehaviour
 {
-    [Header("이미지")]
-    [SerializeField] private Texture vignetteTexture;
+    [Header("UI 연결 (프리팹 안의 오브젝트)")]
+    [Tooltip("화면 전체를 덮는 붉은 테두리 이미지")]
+    [SerializeField] private RawImage image;
     [SerializeField] private Color color = new Color(0.55f, 0f, 0f, 1f);
 
     [Header("모양 / 시간")]
@@ -20,7 +21,6 @@ public class DeformationFlashEffect : MonoBehaviour
 
     private static DeformationFlashEffect _instance;
 
-    private RawImage _image;
     private float _peak;
     private float _fadeOut;
     private float _timer = -1f;
@@ -41,7 +41,8 @@ public class DeformationFlashEffect : MonoBehaviour
             return;
         }
         _instance = this;
-        CreateImage();
+        image.rectTransform.localScale = new Vector3(scale, scale, 1f);
+        SetAlpha(0f);
     }
 
     private void OnEnable() => SceneManager.sceneLoaded += HandleSceneLoaded;
@@ -54,30 +55,12 @@ public class DeformationFlashEffect : MonoBehaviour
 
     private void HandleSceneLoaded(Scene s, LoadSceneMode m) => _timer = -1f;
 
-    private void CreateImage()
-    {
-        var obj = new GameObject("DeformationFlash", typeof(RectTransform));
-        var rect = (RectTransform)obj.transform;
-        rect.SetParent(transform, false);
-        rect.SetAsFirstSibling();
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
-        rect.localScale = new Vector3(scale, scale, 1f);
-
-        _image = obj.AddComponent<RawImage>();
-        _image.texture = vignetteTexture;
-        _image.raycastTarget = false;
-        SetAlpha(0f);
-    }
-
     private void Update()
     {
-        if (_image == null || _timer < 0f) return;
+        if (image == null || _timer < 0f) return;
 
         _timer += Time.unscaledDeltaTime;
-        _image.rectTransform.localScale = new Vector3(scale, scale, 1f);
+        image.rectTransform.localScale = new Vector3(scale, scale, 1f);
         SetAlpha(CurrentAlpha());
     }
 
@@ -104,7 +87,7 @@ public class DeformationFlashEffect : MonoBehaviour
     {
         Color c = color;
         c.a = Mathf.Min(alpha, maxAlpha);
-        _image.color = c;
-        _image.enabled = c.a > 0f;
+        image.color = c;
+        image.enabled = c.a > 0f;
     }
 }
