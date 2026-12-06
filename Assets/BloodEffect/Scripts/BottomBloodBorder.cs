@@ -3,8 +3,11 @@ using UnityEngine.UI;
 
 public class BottomBloodBorder : MonoBehaviour
 {
-    [Header("이미지")]
-    [SerializeField] private Texture vignetteTexture;
+    [Header("UI 연결 (프리팹 안의 오브젝트)")]
+    [Tooltip("아래쪽에 붙은 마스크 오브젝트 (RectMask2D). 높이가 바뀌며 테두리가 올라온다")]
+    [SerializeField] private RectMask2D mask;
+    [Tooltip("마스크 안의 붉은 테두리 이미지")]
+    [SerializeField] private RawImage image;
     [SerializeField] private Color color = new Color(0.55f, 0f, 0f, 1f);
 
     [Header("다리 변형 단계별 진하기")]
@@ -34,8 +37,6 @@ public class BottomBloodBorder : MonoBehaviour
 
     private RectTransform _canvasRect;
     private RectTransform _maskRect;
-    private RectMask2D _mask;
-    private RawImage _image;
     private float _alpha;
     private float _flash;
     private float _rise;
@@ -49,31 +50,8 @@ public class BottomBloodBorder : MonoBehaviour
     private void Awake()
     {
         _canvasRect = (RectTransform)transform;
-        CreateImage();
-    }
-
-    private void CreateImage()
-    {
-        var maskObj = new GameObject("BottomBloodBorder", typeof(RectTransform));
-        _maskRect = (RectTransform)maskObj.transform;
-        _maskRect.SetParent(transform, false);
-        _maskRect.SetAsFirstSibling();
-        _maskRect.pivot = new Vector2(0.5f, 0f);
-        _maskRect.anchorMin = Vector2.zero;
-        _maskRect.anchorMax = new Vector2(1f, 0f);
-        _maskRect.offsetMin = Vector2.zero;
-        _maskRect.offsetMax = Vector2.zero;
-        _mask = maskObj.AddComponent<RectMask2D>();
-
-        var imageObj = new GameObject("Vignette", typeof(RectTransform));
-        var rect = (RectTransform)imageObj.transform;
-        rect.SetParent(_maskRect, false);
-        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-
-        _image = imageObj.AddComponent<RawImage>();
-        _image.texture = vignetteTexture;
-        _image.raycastTarget = false;
-        _image.enabled = false;
+        _maskRect = (RectTransform)mask.transform;
+        image.enabled = false;
     }
 
     private void Update()
@@ -102,10 +80,10 @@ public class BottomBloodBorder : MonoBehaviour
     private void Apply()
     {
         bool visible = _rise > 0f;
-        _image.enabled = visible;
+        image.enabled = visible;
         if (!visible) return;
 
-        RectTransform rect = _image.rectTransform;
+        RectTransform rect = image.rectTransform;
         rect.sizeDelta = _canvasRect.rect.size;
         rect.position = _canvasRect.TransformPoint(_canvasRect.rect.center);
         rect.localScale = new Vector3(scale, scale, 1f);
@@ -116,10 +94,10 @@ public class BottomBloodBorder : MonoBehaviour
         float soft = Mathf.Min(screenH * softness, top);
         _maskRect.offsetMin = new Vector2(0f, -soft);
         _maskRect.offsetMax = new Vector2(0f, top);
-        _mask.softness = new Vector2Int(0, Mathf.RoundToInt(soft));
+        mask.softness = new Vector2Int(0, Mathf.RoundToInt(soft));
 
         Color c = color;
         c.a = Mathf.Min(_alpha + _flash, maxAlpha);
-        _image.color = c;
+        image.color = c;
     }
 }

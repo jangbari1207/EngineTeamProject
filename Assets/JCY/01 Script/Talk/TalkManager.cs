@@ -10,13 +10,10 @@ using UnityEngine.InputSystem;
 
 public class TalkManager : MonoSingleton<TalkManager>
 {
-    /// <summary>주인공 이름. 대사창 제목에 쓴다 (아이템 획득 독백 등)</summary>
     public const string PlayerName = "필리아";
 
-    // 예전 대사 데이터에 남아 있는 화자 이름 → 주인공 이름으로 바꿔서 보여준다
     private const string LegacyPlayerName = "주인공";
 
-    /// <summary>대사창 제목으로 보여줄 이름 ("주인공" 은 필리아로)</summary>
     public static string ToDisplayName(string name)
     {
         if (string.IsNullOrEmpty(name))
@@ -34,6 +31,8 @@ public class TalkManager : MonoSingleton<TalkManager>
     [SerializeField] private TalkPanelAppearAnim_JCY appearAnim;
     public bool _isDisplay;
 
+    public static bool AnyDisplaying { get; private set; }
+
     [Header("선택지")]
     [Tooltip("선택지 버튼들을 담은 오브젝트 (TalkCanvas 안). 비워두면 첫 버튼의 부모를 켜고 끈다")]
     [SerializeField] private GameObject selectionPanel;
@@ -42,7 +41,6 @@ public class TalkManager : MonoSingleton<TalkManager>
     [Tooltip("선택지가 떠 있는 동안 게임을 멈춘다 (플레이어 이동 막기)")]
     [SerializeField] private bool pauseWhileSelecting = true;
 
-    /// <summary>선택지가 떠 있는 중인지</summary>
     public bool IsSelecting
     {
         get => _isSelecting;
@@ -54,10 +52,6 @@ public class TalkManager : MonoSingleton<TalkManager>
     }
     private bool _isSelecting;
 
-    /// <summary>
-    /// 선택지가 떠 있는지 (TalkManager 가 없는 씬에서도 새로 만들지 않고 확인할 수 있다).
-    /// TalkManager.Instance 는 없으면 빈 TalkManager 를 만들어 버리므로 매 입력마다 부를 때는 이걸 쓴다.
-    /// </summary>
     public static bool AnySelecting { get; private set; }
 
     private Action<int> _onSelected;
@@ -76,7 +70,6 @@ public class TalkManager : MonoSingleton<TalkManager>
     {
         base.Awake();
 
-        // 씬에 켜진 채로 저장돼 있어도 시작할 때는 대사창이 닫힌 상태 (Start 에서 패널을 숨긴다)
         _isDisplay = false;
         IsSelecting = false;
         if (speedButton == null && talkPanel != null)
@@ -97,7 +90,6 @@ public class TalkManager : MonoSingleton<TalkManager>
 
     private bool UseAppearAnim => appearAnim != null && appearAnim.HasFrames;
 
-    /// <summary>패널을 보이게 하고 등장 연출 시작 (이미 떠 있으면 연출 없음)</summary>
     private void OpenPanel(bool wasDisplayed)
     {
         talkPanel.DOKill();
@@ -126,12 +118,14 @@ public class TalkManager : MonoSingleton<TalkManager>
         if (speedButton != null)
             speedButton.onClick.RemoveListener(ToggleFastMode);
         CloseSelection();   // 멈춰 둔 게임 시간 되돌리기
+        AnyDisplaying = false;
         base.OnDestroy();
     }
 
     private void Update()
     {
-        // 선택지는 버튼으로만 고른다 (Space 로 대사창이 닫히지 않게)
+        AnyDisplaying = _isDisplay;
+
         if (IsSelecting)
             return;
 
@@ -167,13 +161,6 @@ public class TalkManager : MonoSingleton<TalkManager>
         SetSelectionVisible(false);
     }
 
-    // ───────── 선택지 ─────────
-
-    /// <summary>
-    /// 선택지 버튼을 띄운다. 고르면 onSelected(고른 번호: 0, 1, 2 …)가 불린다.
-    /// 예) TalkManager.Instance.Selection(i => Debug.Log(i), "가져간다", "지나친다");
-    /// 버튼이 하나도 연결되지 않았으면 false.
-    /// </summary>
     public bool Selection(Action<int> onSelected, params string[] choices)
     {
         if (choices == null || choices.Length == 0)
@@ -220,7 +207,6 @@ public class TalkManager : MonoSingleton<TalkManager>
         return true;
     }
 
-    /// <summary>선택지를 고르지 않고 닫는다 (콜백 안 부름)</summary>
     public void CloseSelection()
     {
         if (!IsSelecting)
@@ -247,7 +233,6 @@ public class TalkManager : MonoSingleton<TalkManager>
         callback?.Invoke(index);
     }
 
-    // 선택지가 버튼 수보다 많으면 마지막 버튼을 복제해서 채운다
     private void EnsureSelectionButtons(int count)
     {
         Button template = selectionButtons[selectionButtons.Count - 1];
@@ -267,7 +252,6 @@ public class TalkManager : MonoSingleton<TalkManager>
         if (selectionPanel != null)
             selectionPanel.SetActive(visible);
 
-        // 패널을 안 넣었으면 버튼만 끈다 (켤 때는 Selection 이 쓸 버튼만 켠다)
         if (!visible && selectionButtons != null)
         {
             foreach (Button button in selectionButtons)
@@ -278,10 +262,6 @@ public class TalkManager : MonoSingleton<TalkManager>
         }
     }
 
-    /// <summary>
-    /// 오브젝트 설명을 출력한 뒤 그 아래에 선택지를 띄운다. 고르면 대사창을 닫고 onSelected(번호)를 부른다.
-    /// 선택지 버튼이 없으면 평소 설명처럼 출력만 하고 닫는다.
-    /// </summary>
     public void ShowObjectInfo(string title, string description, Action<int> onSelected, params string[] choices)
     {
         StartCoroutine(ShowObjectInfoWithSelectionRoutine(title, description, onSelected, choices));
@@ -292,7 +272,7 @@ public class TalkManager : MonoSingleton<TalkManager>
     {
         _isDialogue = false;
         _isTyping = true;
-        _closeOnAdvance = false;   // 선택하기 전에는 Space 로 닫히지 않게
+        _closeOnAdvance = false;  
         _skipTypingRequested = false;
         _advanceRequested = false;
 
@@ -391,7 +371,6 @@ public class TalkManager : MonoSingleton<TalkManager>
         if (dialogue == null)
             yield break;
 
-        // 대사 직전 효과음 (예: "메인홀에서 큰 소리가 들렸어" 앞에 유리 깨지는 소리)
         if (dialogue.soundBeforeLine != SoundId.None && SoundManager.Instance != null)
         {
             SoundManager.Instance.PlaySFX(dialogue.soundBeforeLine);
@@ -399,7 +378,6 @@ public class TalkManager : MonoSingleton<TalkManager>
                 yield return new WaitForSecondsRealtime(dialogue.delayAfterSound);
         }
 
-        // 한 SO 에 여러 줄이 있으면 차례로. 마지막 줄만 부른 쪽의 isLastLine 을 따른다
         IReadOnlyList<string> lines = dialogue.Lines;
         int last = lines.Count - 1;
         for (int i = 0; i <= last; i++)
@@ -411,7 +389,7 @@ public class TalkManager : MonoSingleton<TalkManager>
             {
                 yield return WaitForNextLine(dialogue.delayBetweenLines);
                 if (!_isDisplay)
-                    yield break;   // 중간에 대사창이 닫혔으면 그만
+                    yield break;   
             }
         }
     }
@@ -471,6 +449,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         talkPanel.DOKill();
         talkPanel.localScale = new Vector3(0, 0, 0);
         _isDisplay = false;
+        AnyDisplaying = false;
     }
 
     public void TalkStart(string title = null , string desc = null)
