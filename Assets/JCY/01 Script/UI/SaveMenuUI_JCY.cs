@@ -17,6 +17,8 @@ using UnityEngine.UI;
 /// - Esc 나 우클릭 : 버튼이 떠 있으면 버튼만 닫고, 아니면 세이브창을 닫는다.
 /// - 시작 창 : 게임을 켰을 때 세이브 파일이 있으면 SaveManager_JCY 가 띄운다.
 ///   파일을 골라 [이동하기] 로 이어하거나, 위쪽 [처음부터] 로 새로 시작한다 (고르기 전에는 닫히지 않음).
+/// - 타이틀 창 : 타이틀의 [Continue] 버튼(TitleContinueButton_JCY)이 띄운다. 불러오기만 되고 Esc 로 닫힌다.
+/// - 각 파일 오른쪽 위에 저장한 위치를 1층 / 2층 / 3층 으로만 보여 준다 (Floor Labels).
 ///
 /// 씬에 따로 놓지 않아도 게임이 시작되면 자동으로 하나 만들어진다 (씬을 넘어가도 유지).
 /// 여는 방법 : 열기 키(기본 F2) 또는 버튼에 SaveMenuOpenButton_JCY 를 붙이거나 SaveMenuUI_JCY.OpenMenu() 호출.
@@ -60,6 +62,15 @@ public class SaveMenuUI_JCY : MonoBehaviour
     [SerializeField] private string newGameText = "처음부터";
     [SerializeField, Min(0.5f)] private float messageSeconds = 2f;
 
+    [Header("위치 표시 (씬 이름 → 층)")]
+    [Tooltip("위에서부터 차례로 비교한다. 맞는 게 없으면 위치를 비워 둔다")]
+    [SerializeField] private FloorLabel[] floorLabels =
+    {
+        new FloorLabel { sceneNameContains = "First", label = "1층" },
+        new FloorLabel { sceneNameContains = "Second", label = "2층" },
+        new FloorLabel { sceneNameContains = "Third", label = "3층" },
+    };
+
     [Header("모양")]
     [Tooltip("비우면 게임에서 쓰는 한글 폰트(NanumSquareRound → HCRDotum 순)를 찾아 쓴다")]
     [SerializeField] private TMP_FontAsset font;
@@ -90,6 +101,16 @@ public class SaveMenuUI_JCY : MonoBehaviour
         public TMP_Text nameText;
         public TMP_Text dateText;
         public TMP_Text timeText;
+        public TMP_Text floorText;
+    }
+
+    [Serializable]
+    private struct FloorLabel
+    {
+        [Tooltip("저장된 씬 이름에 이 글자가 들어 있으면 (대소문자 무시)")]
+        public string sceneNameContains;
+        [Tooltip("세이브창에 보일 위치")]
+        public string label;
     }
 
     private GameObject root;
@@ -106,6 +127,9 @@ public class SaveMenuUI_JCY : MonoBehaviour
     private Button newGameButton;
     // 시작 모드: 게임을 켰을 때 뜨는 창. 불러오기만 되고, [처음부터] 를 고르기 전에는 닫히지 않는다
     private bool startMode;
+    // 타이틀 모드: 타이틀의 [Continue] 로 연 창. 불러오기만 되고, Esc·우클릭으로 닫을 수 있다
+    private bool titleMode;
+    private bool LoadOnly => startMode || titleMode;
     private float messageUntil;
     private float timeScaleBeforeOpen = 1f;
 
@@ -179,6 +203,15 @@ public class SaveMenuUI_JCY : MonoBehaviour
         GetOrCreate().Open(true);
     }
 
+    /// <summary>
+    /// 타이틀의 [Continue] 버튼: 이어서 할 파일을 고르는 창 (불러오기만, Esc 로 닫기).
+    /// 파일을 고르면 저장된 층으로 이동해서 위치·아이템·문 상태 등을 복원한다.
+    /// </summary>
+    public static void OpenTitleLoadMenu()
+    {
+        GetOrCreate().Open(false, true);
+    }
+
     /// <summary>열려 있으면 닫기 (시작 창은 고르기 전에는 닫지 않는다)</summary>
     public static void CloseMenu()
     {
@@ -233,7 +266,7 @@ public class SaveMenuUI_JCY : MonoBehaviour
             Close();
     }
 
-    private string CurrentHeaderText => startMode ? startHeaderText : headerText;
+    private string CurrentHeaderText => LoadOnly ? startHeaderText : headerText;
 
     // ───────── 열기 / 닫기 ─────────
 
@@ -242,14 +275,16 @@ public class SaveMenuUI_JCY : MonoBehaviour
         Open(false);
     }
 
-    private void Open(bool asStartMenu)
+    private void Open(bool asStartMenu, bool asTitleMenu = false)
     {
         if (IsOpen)
         {
-            // 일반 세이브창이 열려 있는데 시작 창을 띄우라고 하면 모드만 바꾼다
-            if (asStartMenu && !startMode)
+            // 일반 세이브창이 열려 있는데 시작 창 / 타이틀 창을 띄우라고 하면 모드만 바꾼다
+            if ((asStartMenu && !startMode) || (asTitleMenu && !titleMode))
             {
-                startMode = true;
+                startMode = asStartMenu;
+                titleMode = asTitleMenu && !asStartMenu;
+                Deselect();
                 ApplyMode();
             }
             return;
@@ -266,6 +301,7 @@ public class SaveMenuUI_JCY : MonoBehaviour
         Time.timeScale = 0f;
         IsOpen = true;
         startMode = asStartMenu;
+        titleMode = asTitleMenu && !asStartMenu;
 
         root.SetActive(true);
         Deselect();
@@ -290,6 +326,7 @@ public class SaveMenuUI_JCY : MonoBehaviour
 
         IsOpen = false;
         startMode = false;
+        titleMode = false;
         _closedFrame = Time.frameCount;
         Deselect();
         root.SetActive(false);
@@ -315,12 +352,14 @@ public class SaveMenuUI_JCY : MonoBehaviour
             {
                 view.dateText.text = FormatDate(info.savedAt);
                 view.timeText.text = FormatPlayTime(info.playTime);
+                view.floorText.text = GetFloorLabel(info.sceneName);
             }
             else
             {
                 view.hasSave = false;
                 view.dateText.text = emptyText;
                 view.timeText.text = "";
+                view.floorText.text = "";
             }
 
             ApplySlotLook(view, view == selected);
@@ -335,8 +374,8 @@ public class SaveMenuUI_JCY : MonoBehaviour
             return;
         }
 
-        // 비어 있는 AutoSave 는 할 수 있는 게 없고, 시작 창에서는 불러오기만 되므로 빈 파일은 못 고른다
-        if (!view.hasSave && (view.isAuto || startMode))
+        // 비어 있는 AutoSave 는 할 수 있는 게 없고, 시작·타이틀 창에서는 불러오기만 되므로 빈 파일은 못 고른다
+        if (!view.hasSave && (view.isAuto || LoadOnly))
             return;
 
         SlotView previous = selected;
@@ -379,13 +418,14 @@ public class SaveMenuUI_JCY : MonoBehaviour
         view.nameText.color = isSelected ? SelectedTextColor : TextColor;
         view.dateText.color = isSelected ? SelectedFaintColor : FaintColor;
         view.timeText.color = isSelected ? SelectedTextColor : TextColor;
+        view.floorText.color = isSelected ? SelectedTextColor : TextColor;
     }
 
     private void UpdateCommandButtons()
     {
-        // 시작 창에서는 [덮어쓰기] 를 숨기고 [이동하기] 하나만 (창 높이도 버튼 하나만큼)
-        overwriteButton.gameObject.SetActive(!startMode);
-        commandPopup.sizeDelta = new Vector2(commandPopup.sizeDelta.x, startMode ? 104f : 176f);
+        // 시작·타이틀 창에서는 [덮어쓰기] 를 숨기고 [이동하기] 하나만 (창 높이도 버튼 하나만큼)
+        overwriteButton.gameObject.SetActive(!LoadOnly);
+        commandPopup.sizeDelta = new Vector2(commandPopup.sizeDelta.x, LoadOnly ? 104f : 176f);
 
         if (selected == null)
             return;
@@ -420,14 +460,21 @@ public class SaveMenuUI_JCY : MonoBehaviour
 
         int slot = selected.slot;
         bool wasStartMode = startMode;
+        bool wasTitleMode = titleMode;
         Close();
 
         // 시작 창: 방금 켠 씬이라 다시 로드하지 않고 바로 복원 (다른 씬이면 그 씬으로 이동)
+        // 타이틀 창: 저장된 층으로 이동해서 위치·아이템·문 상태 등을 복원
         // 게임 중: 그 세이브를 토대로 씬을 처음부터 다시 로드한 뒤 복원
         bool ok;
         try
         {
-            ok = wasStartMode ? manager.ContinueFromStart(slot) : manager.Load(slot, true);
+            if (wasStartMode)
+                ok = manager.ContinueFromStart(slot);
+            else if (wasTitleMode)
+                ok = manager.ContinueFromTitle(slot);
+            else
+                ok = manager.Load(slot, true);
         }
         catch (Exception e)
         {
@@ -437,7 +484,7 @@ public class SaveMenuUI_JCY : MonoBehaviour
 
         if (!ok)
         {
-            Open(wasStartMode);
+            Open(wasStartMode, wasTitleMode);
             ShowMessage(loadFailedMessage);
         }
     }
@@ -499,6 +546,21 @@ public class SaveMenuUI_JCY : MonoBehaviour
     {
         int total = Mathf.Max(0, Mathf.FloorToInt(seconds));
         return $"{total / 3600:00}:{total / 60 % 60:00}:{total % 60:00}";
+    }
+
+    /// <summary>저장된 씬 이름을 1층 / 2층 / 3층 처럼 층으로만 바꾼다</summary>
+    private string GetFloorLabel(string sceneName)
+    {
+        if (string.IsNullOrEmpty(sceneName) || floorLabels == null)
+            return "";
+
+        foreach (FloorLabel floor in floorLabels)
+        {
+            if (!string.IsNullOrEmpty(floor.sceneNameContains) &&
+                sceneName.IndexOf(floor.sceneNameContains, StringComparison.OrdinalIgnoreCase) >= 0)
+                return floor.label;
+        }
+        return "";
     }
 
     private static string FormatDate(string savedAt)
@@ -657,6 +719,14 @@ public class SaveMenuUI_JCY : MonoBehaviour
             timeRect.pivot = new Vector2(1f, 0f);
             timeRect.anchoredPosition = new Vector2(-32f, 22f);
             timeRect.sizeDelta = new Vector2(360f, 60f);
+
+            // 저장한 위치 (1층 / 2층 / 3층) : 오른쪽 위
+            view.floorText = CreateText("Floor", view.rect, "", useFont, 44f, TextAlignmentOptions.TopRight);
+            RectTransform floorRect = view.floorText.rectTransform;
+            floorRect.anchorMin = floorRect.anchorMax = new Vector2(1f, 1f);
+            floorRect.pivot = new Vector2(1f, 1f);
+            floorRect.anchoredPosition = new Vector2(-32f, -22f);
+            floorRect.sizeDelta = new Vector2(360f, 60f);
 
             slots.Add(view);
         }
