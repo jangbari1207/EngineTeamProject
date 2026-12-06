@@ -19101,6 +19101,39 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!1 &183575845
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 183575846}
+  m_Layer: 0
+  m_Name: Route_appearPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &183575846
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183575845}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1323640632}
+  - {fileID: 474396990}
+  m_Father: {fileID: 1442705575}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &184125067
 GameObject:
   m_ObjectHideFlags: 0
@@ -20314,6 +20347,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2938717453745283888, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
   m_PrefabInstance: {fileID: 742816051}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &236576833
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 236576834}
+  m_Layer: 0
+  m_Name: frenzyPoints_8
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &236576834
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 236576833}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.215996, y: -3.430542, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1333513033}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &247796219 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3745452063652201662, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
@@ -20363,6 +20427,7 @@ MonoBehaviour:
   _eye: {fileID: 0}
   _leg: {fileID: 1408459133}
   eyeUnlockNote: {fileID: 0}
+  showOnEyeUnlock: []
   showStaminaDebug: 1
 --- !u!4 &253114884
 Transform:
@@ -23214,6 +23279,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 466299840}
   m_CullTransparentMesh: 1
+--- !u!1 &469356369
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 469356370}
+  m_Layer: 0
+  m_Name: frenzyPoints_7
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &469356370
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 469356369}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.74507904, y: -7.3429794, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 802612006}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &474396989
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 474396990}
+  m_Layer: 0
+  m_Name: appearPoints_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &474396990
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 474396989}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.254486, y: 2.3292809, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 183575846}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &481615791
 GameObject:
   m_ObjectHideFlags: 0
@@ -23765,6 +23892,7 @@ MonoBehaviour:
   - {fileID: 906127485}
   - {fileID: 184125068}
   pauseWhileSelecting: 1
+  pauseWhileTalking: 1
   lockPlayerWhileTalking: 1
 --- !u!114 &512595975
 MonoBehaviour:
@@ -25872,6 +26000,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 657089503}
   m_CullTransparentMesh: 1
+--- !u!1 &659317637
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 659317638}
+  m_Layer: 0
+  m_Name: frenzyPoints_4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &659317638
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 659317637}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -12.357864, y: -3.2673187, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1333513033}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &661613882
 GameObject:
   m_ObjectHideFlags: 0
@@ -27598,6 +27757,41 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 802307187}
   m_CullTransparentMesh: 1
+--- !u!1 &802612005
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 802612006}
+  m_Layer: 0
+  m_Name: Route_frenzyPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &802612006
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802612005}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1531920191}
+  - {fileID: 1125659572}
+  - {fileID: 1096885932}
+  - {fileID: 469356370}
+  m_Father: {fileID: 2018253736}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &803619403
 GameObject:
   m_ObjectHideFlags: 0
@@ -31901,6 +32095,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boundery_Art (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: frenzyPoints.Array.size
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: 'frenzyPoints.Array.data[4]'
+      value: 
+      objectReference: {fileID: 659317638}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: 'frenzyPoints.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1721142527}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: 'frenzyPoints.Array.data[6]'
+      value: 
+      objectReference: {fileID: 1149435296}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: 'frenzyPoints.Array.data[7]'
+      value: 
+      objectReference: {fileID: 1183173464}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: 'frenzyPoints.Array.data[8]'
+      value: 
+      objectReference: {fileID: 236576834}
     - target: {fileID: 3624839054411769402, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.1
@@ -31959,7 +32177,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3624839054411769402, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1333513033}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
 --- !u!4 &1060028650 stripped
@@ -32426,6 +32647,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1095031932}
   m_CullTransparentMesh: 1
+--- !u!1 &1096885931
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1096885932}
+  m_Layer: 0
+  m_Name: frenzyPoints_6
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1096885932
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1096885931}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.1775093, y: -3.7802582, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 802612006}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1097732290
 GameObject:
   m_ObjectHideFlags: 0
@@ -32787,6 +33039,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1125659571
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1125659572}
+  m_Layer: 0
+  m_Name: frenzyPoints_5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1125659572
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1125659571}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.747864, y: -7.810814, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 802612006}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1128146598 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3745452063652201662, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
@@ -33031,6 +33314,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1149435295
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1149435296}
+  m_Layer: 0
+  m_Name: frenzyPoints_6
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1149435296
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1149435295}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.828537, y: 1.6568756, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1333513033}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1152346741
 GameObject:
   m_ObjectHideFlags: 0
@@ -33219,6 +33533,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: 3ce983486978a7e46aff7f108550f17e, type: 3}
   m_PrefabInstance: {fileID: 1160017395}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1183173463
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1183173464}
+  m_Layer: 0
+  m_Name: frenzyPoints_7
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1183173464
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183173463}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.0395813, y: -0.90044403, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1333513033}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1186511041
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -618085,6 +618430,7 @@ MonoBehaviour:
   panjaAndLadderQuest: {fileID: 11400000, guid: c8b6486426d397242b6205e56306e32c, type: 2}
   panjaItem: {fileID: 11400000, guid: faa38ab21990d524d82dfa2cde4a9eec, type: 2}
   ladderItem: {fileID: 11400000, guid: 062f9a6761bf3a847938262a571e5c82, type: 2}
+  matchItem: {fileID: 0}
   _fade: {fileID: 1238753605}
   _diectRange: 1.5
   interactKey: 19
@@ -619054,6 +619400,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2938717453745283888, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
   m_PrefabInstance: {fileID: 892338808}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1323640631
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1323640632}
+  m_Layer: 0
+  m_Name: appearPoints_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1323640632
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323640631}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.5379982, y: -3.1485062, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 183575846}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1329597538 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2374021779289127093, guid: 9fdf89e4953befc4badd5e560f3b4d18, type: 3}
@@ -619070,6 +619447,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2421732423146356929, guid: 9fdf89e4953befc4badd5e560f3b4d18, type: 3}
   m_PrefabInstance: {fileID: 1186511041}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1333513032
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1333513033}
+  m_Layer: 0
+  m_Name: Route_frenzyPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1333513033
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1333513032}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.0000019073486, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 659317638}
+  - {fileID: 1721142527}
+  - {fileID: 1149435296}
+  - {fileID: 1183173464}
+  - {fileID: 236576834}
+  m_Father: {fileID: 1060028650}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1336740485
 GameObject:
   m_ObjectHideFlags: 0
@@ -620820,6 +621233,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boundery_Art (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: appearPoints.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: 'appearPoints.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1323640632}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: 'appearPoints.Array.data[3]'
+      value: 
+      objectReference: {fileID: 474396990}
     - target: {fileID: 3624839054411769402, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
       propertyPath: m_LocalPosition.x
       value: 44.15
@@ -620878,7 +621303,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3624839054411769402, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 183575846}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
 --- !u!4 &1442705575 stripped
@@ -621575,6 +622003,37 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!1 &1531920190
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1531920191}
+  m_Layer: 0
+  m_Name: frenzyPoints_4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1531920191
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1531920190}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.4959564, y: -3.924202, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 802612006}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1535769906
 GameObject:
   m_ObjectHideFlags: 0
@@ -623793,6 +624252,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2938717453745283888, guid: e318d1147842ee343b2a0bd60941abd9, type: 3}
   m_PrefabInstance: {fileID: 1023325473}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1721142526
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1721142527}
+  m_Layer: 0
+  m_Name: frenzyPoints_5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1721142527
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1721142526}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -12.548302, y: 2.0649567, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1333513033}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1728495011
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -628537,6 +629027,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boundery_Art (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: frenzyPoints.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: 'frenzyPoints.Array.data[4]'
+      value: 
+      objectReference: {fileID: 1531920191}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: 'frenzyPoints.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1125659572}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: 'frenzyPoints.Array.data[6]'
+      value: 
+      objectReference: {fileID: 1096885932}
+    - target: {fileID: 2456996723299553701, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      propertyPath: 'frenzyPoints.Array.data[7]'
+      value: 
+      objectReference: {fileID: 469356370}
     - target: {fileID: 3624839054411769402, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
       propertyPath: m_LocalPosition.x
       value: 62.8
@@ -628595,7 +629105,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3624839054411769402, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 802612006}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3db7230157b5a7744a8699bd446ab194, type: 3}
 --- !u!4 &2018253736 stripped
@@ -667625,6 +668138,7 @@ MonoBehaviour:
   _eye: {fileID: 0}
   _leg: {fileID: 2005686366}
   eyeUnlockNote: {fileID: 0}
+  showOnEyeUnlock: []
   showStaminaDebug: 1
 --- !u!1001 &2124363938
 PrefabInstance:
