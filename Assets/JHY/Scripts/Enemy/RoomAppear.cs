@@ -93,7 +93,7 @@ public class RoomAppear : MonoBehaviour
 
         Vector2 pos = route[idx].position;   // 플레이어에게서 가장 먼 점에서 시작
         _enemy.Teleport(pos);
-        _enemy.SetPatrolPoints(route);
+        _enemy.SetPatrolPoints(route, idx + 1);   // 소환된 점의 다음 번호부터 순환
         _enemy.SetHome(pos);
         _enemy.stateMachine.ChangeState(EnemyType.Patrol);
     }
