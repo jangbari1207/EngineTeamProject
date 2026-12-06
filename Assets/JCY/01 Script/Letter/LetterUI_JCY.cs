@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,6 +15,18 @@ public class LetterUI_JCY : MonoBehaviour
 {
     public static LetterUI_JCY instance;
     public static bool IsOpen { get; private set; }
+    /// <summary>지금 열려 있는 편지 (닫혀 있으면 null)</summary>
+    public static LetterItemSO_JCY CurrentLetter { get; private set; }
+    /// <summary>편지를 열 때마다 불린다 (예: 집사의 노트를 읽으면 눈 변형 해금)</summary>
+    public static event Action<LetterItemSO_JCY> Opened;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        IsOpen = false;
+        CurrentLetter = null;
+        Opened = null;
+    }
 
     // 편지를 Tab 으로 닫은 그 프레임에 인벤토리까지 같이 닫히지 않게 막는다
     private static int closedFrame = -1;
@@ -34,6 +47,7 @@ public class LetterUI_JCY : MonoBehaviour
     {
         instance = this;
         IsOpen = false;
+        CurrentLetter = null;
         if (panel != null) panel.SetActive(false);
 
         if (closeButton != null)
@@ -49,6 +63,7 @@ public class LetterUI_JCY : MonoBehaviour
         {
             instance = null;
             IsOpen = false;
+            CurrentLetter = null;
         }
     }
 
@@ -92,7 +107,9 @@ public class LetterUI_JCY : MonoBehaviour
         if (!gameObject.activeSelf) gameObject.SetActive(true);
         if (panel != null) panel.SetActive(true);
         IsOpen = true;
+        CurrentLetter = letter;
         openedFrame = Time.frameCount;
+        Opened?.Invoke(letter);
     }
 
     public void Close()
@@ -100,6 +117,7 @@ public class LetterUI_JCY : MonoBehaviour
         if (!IsOpen) return;
         if (panel != null) panel.SetActive(false);
         IsOpen = false;
+        CurrentLetter = null;
         closedFrame = Time.frameCount;
     }
 

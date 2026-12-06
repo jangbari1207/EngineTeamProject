@@ -3,53 +3,122 @@ guid: a96571fe0afc28fb78527d01d9f32133
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1204621798305065098
+      213: -1568561768125089533
     second: butler_transform_death_0
   - first:
-      213: -4361773086893833057
+      213: 1260406371958386936
     second: butler_transform_death_1
   - first:
-      213: -1813021318473772873
+      213: -2108828995359822442
     second: butler_transform_death_2
   - first:
-      213: -1588952438450369230
+      213: 3002200445145060132
     second: butler_transform_death_3
   - first:
-      213: -1692935102968365091
+      213: -690592436584398387
     second: butler_transform_death_4
   - first:
-      213: 3739703149199512955
+      213: 105670313608445416
     second: butler_transform_death_5
   - first:
-      213: -2999080810780405396
+      213: 1526465664051723810
     second: butler_transform_death_6
   - first:
-      213: 2220021779959388264
+      213: 1814940795150557514
     second: butler_transform_death_7
   - first:
-      213: -1903170624859066739
+      213: 3904282709412777728
     second: butler_transform_death_8
   - first:
-      213: 2560771920280475177
+      213: 1681946643645620805
     second: butler_transform_death_9
   - first:
-      213: -1916859260859186116
+      213: 1304927077708717176
     second: butler_transform_death_10
   - first:
-      213: -3425976144306839708
+      213: 3921897168275698644
     second: butler_transform_death_11
   - first:
-      213: 1134250022077143604
+      213: -1284751504502864511
     second: butler_transform_death_12
   - first:
-      213: -3316668776922816595
+      213: -2070426053834025263
     second: butler_transform_death_13
   - first:
-      213: -2517861248501884591
+      213: -1314390667829716146
     second: butler_transform_death_14
   - first:
-      213: 3618270811074633098
+      213: -1542008636509014108
     second: butler_transform_death_15
+  - first:
+      213: 3324818742807124149
+    second: butler_transform_death_16
+  - first:
+      213: 359057017837181016
+    second: butler_transform_death_17
+  - first:
+      213: -876611696342853573
+    second: butler_transform_death_18
+  - first:
+      213: -2117873443887022302
+    second: butler_transform_death_19
+  - first:
+      213: -2160482978276715404
+    second: butler_transform_death_20
+  - first:
+      213: -3364025079830061186
+    second: butler_transform_death_21
+  - first:
+      213: -1391632000038580587
+    second: butler_transform_death_22
+  - first:
+      213: -2084007203732991031
+    second: butler_transform_death_23
+  - first:
+      213: 1073087879629403824
+    second: butler_transform_death_24
+  - first:
+      213: -4287229702141290799
+    second: butler_transform_death_25
+  - first:
+      213: -2633523313353190687
+    second: butler_transform_death_26
+  - first:
+      213: -10253561917986251
+    second: butler_transform_death_27
+  - first:
+      213: -3515878335872525166
+    second: butler_transform_death_28
+  - first:
+      213: -4276224828234115856
+    second: butler_transform_death_29
+  - first:
+      213: -3159246567070237641
+    second: butler_transform_death_30
+  - first:
+      213: 2123554411702998287
+    second: butler_transform_death_31
+  - first:
+      213: -1659014285122354301
+    second: butler_transform_death_32
+  - first:
+      213: 4383636068248409538
+    second: butler_transform_death_33
+  - first:
+      213: -2398418795318138103
+    second: butler_transform_death_34
+  - first:
+      213: -112441581887759340
+    second: butler_transform_death_35
+  - first:
+      213: 1858295935468224780
+    second: butler_transform_death_36
+  - first:
+      213: 2938598091693783968
+    second: butler_transform_death_37
+  - first:
+      213: 253320575336219347
+    second: butler_transform_death_38
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -79,7 +148,7 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
     filterMode: 0
@@ -117,7 +186,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -130,7 +199,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -160,8 +229,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c89288e89c6d4d9c703e8ee42ee42c25
-      internalID: 1204621798305065098
+      spriteID: 8d4d3db9eee6a8917b91549f143df6a0
+      internalID: -1568561768125089533
       vertices: []
       indices: 
       edges: []
@@ -182,8 +251,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5e7edfdd13f2098a69df741ad0b1541d
-      internalID: -4361773086893833057
+      spriteID: c51b16d4ceda41f5f6832581ab917d29
+      internalID: 1260406371958386936
       vertices: []
       indices: 
       edges: []
@@ -204,8 +273,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 71d9d8ebdd9b233369baf703ab945a9f
-      internalID: -1813021318473772873
+      spriteID: bbbc4265a573615b5a1e22bbbb6f7d63
+      internalID: -2108828995359822442
       vertices: []
       indices: 
       edges: []
@@ -226,8 +295,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5317a8686f9e9e6c6455a354cf6872ca
-      internalID: -1588952438450369230
+      spriteID: 2ca9375a4731875433462f449fda7baa
+      internalID: 3002200445145060132
       vertices: []
       indices: 
       edges: []
@@ -248,8 +317,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aef272cbe4d576d390e6cf464a88318b
-      internalID: -1692935102968365091
+      spriteID: c14e5825117b020e779e08788a1847af
+      internalID: -690592436584398387
       vertices: []
       indices: 
       edges: []
@@ -270,8 +339,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 116dbd6213bdbb8a19202e72f4efd305
-      internalID: 3739703149199512955
+      spriteID: a7a37b500795791a4d13c32d5f76e5d9
+      internalID: 105670313608445416
       vertices: []
       indices: 
       edges: []
@@ -292,8 +361,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 106922f2cc495f7f4ae892e028aa54f2
-      internalID: -2999080810780405396
+      spriteID: 60acac18070c508160671b04a03f92bd
+      internalID: 1526465664051723810
       vertices: []
       indices: 
       edges: []
@@ -314,8 +383,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1139ca5ceee7d7ce0bbe7077e68bbe91
-      internalID: 2220021779959388264
+      spriteID: 24421c9f4837881a8685772d21776e94
+      internalID: 1814940795150557514
       vertices: []
       indices: 
       edges: []
@@ -336,8 +405,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3844bc626ff095b78d1f4eeeb9eb54eb
-      internalID: -1903170624859066739
+      spriteID: 9a0f8d80a395402712f276e724ecd6ec
+      internalID: 3904282709412777728
       vertices: []
       indices: 
       edges: []
@@ -358,8 +427,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 65833e68e93895af758857dde99eb29c
-      internalID: 2560771920280475177
+      spriteID: 9c708c519a32506826d8b75532dfcc87
+      internalID: 1681946643645620805
       vertices: []
       indices: 
       edges: []
@@ -380,8 +449,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 16920cd7e10bdf7b085804b5c3826057
-      internalID: -1916859260859186116
+      spriteID: 041bf7a60097d1d5cec1dc0590421e7e
+      internalID: 1304927077708717176
       vertices: []
       indices: 
       edges: []
@@ -402,8 +471,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 95bca7c8c2d6533a744c9ca5819a56ae
-      internalID: -3425976144306839708
+      spriteID: 1e7cb5779189d4697a5e2bbe753ec338
+      internalID: 3921897168275698644
       vertices: []
       indices: 
       edges: []
@@ -424,8 +493,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 83c8e2d087627ec4a602c1e4f7f49e29
-      internalID: 1134250022077143604
+      spriteID: 9748a672220d582a3d4f5349409b8e3d
+      internalID: -1284751504502864511
       vertices: []
       indices: 
       edges: []
@@ -446,8 +515,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d16cf062015bbbcfeae600706a4199e1
-      internalID: -3316668776922816595
+      spriteID: 66554f5b3a3660c325b60f0edaf0a687
+      internalID: -2070426053834025263
       vertices: []
       indices: 
       edges: []
@@ -468,8 +537,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ce0558e13620bd2af6a4cd04643db513
-      internalID: -2517861248501884591
+      spriteID: bd01851b4571948e0ea818351f6303ba
+      internalID: -1314390667829716146
       vertices: []
       indices: 
       edges: []
@@ -490,8 +559,514 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 776f17d514d400b376e7d08f503e8165
-      internalID: 3618270811074633098
+      spriteID: 1d70f1df27ea8bfee7d1d8645d0850b6
+      internalID: -1542008636509014108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_16
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb18c6f2471e8bcd267050ea9cdb674b
+      internalID: 3324818742807124149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_17
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 993222dcf53e98e07b219f5b02c6feda
+      internalID: 359057017837181016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_18
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69857f10398de79fbd8bbd131052aa5b
+      internalID: -876611696342853573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_19
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91fd9c56b8cbd99b788b2014ec640407
+      internalID: -2117873443887022302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_20
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b5503d2eca46949743bc559ccf1caa
+      internalID: -2160482978276715404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_21
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec1a1b63a085034c04b03d296e16dab
+      internalID: -3364025079830061186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_22
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14b1240cf32efcb7acf66ff72e0dde37
+      internalID: -1391632000038580587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_23
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98f966b14ec9c2d1dce480993a1d6cce
+      internalID: -2084007203732991031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_24
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc2002dbef7c2fbdf1431783051158a
+      internalID: 1073087879629403824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_25
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f8dc70189db3e01478dc15d617128e
+      internalID: -4287229702141290799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_26
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c341cb665f3bc0cf0d35465b36d0737
+      internalID: -2633523313353190687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_27
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4baac77c88da95a7bad16b507700db2
+      internalID: -10253561917986251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_28
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8235159e1eb669316b7b51d24294bec7
+      internalID: -3515878335872525166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_29
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74799eef40e80d2185af7f475ae1c2bc
+      internalID: -4276224828234115856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_30
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8558a102ef62d17216dca2efcab4b5
+      internalID: -3159246567070237641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_31
+      rect:
+        serializedVersion: 2
+        x: 1984
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa2b35dc4e2728697cebd0c0ff02b9aa
+      internalID: 2123554411702998287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_32
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858d32551d0cd01ea3d1949963d77c73
+      internalID: -1659014285122354301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_33
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67cd78f6e6463604c445c31bfbe179c1
+      internalID: 4383636068248409538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_34
+      rect:
+        serializedVersion: 2
+        x: 2176
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 510bc03049cf2690d76761935eb87369
+      internalID: -2398418795318138103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_35
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e415bda4f002ba4308bb287903616e6
+      internalID: -112441581887759340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_36
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b6a9f8573e0063cf3d38c965fc0d4b
+      internalID: 1858295935468224780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_37
+      rect:
+        serializedVersion: 2
+        x: 2368
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca7fb2d8268689ee23379ab48eed2ed5
+      internalID: 2938598091693783968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: butler_transform_death_38
+      rect:
+        serializedVersion: 2
+        x: 2432
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b37aec1a1b983c8ef79ca5f7f8db0ff4
+      internalID: 253320575336219347
       vertices: []
       indices: 
       edges: []
@@ -510,22 +1085,45 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      butler_transform_death_0: 1204621798305065098
-      butler_transform_death_1: -4361773086893833057
-      butler_transform_death_2: -1813021318473772873
-      butler_transform_death_3: -1588952438450369230
-      butler_transform_death_4: -1692935102968365091
-      butler_transform_death_5: 3739703149199512955
-      butler_transform_death_6: -2999080810780405396
-      butler_transform_death_7: 2220021779959388264
-      butler_transform_death_8: -1903170624859066739
-      butler_transform_death_9: 2560771920280475177
-      butler_transform_death_10: -1916859260859186116
-      butler_transform_death_11: -3425976144306839708
-      butler_transform_death_12: 1134250022077143604
-      butler_transform_death_13: -3316668776922816595
-      butler_transform_death_14: -2517861248501884591
-      butler_transform_death_15: 3618270811074633098
+      butler_transform_death_0: -1568561768125089533
+      butler_transform_death_1: 1260406371958386936
+      butler_transform_death_2: -2108828995359822442
+      butler_transform_death_3: 3002200445145060132
+      butler_transform_death_4: -690592436584398387
+      butler_transform_death_5: 105670313608445416
+      butler_transform_death_6: 1526465664051723810
+      butler_transform_death_7: 1814940795150557514
+      butler_transform_death_8: 3904282709412777728
+      butler_transform_death_9: 1681946643645620805
+      butler_transform_death_10: 1304927077708717176
+      butler_transform_death_11: 3921897168275698644
+      butler_transform_death_12: -1284751504502864511
+      butler_transform_death_13: -2070426053834025263
+      butler_transform_death_14: -1314390667829716146
+      butler_transform_death_15: -1542008636509014108
+      butler_transform_death_16: 3324818742807124149
+      butler_transform_death_17: 359057017837181016
+      butler_transform_death_18: -876611696342853573
+      butler_transform_death_19: -2117873443887022302
+      butler_transform_death_20: -2160482978276715404
+      butler_transform_death_21: -3364025079830061186
+      butler_transform_death_22: -1391632000038580587
+      butler_transform_death_23: -2084007203732991031
+      butler_transform_death_24: 1073087879629403824
+      butler_transform_death_25: -4287229702141290799
+      butler_transform_death_26: -2633523313353190687
+      butler_transform_death_27: -10253561917986251
+      butler_transform_death_28: -3515878335872525166
+      butler_transform_death_29: -4276224828234115856
+      butler_transform_death_30: -3159246567070237641
+      butler_transform_death_31: 2123554411702998287
+      butler_transform_death_32: -1659014285122354301
+      butler_transform_death_33: 4383636068248409538
+      butler_transform_death_34: -2398418795318138103
+      butler_transform_death_35: -112441581887759340
+      butler_transform_death_36: 1858295935468224780
+      butler_transform_death_37: 2938598091693783968
+      butler_transform_death_38: 253320575336219347
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

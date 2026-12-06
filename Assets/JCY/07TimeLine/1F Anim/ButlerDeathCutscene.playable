@@ -94,7 +94,7 @@ MonoBehaviour:
     m_Start: 8.3
     m_ClipIn: 0
     m_Asset: {fileID: 472603843644874435}
-    m_Duration: 3.65
+    m_Duration: 6.5
     m_TimeScale: 1
     m_ParentTrack: {fileID: -6892229879264365422}
     m_EaseInDuration: 0
@@ -192,7 +192,40 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneTalkMarker_JCY
   m_Time: 7.8
-  line: {fileID: 11400000, guid: 99c1354a849f4d3ea3bd7eb4ac5598f1, type: 2}
+  line: {fileID: 11400000, guid: 6a6af94f81e94b5193690501b3c77592, type: 2}
+  pauseTimeline: 1
+  holdTime: 1.5
+--- !u!114 &3381946620915574401
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf118521159c44778f06eb44ac3d1e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneNoteMarker_JCY
+  m_Time: 7.82
+  note: {fileID: 11400000, guid: 156d00750df34e8e8c8353d27b7e9d02, type: 2}
+  replyLine: {fileID: 11400000, guid: b761b135ef83411d9014b66fb85b65e7, type: 2}
+  replyHoldTime: 1.5
+  waitInventoryClosed: 1
+--- !u!114 &3381946620915574403
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be76047544b136540bd44c4d65d120ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneTalkMarker_JCY
+  m_Time: 8.1
+  line: {fileID: 11400000, guid: 68170f67f01b499987843acc9fffff2c, type: 2}
   pauseTimeline: 1
   holdTime: 1.5
 --- !u!114 &-4172008335009764095
@@ -336,6 +369,8 @@ MonoBehaviour:
   m_Markers:
     m_Objects:
     - {fileID: -4186005635338906860}
+    - {fileID: 3381946620915574401}
+    - {fileID: 3381946620915574403}
 --- !u!114 &5570842541213293088
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -496,7 +531,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "\uC57D\uD55C \uCD1B\uBD88"
   - m_Version: 1
-    m_Start: 9.8
+    m_Start: 8.3
     m_ClipIn: 0
     m_Asset: {fileID: -4172008335009764095}
     m_Duration: 2.6999999999999993
