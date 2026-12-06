@@ -6,7 +6,7 @@ using UnityEngine.Rendering.Universal;
 // Unity 메뉴: Tools > 3F Event > Setup  (Third_Floor_tileArt 씬을 연 상태에서 한 번 실행)
 // - ThirdFloorEvents 오브젝트에 연출 스크립트 3개를 붙이고 씬 참조를 자동 연결
 //   · Boundery_Hoal (3) 진입 → 문 자리에서 적 등장, Boundery_Hoal (8) 에서 추격 종료
-//   · Boundery_Hoal (12) 걷는 동안 가슴에서 붉은 빛
+//   · Boundery_Hoal (12), (13) 걷는 동안 가슴에서 붉은 빛
 //   · Boundery_Hoal (14) 진입 → 관중 환호, 걸어갈수록 어두워지고 먹먹해짐 → 끝 지점에서 암전 → 타이틀 → 게임 종료
 // - 플레이어 avatar 아래에 가슴 빛(Light2D), Boundery_Hoal (14) 오른쪽 끝에 엔딩 지점(EndingPoint) 배치
 // 다시 실행해도 이미 있는 건 재사용한다. Ctrl+Z 한 번으로 전부 되돌릴 수 있다.
@@ -15,6 +15,7 @@ public static class ThirdFloorEventSetup
     private const string StartRoomName = "Boundery_Hoal (3)";
     private const string ChaseEndRoomName = "Boundery_Hoal (8)";
     private const string GlowRoomName = "Boundery_Hoal (12)";
+    private const string GlowRoom2Name = "Boundery_Hoal (13)";
     private const string EndingRoomName = "Boundery_Hoal (14)";
     private const string HeartbeatPath = "Assets/JHY/Sound/MiddleHeart.wav";
     private const string CrowdCheerPath = "Assets/JHY/Sound/freesound_community-crowd-cheering-6229.mp3";
@@ -80,6 +81,8 @@ public static class ThirdFloorEventSetup
         Undo.RecordObject(glow, "Setup ChestHeartGlow");
         glow.tracker = director.tracker;
         glow.glowRoom = glowRoom;
+        Room glowRoom2 = FindRoom(GlowRoom2Name);
+        glow.extraGlowRooms = glowRoom2 != null ? new[] { glowRoom2 } : new Room[0];
         glow.chestLight = chestLight;
         glow.playerVisual = avatarSr;
         if (glow.heartbeatSound == null) glow.heartbeatSound = AssetDatabase.LoadAssetAtPath<AudioClip>(HeartbeatPath);

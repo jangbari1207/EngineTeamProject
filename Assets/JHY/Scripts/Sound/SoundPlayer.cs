@@ -1,9 +1,5 @@
 using UnityEngine;
 
-// 코드 없이 Inspector에서 소리를 붙일 때 쓰는 컴포넌트.
-// - Sound(SoundSO) 또는 Clip(AudioClip) 중 하나만 넣으면 된다. 둘 다 있으면 Sound 우선.
-// - playOnEnable 체크: 오브젝트가 켜질 때 재생
-// - Button의 OnClick, Animation Event, UnityEvent 등에서 Play() 호출
 public class SoundPlayer : MonoBehaviour
 {
     public SoundSO sound;
@@ -26,7 +22,6 @@ public class SoundPlayer : MonoBehaviour
         else PlayClip(clip);
     }
 
-    // Animation Event / UnityEvent에서 다른 SoundSO를 넘겨 재생할 때
     public void PlayOther(SoundSO target)
     {
         if (target == null || SoundManager.Instance == null) return;
@@ -35,7 +30,6 @@ public class SoundPlayer : MonoBehaviour
         else SoundManager.Instance.PlaySFX(target);
     }
 
-    // Animation Event / UnityEvent에서 AudioClip을 넘겨 재생할 때
     public void PlayClip(AudioClip target)
     {
         if (target == null || SoundManager.Instance == null) return;

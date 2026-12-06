@@ -659285,7 +659285,7 @@ PrefabInstance:
       objectReference: {fileID: 1194874251}
     - target: {fileID: 3192650056205129782, guid: 124f6238e10d80d49a35eed0ac08c999, type: 3}
       propertyPath: chaseSpeed
-      value: 4.5
+      value: 4.6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -661916,6 +661916,7 @@ GameObject:
   - component: {fileID: 1293211366}
   - component: {fileID: 1293211365}
   - component: {fileID: 1293211364}
+  - component: {fileID: 2147243483}
   m_Layer: 0
   m_Name: Player (1)
   m_TagString: Player
@@ -673709,6 +673710,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChestHeartGlow
   tracker: {fileID: 279915249}
   glowRoom: {fileID: 958370275}
+  extraGlowRooms:
+  - {fileID: 79923313}
   chestLight: {fileID: 710975802}
   playerVisual: {fileID: 1858241295}
   minInterval: 2.5
@@ -741360,6 +741363,21 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: -8435245712485981826, guid: f110b59634a8e8042a1318802764ea60, type: 3}
+--- !u!114 &2147243483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1293211363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bce84084fae59349bc2d53bc91f740c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  currentHealth: 0
+  maxHealth: 20
+  health: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

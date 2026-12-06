@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// 이미 AudioSource를 직접 쓰고 있는 오브젝트(FrenzyEnemy, InvisibleEnemy의 발소리/비명 등)에 붙인다.
-// 처음 설정된 볼륨을 기준으로 SoundManager의 Master × 채널 볼륨을 곱해준다.
-// 같은 오브젝트의 AudioSource 전부에 적용된다 (자식 포함 여부 선택).
 public class SoundVolumeLink : MonoBehaviour
 {
     public SoundType channel = SoundType.SFX;

@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// 3층 연출 2: 지정한 방(Boundery_Hoal (12))을 걷는 동안 가끔 플레이어 가슴에서 붉은 '하트'가 두근 하고 뛴다.
+// 3층 연출 2: 지정한 방(Boundery_Hoal (12), (13))을 걷는 동안 가끔 플레이어 가슴에서 붉은 '하트'가 두근 하고 뛴다.
 // (주인공도 집사처럼 괴물이 될 것을 암시하는 심장 변화)
 // 하트 그림은 코드에서 직접 만들어서 따로 이미지 파일이 필요 없다.
 public class ChestHeartGlow : MonoBehaviour
@@ -11,6 +11,8 @@ public class ChestHeartGlow : MonoBehaviour
     public PlayerTracker tracker;
     [Tooltip("이 방에 있는 동안만 가끔 뜀 (Boundery_Hoal (12))")]
     public Room glowRoom;
+    [Tooltip("같이 심장이 뛰는 다른 방들 (Boundery_Hoal (13) 등)")]
+    public Room[] extraGlowRooms;
     [Tooltip("하트 주변을 붉게 비추는 Light2D (셋업 툴이 avatar 아래에 만들어 줌, 없어도 됨)")]
     public Light2D chestLight;
     [Tooltip("하트가 붙을 플레이어 그림 (avatar)")]
@@ -68,8 +70,8 @@ public class ChestHeartGlow : MonoBehaviour
 
     private void Update()
     {
-        if (!Active || _beating || tracker == null || glowRoom == null) return;
-        if (Room.Find(tracker.PPosition) != glowRoom)
+        if (!Active || _beating || tracker == null) return;
+        if (!InGlowRoom(Room.Find(tracker.PPosition)))
         {
             ScheduleNext();   // 방 밖에서는 시간을 세지 않음 → 방에 들어오고 잠시 뒤 첫 박동
             return;
@@ -78,6 +80,16 @@ public class ChestHeartGlow : MonoBehaviour
 
         StartCoroutine(Beat(1f));
         ScheduleNext();
+    }
+
+    private bool InGlowRoom(Room room)
+    {
+        if (room == null) return false;
+        if (room == glowRoom) return true;
+        if (extraGlowRooms != null)
+            foreach (Room r in extraGlowRooms)
+                if (r == room) return true;
+        return false;
     }
 
     private void ScheduleNext()

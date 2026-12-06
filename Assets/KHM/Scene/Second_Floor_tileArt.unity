@@ -265451,6 +265451,7 @@ GameObject:
   - component: {fileID: 1293211366}
   - component: {fileID: 1293211365}
   - component: {fileID: 1293211364}
+  - component: {fileID: 2121270355}
   m_Layer: 0
   m_Name: Player (1)
   m_TagString: Player
@@ -561321,6 +561322,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1.3125}
   m_EdgeRadius: 0
+--- !u!114 &2121270355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1293211363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bce84084fae59349bc2d53bc91f740c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  currentHealth: 0
+  maxHealth: 20
+  health: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

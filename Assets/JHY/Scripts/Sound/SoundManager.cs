@@ -10,12 +10,6 @@ public enum SoundChannel
     SFX
 }
 
-// 게임 전체 사운드 관리자. 씬에 없어도 SoundManager.Instance에 처음 접근할 때 자동으로 만들어진다.
-// - BGM: 2개의 AudioSource로 크로스페이드
-// - SFX: AudioSource 풀에서 꺼내 재생 (2D 거리 감쇠 + 좌우 패닝 지원)
-// - Loop: 키 이름으로 켜고 끄는 반복 소리 (심장박동, 환풍기 소리 등)
-// - 볼륨: Master / BGM / SFX 를 PlayerPrefs에 저장
-// 페이드는 unscaled time을 쓰므로 인벤토리를 열어 Time.timeScale = 0 이어도 동작한다.
 public class SoundManager : MonoSingleton<SoundManager>
 {
     [Header("사운드 목록 (비우면 Resources/SoundLibrary를 불러온다)")]
