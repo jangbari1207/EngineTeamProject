@@ -1,10 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// 인벤토리 창 왼쪽의 신체 변형 아이콘 (눈 / 다리).
-//  - 능력을 얻기 전에는 칸을 통째로 숨긴다.
-//  - 변형 단계 0 / 1 / 2 → 그림 Lv1 / Lv2 / Lv3.
-// 인벤토리 창(InventoryMenu) 안에 두면 창이 열려 있을 때만 갱신된다.
 public class InventoryOrganIcons : MonoBehaviour
 {
     [Header("참조 (비우면 씬에서 찾는다)")]

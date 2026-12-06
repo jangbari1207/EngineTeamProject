@@ -199,6 +199,8 @@ GameObject:
   - component: {fileID: 3713954998049591472}
   - component: {fileID: 1553245445066999177}
   - component: {fileID: 6152098590826648182}
+  - component: {fileID: 5918273645012837465}
+  - component: {fileID: 6283917450012345671}
   m_Layer: 0
   m_Name: Square
   m_TagString: Untagged
@@ -215,8 +217,8 @@ Transform:
   m_GameObject: {fileID: 7167631890356493380}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0031, y: 0.0181, z: 0}
-  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
+  m_LocalPosition: {x: 0.0039, y: 0.0228, z: 0}
+  m_LocalScale: {x: 5.043478, y: 5.043478, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 490228935098870452}
@@ -266,16 +268,16 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1215147439
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -95284054214774731, guid: de548206780da3748a1e96bd0ce923d6, type: 3}
+  m_Sprite: {fileID: 4465539384217408392, guid: e51e1ada8cc618f4b94c769a892b7c7d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.47, y: 0.64}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -290,7 +292,7 @@ Animator:
   m_GameObject: {fileID: 7167631890356493380}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: 06e8c1a03c8b4b2684a862b5b33eefa2, type: 2}
+  m_Controller: {fileID: 22100000, guid: 82a9603dfcd24f1bb5327127caa1a921, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -302,3 +304,57 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5918273645012837465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7167631890356493380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad17e14016b45acb988a9db6ac0908a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyOutline
+  outlineColor: {r: 0.62, g: 0.25, b: 0.95, a: 1}
+  outlineAlpha: 0.85
+  thickness: 3
+  waveAmount: 0.5
+  waveSpeed: 0.5
+  pulseAmount: 0.24
+--- !u!114 &6283917450012345671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7167631890356493380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e26a7e156464886864d87a642023782, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDirectionalSprite
+  sideFrames:
+  - {fileID: -4644625907505502405, guid: 3f6b24d71a86ffd4991a71550798200c, type: 3}
+  - {fileID: -366204342307030875, guid: 15ea0272c6b4f2e4c98e4e5f2a7aa284, type: 3}
+  - {fileID: 2765252463703498025, guid: 13318591556674c4681294f2c7c31109, type: 3}
+  - {fileID: 8347051431090995497, guid: 76ac9075e967a8244af7915e99c19cd4, type: 3}
+  - {fileID: -534077770624133655, guid: 8ed66343b5dd25748b170fcd5517e599, type: 3}
+  - {fileID: -80962954879758071, guid: 0f5a2104d041b4e4f85ee0e252d5f2c3, type: 3}
+  - {fileID: 916300486905288214, guid: 599204d66c0516a4ead2d5bf9d5875d9, type: 3}
+  - {fileID: 419574339762122150, guid: c042b2bbf259cb94b81e4dfd786b8100, type: 3}
+  upFrames:
+  - {fileID: 21300000, guid: 3d360c0b44e04bff9c485cc10c358c7e, type: 3}
+  - {fileID: 21300000, guid: 8f03f6b672ed4e9badca63ec6e8817b3, type: 3}
+  - {fileID: 21300000, guid: 2f0149f5a6dd42589e02e511738732a4, type: 3}
+  - {fileID: 21300000, guid: ceff31a20bcf4cd49fd1e68148c19089, type: 3}
+  - {fileID: 21300000, guid: 410141bb6d6849499ea4c74c8c64619f, type: 3}
+  - {fileID: 21300000, guid: b6105318dc5c4ce1b3196307f8140aff, type: 3}
+  - {fileID: 21300000, guid: 84f3e1856b634142b06350b46c71e897, type: 3}
+  - {fileID: 21300000, guid: ed98a0117ef04acd98e6b8d93f46ff02, type: 3}
+  - {fileID: 21300000, guid: 34191191e380483784809a086d84dfca, type: 3}
+  - {fileID: 21300000, guid: d3018dfd5a6e4c3682a2616a5753b1fb, type: 3}
+  - {fileID: 21300000, guid: 72c70e6e6540426eaddeb30997c6262e, type: 3}
+  fps: 12
+  minSpeed: 0.2
+  holdTime: 0.15
