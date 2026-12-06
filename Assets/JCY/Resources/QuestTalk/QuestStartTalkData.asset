@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fca9c77d64ed4461bc1428a0e5dce8da, type: 3}
+  m_Name: QuestStartTalkData
+  m_EditorClassIdentifier: Assembly-CSharp::QuestStartTalkSO_JCY
+  delayBetweenTalks: 3
+  maxWaitOtherTalk: 5
+  entries:
+  - label: Q2_00_ArtIntro
+    step: {fileID: 11400000, guid: d38ba29c8dc533f49842e7718319289b, type: 2}
+    talks:
+    - {fileID: 11400000, guid: 7c44bb8c0a0adae498bf0b26166b26d1, type: 2}
+    - {fileID: 11400000, guid: 5f0d0dd688a88a64387a23c30adf0720, type: 2}
+  - label: Q2_01_FakePortrait
+    step: {fileID: 11400000, guid: 3cc5189864928a64a8c8378514fc99e9, type: 2}
+    talks: []
+  - label: Q2_02_ArtStorage
+    step: {fileID: 11400000, guid: ed940e6ef74ad504b8a075a41e30538c, type: 2}
+    talks: []
+  - label: Q2_03_BridgeIntro
+    step: {fileID: 11400000, guid: ecc62db7e44ac214aa271e5d0a5f4fb2, type: 2}
+    talks:
+    - {fileID: 11400000, guid: ff31c8f5de26d7b42a1ba0b156e69560, type: 2}
+    - {fileID: 11400000, guid: 849800d21e8a0de41b9021aa5b1164a6, type: 2}
+  - label: Q2_04_CrossBridge
+    step: {fileID: 11400000, guid: 33073761cf4092548b8585f12fc6a5fe, type: 2}
+    talks: []
+  - label: Q2_05_AmpouleIntro
+    step: {fileID: 11400000, guid: 736844075175b3e41bb381451eba2bb2, type: 2}
+    talks:
+    - {fileID: 11400000, guid: bbfd49d4ae3a0e341855d30e498e43af, type: 2}
+    - {fileID: 11400000, guid: bcdf336a8180b8b4db19bb1b165d73d2, type: 2}
+  - label: Q2_06_AmpouleKey
+    step: {fileID: 11400000, guid: 3dc60830e6bf49d42823a4afef19eee5, type: 2}
+    talks: []
+  - label: Q2_07_StrangeWall
+    step: {fileID: 11400000, guid: 1915e0af267ae47409e562a2494918c3, type: 2}
+    talks: []
+  - label: Q2_08_ControlRoomDoor
+    step: {fileID: 11400000, guid: d940f9b60bdd9274c861556f431b82d1, type: 2}
+    talks: []
+  - label: Q2_09_FindKeyDoor
+    step: {fileID: 11400000, guid: e47114c86bdbc6d44a2d7f4530507d4a, type: 2}
+    talks: []
+  - label: Q2_10_Archive
+    step: {fileID: 11400000, guid: 296a8629806cf6b4e8d5a82016562aa9, type: 2}
+    talks: []
+  - label: Q2_12_HiddenArchive
+    step: {fileID: 11400000, guid: d66a260564ce5454580ddcbe85213b4d, type: 2}
+    talks: []
+  - label: Q2_13_PendantBox
+    step: {fileID: 11400000, guid: 125c19e39c3e6ee4ebd418b7de7df094, type: 2}
+    talks: []
+  - label: Q2_14_ChaseIntro
+    step: {fileID: 11400000, guid: d9864c080ed04e042ad51fb3540b811b, type: 2}
+    talks:
+    - {fileID: 11400000, guid: 806d9f175f549754e83fb63e442a0a6b, type: 2}
+    - {fileID: 11400000, guid: 555d48c4936294c40a21dd2331c8c2b1, type: 2}
+  - label: Q2_15_Escape
+    step: {fileID: 11400000, guid: e02b9f4d7b9b9ca47b20c07a0fe3e883, type: 2}
+    talks: []
+  - label: Q2_17_RoomDoor
+    step: {fileID: 11400000, guid: 1eb3d67e79a47644f90a80516384bdae, type: 2}
+    talks: []
+  - label: Q2_18_Rooms
+    step: {fileID: 11400000, guid: a446d5f9e6f8fb54a9eb40404366e0d8, type: 2}
+    talks: []
+  - label: Q2_19_SecretPassage
+    step: {fileID: 11400000, guid: 8f74ad16648e17141a961f7d590f91b5, type: 2}
+    talks: []
+  - label: Q2_20_CollapseIntro
+    step: {fileID: 11400000, guid: 5a7f6c5f0e19b964092a9384813c3b62, type: 2}
+    talks:
+    - {fileID: 11400000, guid: 940e13f4f1dc5b04db7d24d7d2999df7, type: 2}
+    - {fileID: 11400000, guid: 495787d3783b09048ba4bfda5e15398e, type: 2}
+  - label: Q2_21_Ladder3F
+    step: {fileID: 11400000, guid: 2bb0a8b5c4b54464b8b1cbe06ee1cbcc, type: 2}
+    talks: []

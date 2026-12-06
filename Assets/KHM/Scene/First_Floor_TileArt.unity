@@ -476,6 +476,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -488,6 +491,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -1322,6 +1326,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -1334,6 +1341,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -6597,6 +6605,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -6610,6 +6621,7 @@ MonoBehaviour:
   lockedTalkText: {fileID: 0}
   tempLockQuests:
   - {fileID: 11400000, guid: 4b810656ec6d419d89325681b6e1ff2c, type: 2}
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 11400000, guid: af89dcab9eeca3144a7bf4d45d23a92d, type: 2}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -8661,6 +8673,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -8674,6 +8689,7 @@ MonoBehaviour:
   lockedTalkText: {fileID: 0}
   tempLockQuests:
   - {fileID: 11400000, guid: 3318f7cfc88c4b2e9c163f7da9a12267, type: 2}
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 11400000, guid: e3645b29d73d3b94aa76e4e1a9c2c406, type: 2}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -10817,6 +10833,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -10829,6 +10848,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -11592,6 +11612,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SettingOnoff
   panel: {fileID: 1734015065}
   on: 0
+  canvasSortingOrder: 700
 --- !u!114 &468763332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17111,6 +17132,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -17123,6 +17147,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -22429,6 +22454,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -22441,6 +22469,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -22608,6 +22637,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -22620,6 +22652,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -24899,6 +24932,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -24911,6 +24947,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -27405,6 +27442,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 1
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -27417,6 +27457,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -81743,6 +81784,7 @@ MonoBehaviour:
   - {fileID: 1709281789}
   pauseWhileSelecting: 1
   pauseWhileTalking: 1
+  talkCanvasSortingOrder: 900
   lockPlayerWhileTalking: 1
 --- !u!114 &1323950310
 MonoBehaviour:
@@ -81915,6 +81957,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -81927,6 +81972,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -82542,8 +82588,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
-  m_fontSizeBase: 70
+  m_fontSize: 65
+  m_fontSizeBase: 65
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -83666,6 +83712,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -83678,6 +83727,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -88589,6 +88639,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -88601,6 +88654,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -96104,6 +96158,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -96116,6 +96173,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -97031,6 +97089,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -97043,6 +97104,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -99537,6 +99599,7 @@ GameObject:
   - component: {fileID: 1907624831}
   - component: {fileID: 1907624833}
   - component: {fileID: 1907624832}
+  - component: {fileID: 1907624834}
   m_Layer: 0
   m_Name: Lost_butler
   m_TagString: Untagged
@@ -99623,6 +99686,24 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 25.566036, y: 29.333961}
   m_EdgeRadius: 0
+--- !u!114 &1907624834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1907624830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2126816f23964980902fa9d81c26ebe0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestTalkZone_JCY
+  requiredQuest: {fileID: 11400000, guid: 123b63bb68f8452589fccca8f1dd978d, type: 2}
+  completeQuest: {fileID: 11400000, guid: 123b63bb68f8452589fccca8f1dd978d, type: 2}
+  dialogueLines:
+  - {fileID: 11400000, guid: 9095a863bd3c4aab956dc664d9ce1a6d, type: 2}
+  delayBetweenLines: 3
+  triggerOnExit: 0
 --- !u!1 &1908680325
 GameObject:
   m_ObjectHideFlags: 0
@@ -102788,6 +102869,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -102800,6 +102884,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -103379,6 +103464,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -103391,6 +103479,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -104033,6 +104122,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 1
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -104045,6 +104137,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 11400000, guid: 9dd1e9b0d4cc4e5a8e5bb0410953b663, type: 2}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -104177,6 +104270,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -104189,6 +104285,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -104797,6 +104894,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -104809,6 +104909,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1
@@ -280774,6 +280875,9 @@ MonoBehaviour:
   _offset: 5
   _isKey: 0
   _knob: {fileID: 0}
+  _unlockEndDoorOnUse: 0
+  _oneWayStart: 0
+  oneWayBlockedTalkText: {fileID: 0}
   _keyItem: {fileID: 0}
   noKeyTalkText: {fileID: 0}
   _isPassword: 0
@@ -280786,6 +280890,7 @@ MonoBehaviour:
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
+  lockUntilDoneQuests: []
   tempLockTalkText: {fileID: 0}
   objectInfo: {fileID: 0}
   _openSound: 1

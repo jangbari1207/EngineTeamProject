@@ -52,6 +52,9 @@ public sealed class PasswordDoorUI : MonoBehaviour
     private float previousTimeScale = 1f;
     private bool isOpen;
 
+    /// <summary>비밀번호 창이 열려 있는지</summary>
+    public bool IsOpen => isOpen;
+
     // 지금 연 문에 비밀번호가 있으면 그것, 없으면 UI 기본 비밀번호
     private string Password
     {

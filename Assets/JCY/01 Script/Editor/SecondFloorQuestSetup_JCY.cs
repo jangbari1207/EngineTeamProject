@@ -9,7 +9,7 @@ using UnityEngine;
 // 단계를 추가·삭제·순서 변경할 때는 파일 이름 앞 번호만 맞추고 이 메뉴를 다시 누르면 된다.
 public static class SecondFloorQuestSetup_JCY
 {
-    private const string StepFolder = "Assets/JCY/01 Script/Quest/QuestData_2floor_Flow";
+    private const string StepFolder = "Assets/JCY/03 SO/QuestData_2floor_Flow";
 
     [MenuItem("Tools/JCY/2층 퀘스트 목록 적용")]
     private static void Apply()

@@ -19,7 +19,7 @@ public class QuestStepCompleter_JCY : MonoBehaviour
         DoorUnlocked,
         [Tooltip("item 을 가지고 있으면")]
         HasItem,
-        [Tooltip("wall 에 페놀프탈레인을 뿌렸으면")]
+        [Tooltip("wall 에 페놀프탈레인을 뿌렸으면 (Wait For Text Reveal 이 켜져 있으면 눈 변형으로 글자까지 확인해야)")]
         WallApplied,
         [Tooltip("다른 스크립트·UnityEvent 에서 Complete() 를 부를 때만")]
         Manual
@@ -33,6 +33,8 @@ public class QuestStepCompleter_JCY : MonoBehaviour
     [SerializeField] private Door_JCY door;
     [SerializeField] private ItemSO item;
     [SerializeField] private PhenolphthaleinWall_JCY wall;
+    [Tooltip("WallApplied 조건: 켜면 벽에 뿌린 것만으로는 안 끝나고, 그 근처에서 눈 변형으로 글자(Reveal Targets)를 확인해야 완료")]
+    [SerializeField] private bool waitForTextReveal = true;
     [SerializeField] private string actorTag = "Player";
 
     private bool playerInRange;
@@ -59,7 +61,7 @@ public class QuestStepCompleter_JCY : MonoBehaviour
             case Condition.DoorUnlocked:
                 return door != null && !door.IsLocked;
             case Condition.WallApplied:
-                return wall != null && wall.IsApplied;
+                return wall != null && wall.IsApplied && (!waitForTextReveal || wall.IsTextRevealed);
             case Condition.HasItem:
                 return item != null && InventoryManager.instance != null && InventoryManager.instance.HasItem(item);
             default:

@@ -25,9 +25,26 @@ public class PhenolphthaleinWall_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
     [SerializeField] private string saveId;
 
     private bool applied;
+    // 실제로 용액이 적용된 글자들 (Reveal Targets 가 비어 있으면 씬에서 자동으로 찾은 것)
+    private EyeWaveRevealable[] appliedTargets = Array.Empty<EyeWaveRevealable>();
 
     /// <summary>용액을 이미 뿌렸는지</summary>
     public bool IsApplied => applied;
+
+    /// <summary>용액을 뿌린 뒤, 드러날 글자 중 하나라도 눈 변형 파동으로 확인했는지</summary>
+    public bool IsTextRevealed
+    {
+        get
+        {
+            if (!applied) return false;
+            // 확인할 글자가 하나도 없으면 뿌린 것만으로 통과시킨다 (퀘스트가 막히지 않게)
+            if (appliedTargets.Length == 0) return true;
+            foreach (EyeWaveRevealable target in appliedTargets)
+                if (target != null && target.HasBeenRevealed)
+                    return true;
+            return false;
+        }
+    }
 
     public void Interaction(PlayerInterecttion_JCY player, FadePanel_JCY fadePanelJcy = null)
     {
@@ -56,10 +73,31 @@ public class PhenolphthaleinWall_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
     private void ApplyToTargets()
     {
         applied = true;
-        if (revealTargets == null) return;
 
-        foreach (EyeWaveRevealable target in revealTargets)
-            if (target != null) target.ApplyPhenolphthalein();
+        var targets = new System.Collections.Generic.List<EyeWaveRevealable>();
+        if (revealTargets != null)
+        {
+            foreach (EyeWaveRevealable target in revealTargets)
+            {
+                if (target == null) continue;
+                target.ApplyPhenolphthalein();
+                targets.Add(target);
+            }
+        }
+
+        if (targets.Count == 0)
+        {
+            // Reveal Targets 가 비어 있거나 연결이 끊겼으면, 씬에서 페놀프탈레인이 필요한 텍스트를 전부 찾아 적용한다
+            Debug.LogWarning("[PhenolphthaleinWall_JCY] Reveal Targets 가 비어 있어 씬에서 페놀프탈레인이 필요한 오브젝트를 자동으로 찾습니다.", this);
+            foreach (EyeWaveRevealable target in FindObjectsByType<EyeWaveRevealable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (!target.RequiresPhenolphthalein) continue;
+                target.ApplyPhenolphthalein();
+                targets.Add(target);
+            }
+        }
+
+        appliedTargets = targets.ToArray();
     }
 
     // ───────── 세이브 ─────────
