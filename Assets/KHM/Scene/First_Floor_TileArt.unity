@@ -13958,7 +13958,7 @@ MonoBehaviour:
   encountChance: 10
   chaseTime: 13
   spawnDelay: 3
-  noEncount: 0
+  noEncount: 1
 --- !u!61 &569192529
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -16035,7 +16035,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &686800227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21947,6 +21947,7 @@ MonoBehaviour:
   panjaAndLadderQuest: {fileID: 0}
   panjaItem: {fileID: 0}
   ladderItem: {fileID: 0}
+  matchItem: {fileID: 0}
   _fade: {fileID: 1465436163}
   _diectRange: 1.5
   interactKey: 19
@@ -26969,7 +26970,7 @@ MonoBehaviour:
   encountChance: 10
   chaseTime: 13
   spawnDelay: 3
-  noEncount: 0
+  noEncount: 1
 --- !u!61 &1177235447
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -81741,6 +81742,7 @@ MonoBehaviour:
   - {fileID: 1339627421}
   - {fileID: 1709281789}
   pauseWhileSelecting: 1
+  pauseWhileTalking: 1
   lockPlayerWhileTalking: 1
 --- !u!114 &1323950310
 MonoBehaviour:
