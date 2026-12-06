@@ -7,28 +7,18 @@ using UnityEngine.Rendering.Universal;
 // - ThirdFloorEvents 오브젝트에 연출 스크립트 3개를 붙이고 씬 참조를 자동 연결
 //   · Boundery_Hoal (3) 진입 → 문 자리에서 적 등장, Boundery_Hoal (8) 에서 추격 종료
 //   · Boundery_Hoal (12) 걷는 동안 가슴에서 붉은 빛
-//   · Boundery_Hoal (14) 가족 앞 → 변신 → 암전 → 엔딩 문구 → Intro
-// - 플레이어 avatar 아래에 가슴 빛(Light2D), Boundery_Hoal (14) 안에 가족 실루엣 6명 배치
+//   · Boundery_Hoal (14) 진입 → 관중 환호, 걸어갈수록 어두워지고 먹먹해짐 → 끝 지점에서 암전 → 타이틀 → 게임 종료
+// - 플레이어 avatar 아래에 가슴 빛(Light2D), Boundery_Hoal (14) 오른쪽 끝에 엔딩 지점(EndingPoint) 배치
 // 다시 실행해도 이미 있는 건 재사용한다. Ctrl+Z 한 번으로 전부 되돌릴 수 있다.
 public static class ThirdFloorEventSetup
 {
-    private const string ArtDir = "Assets/JHY/ThirdFloorEnding";
     private const string StartRoomName = "Boundery_Hoal (3)";
     private const string ChaseEndRoomName = "Boundery_Hoal (8)";
     private const string GlowRoomName = "Boundery_Hoal (12)";
     private const string EndingRoomName = "Boundery_Hoal (14)";
-    private const int TransformFrameCount = 15;
-
-    // 가족 배치: (그림, 가족 중심 기준 위치)
-    private static readonly (string sprite, Vector2 offset)[] FamilyLayout =
-    {
-        ("family_elder",    new Vector2( 0.0f,  1.6f)),
-        ("family_father",   new Vector2(-1.3f,  0.9f)),
-        ("family_mother",   new Vector2( 1.3f,  0.9f)),
-        ("family_son",      new Vector2(-2.2f, -0.2f)),
-        ("family_daughter", new Vector2( 2.2f, -0.2f)),
-        ("family_mother",   new Vector2( 0.0f, -0.6f)),
-    };
+    private const string HeartbeatPath = "Assets/JHY/Sound/MiddleHeart.wav";
+    private const string CrowdCheerPath = "Assets/JHY/Sound/freesound_community-crowd-cheering-6229.mp3";
+    private const string TitleFontPath = "Assets/HSW/Font/MatatakiMincho SDF.asset";   // Intro 씬 제목(化け物)과 같은 글꼴
 
     [MenuItem("Tools/3F Event/Setup")]
     private static void Setup()
@@ -85,8 +75,6 @@ public static class ThirdFloorEventSetup
         chestLight.pointLightInnerRadius = 0.1f;
         chestLight.pointLightOuterRadius = 1.6f;
 
-        AudioClip heartbeat = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/JHY/Sound/MiddleHeart.wav");
-
         // 3) 방 12 가슴 빛
         ChestHeartGlow glow = GetOrAdd<ChestHeartGlow>(root);
         Undo.RecordObject(glow, "Setup ChestHeartGlow");
@@ -94,7 +82,7 @@ public static class ThirdFloorEventSetup
         glow.glowRoom = glowRoom;
         glow.chestLight = chestLight;
         glow.playerVisual = avatarSr;
-        if (glow.heartbeatSound == null) glow.heartbeatSound = heartbeat;
+        if (glow.heartbeatSound == null) glow.heartbeatSound = AssetDatabase.LoadAssetAtPath<AudioClip>(HeartbeatPath);
 
         // 4) 방 3 → 방 8 추격
         ThirdFloorChaseEvent chase = GetOrAdd<ThirdFloorChaseEvent>(root);
@@ -103,58 +91,38 @@ public static class ThirdFloorEventSetup
         chase.startRoom = startRoom;
         chase.endRoom = chaseEndRoom;
 
-        // 5) 가족 실루엣
-        Transform family = root.transform.Find("Family");
-        if (family == null)
+        // 5) 엔딩 지점 (방 14 오른쪽 끝 근처. 씬에서 EndingPoint 를 옮겨 조정)
+        Transform endPoint = root.transform.Find("EndingPoint");
+        if (endPoint == null)
         {
-            GameObject familyGo = new GameObject("Family");
-            Undo.RegisterCreatedObjectUndo(familyGo, "Create Family");
-            familyGo.transform.SetParent(root.transform, false);
+            GameObject epGo = new GameObject("EndingPoint");
+            Undo.RegisterCreatedObjectUndo(epGo, "Create EndingPoint");
+            epGo.transform.SetParent(root.transform, false);
             Bounds b = endingRoom.GetComponent<Collider2D>().bounds;
-            // 방 오른쪽 끝 근처 (들어온 쪽 반대편). 씬에서 Family 를 옮겨서 위치 조정
-            familyGo.transform.position = new Vector3(b.max.x - 10f, b.center.y, 0f);
-            family = familyGo.transform;
-
-            int order = 0;
-            foreach (var (spriteName, offset) in FamilyLayout)
-            {
-                Sprite s = AssetDatabase.LoadAssetAtPath<Sprite>($"{ArtDir}/Family/{spriteName}.png");
-                GameObject m = new GameObject($"Family_{order}_{spriteName.Replace("family_", "")}");
-                Undo.RegisterCreatedObjectUndo(m, "Create Family Member");
-                m.transform.SetParent(family, false);
-                m.transform.localPosition = offset;
-                SpriteRenderer sr = m.AddComponent<SpriteRenderer>();
-                sr.sprite = s;
-                sr.sharedMaterial = avatarSr.sharedMaterial;   // 플레이어와 같은 머티리얼 (2D 조명 반응)
-                sr.sortingLayerID = avatarSr.sortingLayerID;
-                sr.spriteSortPoint = SpriteSortPoint.Pivot;
-                if (s == null) Debug.LogWarning($"[3F Event] {ArtDir}/Family/{spriteName}.png 를 찾지 못했습니다.");
-                order++;
-            }
+            epGo.transform.position = new Vector3(b.max.x - 6f, b.center.y, 0f);
+            endPoint = epGo.transform;
         }
+
+        // 예전 버전에서 만든 가족 실루엣이 남아 있으면 지움
+        Transform oldFamily = root.transform.Find("Family");
+        if (oldFamily != null) Undo.DestroyObjectImmediate(oldFamily.gameObject);
 
         // 6) 엔딩
         ThirdFloorEnding ending = GetOrAdd<ThirdFloorEnding>(root);
         Undo.RecordObject(ending, "Setup ThirdFloorEnding");
-        ending.familyCenter = family;
         ending.player = player;
-        ending.playerVisual = avatarSr;
+        ending.endingRoom = endingRoom;
+        ending.endPoint = endPoint;
         ending.director = director;
-        ending.heartGlow = glow;
-        Sprite[] frames = new Sprite[TransformFrameCount];
-        int found = 0;
-        for (int i = 0; i < frames.Length; i++)
-        {
-            frames[i] = AssetDatabase.LoadAssetAtPath<Sprite>($"{ArtDir}/PlayerTransform/player_transform_{i:00}.png");
-            if (frames[i] != null) found++;
-        }
-        ending.transformFrames = frames;
+        if (ending.crowdCheer == null) ending.crowdCheer = AssetDatabase.LoadAssetAtPath<AudioClip>(CrowdCheerPath);
+        if (ending.titleFont == null) ending.titleFont = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>(TitleFontPath);
+        if (ending.crowdCheer == null) Debug.LogWarning($"[3F Event] 환호 소리를 찾지 못했습니다: {CrowdCheerPath}");
+        if (ending.titleFont == null) Debug.LogWarning($"[3F Event] 타이틀 글꼴을 찾지 못했습니다: {TitleFontPath}");
 
         Undo.CollapseUndoOperations(group);
         EditorSceneManager.MarkSceneDirty(root.scene);
         Selection.activeGameObject = root;
-        Debug.Log($"[3F Event] 완료. 변신 프레임 {found}/{frames.Length}, 가족 {family.childCount}명 (위치: {family.position}). " +
-                  "Family 오브젝트를 옮겨 위치를 맞추고 씬을 저장하세요. 마음에 안 들면 Ctrl+Z.", root);
+        Debug.Log($"[3F Event] 완료. 엔딩 지점: {endPoint.position}. EndingPoint 를 원하는 끝 위치로 옮기고 씬을 저장하세요. 마음에 안 들면 Ctrl+Z.", root);
     }
 
     private static Room FindRoom(string name)

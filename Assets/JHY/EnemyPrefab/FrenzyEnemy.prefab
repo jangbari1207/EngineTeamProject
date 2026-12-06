@@ -199,6 +199,7 @@ GameObject:
   - component: {fileID: 3713954998049591472}
   - component: {fileID: 1553245445066999177}
   - component: {fileID: 6152098590826648182}
+  - component: {fileID: 5918273645012837465}
   m_Layer: 0
   m_Name: Square
   m_TagString: Untagged
@@ -215,8 +216,8 @@ Transform:
   m_GameObject: {fileID: 7167631890356493380}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0031, y: 0.0181, z: 0}
-  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
+  m_LocalPosition: {x: 0.0039, y: 0.0228, z: 0}
+  m_LocalScale: {x: 5.043478, y: 5.043478, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 490228935098870452}
@@ -266,16 +267,16 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1215147439
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -95284054214774731, guid: de548206780da3748a1e96bd0ce923d6, type: 3}
+  m_Sprite: {fileID: 4465539384217408392, guid: e51e1ada8cc618f4b94c769a892b7c7d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.47, y: 0.64}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -290,7 +291,7 @@ Animator:
   m_GameObject: {fileID: 7167631890356493380}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: 06e8c1a03c8b4b2684a862b5b33eefa2, type: 2}
+  m_Controller: {fileID: 22100000, guid: 82a9603dfcd24f1bb5327127caa1a921, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -302,3 +303,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5918273645012837465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7167631890356493380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad17e14016b45acb988a9db6ac0908a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyOutline
+  outlineColor: {r: 0.62, g: 0.25, b: 0.95, a: 1}
+  outlineAlpha: 0.85
+  thickness: 3
+  waveAmount: 0.5
+  waveSpeed: 0.5
+  pulseAmount: 0.24

@@ -1,131 +1,197 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// 3층 연출 3 (엔딩): 마지막 방(Boundery_Hoal (14))에서 가족들 앞에 다가가면
-// 플레이어가 멈추고 → 심장이 점점 빨리 뛰다가 → 괴물로 변신 → 암전 → 엔딩 문구 → 타이틀(Intro)로 이동.
+// 3층 엔딩 (Boundery_Hoal (14)):
+// 방에 들어오면 관중 환호 소리 재생 → 끝 지점(endPoint)으로 걸어갈수록 화면이 비례해서 어두워지고 소리가 먹먹해짐
+// → 끝 지점에 닿으면 완전히 암전 → 위에서 타이틀(化け物)이 내려옴 → 게임 종료.
 public class ThirdFloorEnding : MonoBehaviour
 {
-    [Header("발동")]
-    [Tooltip("가족들이 서 있는 곳 (Family 오브젝트). 여기에서 triggerDistance 안으로 들어오면 엔딩 시작")]
-    public Transform familyCenter;
-    public float triggerDistance = 5f;
-
     [Header("참조")]
     public Player player;
-    [Tooltip("플레이어 그림 (avatar 의 SpriteRenderer)")]
-    public SpriteRenderer playerVisual;
+    [Tooltip("엔딩 방 (Boundery_Hoal (14))")]
+    public Room endingRoom;
+    [Tooltip("여기까지 걸어오면 엔딩. 방에 들어온 지점 → 이 지점 사이의 진행도로 어두워짐")]
+    public Transform endPoint;
     public EnemyDirector director;
-    public ChestHeartGlow heartGlow;
 
-    [Header("심장 박동 (변신 전)")]
-    [Tooltip("멈춘 뒤 첫 박동까지 기다리는 시간")]
-    public float startDelay = 1.2f;
-    [Tooltip("박동 사이 간격. 점점 짧아짐")]
-    public float[] beatIntervals = { 1.4f, 1.0f, 0.7f, 0.45f, 0.3f };
+    [Header("환호 소리")]
+    public AudioClip crowdCheer;
+    [Range(0f, 1f)] public float cheerVolume = 0.9f;
+    [Tooltip("끝 지점에 가까워질수록 이 비율까지 소리 크기가 줄어듦")]
+    [Range(0f, 1f)] public float cheerVolumeAtEnd = 0.45f;
 
-    [Header("변신")]
-    [Tooltip("player_transform_00 ~ 14 (순서대로)")]
-    public Sprite[] transformFrames;
-    public float transformFps = 7f;
-    [Tooltip("변신이 끝난 괴물 모습을 보여 주는 시간")]
-    public float holdAfterTransform = 2f;
-    public AudioClip transformSound;
-    [Range(0f, 1f)] public float transformVolume = 1f;
+    [Header("먹먹해지는 정도 (게임 전체 소리에 적용)")]
+    [Tooltip("방에 막 들어왔을 때 (Hz, 22000 = 필터 없음)")]
+    public float cutoffAtStart = 22000f;
+    [Tooltip("끝 지점에서 (Hz). 낮을수록 더 먹먹함")]
+    public float cutoffAtEnd = 350f;
 
-    [Header("암전 / 엔딩 문구")]
-    public float fadeTime = 2f;
-    [TextArea] public string endingText = "그날 밤, 저택의 가족은 한 명 더 늘었다.";
-    [Tooltip("비우면 씬에 있는 한글 글꼴을 찾아 씀")]
-    public TMP_FontAsset endingFont;
-    public float textFadeTime = 1.5f;
-    public float textHoldTime = 3.5f;
+    [Header("화면")]
+    [Tooltip("끝 지점에 도착했을 때의 어둡기 (1 = 완전 검정)")]
+    [Range(0f, 1f)] public float maxDarkWhileWalking = 1f;
+    [Tooltip("1 = 걸은 거리에 정확히 비례, 1보다 작을수록 들어가자마자 빨리 어두워짐")]
+    [Range(0.3f, 1f)] public float darkCurve = 0.7f;
+    [Tooltip("끝 지점에 닿은 뒤 타이틀이 내려오기 전까지 잠깐 쉬는 시간")]
+    public float finalFadeTime = 1f;
 
-    [Header("타이틀로")]
-    public string titleSceneName = "Intro";
+    [Header("타이틀")]
+    public string titleText = "化け物";
+    public TMP_FontAsset titleFont;
+    public Color titleColor = new Color(0.81886786f, 0.24566028f, 0.24566028f, 1f);
+    public float titleFontSize = 160f;
+    [Tooltip("화면 위에서 가운데까지 내려오는 시간")]
+    public float titleDropTime = 2.5f;
+    [Tooltip("타이틀을 보여 준 뒤 게임을 끝내기까지 기다리는 시간")]
+    public float titleHoldTime = 3f;
 
-    private bool _started;
+    private enum Phase { Waiting, Walking, Ending }
+    private Phase _phase = Phase.Waiting;
+
+    private float _startX;
+    private AudioSource _cheer;
+    private AudioLowPassFilter _lowPass;
+    private Image _black;
+    private TextMeshProUGUI _title;
 
     private void Update()
     {
-        if (_started || player == null || familyCenter == null) return;
-        if (Vector2.Distance(player.transform.position, familyCenter.position) > triggerDistance) return;
+        if (player == null || endingRoom == null || endPoint == null) return;
 
-        _started = true;
-        StartCoroutine(EndingRoutine());
+        switch (_phase)
+        {
+            case Phase.Waiting:
+                if (Room.Find(player.transform.position) == endingRoom) Begin();
+                break;
+
+            case Phase.Walking:
+                float p = Progress();
+                ApplyProgress(p);
+                if (p >= 1f) StartCoroutine(EndingRoutine());
+                break;
+        }
+    }
+
+    // 방에 들어온 지점 = 0, 끝 지점 = 1 (뒤로 가면 다시 밝아짐)
+    private float Progress()
+    {
+        float x = player.transform.position.x;
+        return Mathf.Clamp01(Mathf.InverseLerp(_startX, endPoint.position.x, x));
+    }
+
+    private void Begin()
+    {
+        _phase = Phase.Walking;
+        _startX = player.transform.position.x;
+
+        BuildOverlay();
+        SetupLowPass();
+
+        if (crowdCheer != null)
+        {
+            _cheer = gameObject.AddComponent<AudioSource>();
+            _cheer.clip = crowdCheer;
+            _cheer.loop = true;
+            _cheer.playOnAwake = false;
+            _cheer.spatialBlend = 0f;
+            _cheer.volume = cheerVolume * MasterSfxScale();
+            _cheer.Play();
+        }
+
+        ApplyProgress(0f);
+    }
+
+    private void ApplyProgress(float p)
+    {
+        // 걸어간 만큼 어두워짐 (끝 지점에서 maxDarkWhileWalking 에 도달)
+        if (_black != null) SetAlpha(_black, Mathf.Pow(p, darkCurve) * maxDarkWhileWalking);
+        if (_lowPass != null) _lowPass.cutoffFrequency = CutoffAt(p);
+        if (_cheer != null) _cheer.volume = cheerVolume * Mathf.Lerp(1f, cheerVolumeAtEnd, p) * MasterSfxScale();
+    }
+
+    // 사람 귀에 자연스럽게: 주파수는 로그 스케일로 내림
+    private float CutoffAt(float p)
+    {
+        return Mathf.Exp(Mathf.Lerp(Mathf.Log(cutoffAtStart), Mathf.Log(cutoffAtEnd), p));
     }
 
     private IEnumerator EndingRoutine()
     {
+        _phase = Phase.Ending;
         FreezeWorld();
 
-        if (player.AnimCompo != null)
-            player.AnimCompo.Face(((Vector2)familyCenter.position - (Vector2)player.transform.position).normalized);
-
-        if (heartGlow != null) heartGlow.Active = false;   // 방 기준 랜덤 박동은 끄고 여기서 직접 뛰게 함
-
-        yield return new WaitForSeconds(startDelay);
-
-        // 1) 심장이 점점 세고 빠르게
-        for (int i = 0; i < beatIntervals.Length; i++)
+        // 1) 완전 암전 + 소리 더 먹먹하게, 환호는 사그라듦
+        float startAlpha = _black != null ? _black.color.a : 0f;
+        float startVol = _cheer != null ? _cheer.volume : 0f;
+        float startCut = _lowPass != null ? _lowPass.cutoffFrequency : cutoffAtEnd;
+        for (float t = 0f; t < finalFadeTime; t += Time.deltaTime)
         {
-            float strength = Mathf.Lerp(0.8f, 1.6f, beatIntervals.Length <= 1 ? 1f : (float)i / (beatIntervals.Length - 1));
-            if (heartGlow != null) yield return heartGlow.Beat(strength);
-            yield return new WaitForSeconds(beatIntervals[i]);
+            float k = t / finalFadeTime;
+            if (_black != null) SetAlpha(_black, Mathf.Lerp(startAlpha, 1f, k));
+            if (_cheer != null) _cheer.volume = Mathf.Lerp(startVol, startVol * 0.4f, k);
+            if (_lowPass != null) _lowPass.cutoffFrequency = Mathf.Lerp(startCut, cutoffAtEnd * 0.6f, k);
+            yield return null;
         }
+        if (_black != null) SetAlpha(_black, 1f);
+        if (SoundManager.Instance != null) SoundManager.Instance.StopBGM(1f);
 
-        // 2) 변신
-        if (transformSound != null)
+        // 2) 타이틀이 위에서 내려옴
+        if (_title != null)
         {
-            if (SoundManager.Instance != null) SoundManager.Instance.PlaySFX(transformSound, transformVolume);
-            else AudioSource.PlayClipAtPoint(transformSound, player.transform.position, transformVolume);
-        }
-
-        if (playerVisual != null && transformFrames != null && transformFrames.Length > 0)
-        {
-            Animator anim = playerVisual.GetComponent<Animator>();
-            if (anim != null) anim.enabled = false;
-            playerVisual.flipX = false;
-
-            float frameTime = 1f / Mathf.Max(1f, transformFps);
-            for (int i = 0; i < transformFrames.Length; i++)
+            RectTransform rt = _title.rectTransform;
+            float canvasH = ((RectTransform)rt.parent).rect.height;
+            Vector2 from = new Vector2(0f, canvasH * 0.6f);
+            Vector2 to = Vector2.zero;
+            for (float t = 0f; t < titleDropTime; t += Time.deltaTime)
             {
-                if (transformFrames[i] != null) playerVisual.sprite = transformFrames[i];
-                // 앞쪽(사람 모습)에서는 가슴 빛이 계속 강해지고, 괴물이 되면서 사그라든다
-                float k = i < transformFrames.Length / 2 ? 1f + i * 0.15f : Mathf.Max(0f, 1.5f - (i - transformFrames.Length / 2) * 0.3f);
-                if (heartGlow != null) heartGlow.Apply(k);
-                yield return new WaitForSeconds(frameTime);
+                float k = t / titleDropTime;
+                float e = 1f - Mathf.Pow(1f - k, 3f);   // 끝에서 천천히 멈춤
+                rt.anchoredPosition = Vector2.Lerp(from, to, e);
+                SetAlpha(_title, Mathf.Clamp01(k * 2f));
+                yield return null;
             }
-            if (heartGlow != null) heartGlow.Apply(0f);
-            playerVisual.color = Color.white;
+            rt.anchoredPosition = to;
+            SetAlpha(_title, 1f);
         }
 
-        yield return new WaitForSeconds(holdAfterTransform);
-
-        // 3) 암전 → 문구 → 타이틀
-        Image black;
-        TextMeshProUGUI text;
-        BuildOverlay(out black, out text);
-
-        if (SoundManager.Instance != null) SoundManager.Instance.StopBGM(fadeTime);
-
-        yield return FadeGraphic(black, 0f, 1f, fadeTime);
-        if (SoundManager.Instance != null) SoundManager.Instance.StopAllLoops(0.5f);
-
-        if (text != null && !string.IsNullOrEmpty(endingText))
+        // 3) 환호 소리 마저 줄이고 게임 종료
+        for (float t = 0f; t < titleHoldTime; t += Time.deltaTime)
         {
-            yield return FadeGraphic(text, 0f, 1f, textFadeTime);
-            yield return new WaitForSeconds(textHoldTime);
-            yield return FadeGraphic(text, 1f, 0f, textFadeTime);
+            if (_cheer != null) _cheer.volume = Mathf.Lerp(startVol * 0.4f, 0f, t / titleHoldTime);
+            yield return null;
         }
 
-        yield return new WaitForSeconds(0.5f);
-        SceneManager.LoadScene(titleSceneName);
+        QuitGame();
     }
 
-    // 플레이어 조작, 장기 능력, 적을 모두 멈춘다
+    private static void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    // 게임 전체 소리(BGM·효과음·환호)를 먹먹하게: AudioListener 에 로우패스 필터를 건다
+    private void SetupLowPass()
+    {
+        AudioListener listener = FindFirstObjectByType<AudioListener>();
+        if (listener == null) return;
+        _lowPass = listener.GetComponent<AudioLowPassFilter>();
+        if (_lowPass == null) _lowPass = listener.gameObject.AddComponent<AudioLowPassFilter>();
+        _lowPass.enabled = true;
+        _lowPass.lowpassResonanceQ = 1f;
+        _lowPass.cutoffFrequency = cutoffAtStart;
+    }
+
+    private float MasterSfxScale()
+    {
+        if (SoundManager.Instance == null) return 1f;
+        return SoundManager.Instance.MasterVolume * SoundManager.Instance.SFXVolume;
+    }
+
     private void FreezeWorld()
     {
         player.enabled = false;
@@ -134,7 +200,6 @@ public class ThirdFloorEnding : MonoBehaviour
 
         PlayerInterecttion_JCY interact = player.GetComponent<PlayerInterecttion_JCY>();
         if (interact != null) interact.enabled = false;
-
         foreach (OragansManager_JCY m in FindObjectsByType<OragansManager_JCY>(FindObjectsSortMode.None)) m.enabled = false;
         foreach (Leg_JCY leg in FindObjectsByType<Leg_JCY>(FindObjectsSortMode.None)) leg.enabled = false;
 
@@ -143,8 +208,6 @@ public class ThirdFloorEnding : MonoBehaviour
             if (director.IsChasing) director.EndChase();
             director.enabled = false;
         }
-
-        // 적 오브젝트를 통째로 끈다 (RoomAppear 등 다시 소환하는 스크립트까지 같이 멈춤)
         foreach (AbstractEnemy e in FindObjectsByType<AbstractEnemy>(FindObjectsSortMode.None))
         {
             e.StopMove();
@@ -152,7 +215,7 @@ public class ThirdFloorEnding : MonoBehaviour
         }
     }
 
-    private void BuildOverlay(out Image black, out TextMeshProUGUI text)
+    private void BuildOverlay()
     {
         GameObject canvasGo = new GameObject("EndingOverlay");
         Canvas canvas = canvasGo.AddComponent<Canvas>();
@@ -161,67 +224,47 @@ public class ThirdFloorEnding : MonoBehaviour
         CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f;
 
         GameObject blackGo = new GameObject("Black");
         blackGo.transform.SetParent(canvasGo.transform, false);
-        black = blackGo.AddComponent<Image>();
-        black.color = new Color(0f, 0f, 0f, 0f);
-        black.raycastTarget = true;   // 엔딩 중 다른 UI 클릭 막기
-        Stretch(black.rectTransform);
+        _black = blackGo.AddComponent<Image>();
+        _black.color = new Color(0f, 0f, 0f, 0f);
+        _black.raycastTarget = false;
+        RectTransform brt = _black.rectTransform;
+        brt.anchorMin = Vector2.zero; brt.anchorMax = Vector2.one;
+        brt.offsetMin = Vector2.zero; brt.offsetMax = Vector2.zero;
 
-        text = null;
-        TMP_FontAsset font = endingFont != null ? endingFont : FindKoreanFont();
-        GameObject textGo = new GameObject("EndingText");
-        textGo.transform.SetParent(canvasGo.transform, false);
-        text = textGo.AddComponent<TextMeshProUGUI>();
-        if (font != null) text.font = font;
-        text.text = endingText;
-        text.fontSize = 56f;
-        text.alignment = TextAlignmentOptions.Center;
-        text.color = new Color(0.85f, 0.15f, 0.15f, 0f);
-        text.raycastTarget = false;
-        Stretch(text.rectTransform);
+        GameObject titleGo = new GameObject("Title");
+        titleGo.transform.SetParent(canvasGo.transform, false);
+        _title = titleGo.AddComponent<TextMeshProUGUI>();
+        if (titleFont != null) _title.font = titleFont;
+        _title.text = titleText;
+        _title.fontSize = titleFontSize;
+        _title.alignment = TextAlignmentOptions.Center;
+        _title.raycastTarget = false;
+        Color c = titleColor; c.a = 0f; _title.color = c;
+        RectTransform trt = _title.rectTransform;
+        trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 0.5f);
+        trt.sizeDelta = new Vector2(1600f, 400f);
+        trt.anchoredPosition = new Vector2(0f, 2000f);   // 화면 밖에서 대기
     }
 
-    private static void Stretch(RectTransform rt)
+    private static void SetAlpha(Graphic g, float a)
     {
-        rt.anchorMin = Vector2.zero;
-        rt.anchorMax = Vector2.one;
-        rt.offsetMin = Vector2.zero;
-        rt.offsetMax = Vector2.zero;
+        Color c = g.color; c.a = a; g.color = c;
     }
 
-    // 씬의 대화창 등에서 한글이 나오는 글꼴을 찾는다
-    private static TMP_FontAsset FindKoreanFont()
+    private void OnDisable()
     {
-        TMP_FontAsset any = null;
-        foreach (TMP_Text t in FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-        {
-            if (t.font == null) continue;
-            if (any == null) any = t.font;
-            if (t.font.HasCharacter('가', true)) return t.font;
-        }
-        return any;
-    }
-
-    private static IEnumerator FadeGraphic(Graphic g, float from, float to, float time)
-    {
-        if (g == null) yield break;
-        Color c = g.color;
-        for (float t = 0f; t < time; t += Time.deltaTime)
-        {
-            c.a = Mathf.Lerp(from, to, t / time);
-            g.color = c;
-            yield return null;
-        }
-        c.a = to;
-        g.color = c;
+        // 엔딩 도중 씬이 바뀌거나 꺼져도 소리 필터가 남지 않게
+        if (_lowPass != null) _lowPass.enabled = false;
     }
 
     private void OnDrawGizmosSelected()
     {
-        if (familyCenter == null) return;
+        if (endPoint == null) return;
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(familyCenter.position, triggerDistance);
+        Gizmos.DrawWireSphere(endPoint.position, 0.5f);
     }
 }
