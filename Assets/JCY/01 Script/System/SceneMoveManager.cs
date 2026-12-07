@@ -21,6 +21,17 @@ public class SceneMoveManager : MonoSingleton<SceneMoveManager>
         yield return null;
     }
 
+    // 화면을 검게 페이드아웃했다가 다음 씬에서 페이드인 (인트로 Play/Continue, 설정창 Title 버튼용)
+    public void MoveSceneFade(int a)
+    {
+        SceneFader.Load(a, () =>
+        {
+            SaveManager_JCY save = SaveManager_JCY.Instance;
+            if (save != null)
+                save.PrepareSceneChange();
+        });
+    }
+
     public void Quit()
     {
         Application.Quit();

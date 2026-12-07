@@ -9,6 +9,8 @@ using UnityEngine;
 //     - PlaySoundIndex(int)    : sounds 목록의 Int 번째 소리 (0부터)
 //     - PlaySoundVolume(float) : heartbeat 를 Float 크기(0~1)로 재생 (점점 커지는 심장 소리 등)
 //     - PlayHeartbeatSpeed(float): heartbeat 를 Float 배속으로 재생 (1 = 원래, 1.5 = 1.5배 빠르게)
+//     - PlayClip(AnimationEvent): Object 칸의 소리를 Float 크기(0~1)로, Int 칸이 있으면 Int% 배속으로 재생
+//                                (Float 0 이면 크기 1, Int 0 이면 기본 배속. 예: Float 0.4, Int 150 = 40% 크기 1.5배속)
 //     - PlayBGM()              : 아래 bgm 칸의 음악을 배경음악으로 재생 (반복, 씬이 바뀌어도 이어짐)
 //     - StopBGM()              : 지금 나오는 배경음악을 서서히 끔
 // 배속은 소리 높낮이(pitch)로 바꾸기 때문에, 빠르게 할수록 소리도 조금 높아진다.
@@ -60,6 +62,20 @@ public class AnimationSoundEvent : MonoBehaviour
     public void PlaySoundVolume(float scale)
     {
         Play(heartbeat, Mathf.Clamp01(scale));
+    }
+
+    // 이벤트 칸을 한 번에 여러 개 쓰는 버전: Object = 소리, Float = 크기, Int = 배속(%)
+    public void PlayClip(AnimationEvent e)
+    {
+        AudioClip clip = e.objectReferenceParameter as AudioClip;
+        if (clip == null)
+        {
+            Debug.LogWarning("[AnimationSoundEvent] PlayClip: 이벤트의 Object 칸에 AudioClip 을 넣어 주세요.", this);
+            return;
+        }
+        float scale = e.floatParameter > 0f ? Mathf.Clamp01(e.floatParameter) : 1f;
+        float playSpeed = e.intParameter > 0 ? e.intParameter / 100f : -1f;
+        Play(clip, scale, playSpeed);
     }
 
     public void PlayBGM()
