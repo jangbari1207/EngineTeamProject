@@ -2591,7 +2591,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1137.71, y: 12.0000}
+  m_AnchoredPosition: {x: 1137.71, y: 12}
   m_SizeDelta: {x: 141.82, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &889480475
@@ -4427,6 +4427,20 @@ MonoBehaviour:
   clickSound: {fileID: 8300000, guid: d187fc46e6bdf8c409f1b90fa701dd9f, type: 3}
   volume: 0.8
   playOnPanelToggle: 1
+--- !u!114 &1746390001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889480473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e9a41f05b4d2e8a6b1c9d2e4f6a81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FollowAnchoredX
+  target: {fileID: 955466269}
+  offsetX: 0
 --- !u!1 &1783367058
 GameObject:
   m_ObjectHideFlags: 0
@@ -5104,13 +5118,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 983b7a38bf2c5a144af61e62ca82cc45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationSoundEvent
-  heartbeat: {fileID: 8300000, guid: 7aef2a09c23953b4eaa6667fe38d49b4, type: 3}
+  heartbeat: {fileID: 8300000, guid: 9fe71834f94dc734e8c6b4ed6b3220f5, type: 3}
   bgm: {fileID: 8300000, guid: cc095c399d334908b61fbd13bbaf1efd, type: 3}
   bgmVolume: 1
   bgmFade: 5
   sounds: []
   volume: 1
-  speed: 1.5
+  speed: 1
 --- !u!1 &1872990661
 GameObject:
   m_ObjectHideFlags: 0
@@ -7386,16 +7400,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2081159614}
   m_CullTransparentMesh: 1
---- !u!1660057539 &9223372036854775807
-SceneRoots:
-  m_ObjectHideFlags: 0
-  m_Roots:
-  - {fileID: 1746381902}
-  - {fileID: 540064025}
-  - {fileID: 45957039}
-  - {fileID: 1640604594}
-  - {fileID: 463446959}
-  - {fileID: 1676156719}
 --- !u!1 &2100000301
 GameObject:
   m_ObjectHideFlags: 0
@@ -7666,17 +7670,13 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &1746390001
-MonoBehaviour:
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 889480473}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c3e9a41f05b4d2e8a6b1c9d2e4f6a81, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FollowAnchoredX
-  target: {fileID: 955466269}
-  offsetX: 0
+  m_Roots:
+  - {fileID: 1746381902}
+  - {fileID: 540064025}
+  - {fileID: 45957039}
+  - {fileID: 1640604594}
+  - {fileID: 463446959}
+  - {fileID: 1676156719}
