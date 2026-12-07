@@ -2640,7 +2640,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 463446958}
         m_TargetAssemblyTypeName: SceneMoveManager, Assembly-CSharp
-        m_MethodName: MoveScene
+        m_MethodName: MoveSceneFade
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2848,7 +2848,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 463446958}
         m_TargetAssemblyTypeName: SceneMoveManager, Assembly-CSharp
-        m_MethodName: MoveScene
+        m_MethodName: MoveSceneFade
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

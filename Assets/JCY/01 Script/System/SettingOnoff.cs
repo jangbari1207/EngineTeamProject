@@ -77,11 +77,12 @@ public class SettingOnoff : MonoBehaviour
     // 설정창의 '타이틀' 버튼용: 설정창을 닫고 타이틀(Intro) 씬으로 이동
     public void GoTitle()
     {
+        if (SceneFader.IsFading) return;
         Close();
         if (SceneMoveManager.Instance != null)
-            SceneMoveManager.Instance.MoveScene(0);   // Build Settings 0번 = Intro
+            SceneMoveManager.Instance.MoveSceneFade(0);   // Build Settings 0번 = Intro (페이드)
         else
-            SceneManager.LoadScene(0);
+            SceneFader.Load(0);
     }
 
     void Update()
