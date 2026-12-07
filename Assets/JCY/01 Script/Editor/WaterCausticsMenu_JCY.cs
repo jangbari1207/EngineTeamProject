@@ -2,11 +2,6 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// Tools > JCY > 수조 카스틱 빛 추가
-// - Hierarchy 에서 기존 수조 Light2D(또는 아무 오브젝트)를 선택하고 실행하면
-//   그 자식으로 "WaterCaustics" 를 만든다. (Light2D Sprite 타입 + WaterCaustics_JCY)
-// - 선택한 오브젝트에 Light2D 가 있으면 Target Sorting Layers / Blend Style 을 그대로 따라간다.
-// - 기존 Light2D 와 LightShimmer_JCY 는 건드리지 않는다.
 public static class WaterCausticsMenu_JCY
 {
     private const int PixelsPerUnit = 16;
@@ -31,7 +26,6 @@ public static class WaterCausticsMenu_JCY
             position = view != null ? view.pivot : Vector3.zero;
         }
 
-        // 도트 격자에 맞춰 위치를 끊는다 (무늬 픽셀이 타일 픽셀과 줄이 맞게)
         position.x = Mathf.Round(position.x * PixelsPerUnit) / PixelsPerUnit;
         position.y = Mathf.Round(position.y * PixelsPerUnit) / PixelsPerUnit;
         position.z = 0f;
@@ -55,7 +49,6 @@ public static class WaterCausticsMenu_JCY
             light.lightOrder = source.lightOrder + 1;
         }
 
-        // 따라갈 라이트가 없으면 모든 Sorting Layer 에 빛을 준다
         if (light.targetSortingLayers == null || light.targetSortingLayers.Length == 0)
         {
             SortingLayer[] layers = SortingLayer.layers;

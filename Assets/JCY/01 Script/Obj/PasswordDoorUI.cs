@@ -6,10 +6,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// 자물쇠 비밀번호 UI.
-// buttonGroup 아래의 버튼들을 자동으로 찾아 숫자 버튼으로 쓴다.
-// 버튼 숫자는 버튼 오브젝트 이름 속 숫자(예: "5", "Btn_5") → 버튼 텍스트 → 그룹 내 순서(1부터) 순으로 정한다.
-// 비밀번호 길이만큼 누르면 자동으로 확인하고, 틀리면 입력이 초기화된다.
 public sealed class PasswordDoorUI : MonoBehaviour
 {
     [SerializeField] private GameObject passwordPanel;
@@ -52,10 +48,8 @@ public sealed class PasswordDoorUI : MonoBehaviour
     private float previousTimeScale = 1f;
     private bool isOpen;
 
-    /// <summary>비밀번호 창이 열려 있는지</summary>
     public bool IsOpen => isOpen;
 
-    // 지금 연 문에 비밀번호가 있으면 그것, 없으면 UI 기본 비밀번호
     private string Password
     {
         get
@@ -187,7 +181,6 @@ public sealed class PasswordDoorUI : MonoBehaviour
         }
     }
 
-    // 버튼 OnClick에 직접 연결해서 써도 된다 (예: PressDigit 인자 없이 쓰려면 PressDigitInt 사용)
     public void PressDigit(char digit)
     {
         if (!isOpen || isShowingResult)
@@ -210,7 +203,6 @@ public sealed class PasswordDoorUI : MonoBehaviour
         PressDigit((char)('0' + Mathf.Clamp(digit, 0, 9)));
     }
 
-    // 지우기 버튼용
     public void ClearInput()
     {
         enteredDigits.Clear();
@@ -226,7 +218,6 @@ public sealed class PasswordDoorUI : MonoBehaviour
         resultRoutine = StartCoroutine(ShowResult(success));
     }
 
-    // 성공/실패 메시지를 잠깐 보여준 뒤 문을 열거나 입력을 초기화한다
     private System.Collections.IEnumerator ShowResult(bool success)
     {
         isShowingResult = true;

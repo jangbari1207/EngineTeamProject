@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-/// </summary>
 public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
 {
     [Header("독백")]
@@ -67,7 +66,6 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
 
     private void Update()
     {
-        // 열쇠를 얻자마자 문에 써서 사라져도 "얻었음"을 놓치지 않도록 매 프레임 확인
         if (_completed || completeWhenItemObtained == null || InventoryManager.instance == null)
             return;
 
@@ -130,7 +128,6 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
         return TryGetLine(out _, out _, ignoreCompletion);
     }
 
-    /// <summary>바로 띄운다. 띄웠으면 true</summary>
     public bool TryShow(bool ignoreCompletion = false)
     {
         TalkManager talkManager = TalkManager.Instance;
@@ -151,18 +148,14 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
         if (!TryGetLine(out string title, out string content, ignoreCompletion))
             return;
 
-        // 아이템을 얻는 순간(ignoreCompletion)의 독백은 주인공이 말하는 것이므로 제목은 주인공 이름
         if (ignoreCompletion)
             title = TalkManager.PlayerName;
 
-        // 아이템을 얻는 순간(ignoreCompletion)에는 선택지 없이 독백만
         if (isSelect && !ignoreCompletion && TryGetChoiceTexts(out string[] choiceTexts))
             Request(title, content, OnChoiceSelected, choiceTexts);
         else
             Request(title, content);
     }
-
-    // ───────── 선택지 ─────────
 
     private bool TryGetChoiceTexts(out string[] texts)
     {
@@ -178,7 +171,6 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
 
     private void OnChoiceSelected(int index)
     {
-        // 고르는 사이에 오브젝트가 사라졌으면 무시
         if (this == null || choices == null || index < 0 || index >= choices.Count || choices[index] == null)
             return;
 
@@ -190,7 +182,6 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
             int remaining = inventory != null ? inventory.AddItem(choice.giveItem, choice.giveCount) : choice.giveCount;
             if (remaining > 0)
             {
-                // 가방이 가득 차서 못 넣었으면 숨기거나 완료 처리하지 않는다
                 Debug.LogWarning($"[ItemTalk] 인벤토리에 빈 칸이 없어 {choice.giveItem.itemName} 을(를) 넣지 못했습니다.", this);
                 return;
             }
@@ -220,10 +211,8 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
             ? data.FormatGetItem(item.itemName)
             : ItemTalkSO_JCY.FillItemName(ItemTalkSO_JCY.ItemNameToken + ItemTalkSO_JCY.ObjectJosaToken + " 얻었다.", item.itemName);
 
-        // 획득 독백은 주인공이 말하는 것이므로 제목은 주인공 이름
         Request(TalkManager.PlayerName, line);
 
-        // 같은 획득을 ItemChangeNotice_JCY 가 또 띄우지 않게 알려 둔다
         ItemChangeNotice_JCY.MarkGainHandled(item);
     }
 
@@ -240,21 +229,16 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
         Request(TalkManager.PlayerName, line);
     }
 
-    // ───────── 띄우기 (공용) ─────────
-
-    // 다른 대사창이 닫히길 기다리는 최대 시간(초). 넘으면 이 독백은 건너뛴다
     private const float MaxWaitOtherTalk = 3f;
 
     private static string _lastContent;
 
-    // 이 클래스가 띄운 독백이 끝나기 전에 다음 독백이 덮어쓰지 않도록 한 번에 하나씩 (예: 성냥 소모 → 열쇠 획득)
     private const float MaxOwnTalkSeconds = 20f;
     private static bool _showing;
     private static float _showingSince;
 
     private static bool OwnTalkInProgress => _showing && Time.unscaledTime - _showingSince < MaxOwnTalkSeconds;
 
-    // 오브젝트가 주운 뒤 꺼져도 되도록 코루틴은 TalkManager 에서 돌린다
     private static void Request(string title, string content,
         Action<int> onSelected = null, string[] choiceTexts = null)
     {
@@ -262,7 +246,6 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
         if (talkManager == null || string.IsNullOrEmpty(content))
             return;
 
-        // 같은 독백이 이미 떠 있거나 선택지를 고르는 중이면 E 를 다시 눌러도 또 띄우지 않는다
         if (talkManager.IsSelecting || (talkManager._isDisplay && _lastContent == content))
             return;
 
@@ -272,13 +255,10 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
     private static IEnumerator ShowRoutine(string title, string content,
         Action<int> onSelected, string[] choiceTexts)
     {
-        // 같은 프레임에 시작된 잠금 해제·퀘스트 대사가 먼저 자리를 잡도록 한 프레임 뒤에
         yield return null;
 
-        // 그림 보기 창 / 선택지 창(게임 정지)이 닫힐 때까지
         yield return new WaitUntil(() => !ViewObject.IsOpen && Time.timeScale > 0f);
 
-        // 앞서 이 클래스가 띄운 독백이 끝날 때까지 줄 선다
         while (OwnTalkInProgress)
             yield return null;
         _showing = true;
@@ -286,7 +266,6 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
 
         try
         {
-            // 다른 대사가 떠 있으면 끝날 때까지 기다리고, 너무 오래 걸리면 건너뛴다 (대화를 덮어쓰지 않게)
             float waited = 0f;
             while (TalkManager.Instance != null && TalkManager.Instance._isDisplay)
             {
@@ -305,7 +284,6 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
             else
                 TalkManager.Instance.ShowObjectInfo(title, content);
 
-            // 이 독백이 닫힐 때까지 다음 독백은 기다린다
             yield return null;
             while (TalkManager.Instance != null && TalkManager.Instance._isDisplay)
                 yield return null;
@@ -316,7 +294,6 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
         }
     }
 
-    // ───────── 세이브 ─────────
     public string SaveId => saveId;
     public int RestoreOrder => SaveOrder_JCY.WorldObject;
 
@@ -335,7 +312,6 @@ public class ItemTalk_JCY : MonoBehaviour, IObjectDescription_JCY, ISaveable_JCY
         _completed = data.completed;
         _hiddenByChoice = data.hiddenByChoice;
 
-        // 선택지로 가져가서 숨긴 오브젝트는 불러와도 숨긴 채로
         if (_hiddenByChoice)
             gameObject.SetActive(false);
     }

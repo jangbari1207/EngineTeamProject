@@ -4,11 +4,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Talk 패널 배경을 Aseprite 프레임 스프라이트로 바꾸고,
-/// 패널이 나타날 때 등장 애니메이션(프레임 재생)을 보여준다. Skip() 으로 즉시 마지막 프레임으로 넘길 수 있다.
-/// TalkPanel(Image) 오브젝트에 붙여서 사용.
-/// </summary>
 [DisallowMultipleComponent]
 public class TalkPanelAppearAnim_JCY : MonoBehaviour
 {
@@ -89,10 +84,6 @@ public class TalkPanelAppearAnim_JCY : MonoBehaviour
             ShowFrame(frames.Length - 1);
     }
 
-    /// <summary>
-    /// Aseprite(캔버스 피벗) 스프라이트는 프레임마다 잘려있어서 크기가 다름.
-    /// 피벗(=캔버스 하단 중앙)을 기준으로 전체 캔버스 영역을 구해 둔다.
-    /// </summary>
     private void CalculateCanvasBounds()
     {
         if (!HasFrames)
@@ -143,7 +134,6 @@ public class TalkPanelAppearAnim_JCY : MonoBehaviour
         }
     }
 
-    /// <summary>등장 애니메이션 재생. speed 가 있으면 배속에 맞춰 재생.</summary>
     public void Play(Func<float> speed = null)
     {
         Init();
@@ -155,7 +145,6 @@ public class TalkPanelAppearAnim_JCY : MonoBehaviour
         _playRoutine = StartCoroutine(PlayRoutine(speed));
     }
 
-    /// <summary>애니메이션을 건너뛰고 마지막 프레임으로.</summary>
     public void Skip()
     {
         if (IsPlaying)
@@ -183,7 +172,7 @@ public class TalkPanelAppearAnim_JCY : MonoBehaviour
         {
             yield return null;
             float mul = speed != null ? Mathf.Max(0.01f, speed()) : 1f;
-            elapsed += TalkManager.TalkDeltaTime * mul;   // 대사 중엔 timeScale 0 이라 실제 시간 사용
+            elapsed += TalkManager.TalkDeltaTime * mul;
             int index = Mathf.FloorToInt(elapsed / total * frames.Length);
             ShowFrame(Mathf.Min(index, frames.Length - 1));
         }

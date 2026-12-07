@@ -6,17 +6,13 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Tools > JCY > 자물쇠 패널 세팅
-// 열린 씬의 "LockButtons"에 자물쇠 스프라이트를 넣고, Grid Layout Group으로 버튼을 스프라이트의 버튼 칸에 맞춘다.
 public static class LockPanelSetup_JCY
 {
     private const string SpritePath = "Assets/JCY/02 Sprite/UI_Setting/Padlock_64.png";
     private const string TargetName = "LockButtons";
 
-    // 화면 크기 배율 (64px → 512px)
     private const int Scale = 8;
 
-    // Padlock_64.png 안의 버튼 칸 위치(픽셀, 왼쪽 위 기준)
     private const int ButtonLeftX = 23;
     private const int ButtonTopY = 26;
     private const int ButtonWidth = 8;
@@ -62,7 +58,7 @@ public static class LockPanelSetup_JCY
         grid.cellSize = new Vector2(ButtonWidth * Scale, ButtonHeight * Scale);
         grid.spacing = new Vector2(ButtonGapX * Scale, ButtonGapY * Scale);
         grid.startCorner = GridLayoutGroup.Corner.UpperLeft;
-        grid.startAxis = GridLayoutGroup.Axis.Vertical;   // 1~4 왼쪽 열, 5~8 오른쪽 열
+        grid.startAxis = GridLayoutGroup.Axis.Vertical;
         grid.childAlignment = TextAnchor.UpperLeft;
         grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         grid.constraintCount = 2;
@@ -118,7 +114,6 @@ public static class LockPanelSetup_JCY
         return fallback;
     }
 
-    // 이름 속 숫자 순서(1,2,...,8)로 자식 순서를 맞춘다
     private static void SortChildrenByNumber(Transform parent)
     {
         var children = new List<Transform>();
@@ -141,7 +136,6 @@ public static class LockPanelSetup_JCY
         return int.MaxValue;
     }
 
-    // 버튼은 투명하게 두고 마우스 올림/누름 때만 살짝 보이게 한다 (숫자·버튼 그림은 스프라이트에 있음)
     private static void MakeButtonOverlay(Button button)
     {
         Undo.RecordObject(button, "자물쇠 버튼 세팅");

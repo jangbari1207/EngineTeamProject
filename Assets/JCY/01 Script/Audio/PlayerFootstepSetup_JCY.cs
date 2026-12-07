@@ -1,10 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// 씬이 열릴 때마다 플레이어(PlayerMovement)에 발소리(FootstepSound)를 자동으로 붙인다.
-// 씬이나 프리팹을 고치지 않아도 모든 층에서 플레이어 발소리가 나게 하려는 용도.
-// - 이미 FootstepSound가 붙어 있으면 새로 붙이지 않는다 (직접 붙인 설정을 그대로 씀)
-// - 붙어 있는데 발소리가 비어 있으면 SoundLibrary의 FootstepPlayer를 채워 준다
 public static class PlayerFootstepSetup_JCY
 {
     private const string LibraryResourcePath = "SoundLibrary";
@@ -14,7 +10,7 @@ public static class PlayerFootstepSetup_JCY
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
         SceneManager.sceneLoaded += OnSceneLoaded;
-        SetupAll();   // 처음 열린 씬은 sceneLoaded보다 늦게 등록되므로 직접 한 번
+        SetupAll();
     }
 
     private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -38,7 +34,7 @@ public static class PlayerFootstepSetup_JCY
         foreach (PlayerMovement player in players)
         {
             if (player.GetComponent<Rigidbody2D>() == null)
-                continue;   // FootstepSound는 Rigidbody2D가 필요
+                continue;
 
             FootstepSound step = player.GetComponent<FootstepSound>();
             if (step == null)

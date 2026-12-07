@@ -112,7 +112,6 @@ public class FirstFloorButlerIntro_JCY : MonoBehaviour
             }
         }
 
-        // 예전 Helper(대각선으로 미끄러지듯 따라오기)는 끄고, 플레이어가 지나온 길을 그대로 따라가게 한다
         Helper helper = butlerTransform.GetComponent<Helper>();
         if (helper != null)
             helper.enabled = false;

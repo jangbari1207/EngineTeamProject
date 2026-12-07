@@ -22,12 +22,10 @@ public class PlayerInterecttion_JCY : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position , _diectRange);
     }
 
-    // 범위 안 콜라이더를 매 프레임 새로 만들지 않도록 재사용
     private readonly List<Collider2D> _hits = new List<Collider2D>();
 
     public void Update()
     {
-        // 판자·사다리·성냥은 어떤 방법으로 얻든 다 모이면 바로 퀘스트 완료
         CheckGatherQuest();
 
         if (Keyboard.current == null) return;
@@ -35,23 +33,19 @@ public class PlayerInterecttion_JCY : MonoBehaviour
         if (!Keyboard.current[interactKey].wasPressedThisFrame)
             return;
 
-        // 선택지를 고르는 중에는 다른 오브젝트와 상호작용하지 않는다
         if (TalkManager.AnySelecting)
             return;
 
-        // 세이브창이 열려 있으면 뒤에 있는 오브젝트와 상호작용하지 않는다
         if (SaveMenuUI_JCY.IsOpen)
             return;
 
-        // 범위 안 오브젝트 전부 받기
         ContactFilter2D filter = new ContactFilter2D();
         filter.SetLayerMask(_whatIsObj);
-        filter.useTriggers = Physics2D.queriesHitTriggers; // 기존 OverlapCircle 과 같은 트리거 처리
+        filter.useTriggers = Physics2D.queriesHitTriggers;
         _hits.Clear();
         if (Physics2D.OverlapCircle(transform.position, _diectRange, filter, _hits) == 0)
             return;
 
-        // 한 키로 처리: 가장 가까운 오브젝트가 상호작용 가능하면 상호작용, 설명만 있으면 설명 출력
         Collider2D col = FindNearest();
         if (col == null)
             return;
@@ -59,14 +53,11 @@ public class PlayerInterecttion_JCY : MonoBehaviour
         if (col.TryGetComponent(out IObject_JCY obj))
             Interact(col, obj);
         else if (col.TryGetComponent(out ItemTalk_JCY itemTalk))
-            itemTalk.ShowDescription();   // 독백(ItemTalk)이 있으면 다른 설명보다 먼저
+            itemTalk.ShowDescription();
         else if (col.TryGetComponent(out IObjectDescription_JCY description))
             description.ShowDescription();
     }
 
-    // ───────── 아이템 독백 ─────────
-
-    // 상호작용 전 인벤토리에 아이템별로 몇 개 있었는지
     private readonly Dictionary<ItemSO, int> _inventoryBefore = new Dictionary<ItemSO, int>();
 
     private void SnapshotInventory()
@@ -86,7 +77,6 @@ public class PlayerInterecttion_JCY : MonoBehaviour
         }
     }
 
-    // 상호작용하는 동안 새로 늘어난 아이템 (없으면 null)
     private ItemSO FindGainedItem()
     {
         InventoryManager inventory = InventoryManager.instance;
@@ -113,18 +103,14 @@ public class PlayerInterecttion_JCY : MonoBehaviour
         return null;
     }
 
-    // 아이템을 얻었으면: 그 오브젝트 전용 독백이 있으면 그것, 없으면 기본 문구 "{아이템명}을/를 얻었다."
-    // 아이템을 안 얻었으면: 오브젝트 독백 (문은 잠겼을 때 Door_JCY 가 직접 띄운다)
     private void ShowItemTalk(Collider2D col, ItemSO gainedItem)
     {
         col.TryGetComponent(out ItemTalk_JCY itemTalk);
 
         if (gainedItem != null)
         {
-            // 이 독백이 "얻었다" 알림을 대신하므로 ItemChangeNotice_JCY 가 또 띄우지 않게 한다
             ItemChangeNotice_JCY.MarkGainHandled(gainedItem);
 
-            // 아이템을 얻는 그 순간은 완료 처리와 겹쳐도 전용 독백을 보여준다
             if (itemTalk != null && itemTalk.HasLine(true))
                 itemTalk.ShowWhenReady(true);
             else
@@ -136,7 +122,6 @@ public class PlayerInterecttion_JCY : MonoBehaviour
             itemTalk.ShowDescription();
     }
 
-    // 범위 안에서 상호작용 또는 설명 컴포넌트를 가진 것 중 가장 가까운 콜라이더
     private Collider2D FindNearest()
     {
         Collider2D nearest = null;
@@ -150,7 +135,6 @@ public class PlayerInterecttion_JCY : MonoBehaviour
                 (!hit.TryGetComponent(out IObject_JCY _) && !hit.TryGetComponent(out IObjectDescription_JCY _)))
                 continue;
 
-            // 콜라이더 테두리까지 거리 (큰 문 같은 것도 공정하게 비교), 같으면 중심 거리로 비교
             float edgeDist = Vector2.Distance(myPos, hit.ClosestPoint(myPos));
             float centerDist = Vector2.Distance(myPos, hit.bounds.center);
 
@@ -176,7 +160,6 @@ public class PlayerInterecttion_JCY : MonoBehaviour
 
         obj.Interaction(this, _fade);
 
-        // ViewObject 등 다른 상호작용과 같이 붙어 있어도 문 잠금 해제는 따로 실행
         if (col.TryGetComponent(out DoorUnlockInteraction_JCY doorUnlock) && !ReferenceEquals(doorUnlock, obj))
             doorUnlock.Interaction(this, _fade);
 
@@ -185,8 +168,6 @@ public class PlayerInterecttion_JCY : MonoBehaviour
         CheckGatherQuest();
     }
 
-    // 2.01(가짜 초상화 찾기)은 Quest_01의 requiredItem(ArtKey)을 얻으면 QuestManager가 자동 완료한다.
-    // 2.02(미술관 창고 둘러보기)는 판자 + 사다리 + 성냥을 모두 가지고 있을 때만 완료된다.
     private void CheckGatherQuest()
     {
         QuestManager manager = QuestManager.instance;

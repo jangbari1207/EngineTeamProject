@@ -11,18 +11,6 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
-/// <summary>
-/// Esc창(설정창)과 세이브 버튼을 Build Settings 에 들어 있는 모든 씬에 똑같이 맞추는 도구.
-/// 메뉴 : Tools > Save JCY > 모든 씬 Esc창·세이브 통일
-///
-/// - 기준 씬의 Esc창(SettingCanvas) 을 다른 모든 빌드 씬에 그대로 복사한다.
-///   * 씬에 Esc창이 없으면 (예: Death) 통째로 새로 넣는다.
-///   * 이미 있으면 오브젝트 / 컴포넌트 / 값을 기준 씬과 똑같이 고친다 (오브젝트 연결은 그대로 둔다).
-/// - [세이브 버튼 넣기] 를 켜면 기준 씬 Esc창에 [세이브] 버튼(SaveMenuOpenButton_JCY)이 없을 때 먼저 만들고 같이 퍼뜨린다.
-/// - 세이브창(SaveMenuUI_JCY) 자체는 게임이 시작되면 모든 씬에서 자동으로 만들어지므로 씬에 넣을 게 없다.
-///   (SaveManager_JCY 는 건드리지 않는다. 직접 둔 씬에 그대로 둔다)
-/// - 값이 이미 같은 씬은 저장하지 않는다 (파일이 괜히 바뀌지 않게).
-/// </summary>
 public class EscSaveUnify_JCY : EditorWindow
 {
     private const string RefPrefKey = "EscSaveUnify_JCY.ReferenceScene";
@@ -50,8 +38,6 @@ public class EscSaveUnify_JCY : EditorWindow
     {
         RefreshScenes();
     }
-
-    // ───────── 화면 ─────────
 
     private void OnGUI()
     {
@@ -115,13 +101,11 @@ public class EscSaveUnify_JCY : EditorWindow
         refIndex = Array.IndexOf(scenePaths, saved);
         if (refIndex < 0)
         {
-            // 처음에는 2층 씬을 기준으로 (없으면 첫 번째 씬)
             refIndex = Array.FindIndex(scenePaths, p => p.IndexOf("Second_Floor", StringComparison.OrdinalIgnoreCase) >= 0);
             if (refIndex < 0)
                 refIndex = 0;
         }
 
-        // 씬 파일 글자만 훑어서 Esc창 / 세이브 버튼이 있는지 확인 (씬을 열지 않는다)
         string escGuid = FindScriptGuid("SettingOnoff");
         string buttonGuid = FindScriptGuid("SaveMenuOpenButton_JCY");
         hasEsc = new bool[scenePaths.Length];
@@ -159,8 +143,6 @@ public class EscSaveUnify_JCY : EditorWindow
         return null;
     }
 
-    // ───────── 실행 ─────────
-
     private void Run()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -175,7 +157,6 @@ public class EscSaveUnify_JCY : EditorWindow
                 "진행", "취소"))
             return;
 
-        // 열려 있는 씬에 저장 안 한 변경이 있으면 먼저 물어본다
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
             return;
 
@@ -202,7 +183,6 @@ public class EscSaveUnify_JCY : EditorWindow
 
     private void Unify(string refPath)
     {
-        // 기준 씬은 Single 로 열어 두고, 나머지 씬을 하나씩 Additive 로 열어 맞춘다
         Scene refScene = EditorSceneManager.OpenScene(refPath, OpenSceneMode.Single);
         SettingOnoff refSetting = FindSetting(refScene);
         if (refSetting == null)
@@ -256,14 +236,11 @@ public class EscSaveUnify_JCY : EditorWindow
         AddLog("끝났습니다.");
     }
 
-    // ───────── 씬 하나 맞추기 ─────────
-
     private static bool SyncScene(Scene scene, GameObject refCanvas, out string result)
     {
         SettingOnoff setting = FindSetting(scene);
         if (setting == null)
         {
-            // Esc창이 없는 씬: 기준 씬 것을 통째로 복사해 넣는다
             GameObject copy = Object.Instantiate(refCanvas);
             copy.name = refCanvas.name;
             SceneManager.MoveGameObjectToScene(copy, scene);
@@ -307,9 +284,6 @@ public class EscSaveUnify_JCY : EditorWindow
         return canvas != null ? canvas.rootCanvas.gameObject : setting.gameObject;
     }
 
-    // ───────── 세이브 버튼 ─────────
-
-    /// <summary>Esc창 패널에 [세이브] 버튼이 없으면 기존 버튼을 복사해서 위쪽에 만든다. 만들었으면 true</summary>
     private static bool EnsureSaveButton(SettingOnoff setting)
     {
         Transform parent = setting.panel != null ? setting.panel.transform : setting.transform;
@@ -326,12 +300,10 @@ public class EscSaveUnify_JCY : EditorWindow
         GameObject go = Object.Instantiate(source.gameObject, source.transform.parent);
         go.name = SaveButtonObjectName;
 
-        // 복사한 버튼에 남아 있는 클릭 연결(타이틀로 이동 등)은 모두 지운다
         Button button = go.GetComponent<Button>();
         for (int i = button.onClick.GetPersistentEventCount() - 1; i >= 0; i--)
             UnityEventTools.RemovePersistentListener(button.onClick, i);
 
-        // 원래 버튼 바로 위에 놓는다
         RectTransform sourceRect = (RectTransform)source.transform;
         RectTransform rect = (RectTransform)go.transform;
         rect.anchoredPosition = sourceRect.anchoredPosition + new Vector2(0f, sourceRect.sizeDelta.y + SaveButtonGap);
@@ -344,17 +316,13 @@ public class EscSaveUnify_JCY : EditorWindow
         return true;
     }
 
-    // ───────── 오브젝트 트리 맞추기 ─────────
-
     private static bool SyncTree(GameObject source, GameObject target)
     {
         Dictionary<Object, Object> map = new Dictionary<Object, Object>();
         List<KeyValuePair<Component, Component>> pairs = new List<KeyValuePair<Component, Component>>();
 
-        // 1) 구조 (오브젝트 / 컴포넌트 있고 없고) 맞추기
         bool changed = BuildStructure(source, target, map, pairs);
 
-        // 2) 값 복사 → 같은 트리 안을 가리키던 연결은 target 쪽으로 바꿔 끼우기
         List<string> before = pairs.Select(p => Snapshot(p.Value)).ToList();
         foreach (KeyValuePair<Component, Component> pair in pairs)
             CopyValues(pair.Key, pair.Value);
@@ -381,12 +349,11 @@ public class EscSaveUnify_JCY : EditorWindow
         if (target.layer != source.layer) { target.layer = source.layer; changed = true; }
         if (target.tag != source.tag) { target.tag = source.tag; changed = true; }
 
-        // 컴포넌트: 같은 종류끼리 순서대로 짝을 짓고, 없으면 붙이고, 남으면 뗀다
         HashSet<Component> used = new HashSet<Component>();
         foreach (Component sourceComponent in source.GetComponents<Component>())
         {
             if (sourceComponent == null)
-                continue; // 스크립트가 사라진 컴포넌트
+                continue;
 
             Type type = sourceComponent.GetType();
             Component targetComponent = null;
@@ -420,7 +387,6 @@ public class EscSaveUnify_JCY : EditorWindow
             changed = true;
         }
 
-        // 자식: 이름이 같은 것끼리 짝을 짓고, 없으면 만들고, 남으면 지운 뒤 순서를 맞춘다
         List<Transform> targetChildren = new List<Transform>();
         for (int i = 0; i < target.transform.childCount; i++)
             targetChildren.Add(target.transform.GetChild(i));
@@ -505,7 +471,6 @@ public class EscSaveUnify_JCY : EditorWindow
         return EditorJsonUtility.ToJson(component);
     }
 
-    /// <summary>복사한 값 중 기준 씬 오브젝트를 가리키는 연결을 target 쪽 짝으로 바꾼다 (짝이 없으면 비운다)</summary>
     private static void Remap(Component component, Dictionary<Object, Object> map, Scene sourceScene)
     {
         if (component is Transform)
@@ -551,8 +516,6 @@ public class EscSaveUnify_JCY : EditorWindow
             return c.gameObject.scene == scene;
         return false;
     }
-
-    // ───────── 기록 ─────────
 
     private void AddLog(string message, bool warning = false)
     {

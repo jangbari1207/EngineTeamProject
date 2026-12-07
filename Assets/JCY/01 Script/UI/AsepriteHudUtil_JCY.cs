@@ -2,10 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// 에디터 전용: HUD 용 aseprite 파일에서 캔버스 크기 / 프레임 시간 / 태그를 읽고,
-/// 임포터가 만든 프레임 스프라이트(Frame_N)를 모아서 애니메이션(프레임 + 시간) 묶음으로 만든다.
-/// </summary>
 public static class AsepriteHudUtil_JCY
 {
     public struct Tag
@@ -15,7 +11,6 @@ public static class AsepriteHudUtil_JCY
         public int to;
     }
 
-    // aseprite 파일에서 캔버스 크기, 프레임 시간(ms → 초), 태그(이름, 시작~끝 프레임) 읽기
     public static bool ReadInfo(string path, out Vector2 canvasSize, out float[] frameDurations, out List<Tag> tags)
     {
         canvasSize = Vector2.zero;
@@ -34,7 +29,6 @@ public static class AsepriteHudUtil_JCY
                 int frameBytes = (int)System.BitConverter.ToUInt32(bytes, offset);
                 frameDurations[i] = System.BitConverter.ToUInt16(bytes, offset + 8) / 1000f;
 
-                // 청크 목록에서 태그 청크(0x2018) 찾기
                 int oldChunks = System.BitConverter.ToUInt16(bytes, offset + 6);
                 int newChunks = (int)System.BitConverter.ToUInt32(bytes, offset + 12);
                 int chunkCount = newChunks != 0 ? newChunks : oldChunks;
@@ -71,7 +65,6 @@ public static class AsepriteHudUtil_JCY
         }
     }
 
-    // 임포터가 만든 프레임 스프라이트 ("Frame_3", 레이어별 임포트면 "Eye_Frame_3") → 프레임 번호 순
     public static SortedList<int, Sprite> LoadFrameSprites(string path)
     {
         var frames = new SortedList<int, Sprite>();
@@ -90,7 +83,6 @@ public static class AsepriteHudUtil_JCY
         return frames;
     }
 
-    // from~to 프레임을 애니메이션 하나로 묶는다. 해당 프레임이 하나도 없으면 null
     public static OrganHudIcon_JCY.Stage BuildAnim(SortedList<int, Sprite> frames, float[] durations, int from, int to)
     {
         var animFrames = new List<Sprite>();

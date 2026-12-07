@@ -5,7 +5,7 @@ using UnityEngine.Tilemaps;
 public class PlayerTracker : MonoBehaviour
 {
     public Transform player;
-    public Tilemap grid;                       // 벽 타일맵 (칸 계산용)
+    public Tilemap grid;
     public Collider2D[] safeZones;
     public Vector2 PPosition { get { return player.position; } }
     public Vector3Int Facing { get; private set; } = Vector3Int.down;
@@ -27,8 +27,8 @@ public class PlayerTracker : MonoBehaviour
     public event Action<Room, Vector2, Vector2> RoomChanged;
     private Vector3Int _lastCell;
     private Room _currentRoom;
-    private Vector2 _lastRoomPos;     // 현재 방에서 마지막으로 서 있던 곳
-    private Vector2 _roomEntryPos;    // 현재 방에 들어온 자리
+    private Vector2 _lastRoomPos;
+    private Vector2 _roomEntryPos;
 
     private void Start()
     {

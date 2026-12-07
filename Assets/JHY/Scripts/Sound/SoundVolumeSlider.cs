@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// 설정 UI의 Slider에 붙이면 해당 채널 볼륨을 조절/저장한다. (Slider 범위 0~1)
 [RequireComponent(typeof(Slider))]
 public class SoundVolumeSlider : MonoBehaviour
 {

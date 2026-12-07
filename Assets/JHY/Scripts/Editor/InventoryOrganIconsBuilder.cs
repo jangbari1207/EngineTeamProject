@@ -4,18 +4,15 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Unity 메뉴: Tools > JHY > 인벤토리 변형 아이콘 만들기
-// 열린 씬의 인벤토리 창(InventoryManager.InventoryMenu) 왼쪽 위에 눈/다리 아이콘 칸 두 개를 만들고
-// 그림(Assets/JHY/Icon/Icon)과 참조를 자동으로 연결한다. 다시 실행하면 기존 것을 지우고 새로 만든다.
 public static class InventoryOrganIconsBuilder
 {
     private const string IconRoot = "Assets/JHY/Icon/Icon";
     private const string RootName = "OrganIcons";
 
-    private const float SlotSize = 110f;     // 칸 한 변 (인벤토리 창 기준 픽셀)
-    private const float Border = 4f;         // 흰 테두리 두께
-    private const float Gap = 24f;           // 두 칸 사이 간격
-    private static readonly Vector2 TopLeft = new Vector2(40f, -40f);   // 창 왼쪽 위에서 떨어진 거리
+    private const float SlotSize = 110f;
+    private const float Border = 4f;
+    private const float Gap = 24f;
+    private static readonly Vector2 TopLeft = new Vector2(40f, -40f);
 
     [MenuItem("Tools/JHY/인벤토리 변형 아이콘 만들기")]
     private static void Build()
@@ -64,7 +61,6 @@ public static class InventoryOrganIconsBuilder
         SetSprites(so.FindProperty("legSprites"), leg);
         so.ApplyModifiedProperties();
 
-        // 능력을 얻기 전에는 숨김 (게임 중에는 InventoryOrganIcons 가 켜고 끈다)
         eyeSlot.SetActive(false);
         legSlot.SetActive(false);
 
@@ -75,7 +71,6 @@ public static class InventoryOrganIconsBuilder
 
     private static GameObject CreateSlot(RectTransform parent, string name, float y, Sprite sprite, out Image icon)
     {
-        // 흰 테두리 (바깥)
         GameObject frame = new GameObject(name, typeof(RectTransform), typeof(Image));
         frame.transform.SetParent(parent, false);
         RectTransform rt = (RectTransform)frame.transform;
@@ -87,7 +82,6 @@ public static class InventoryOrganIconsBuilder
         frameImage.color = Color.white;
         frameImage.raycastTarget = false;
 
-        // 아이콘 (테두리 두께만큼 안쪽)
         GameObject iconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image));
         iconGo.transform.SetParent(frame.transform, false);
         RectTransform irt = (RectTransform)iconGo.transform;
@@ -109,7 +103,6 @@ public static class InventoryOrganIconsBuilder
         for (int i = 0; i < 3; i++)
         {
             string path = IconRoot + "/" + prefix + (i + 1) + ".png";
-            // Sprite Mode 가 Multiple 이어도 첫 번째 스프라이트를 쓴다
             result[i] = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().FirstOrDefault();
         }
         return result;

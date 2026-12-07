@@ -1,8 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-// 3층 연출 1: 시작 방(Boundery_Hoal (3))에 처음 들어오면, 플레이어가 들어온 문 자리에서 적이 나타나 추격한다.
-// 끝 방(Boundery_Hoal (8))에 들어가야만 추격이 끝난다 (EnemyDirector.StartChaseAt 의 endRoom 기능 사용).
 public class ThirdFloorChaseEvent : MonoBehaviour
 {
     [Header("참조")]
@@ -29,7 +27,7 @@ public class ThirdFloorChaseEvent : MonoBehaviour
         if (Room.Find(playerPos) != startRoom) return;
 
         _started = true;
-        StartCoroutine(AppearRoutine(playerPos));   // 방에 막 들어온 자리 = 들어온 문 앞
+        StartCoroutine(AppearRoutine(playerPos));
     }
 
     private IEnumerator AppearRoutine(Vector2 doorPos)
@@ -39,7 +37,6 @@ public class ThirdFloorChaseEvent : MonoBehaviour
         Enemy enemy = director.enemy;
         if (enemy == null) yield break;
 
-        // 랜덤 조우로 이미 나타날 예정이던 적이 있으면 정리하고 이 연출로 덮어쓴다
         enemy.Hide();
         director.StartChaseAt(doorPos, endRoom);
 

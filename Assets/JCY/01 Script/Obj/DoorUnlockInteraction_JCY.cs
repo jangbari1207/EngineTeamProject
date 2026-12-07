@@ -1,9 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
-/// 상호작용하면 대사를 출력한 뒤 연결된 문의 잠금을 푼다. (예: 기록지 → Room_Door(5) (11))
-/// </summary>
 public class DoorUnlockInteraction_JCY : MonoBehaviour, IObject_JCY, IObjectDescription_JCY
 {
     [Header("열 문")]
@@ -44,7 +41,6 @@ public class DoorUnlockInteraction_JCY : MonoBehaviour, IObject_JCY, IObjectDesc
 
     private IEnumerator ShowTalkThenUnlock()
     {
-        // 같은 오브젝트에 ViewObject(그림 보기)가 있으면 그 창이 닫힌 뒤에 대사를 출력
         yield return null;
         yield return new WaitUntil(() => !ViewObject.IsOpen && Time.timeScale > 0f);
 

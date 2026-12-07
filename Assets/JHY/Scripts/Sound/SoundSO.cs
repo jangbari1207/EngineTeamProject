@@ -6,7 +6,6 @@ public enum SoundType
     SFX
 }
 
-// 소리 하나의 설정 데이터. Project 창 우클릭 > Create > Sound > SoundSO 로 만든다.
 [CreateAssetMenu(fileName = "NewSound", menuName = "Sound/SoundSO")]
 public class SoundSO : ScriptableObject
 {

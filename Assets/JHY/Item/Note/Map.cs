@@ -1,11 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// 집사의 노트를 얻으면 미니맵이 열리고, M 키로 켜고 끈다.
 public class Map : MonoBehaviour
 {
     [SerializeField] private ItemSO note;
-    [SerializeField] private GameObject minimap;   // MinimapView가 붙은 패널
+    [SerializeField] private GameObject minimap;
     [SerializeField] private Key toggleKey = Key.M;
 
     private bool unlocked;

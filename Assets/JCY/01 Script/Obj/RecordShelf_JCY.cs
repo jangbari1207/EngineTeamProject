@@ -3,22 +3,14 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// 책장에 붙인다. E 로 상호작용하면 기록지 창이 뜨고, TalkManager 대사창의 선택지로 "빼낸다 / 안 빼낸다" 를 고른다.
-/// isFakeRecord 가 켜진 책장에서 "빼낸다" 를 고르면 달칵 소리 + 독백과 함께 targetDoor 가 열린다.
-/// 선택지 버튼은 TalkManager 의 selectionButtons 를 그대로 쓴다 (따로 연결할 필요 없음).
-/// 기록지 창은 책장 여러 개가 같이 써도 된다.
-/// 이 오브젝트의 레이어는 PlayerInterecttion_JCY 의 _whatIsObj(Object) 에 포함돼야 한다.
-/// </summary>
 [RequireComponent(typeof(Collider2D))]
 public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
 {
-    /// <summary>기록지 창이 떠 있는지 (책장 전체 공용)</summary>
     public static bool IsOpen { get; private set; }
 
     [Header("기록지 창 (책장끼리 같이 써도 됨)")]
-    [SerializeField] private GameObject viewPanel;     // 전체 화면 패널
-    [SerializeField] private Image viewImage;          // 패널 안 기록지 이미지
+    [SerializeField] private GameObject viewPanel;
+    [SerializeField] private Image viewImage;
     [Tooltip("이 책장에서 보여줄 기록지 그림 (비우면 창에 들어 있던 그림 그대로)")]
     [SerializeField] private Sprite recordSprite;
 
@@ -62,7 +54,6 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
 
     private const int PullIndex = 0;
 
-    // 떨어진 기록지의 최종 모습 (ViewObject 액자와 같은 값, 연출과 불러오기에서 같이 사용)
     private const float FallOffsetY = 0.35f;
     private const float FallAngleZ = -80f;
     private Tween fallTween;
@@ -80,7 +71,6 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
         {
             if (fallingRecord.sprite == null && recordSprite != null)
                 fallingRecord.sprite = recordSprite;
-            // 빼내기 전에는 숨겨둔다 (불러오기로 이미 빼낸 상태면 ApplyFallenPose 가 다시 켠다)
             if (!solved)
                 fallingRecord.enabled = false;
         }
@@ -94,7 +84,6 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
 
     public void Interaction(PlayerInterecttion_JCY player, FadePanel_JCY fadePanelJcy = null)
     {
-        // 창이 떠 있는 동안에는 선택지 버튼으로만 닫는다
         if (isViewing || solved || Time.timeScale == 0 || IsOpen || ViewObject.IsOpen)
             return;
 
@@ -119,7 +108,6 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
         if (!isViewing || !waitingChoice)
             return;
 
-        // 다른 이유로 대사창/선택지가 닫혀버렸으면 기록지 창도 닫는다
         TalkManager talkManager = TalkManager.Instance;
         if (talkManager == null || (!talkManager._isDisplay && !talkManager.IsSelecting))
             SetView(false);
@@ -171,7 +159,6 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
 
     private IEnumerator ShowTalkNextFrame(TalkTextSO talkText, string dialogue)
     {
-        // 선택지 대사창이 닫힌 다음 프레임에 독백
         yield return null;
         TalkManager talkManager = TalkManager.Instance;
         if (talkManager == null)
@@ -183,7 +170,6 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
             talkManager.ShowTalk(TalkManager.PlayerName, dialogue);
     }
 
-    // 빼낸 뒤 상태: 문 열림, 책장은 더 이상 상호작용 안 됨 (불러오기에서도 사용)
     private void ApplySolved()
     {
         solved = true;
@@ -196,7 +182,6 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
             Debug.LogError($"{name}: 열 문(targetDoor)이 연결되지 않았습니다.", this);
     }
 
-    // 빼낸 기록지가 나타나서 기울며 아래로 떨어진다 (ViewObject 액자 떨어지는 연출과 같음)
     private void PlayFall()
     {
         if (fallingRecord == null)
@@ -211,12 +196,11 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
             .Join(record.DORotate(new Vector3(0f, 0f, FallAngleZ), fallDuration).SetEase(Ease.InQuad))
             .OnComplete(() =>
             {
-                // 바닥에 닿는 순간 (불러오기 복원에서는 이 연출을 안 거치므로 소리 안 남)
                 if (fallSound != SoundId.None && SoundManager.Instance != null)
                     SoundManager.Instance.PlaySFX(fallSound);
             })
             .SetLink(fallingRecord.gameObject)
-            .SetUpdate(true);   // 바로 이어지는 독백 대사가 시간을 멈춰도 끝까지 떨어지게
+            .SetUpdate(true);
     }
 
     private void OnDisable()
@@ -225,8 +209,6 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
         if (isViewing) SetView(false);
     }
 
-    // ───────── 세이브 ─────────
-    // 가짜가 아닌 책장은 저장할 상태가 없으므로 null → 저장 대상에서 빠짐
     public string SaveId => isFakeRecord ? saveId : null;
     public int RestoreOrder => SaveOrder_JCY.WorldObject;
 
@@ -243,7 +225,6 @@ public class RecordShelf_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
 
         ApplySolved();
 
-        // 떨어지는 연출 없이 떨어진 결과 모습만 적용
         if (fallingRecord != null)
         {
             fallTween?.Kill();

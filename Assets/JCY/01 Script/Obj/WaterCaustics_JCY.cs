@@ -5,13 +5,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 #endif
 
-// 수조 빛이 바닥에 일렁이는 물결무늬(카스틱) 빛.
-// - Light Type 이 Sprite 인 Light2D 에 붙인다. 이 컴포넌트가 물결무늬 텍스처를 직접 만들어
-//   Light2D 의 Sprite(쿠키)로 넣고, 정해진 FPS 마다 다시 그린다.
-// - 무늬는 월드 좌표 기준 + 픽셀 격자(Pixels Per Unit)에 맞춰 끊어서 도트 타일과 줄이 맞는다.
-// - 빛 색과 전체 세기는 Light2D 의 Color / Intensity 로 조절한다.
-//   (LightShimmer_JCY 를 같은 오브젝트에 같이 붙여도 된다. 그쪽은 세기·색만, 이쪽은 무늬만 바꾼다.)
-// - 조명을 받는 머티리얼(Sprite-Lit-Default 등)을 쓰는 바닥에만 보인다.
 [ExecuteAlways]
 [RequireComponent(typeof(Light2D))]
 public class WaterCaustics_JCY : MonoBehaviour
@@ -58,7 +51,7 @@ public class WaterCaustics_JCY : MonoBehaviour
     [Tooltip("Time.timeScale 이 0 이어도 계속 움직이게")]
     [SerializeField] private bool useUnscaledTime = false;
     [Tooltip("플레이하지 않을 때도 Scene 뷰에서 움직이게 (배치·조절용)")]
-#pragma warning disable 0414 // 빌드에서는 안 쓰는 에디터 전용 값
+#pragma warning disable 0414
     [SerializeField] private bool animateInEditMode = false;
 #pragma warning restore 0414
 
@@ -110,7 +103,7 @@ public class WaterCaustics_JCY : MonoBehaviour
     private void Update()
     {
         if (!Application.isPlaying)
-            return; // 에디터(플레이 전)에서는 EditorTick 이 그린다
+            return;
 
         if (transform.hasChanged)
         {
@@ -138,7 +131,6 @@ public class WaterCaustics_JCY : MonoBehaviour
             return;
 
         float step = 1f / Mathf.Max(1, framesPerSecond);
-        // 시간을 FPS 단위로 끊어서, 같은 프레임 안에서는 무늬가 그대로 있게 한다
         float t = Mathf.Floor(now / step) * step;
         nextDrawTime = t + step;
         dirty = false;
@@ -183,7 +175,6 @@ public class WaterCaustics_JCY : MonoBehaviour
         DestroySafe(oldTexture);
     }
 
-    // 텍스처가 최대 크기에 걸려 줄었을 때도 영역 크기는 대략 그대로 유지
     private float TexelsPerUnit(int w, int h)
     {
         float byWidth = w / Mathf.Max(0.1f, areaSize.x);
@@ -197,7 +188,6 @@ public class WaterCaustics_JCY : MonoBehaviour
         int h = texture.height;
         float texelsPerUnit = sprite.pixelsPerUnit;
 
-        // 텍셀 중심의 월드 좌표 (오브젝트 회전·크기 반영) → 무늬가 월드에 고정된다
         Vector3 origin = transform.TransformPoint(new Vector3(-w * 0.5f / texelsPerUnit, -h * 0.5f / texelsPerUnit, 0f));
         Vector3 stepX = transform.TransformVector(new Vector3(1f / texelsPerUnit, 0f, 0f));
         Vector3 stepY = transform.TransformVector(new Vector3(0f, 1f / texelsPerUnit, 0f));
@@ -210,7 +200,6 @@ public class WaterCaustics_JCY : MonoBehaviour
         float soft = Mathf.Max(0.0001f, edgeSoftness);
         float warpAmp = warp * 0.3f;
 
-        // ---- 이번 프레임의 물결 칸 중심점들을 미리 계산 (텍셀마다 다시 계산하지 않게) ----
         Vector2 pMin = new Vector2(float.MaxValue, float.MaxValue);
         Vector2 pMax = new Vector2(float.MinValue, float.MinValue);
         for (int c = 0; c < 4; c++)
@@ -232,7 +221,6 @@ public class WaterCaustics_JCY : MonoBehaviour
             {
                 float u = (x + 0.5f) / w * 2f - 1f;
 
-                // ---- 영역 모양 ----
                 float mask;
                 if (maskShape == MaskShape.Ellipse)
                 {
@@ -251,8 +239,6 @@ public class WaterCaustics_JCY : MonoBehaviour
                     Vector3 wp = origin + stepX * (x + 0.5f) + stepY * (y + 0.5f);
                     Vector2 p = (new Vector2(wp.x, wp.y) - driftOffset) * invCell;
 
-                    // ---- 완만한 굽이 (선이 곧은 다각형이 아니라 물결처럼 살짝 휘게) ----
-                    // 주파수를 낮게 둬야 선 두께가 들쭉날쭉해지지 않는다
                     p.x += warpAmp * Mathf.Sin(p.y * 0.9f + wt * 0.9f);
                     p.y += warpAmp * Mathf.Cos(p.x * 0.8f - wt * 0.7f);
 
@@ -263,8 +249,6 @@ public class WaterCaustics_JCY : MonoBehaviour
                     float pattern = Mathf.Clamp01(lineA + lineB * detail * 0.65f) * patternStrength;
                     value = baseGlow + pattern * (1f - baseGlow);
 
-                    // ---- 밝기 단계 (도트 느낌) ----
-                    // 무늬와 가장자리 페이드를 따로 끊어야 가장자리에서 선이 가늘게 찢어지지 않는다
                     if (bands > 0)
                     {
                         value = Mathf.Floor(value * bands + 0.25f) / bands;
@@ -274,7 +258,6 @@ public class WaterCaustics_JCY : MonoBehaviour
                 }
 
                 byte a = (byte)(Mathf.Clamp01(value) * 255f + 0.5f);
-                // RGB 는 흰색, 알파에 세기를 넣는다 (Light2D 의 Additive / Alpha Blend 둘 다 맞게 동작)
                 pixels[y * w + x] = new Color32(255, 255, 255, a);
             }
         }
@@ -283,7 +266,6 @@ public class WaterCaustics_JCY : MonoBehaviour
         texture.Apply(false);
     }
 
-    // 움직이는 보로노이 칸들. 칸 경계선 = 카스틱 빛 선.
     private class CellLayer
     {
         private int minX, minY, countX, countY;
@@ -292,7 +274,6 @@ public class WaterCaustics_JCY : MonoBehaviour
 
         public void Build(Vector2 pMin, Vector2 pMax, float t, uint seed)
         {
-            // 가까운 점은 ±1 칸, 경계 계산은 그 점에서 ±2 칸까지 보므로 3 칸 여유를 둔다
             minX = Mathf.FloorToInt(pMin.x) - 3;
             minY = Mathf.FloorToInt(pMin.y) - 3;
             countX = Mathf.FloorToInt(pMax.x) + 4 - minX;
@@ -321,14 +302,11 @@ public class WaterCaustics_JCY : MonoBehaviour
             }
         }
 
-        // 칸 경계선까지의 실제 거리로 선을 그린다 → 선 두께가 어디서나 같아서 교차점에 가시가 안 생긴다.
-        // 경계 위 = 1 (밝은 선), 그 바깥 한 겹 = 0.4 (흐린 테두리), 칸 안쪽 = 0
         public float Lines(Vector2 p, float width)
         {
             int cx = Mathf.FloorToInt(p.x) - minX;
             int cy = Mathf.FloorToInt(p.y) - minY;
 
-            // 1) 가장 가까운 점 찾기
             float best = 64f, nearX = 0f, nearY = 0f;
             int nearI = cx, nearJ = cy;
             for (int j = -1; j <= 1; j++)
@@ -345,7 +323,6 @@ public class WaterCaustics_JCY : MonoBehaviour
                 }
             }
 
-            // 2) 그 점의 칸 경계(이웃 점과의 수직이등분선)까지 거리
             float edge = 64f;
             for (int j = -2; j <= 2; j++)
             {
@@ -359,7 +336,7 @@ public class WaterCaustics_JCY : MonoBehaviour
                     float ex = ox - nearX;
                     float ey = oy - nearY;
                     float len = ex * ex + ey * ey;
-                    if (len < 1e-6f) continue; // 자기 자신
+                    if (len < 1e-6f) continue;
                     len = Mathf.Sqrt(len);
                     float d = (0.5f * (nearX + ox) * ex + 0.5f * (nearY + oy) * ey) / len;
                     if (d < edge) edge = d;
@@ -421,13 +398,11 @@ public class WaterCaustics_JCY : MonoBehaviour
         if (dirty || (animateInEditMode && now >= nextDrawTime))
         {
             Redraw(now);
-            // Light2D 가 바뀐 스프라이트를 반영하고 화면을 다시 그리게 한다
             EditorApplication.QueuePlayerLoopUpdate();
             SceneView.RepaintAll();
         }
     }
 
-    // 씬 파일에 저장되면 안 되는 임시 스프라이트가 씬에 기록되지 않도록, 저장하는 동안만 비워 둔다
     private void OnSceneSaving(UnityEngine.SceneManagement.Scene scene, string path)
     {
         if (light2D != null && sprite != null && gameObject.scene == scene && light2D.lightCookieSprite == sprite)

@@ -35,7 +35,6 @@ public class MainHallButlerReturn_JCY : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        // 컷신 위치를 쓰면 콜라이더가 아니라 그 위치에 도착했을 때 시작한다 (Update)
         if (hasStarted || useHoldPosition || triggerPoint != null || !other.CompareTag("Player"))
             return;
 

@@ -1,10 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
-/// Sends the assigned quest step to QuestManager when an event in the scene occurs.
-/// Use Manual for animation, dialogue, or gameplay code to call EmitSignal().
-/// </summary>
 public class QuestSignalSource : MonoBehaviour
 {
     public enum ActivationMode
@@ -51,7 +47,6 @@ public class QuestSignalSource : MonoBehaviour
         return other.CompareTag(actorTag);
     }
 
-    /// <summary>Can be called by NPC, dialogue, animation, or gameplay scripts.</summary>
     public void EmitSignal()
     {
         if (signal == null)

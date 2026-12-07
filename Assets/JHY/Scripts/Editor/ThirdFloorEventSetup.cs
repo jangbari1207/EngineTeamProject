@@ -3,13 +3,6 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// Unity 메뉴: Tools > 3F Event > Setup  (Third_Floor_tileArt 씬을 연 상태에서 한 번 실행)
-// - ThirdFloorEvents 오브젝트에 연출 스크립트 3개를 붙이고 씬 참조를 자동 연결
-//   · Boundery_Hoal (3) 진입 → 문 자리에서 적 등장, Boundery_Hoal (8) 에서 추격 종료
-//   · Boundery_Hoal (12), (13) 걷는 동안 가슴에서 붉은 빛
-//   · Boundery_Hoal (14) 진입 → 관중 환호, 걸어갈수록 어두워지고 먹먹해짐 → 끝 지점에서 암전 → 타이틀 → 게임 종료
-// - 플레이어 avatar 아래에 가슴 빛(Light2D), Boundery_Hoal (14) 오른쪽 끝에 엔딩 지점(EndingPoint) 배치
-// 다시 실행해도 이미 있는 건 재사용한다. Ctrl+Z 한 번으로 전부 되돌릴 수 있다.
 public static class ThirdFloorEventSetup
 {
     private const string StartRoomName = "Boundery_Hoal (3)";
@@ -19,7 +12,7 @@ public static class ThirdFloorEventSetup
     private const string EndingRoomName = "Boundery_Hoal (14)";
     private const string HeartbeatPath = "Assets/JHY/Sound/MiddleHeart.wav";
     private const string CrowdCheerPath = "Assets/JHY/Sound/freesound_community-crowd-cheering-6229.mp3";
-    private const string TitleFontPath = "Assets/HSW/Font/MatatakiMincho SDF.asset";   // Intro 씬 제목(化け物)과 같은 글꼴
+    private const string TitleFontPath = "Assets/HSW/Font/MatatakiMincho SDF.asset";
 
     [MenuItem("Tools/3F Event/Setup")]
     private static void Setup()
@@ -45,7 +38,6 @@ public static class ThirdFloorEventSetup
         Undo.SetCurrentGroupName("Setup 3F Event");
         int group = Undo.GetCurrentGroup();
 
-        // 1) 루트
         GameObject root = GameObject.Find("ThirdFloorEvents");
         if (root == null)
         {
@@ -53,7 +45,6 @@ public static class ThirdFloorEventSetup
             Undo.RegisterCreatedObjectUndo(root, "Create ThirdFloorEvents");
         }
 
-        // 2) 가슴 빛
         Transform lightTf = avatar.transform.Find("ChestHeartLight");
         Light2D chestLight;
         if (lightTf == null)
@@ -61,7 +52,7 @@ public static class ThirdFloorEventSetup
             GameObject lightGo = new GameObject("ChestHeartLight");
             Undo.RegisterCreatedObjectUndo(lightGo, "Create ChestHeartLight");
             lightGo.transform.SetParent(avatar.transform, false);
-            lightGo.transform.localPosition = new Vector3(0f, -0.125f, 0f);   // 가슴 (그림 중심보다 3px 아래)
+            lightGo.transform.localPosition = new Vector3(0f, -0.125f, 0f);
             chestLight = Undo.AddComponent<Light2D>(lightGo);
         }
         else
@@ -76,7 +67,6 @@ public static class ThirdFloorEventSetup
         chestLight.pointLightInnerRadius = 0.1f;
         chestLight.pointLightOuterRadius = 1.6f;
 
-        // 3) 방 12 가슴 빛
         ChestHeartGlow glow = GetOrAdd<ChestHeartGlow>(root);
         Undo.RecordObject(glow, "Setup ChestHeartGlow");
         glow.tracker = director.tracker;
@@ -87,14 +77,12 @@ public static class ThirdFloorEventSetup
         glow.playerVisual = avatarSr;
         if (glow.heartbeatSound == null) glow.heartbeatSound = AssetDatabase.LoadAssetAtPath<AudioClip>(HeartbeatPath);
 
-        // 4) 방 3 → 방 8 추격
         ThirdFloorChaseEvent chase = GetOrAdd<ThirdFloorChaseEvent>(root);
         Undo.RecordObject(chase, "Setup ThirdFloorChaseEvent");
         chase.director = director;
         chase.startRoom = startRoom;
         chase.endRoom = chaseEndRoom;
 
-        // 5) 엔딩 지점 (방 14 오른쪽 끝 근처. 씬에서 EndingPoint 를 옮겨 조정)
         Transform endPoint = root.transform.Find("EndingPoint");
         if (endPoint == null)
         {
@@ -106,11 +94,9 @@ public static class ThirdFloorEventSetup
             endPoint = epGo.transform;
         }
 
-        // 예전 버전에서 만든 가족 실루엣이 남아 있으면 지움
         Transform oldFamily = root.transform.Find("Family");
         if (oldFamily != null) Undo.DestroyObjectImmediate(oldFamily.gameObject);
 
-        // 6) 엔딩
         ThirdFloorEnding ending = GetOrAdd<ThirdFloorEnding>(root);
         Undo.RecordObject(ending, "Setup ThirdFloorEnding");
         ending.player = player;

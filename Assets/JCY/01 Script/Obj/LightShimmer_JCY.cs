@@ -1,9 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// 수조 빛처럼 Light2D 세기와 색을 물결치듯 천천히 흔드는 컴포넌트.
-// Light2D 가 붙은 오브젝트에 넣으면 시작할 때의 Intensity / Color 를 기준으로 움직인다.
-// AquariumLight_JCY 셰이더(빛줄기, 물빛 무늬)와 같이 쓰면 바닥이 실제로 푸르게 밝아진다.
 [RequireComponent(typeof(Light2D))]
 public class LightShimmer_JCY : MonoBehaviour
 {
@@ -32,7 +29,6 @@ public class LightShimmer_JCY : MonoBehaviour
     private void Update()
     {
         float t = Time.time * speed;
-        // 느린 물결 + 빠른 잔물결
         float slow = Mathf.PerlinNoise(seed, t) * 2f - 1f;
         float fast = Mathf.PerlinNoise(seed + 37.1f, t * 3.1f) * 2f - 1f;
         float wave = slow * 0.7f + fast * 0.3f;

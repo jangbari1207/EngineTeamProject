@@ -7,9 +7,9 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
 {
     public static bool IsOpen { get; private set; }
 
-    [SerializeField] private GameObject viewPanel;  // 전체 화면 패널
-    [SerializeField] private Image viewImage;       // 패널의 자식 이미지
-    [SerializeField] private Sprite viewSprite;     // 크게 보여줄 그림
+    [SerializeField] private GameObject viewPanel;
+    [SerializeField] private Image viewImage;
+    [SerializeField] private Sprite viewSprite;
 
     [Header("가짜 그림 퍼즐")]
     [SerializeField] private bool isFakePicture;
@@ -32,7 +32,6 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
     [Tooltip("오브젝트마다 다른 ID (비어 있으면 자동 생성)")]
     [SerializeField] private string saveId;
 
-    // 떨어진 그림의 최종 모습 (연출과 불러오기에서 같이 사용)
     private const float FallOffsetY = 0.35f;
     private const float FallAngleZ = -80f;
 
@@ -45,11 +44,11 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
     private const float SparkleSearchRadius = 2f;
     private RewardSparkle_JCY sparkle;
     private bool sparkleSearched;
-    private bool rewardWaiting;   // 그림은 떨어졌는데 빛을 아직 안 주움
+    private bool rewardWaiting;
 
     private void Start()
     {
-        GetSparkle();   // 처음에는 빛을 숨겨 둔다
+        GetSparkle();
     }
 
     private RewardSparkle_JCY GetSparkle()
@@ -88,7 +87,7 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
     {
         if (isViewing)
         {
-            SetView(false);   // 다시 E를 누르면 닫기
+            SetView(false);
             return;
         }
 
@@ -124,7 +123,6 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
             return;
         }
 
-        // 빛이 있으면 바로 주지 않고, 그림이 떨어진 뒤 빛을 띄워 줍게 한다
         rewardWaiting = GetSparkle() != null;
         if (!rewardWaiting && InventoryManager.instance.AddItem(rewardItem, 1) > 0)
         {
@@ -142,7 +140,6 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
             .Join(transform.DORotate(new Vector3(0f, 0f, FallAngleZ), fallDuration).SetEase(Ease.InQuad))
             .OnComplete(() =>
             {
-                // 액자가 바닥에 닿는 순간 (불러오기 복원에서는 이 연출을 안 거치므로 소리 안 남)
                 if (SoundManager.Instance != null)
                     SoundManager.Instance.PlaySFX(SoundId.FrameFall);
                 ShowSparkle();
@@ -152,7 +149,6 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
         Debug.Log($"[ViewObject] 가짜 그림이 떨어졌습니다. 보상: {rewardItem.itemName} ({(rewardWaiting ? "빛에서 줍기" : "인벤토리에 넣음")})", this);
     }
 
-    // 진짜 그림을 건드림 → 창을 닫고 방 안 무작위 위치에서 괴물 추격 시작 (EnemyDirector 재활용)
     private void KnockRealPicture()
     {
         knockCount++;
@@ -161,7 +157,7 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
             return;
 
         knockCount = 0;
-        SetView(false);   // 보는 동안 게임이 멈춰 있으므로 먼저 닫는다
+        SetView(false);
 
         if (enemyDirector == null)
             enemyDirector = FindFirstObjectByType<EnemyDirector>();
@@ -172,7 +168,7 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
         }
 
         if (enemyDirector.IsChasing)
-            return;   // 이미 쫓기는 중이면 새로 부르지 않음
+            return;
 
         Room room = spawnRoom != null ? spawnRoom : Room.Find(transform.position);
         Vector2 pos = room != null ? room.GetRandomPosition() : (Vector2)transform.position;
@@ -184,17 +180,16 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
     {
         isViewing = open;
         IsOpen = open;
-        if (!open && !isFakePicture) knockCount = 0;   // 진짜 그림은 다시 열면 처음부터 센다
+        if (!open && !isFakePicture) knockCount = 0;
         if (open && viewImage != null)
         {
-            // 보기 창 이미지를 여러 그림이 같이 쓰므로, 지금 연 그림이 클릭을 받도록 넘겨준다
             ViewObjectClickRelay clickRelay = viewImage.GetComponent<ViewObjectClickRelay>();
             if (clickRelay != null)
                 clickRelay.Initialize(this);
         }
         if (open) viewImage.sprite = viewSprite;
         viewPanel.SetActive(open);
-        Time.timeScale = open ? 0 : 1;      // 보는 동안 게임 정지
+        Time.timeScale = open ? 0 : 1;
     }
 
     private void OnDisable()
@@ -203,8 +198,6 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
         if (isViewing) SetView(false);
     }
 
-    // 퍼즐을 푼 뒤 상태 (더 이상 클릭/상호작용 안 됨)
-    // 보상 열쇠는 획득 알림으로 보여주므로 바닥에 열쇠 그림을 따로 남기지 않는다
     private void ApplyCompleted()
     {
         puzzleCompleted = true;
@@ -212,8 +205,6 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
             pictureCollider.enabled = false;
     }
 
-    // ───────── 세이브 ─────────
-    // 일반 그림은 저장할 상태가 없으므로 null → 저장 대상에서 빠짐
     public string SaveId => isFakePicture ? saveId : null;
     public int RestoreOrder => SaveOrder_JCY.WorldObject;
 
@@ -235,7 +226,6 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
         if (!data.done || puzzleCompleted)
             return;
 
-        // 떨어지는 연출 없이 떨어진 결과 모습만 적용. 아직 안 주웠으면 빛을 다시 띄운다
         GetSparkle();
         rewardWaiting = data.rewardWaiting;
         ShowSparkle();
@@ -251,7 +241,6 @@ public class ViewObject : MonoBehaviour , IObject_JCY , ISaveable_JCY
         SaveIdUtility_JCY.EnsureId(this, ref saveId);
     }
 #endif
-
 }
 
 public sealed class ViewObjectClickRelay : MonoBehaviour, IPointerClickHandler

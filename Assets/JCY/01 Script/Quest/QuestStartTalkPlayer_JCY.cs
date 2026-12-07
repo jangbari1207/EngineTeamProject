@@ -3,12 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// 퀘스트 단계가 시작되면 QuestStartTalkSO_JCY 표에 적힌 대사를 보여 준다.
-/// 씬에 따로 둘 필요 없이 게임이 시작되면 스스로 만들어진다.
-///  · 불러오기로 단계가 복원될 때는 보여 주지 않는다
-///  · QuestIntroTalk_JCY 가 맡은 단계는 그 컴포넌트가 보여 주므로 건너뛴다
-/// </summary>
 public class QuestStartTalkPlayer_JCY : MonoBehaviour
 {
     private static QuestStartTalkPlayer_JCY _instance;
@@ -31,7 +25,6 @@ public class QuestStartTalkPlayer_JCY : MonoBehaviour
 
     private void OnEnable()
     {
-        // 씬의 Awake 가 끝나고 Start 전에 불린다 → 첫 단계 시작(QuestManager.Start)도 놓치지 않는다
         SceneManager.sceneLoaded += HandleSceneLoaded;
     }
 
@@ -48,7 +41,6 @@ public class QuestStartTalkPlayer_JCY : MonoBehaviour
 
     private void Update()
     {
-        // 씬 로드 뒤에 QuestManager 가 바뀐 경우 대비
         if (QuestManager.instance != subscribedManager)
             Subscribe(QuestManager.instance);
     }
@@ -72,12 +64,10 @@ public class QuestStartTalkPlayer_JCY : MonoBehaviour
         subscribedManager = null;
     }
 
-    // SaveManager_JCY.Instance 는 없으면 새로 만들어 버려서 찾기만 한다
     private static SaveManager_JCY FindSaveManager() => FindFirstObjectByType<SaveManager_JCY>();
 
     private void HandleQuestChanged()
     {
-        // 불러오기 중에는 단계가 복원만 되는 것이라 대사를 보여 주지 않는다
         SaveManager_JCY save = FindSaveManager();
         if (save != null && save.IsLoading)
             return;
@@ -118,8 +108,6 @@ public class QuestStartTalkPlayer_JCY : MonoBehaviour
             if (data == null)
                 continue;
 
-            // 게임을 켜자마자 이어하기로 복원될 수도 있으니 몇 프레임 기다리고,
-            // 시작 창(이어하기/처음부터)이 떠 있거나 불러오는 중이면 끝날 때까지 기다린다
             yield return null;
             yield return null;
             SaveManager_JCY save = FindSaveManager();
@@ -133,7 +121,6 @@ public class QuestStartTalkPlayer_JCY : MonoBehaviour
             if (talkManager == null)
                 continue;
 
-            // 다른 대사·선택지·멈춤이 끝날 때까지 잠깐 기다린다 (대화를 덮어쓰지 않게)
             float waited = 0f;
             while ((talkManager._isDisplay || talkManager.IsSelecting || Time.timeScale == 0f) &&
                    waited < data.maxWaitOtherTalk)
@@ -142,7 +129,6 @@ public class QuestStartTalkPlayer_JCY : MonoBehaviour
                 yield return null;
             }
 
-            // 기다리는 사이 이미 다음 단계로 넘어갔으면 보여 주지 않는다
             if (!QuestStepUtil_JCY.IsCurrent(step) || !data.TryGetTalks(step, out List<TalkTextSO> talks))
                 continue;
 
@@ -152,7 +138,6 @@ public class QuestStartTalkPlayer_JCY : MonoBehaviour
         playing = false;
     }
 
-    /// <summary>대사들을 차례로 보여 주고 대사창을 닫는다 (QuestIntroTalk_JCY 와 같은 방식)</summary>
     public static IEnumerator PlayTalks(TalkManager talkManager, IReadOnlyList<TalkTextSO> talks, float delayBetweenTalks)
     {
         for (int i = 0; i < talks.Count; i++)

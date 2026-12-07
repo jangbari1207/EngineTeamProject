@@ -10,9 +10,9 @@ public class EnemyChaseSound : MonoBehaviour
     public float chaseFadeOut = 2f;
 
     [Header("효과음 (선택)")]
-    public SoundSO appearSFX;       // 적이 나타날 때
-    public SoundSO chaseEndSFX;     // 따돌렸을 때 (안도의 한숨 등)
-    public SoundSO chaseLoop;       // 추적 중 반복 (심장박동 등)
+    public SoundSO appearSFX;
+    public SoundSO chaseEndSFX;
+    public SoundSO chaseLoop;
 
     private const string LoopKey = "ChaseLoop";
 

@@ -2,11 +2,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Tools > JCY > 설치 사다리 적용
-// 열린 씬의 CutRoadForLadder(사다리 설치 지점)마다 "이어진 긴 사다리" 오브젝트를 만들고,
-// 설치할 때 켜지는 사다리(ladder 칸)를 그 오브젝트로 바꾼다.
-// → 설치하면 작은 사다리 하나가 툭 나타나는 대신, 구멍을 가로지르는 긴 사다리가 놓인다.
-// CutRoadForLadder 는 ladder 위치를 설치 지점으로 옮기므로, 그림 위치는 자식 "Sprite" 의 위치로 조절한다.
 public static class PlacedLadderSetup_JCY
 {
     private const string SpritePath = "Assets/JCY/02 Sprite/Item/Ladder_Placed.png";
@@ -44,7 +39,6 @@ public static class PlacedLadderSetup_JCY
 
             GameObject oldLadder = ladderProp.objectReferenceValue as GameObject;
 
-            // 이미 적용했으면 그림만 새로 넣는다 (중복 생성 방지)
             if (oldLadder != null && oldLadder.name == RootName)
             {
                 SpriteRenderer existing = oldLadder.GetComponentInChildren<SpriteRenderer>(true);
@@ -78,7 +72,6 @@ public static class PlacedLadderSetup_JCY
 
     private static GameObject CreatePlacedLadder(CutRoadForLadder spot, GameObject oldLadder, Sprite sprite)
     {
-        // 설치 지점과 같은 부모 아래에 둔다 (Hierarchy 정리용, 위치는 설치할 때 설치 지점으로 옮겨진다)
         GameObject root = new GameObject(RootName);
         Undo.RegisterCreatedObjectUndo(root, "설치 사다리 생성");
         root.layer = spot.gameObject.layer;
@@ -89,12 +82,10 @@ public static class PlacedLadderSetup_JCY
         GameObject visual = new GameObject(VisualName);
         visual.layer = root.layer;
         visual.transform.SetParent(root.transform, false);
-        // 그림 기준점이 왼쪽 가운데라서, 설치 지점(구멍 왼쪽)에서 오른쪽으로 뻗는다
 
         SpriteRenderer sr = visual.AddComponent<SpriteRenderer>();
         sr.sprite = sprite;
 
-        // 원래 사다리와 같은 머티리얼·정렬 순서를 쓴다 (조명, 앞뒤 순서를 맞추기 위해)
         SpriteRenderer oldRenderer = oldLadder != null ? oldLadder.GetComponentInChildren<SpriteRenderer>(true) : null;
         if (oldRenderer != null)
         {
@@ -104,7 +95,6 @@ public static class PlacedLadderSetup_JCY
             sr.color = oldRenderer.color;
         }
 
-        // 설치 전에는 보이지 않는다 (CutRoadForLadder 가 설치할 때 켠다)
         root.SetActive(false);
         return root;
     }
@@ -120,7 +110,6 @@ public static class PlacedLadderSetup_JCY
                 return null;
         }
 
-        // 픽셀 아트가 흐려지지 않도록 가져오기 설정을 맞춘다
         TextureImporterSettings settings = new TextureImporterSettings();
         importer.ReadTextureSettings(settings);
 

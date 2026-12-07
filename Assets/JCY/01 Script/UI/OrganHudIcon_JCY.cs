@@ -3,10 +3,6 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// UI Image에 붙여서 장기(눈 등)의 변형 단계에 맞는 프레임 애니메이션을 재생한다.
-/// 단계 0,1,2 → stages[0],[1],[2]. 단계가 스프라이트 묶음보다 크면 마지막 묶음을 쓴다.
-/// </summary>
 [RequireComponent(typeof(Image))]
 public class OrganHudIcon_JCY : MonoBehaviour
 {
@@ -84,7 +80,6 @@ public class OrganHudIcon_JCY : MonoBehaviour
         }
     }
 
-    // 변형 단계가 바뀌면 해당 단계의 첫 프레임부터 다시 재생
     private void Refresh(bool force)
     {
         int stage = GetStageIndex();
@@ -131,7 +126,6 @@ public class OrganHudIcon_JCY : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    /// <summary>OrganHudPanel_JCY 가 HUD 만들 때 사용: 변형 단계별 프레임 애니메이션으로 설정 (aseprite 태그 1개 = 단계 1개)</summary>
     public void SetStagesEditor(Stage[] newStages)
     {
         UnityEditor.Undo.RecordObject(this, "Set Organ HUD Frames");

@@ -3,9 +3,6 @@ using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
 
-// 타임라인 노트 마커. 이 시점에 노트를 인벤토리에 넣고 대답 대사를 띄운 뒤,
-// 플레이어가 인벤토리에서 노트를 열었다 닫을 때까지 타임라인을 멈춘다.
-// ButlerDeathCutscene_JCY 가 받아서 처리한다.
 [DisplayName("집사 컷신 노트 읽기")]
 public class CutsceneNoteMarker_JCY : Marker, INotification, INotificationOptionProvider
 {

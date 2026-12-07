@@ -12,9 +12,6 @@ public class RoomCameraController : MonoBehaviour
 
     private void Awake()
     {
-        // 방 단위 카메라를 쓰는 씬에서는 CinemachineConfiner2D 가 카메라를 이전 방 경계에 가둬 버린다
-        // (문 Door_JCY 가 경계를 바꾸지 않으면 6번 방 이후 카메라가 안 따라오던 문제).
-        // 씬이 덮어써져 Confiner 가 다시 켜져도 여기서 항상 끈다.
         if (cam != null && cam.TryGetComponent(out CinemachineConfiner2D confiner) && confiner.enabled)
         {
             confiner.enabled = false;

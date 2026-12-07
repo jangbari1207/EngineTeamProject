@@ -7,12 +7,12 @@ public abstract class AbstractEnemy : MonoBehaviour
 {
     [Header("참조")]
     public GameObject visual;
-    public Tilemap wallMap;                 // 벽 타일맵 (타일이 있으면 못 지나감)
+    public Tilemap wallMap;
     [Header("속도")]
     public float chaseSpeed = 3.8f;
 
     public Animator AnimCompo { get; private set; }
-    public Vector3Int Facing { get { return _facing; } }   // 마지막으로 걸어간 방향
+    public Vector3Int Facing { get { return _facing; } }
     private Vector3Int _facing = Vector3Int.down;
     private TilePathfinder _pathfinder;
     private Vector3 _moveTarget;
@@ -22,11 +22,10 @@ public abstract class AbstractEnemy : MonoBehaviour
     protected virtual void Awake()
     {
         _colliders = GetComponent<Collider2D>();
-        AnimCompo = GetComponentInChildren<Animator>(true);   // 숨겨진(비활성) 적을 복제해도 Animator를 찾도록
+        AnimCompo = GetComponentInChildren<Animator>(true);
         _pathfinder = new TilePathfinder(wallMap, 256);
     }
 
-    // 매 프레임 호출. 한 칸씩 걸어서 목적지로 간다.
     public void MoveTo(Vector2 dest, float speed, Vector3Int destFacing)
     {
         if (_moving)
@@ -40,7 +39,7 @@ public abstract class AbstractEnemy : MonoBehaviour
         Vector3Int goalCell = wallMap.WorldToCell(dest);
         Vector3Int nextCell = _pathfinder.GetNextCell(myCell, goalCell, _facing, destFacing);
 
-        if (nextCell == myCell) return;   // 이미 도착했거나 갈 길이 없음
+        if (nextCell == myCell) return;
 
         _facing = nextCell - myCell;
         _moveTarget = wallMap.GetCellCenterWorld(nextCell);
@@ -82,7 +81,7 @@ public abstract class AbstractEnemy : MonoBehaviour
         float dist = Vector2.Distance(from, target);
         if (dist > range) return false;
 
-        int count = Mathf.CeilToInt(dist / (wallMap.cellSize.x * 0.25f));   // 0.25칸마다 벽이 있는지 확인
+        int count = Mathf.CeilToInt(dist / (wallMap.cellSize.x * 0.25f));
         for (int i = 1; i < count; i++)
         {
             Vector2 p = Vector2.Lerp(from, target, (float)i / count);
@@ -115,6 +114,5 @@ public abstract class AbstractEnemy : MonoBehaviour
 
     public virtual void AniEndTrigger()
     {
-
     }
 }

@@ -19,7 +19,7 @@ public class EnemyDirector : MonoBehaviour
     }
     public bool IsChasing { get; private set; }
     private bool _caught;
-    private Room _endRoom;   // 설정되면 이 방에 들어가야만 추격 종료 (시간·안전방 무시)
+    private Room _endRoom;
 
     private void OnEnable()
     {

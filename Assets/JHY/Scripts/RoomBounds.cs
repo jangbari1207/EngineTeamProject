@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class RoomBounds : MonoBehaviour
 {
-    [SerializeField] private GameObject roomCamera;   // 이 방의 시네머신 카메라
+    [SerializeField] private GameObject roomCamera;
 
     private void Awake()
     {

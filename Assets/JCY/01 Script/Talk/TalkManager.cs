@@ -8,7 +8,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
-// Player.Update(입력 → 이동 방향) 다음에 돌아야 대사창이 떠 있는 동안 이동을 덮어써서 막을 수 있다
 [DefaultExecutionOrder(100)]
 public class TalkManager : MonoSingleton<TalkManager>
 {
@@ -67,20 +66,12 @@ public class TalkManager : MonoSingleton<TalkManager>
 
     private bool ShouldPause => (pauseWhileTalking && _isDisplay) || (pauseWhileSelecting && IsSelecting);
 
-    /// <summary>
-    /// 대사와 상관없이 게임을 멈추는 창(인벤토리·설정·확대보기·문고리)이 열려 있는지.
-    /// 이런 창이 열려 있으면 대사가 끝나도 시간을 되돌리지 않고, 대사 진행도 같이 멈춘다.
-    /// </summary>
     public static bool IsOtherPauseOpen()
     {
         return (InventoryManager.instance != null && InventoryManager.instance.IsMenuOpen) ||
                ViewObject.IsOpen || DoorKnob.IsOpen || SettingOnoff.AnyOn || SaveMenuUI_JCY.IsOpen;
     }
 
-    /// <summary>
-    /// 대사 진행(글자 출력, 다음 줄 대기, 등장 애니메이션)에 쓰는 시간.
-    /// 대사 중에는 Time.timeScale 이 0 이라 실제 시간을 쓰고, 다른 창이 게임을 멈춘 동안은 0.
-    /// </summary>
     public static float TalkDeltaTime =>
         !_confirmOverOtherWindows && IsOtherPauseOpen() ? 0f : Time.unscaledDeltaTime;
 
@@ -88,13 +79,8 @@ public class TalkManager : MonoSingleton<TalkManager>
     [Tooltip("TalkCanvas 의 Sorting Order. 시작할 때 이 값으로 맞춘다 (설정창·세이브창보다 위)")]
     [SerializeField] private int talkCanvasSortingOrder = 900;
 
-    // 확인창은 인벤토리 등이 열린 채로 뜨므로, 그동안은 대사 진행을 멈추지 않는다
     private static bool _confirmOverOtherWindows;
 
-    /// <summary>
-    /// 대사창이나 선택지가 떠 있으면 Time.timeScale 을 0 으로 묶어 두고, 둘 다 닫히면 원래 값으로 되돌린다.
-    /// 대사 중에 인벤토리 등이 닫히며 timeScale 을 1 로 바꿔도 다시 0 으로 만든다.
-    /// </summary>
     private void RefreshPause()
     {
         if (ShouldPause)
@@ -114,7 +100,6 @@ public class TalkManager : MonoSingleton<TalkManager>
             return;
 
         _pausedByTalk = false;
-        // 인벤토리·설정창 등이 아직 열려 있으면 그 창이 닫힐 때 시간을 되돌린다
         if (!IsOtherPauseOpen())
             Time.timeScale = _timeScaleBeforePause;
     }
@@ -165,7 +150,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         {
             if (!wasDisplayed)
                 talkPanel.localScale = Vector3.zero;
-            talkPanel.DOScale(1, duration).SetEase(Ease.OutQuart).SetUpdate(true);   // timeScale 0 이어도 재생
+            talkPanel.DOScale(1, duration).SetEase(Ease.OutQuart).SetUpdate(true);
         }
     }
 
@@ -182,7 +167,6 @@ public class TalkManager : MonoSingleton<TalkManager>
         CloseSelection();
         AnyDisplaying = false;
         _confirmOverOtherWindows = false;
-        // 대사 중에 씬이 바뀌어도 멈춰 둔 게임 시간이 남지 않게 되돌린다
         if (_pausedByTalk)
         {
             _pausedByTalk = false;
@@ -198,10 +182,6 @@ public class TalkManager : MonoSingleton<TalkManager>
     private Player _player;
     private bool _playerLocked;
 
-    /// <summary>
-    /// 대사창이 떠 있으면 Player.Update 가 넣은 이동 방향을 0 으로 덮어쓴다 (걷는 애니메이션도 멈춤).
-    /// 바라보는 방향은 그대로 둔다. 대사창이 닫히면 다음 프레임부터 원래대로 입력을 받는다.
-    /// </summary>
     private void LockPlayerMovement()
     {
         bool shouldLock = lockPlayerWhileTalking && (_isDisplay || IsSelecting);
@@ -219,7 +199,6 @@ public class TalkManager : MonoSingleton<TalkManager>
         if (_player.MoveCompo != null)
         {
             _player.MoveCompo.SetDir(Vector2.zero);
-            // 막 잠글 때 미끄러지지 않게 속도도 바로 0 (대시 중이면 대시는 끝까지 간다)
             if (!_playerLocked && _player.MoveCompo.RbCompo != null && !_player.MoveCompo.IsDashing)
                 _player.MoveCompo.RbCompo.linearVelocity = Vector2.zero;
         }
@@ -236,7 +215,6 @@ public class TalkManager : MonoSingleton<TalkManager>
         LockPlayerMovement();
         RefreshPause();
 
-        // 선택지는 버튼으로만 고른다 (Space 로 대사창이 닫히지 않게)
         if (IsSelecting)
             return;
 
@@ -431,11 +409,6 @@ public class TalkManager : MonoSingleton<TalkManager>
             onSelected?.Invoke(chosen);
     }
 
-    /// <summary>
-    /// 인벤토리·퍼즐 창 등이 열려 있어도 그 위에 선택지 독백을 띄운다 (예: "모든 탭을 닫으시겠습니까?").
-    /// 다른 대사나 선택지가 떠 있으면 띄우지 않고 false.
-    /// onSelected 는 대사창이 닫힌 뒤 고른 번호로 불린다.
-    /// </summary>
     public bool ShowConfirm(string title, string question, Action<int> onSelected, params string[] choices)
     {
         if (_isDisplay || IsSelecting || _confirmOverOtherWindows || choices == null || choices.Length == 0)
@@ -592,7 +565,7 @@ public class TalkManager : MonoSingleton<TalkManager>
         float delay = Mathf.Max(0f, normalDelay);
         while (elapsed < delay && !_advanceRequested && _isDisplay)
         {
-            elapsed += TalkDeltaTime * CurrentSpeedMultiplier;   // 대사 중엔 timeScale 0 이라 실제 시간 사용
+            elapsed += TalkDeltaTime * CurrentSpeedMultiplier;
             yield return null;
         }
 

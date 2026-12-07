@@ -1,11 +1,6 @@
 using System;
 using UnityEngine;
 
-/// <summary>
-/// 벽(상호작용 콜라이더)에 붙인다. E 로 상호작용하면 인벤토리가 열리고
-/// 페놀프탈레인을 골라 "사용"하면, 연결한 EyeWaveRevealable 텍스트가 눈 변형 파동에 보이게 된다.
-/// 이 오브젝트의 레이어는 PlayerInterecttion_JCY 의 _whatIsObj(Object) 에 포함돼야 한다.
-/// </summary>
 public class PhenolphthaleinWall_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
 {
     [Tooltip("벽에 사용할 아이템 (Phenolphthalein SO)")]
@@ -25,19 +20,15 @@ public class PhenolphthaleinWall_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
     [SerializeField] private string saveId;
 
     private bool applied;
-    // 실제로 용액이 적용된 글자들 (Reveal Targets 가 비어 있으면 씬에서 자동으로 찾은 것)
     private EyeWaveRevealable[] appliedTargets = Array.Empty<EyeWaveRevealable>();
 
-    /// <summary>용액을 이미 뿌렸는지</summary>
     public bool IsApplied => applied;
 
-    /// <summary>용액을 뿌린 뒤, 드러날 글자 중 하나라도 눈 변형 파동으로 확인했는지</summary>
     public bool IsTextRevealed
     {
         get
         {
             if (!applied) return false;
-            // 확인할 글자가 하나도 없으면 뿌린 것만으로 통과시킨다 (퀘스트가 막히지 않게)
             if (appliedTargets.Length == 0) return true;
             foreach (EyeWaveRevealable target in appliedTargets)
                 if (target != null && target.HasBeenRevealed)
@@ -69,7 +60,6 @@ public class PhenolphthaleinWall_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
         QuestStepUtil_JCY.Complete(questStepOnApplied);
     }
 
-    // 아이템 소모 없이 "발라진 상태"만 적용 (불러오기에서도 사용)
     private void ApplyToTargets()
     {
         applied = true;
@@ -87,7 +77,6 @@ public class PhenolphthaleinWall_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
 
         if (targets.Count == 0)
         {
-            // Reveal Targets 가 비어 있거나 연결이 끊겼으면, 씬에서 페놀프탈레인이 필요한 텍스트를 전부 찾아 적용한다
             Debug.LogWarning("[PhenolphthaleinWall_JCY] Reveal Targets 가 비어 있어 씬에서 페놀프탈레인이 필요한 오브젝트를 자동으로 찾습니다.", this);
             foreach (EyeWaveRevealable target in FindObjectsByType<EyeWaveRevealable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
@@ -100,7 +89,6 @@ public class PhenolphthaleinWall_JCY : MonoBehaviour, IObject_JCY, ISaveable_JCY
         appliedTargets = targets.ToArray();
     }
 
-    // ───────── 세이브 ─────────
     public string SaveId => saveId;
     public int RestoreOrder => SaveOrder_JCY.WorldObject;
 

@@ -16,7 +16,6 @@ public class InactiveState : EnemyState
     {
         base.UpdateState();
 
-        // 나타날 시간이 되면 true
         if (_enemy.TickAppear(Time.deltaTime))
             _stateMachine.ChangeState(EnemyType.Chase);
     }

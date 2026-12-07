@@ -4,23 +4,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-/// <summary>
-/// 편지 읽기 화면. 인벤토리에서 편지를 누르면 LetterUI_JCY.Open(편지) 으로 열린다.
-/// 이 스크립트는 항상 켜져 있는 오브젝트에 두고, 실제 화면은 panel 로 켜고 끈다.
-/// 씬에 만들기 : Tools > JCY > 편지 화면 만들기
-/// 닫기 : 화면 아무 곳이나 클릭 / Tab / Space / Enter
-/// (Esc 는 설정창(SettingOnoff)이 쓰고 있어서 닫기 키로 쓰지 않는다)
-/// 여러 장인 편지(nextPages 가 있는 편지) : 편지지 오른쪽 아래 버튼으로 장을 넘긴다.
-///   마지막 장이 아니면 클릭 / Space / Enter 도 다음 장으로 넘어가고, 마지막 장에서 닫힌다.
-///   ← → 키로도 넘길 수 있고, Tab 은 언제나 바로 닫는다.
-/// </summary>
 public class LetterUI_JCY : MonoBehaviour
 {
     public static LetterUI_JCY instance;
     public static bool IsOpen { get; private set; }
-    /// <summary>지금 열려 있는 편지 (닫혀 있으면 null)</summary>
     public static LetterItemSO_JCY CurrentLetter { get; private set; }
-    /// <summary>편지를 열 때마다 불린다 (예: 집사의 노트를 읽으면 눈 변형 해금)</summary>
     public static event Action<LetterItemSO_JCY> Opened;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -31,7 +19,6 @@ public class LetterUI_JCY : MonoBehaviour
         Opened = null;
     }
 
-    // 편지를 Tab 으로 닫은 그 프레임에 인벤토리까지 같이 닫히지 않게 막는다
     private static int closedFrame = -1;
     public static bool BlocksInput => IsOpen || Time.frameCount == closedFrame;
 
@@ -98,7 +85,6 @@ public class LetterUI_JCY : MonoBehaviour
         }
     }
 
-    /// <summary>편지 화면을 연다. 씬에 편지 화면이 없으면 false.</summary>
     public static bool Open(LetterItemSO_JCY letter)
     {
         if (letter == null) return false;
@@ -181,7 +167,6 @@ public class LetterUI_JCY : MonoBehaviour
         if (pageIndex > 0) ShowPage(pageIndex - 1);
     }
 
-    // 버튼 하나로 넘긴다 : 다음 장이 있으면 다음 장, 마지막 장이면 앞 장
     private void OnPageButtonClick()
     {
         if (!IsOpen) return;
@@ -189,7 +174,6 @@ public class LetterUI_JCY : MonoBehaviour
         else PrevPage();
     }
 
-    // 배경(편지지 포함)을 누르면 : 다음 장이 남아 있으면 넘기고, 마지막 장이면 닫는다
     private void OnBackgroundClick()
     {
         if (!IsOpen) return;
@@ -231,7 +215,6 @@ public class LetterUI_JCY : MonoBehaviour
         else if (kb.leftArrowKey.wasPressedThisFrame) PrevPage();
     }
 
-    // 씬에 장 넘기기 버튼이 없으면 편지지 오른쪽 아래(접힌 귀퉁이 옆)에 만든다
     private void EnsurePageButton()
     {
         if (pageButton != null) return;
@@ -244,10 +227,6 @@ public class LetterUI_JCY : MonoBehaviour
         pageButton.onClick.AddListener(OnPageButtonClick);
     }
 
-    /// <summary>
-    /// 장 넘기기 버튼을 만든다 (편지지 오른쪽 아래). 에디터의 '편지 화면 만들기' 도 이걸 쓴다.
-    /// 글자 자체가 눌리는 버튼이라 배경 그림은 없다.
-    /// </summary>
     public static Button CreatePageButton(Transform paper, TMP_FontAsset font, Color ink, out TMP_Text label)
     {
         GameObject go = new GameObject("PageButton", typeof(RectTransform));
@@ -270,7 +249,7 @@ public class LetterUI_JCY : MonoBehaviour
         text.fontSizeMin = 14;
         text.fontSizeMax = 30;
         text.fontStyle = FontStyles.Bold | FontStyles.Underline;
-        text.raycastTarget = true;   // 글자 영역을 눌러야 버튼이 눌린다
+        text.raycastTarget = true;
         text.text = NextPageLabel;
 
         Button button = go.AddComponent<Button>();

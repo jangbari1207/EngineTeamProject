@@ -1,6 +1,5 @@
 using UnityEngine;
 
-/// <summary>Quest interaction used by PlayerInterecttion_JCY in Test_JCY.</summary>
 public class QuestInteraction_JCY : MonoBehaviour, IObject_JCY
 {
     [SerializeField] private QuestStepData questStep;

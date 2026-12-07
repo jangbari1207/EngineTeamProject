@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// 적 그림 둘레에 항상 일렁이는 색 테두리를 그린다 (광란 적: 보라색).
-// 투명 적의 EyeWaveRevealable 감지 테두리와 같은 셰이더(Resources/NightVisionOutline_JCY)를 쓴다.
-// 그림(SpriteRenderer)이 있는 오브젝트(Square)에 붙인다. 적이 숨으면(Square 비활성) 테두리도 같이 사라진다.
 [RequireComponent(typeof(SpriteRenderer))]
 public class EnemyOutline : MonoBehaviour
 {
@@ -16,7 +13,7 @@ public class EnemyOutline : MonoBehaviour
     [Tooltip("숨쉬듯 밝아졌다 어두워지는 정도")]
     [SerializeField, Range(0f, 1f)] private float pulseAmount = 0.24f;
 
-    private const float GamePixelsPerUnit = 64f;   // EyeWaveRevealable 과 같은 기준
+    private const float GamePixelsPerUnit = 64f;
     private static readonly int ThicknessId = Shader.PropertyToID("_Thickness");
     private static readonly int WaveAmpId = Shader.PropertyToID("_WaveAmp");
     private static readonly int WaveSpeedId = Shader.PropertyToID("_WaveSpeed");
@@ -52,7 +49,6 @@ public class EnemyOutline : MonoBehaviour
         _seed = Random.value * 100f;
     }
 
-    // Animator 가 그림을 바꾼 뒤에 따라 그리도록 LateUpdate
     private void LateUpdate()
     {
         if (_outline == null) return;

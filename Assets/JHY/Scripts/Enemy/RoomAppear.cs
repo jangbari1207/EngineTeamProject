@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class RoomAppear : MonoBehaviour
 {
-
     [Tooltip("방의 몇 번째 광란형 경로를 맡을지 (0, 1, 2...). Route Editor가 자동으로 채워 준다.")]
     public int routeSlot = 0;
 
@@ -91,9 +90,9 @@ public class RoomAppear : MonoBehaviour
             return;
         }
 
-        Vector2 pos = route[idx].position;   // 플레이어에게서 가장 먼 점에서 시작
+        Vector2 pos = route[idx].position;
         _enemy.Teleport(pos);
-        _enemy.SetPatrolPoints(route, idx + 1);   // 소환된 점의 다음 번호부터 순환
+        _enemy.SetPatrolPoints(route, idx + 1);
         _enemy.SetHome(pos);
         _enemy.stateMachine.ChangeState(EnemyType.Patrol);
     }

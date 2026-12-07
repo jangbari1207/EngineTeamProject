@@ -16,7 +16,6 @@ public class EnemyMnager_JCY : MonoBehaviour
 
     private GameObject currentEnemy;
 
-
     private void Start()
     {
         EnemySpawn();
@@ -30,7 +29,6 @@ public class EnemyMnager_JCY : MonoBehaviour
         _isChase = true;
         StartCoroutine(EnemyDestTimer());
         OnChase?.Invoke();
-        //이벤트에 뭐 배경음 출력 등 하지 안을까???
     }
 
     public void EnemyDespawn()

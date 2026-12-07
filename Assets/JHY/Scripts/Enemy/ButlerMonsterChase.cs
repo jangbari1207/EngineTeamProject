@@ -70,7 +70,6 @@ public class ButlerMonsterChase : MonoBehaviour
     {
         if (_started || butler == null) return;
 
-        // 집사 그림은 컷신 타임라인이 재생되는 동안에만 보인다 (씬에서 꺼 둬도 타임라인이 시작되면 켜짐)
         if (_cutscene == null) _cutscene = GetComponent<ButlerDeathCutscene_JCY>();
         if (_timeline == null) _timeline = GetComponent<PlayableDirector>();
         bool show = _cutscene == null ||

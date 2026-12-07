@@ -1,8 +1,6 @@
 using UnityEditor;
 using UnityEngine;
 
-// EyeFootprintTrail 을 선택하면 Scene 뷰에서 점을 마우스로 끌어 옮길 수 있다.
-// 점 옆 숫자는 "구간-점" 번호 (Inspector 의 Segments 순서와 같음).
 [CustomEditor(typeof(EyeFootprintTrail))]
 public class EyeFootprintTrailEditor : Editor
 {

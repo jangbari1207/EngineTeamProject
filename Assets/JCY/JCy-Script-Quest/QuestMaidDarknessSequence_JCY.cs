@@ -44,7 +44,6 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
                 return false;
 
             hasStarted = true;
-            // 집사는 바로 숨기지 않고 따라오기만 멈춘다. 어두워진 뒤에 사라진다 (PlaySequence)
             butlerFollow = FindFirstObjectByType<ButlerTrailFollow_JCY>();
             if (butlerFollow != null)
                 butlerFollow.enabled = false;
@@ -78,7 +77,6 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
             playerEye.OverrideStoryLightRadius(darknessRadius);
         TurnOffSceneLights();
 
-        // 어두워진 다음에 집사가 사라진다
         if (butlerFollow != null)
             butlerFollow.gameObject.SetActive(false);
         if (butlerHelper != null)
@@ -124,7 +122,6 @@ public class QuestMaidDarknessSequence_JCY : MonoBehaviour
         talkManager.CloseTalk();
     }
 
-    // 플레이어 시야 빛·플레이어에 붙은 빛·글로벌 라이트를 뺀 켜진 Light2D 를 끄고 기억해 둔다
     private void TurnOffSceneLights()
     {
         if (!turnOffSceneLights)

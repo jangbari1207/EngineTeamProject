@@ -35,7 +35,6 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         RefreshVisual();
     }
 
-    // 슬롯 아이콘만 현재 데이터에 맞게 다시 그린다 (설명창은 건드리지 않음)
     public void RefreshVisual()
     {
         bool hasItem = itemData != null && quantity > 0;
@@ -97,7 +96,6 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         return 0;
     }
 
-    // ItemSO를 슬롯에 연결하고 슬롯 아이콘을 표시합니다.
     public void slotSet(ItemSO data)
     {
         itemData = data;
@@ -143,9 +141,8 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
     private void OnRightClick()
     {
         if (itemData == null) return;
-        if (InventoryManager.instance != null && InventoryManager.instance.IsRequesting) return;   // 요청 중엔 버리기 금지
+        if (InventoryManager.instance != null && InventoryManager.instance.IsRequesting) return;
 
-        // 생성 코드는 세이브 불러오기에서도 같이 쓰도록 Item.SpawnDropped 로 옮김
         Item.SpawnDropped(itemData, 1, PlayerHealth.instance.transform.position);
 
         RemoveOne();
@@ -154,7 +151,6 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
     {
         bool requesting = InventoryManager.instance != null && InventoryManager.instance.IsRequesting;
 
-        // 오브젝트 요청 중에는 두 번 클릭해도 회복 아이템 등을 소모하지 않는다 ([사용] 버튼으로만 사용)
         if (!requesting && thisItemSelected && itemData != null)
         {
             if (itemData.UseItem())
@@ -187,7 +183,6 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         ClearDescription();
         InventoryManager.instance.UpdateUseButton();
     }
-    // 슬롯을 빈 상태로 초기화할 때 사용합니다.
     public void ResetSlot()
     {
         slotSet(null);
@@ -203,8 +198,6 @@ public class ItemSlot : MonoBehaviour,IPointerClickHandler
         if (ItemDescriptionText != null) ItemDescriptionText.text = "";
         if (itemDescriptionImage != null)
         {
-            // Some scene slots reuse the slot icon as the description image.
-            // Clearing the description must not hide the inventory icon itself.
             if (itemDescriptionImage != itemImage)
             {
                 itemDescriptionImage.sprite = empty;

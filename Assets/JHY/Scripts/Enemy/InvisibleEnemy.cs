@@ -12,7 +12,7 @@ public class InvisibleEnemy : Enemy
     public float showTime = 0.5f;           
     public float attackFadeOut = 0.5f;      
     public float attackCooldown = 1f;      
-    public int damage = 10;   // 맞으면 기력(HP) 감소량
+    public int damage = 10;
 
     [Header("식별 신호")]
     public AudioSource footstepSound;     
@@ -106,8 +106,6 @@ public class InvisibleEnemy : Enemy
         Gizmos.DrawWireSphere(transform.position, detectRange);
     }
 
-   
-    // 콜라이더가 isTrigger 이므로 충돌 대신 트리거로 플레이어와 닿았는지 본다
     private void OnTriggerStay2D(Collider2D other)
     {
         if (Time.time < _nextAttackTime) return;

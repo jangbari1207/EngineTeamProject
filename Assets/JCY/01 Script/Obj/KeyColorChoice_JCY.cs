@@ -46,10 +46,6 @@ public class KeyColorChoice_JCY : MonoBehaviour, ISaveable_JCY
         CloseSelectionPanel();
     }
 
-    /// <summary>
-    /// 파란 열쇠가 아닌 열쇠 버튼의 OnClick 에 연결하고, 인자로 그 열쇠 오브젝트 자신을 넣는다.
-    /// 고른 열쇠는 테이블에서 영구히 사라지고(세이브됨), 열쇠 테이블 위치에 몬스터가 나타난다.
-    /// </summary>
     public void SelectWrongKey(GameObject wrongKey)
     {
         if (!ViewObject.IsOpen || hasCollectedKey)
@@ -65,11 +61,9 @@ public class KeyColorChoice_JCY : MonoBehaviour, ISaveable_JCY
         if (removedWrongKeys.Contains(index))
             return;
 
-        // 고른 열쇠는 테이블에서 영구 삭제
         removedWrongKeys.Add(index);
         wrongKey.SetActive(false);
 
-        // 보는 창이 떠 있으면 게임이 멈춰 있으므로 먼저 닫는다 (ViewObject 는 열린 상태에서 Interaction 하면 닫힘)
         ViewObject viewObject = GetComponent<ViewObject>();
         if (viewObject != null && ViewObject.IsOpen)
             viewObject.Interaction(null);
@@ -100,7 +94,6 @@ public class KeyColorChoice_JCY : MonoBehaviour, ISaveable_JCY
             squareCollider.enabled = false;
     }
 
-    // ───────── 세이브 ─────────
     public string SaveId => saveId;
     public int RestoreOrder => SaveOrder_JCY.WorldObject;
 
@@ -118,7 +111,6 @@ public class KeyColorChoice_JCY : MonoBehaviour, ISaveable_JCY
         KeyChoiceSaveData_JCY data = JsonUtility.FromJson<KeyChoiceSaveData_JCY>(json);
         hasCollectedKey = data.done;
 
-        // 잘못 골라서 사라진 열쇠는 다시 숨긴다
         if (data.removedWrongKeys != null)
         {
             foreach (int index in data.removedWrongKeys)
@@ -132,7 +124,6 @@ public class KeyColorChoice_JCY : MonoBehaviour, ISaveable_JCY
             }
         }
 
-        // 이미 열쇠를 받았으면 다시 선택창이 안 열리게 (열쇠는 인벤토리 세이브에 이미 반영됨)
         if (hasCollectedKey)
             CloseSelectionPanel();
     }

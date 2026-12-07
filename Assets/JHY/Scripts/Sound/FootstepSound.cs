@@ -1,11 +1,9 @@
 using UnityEngine;
 
-// 플레이어(Rigidbody2D, PlayerMovement가 있는 오브젝트)에 붙인다.
-// 실제 이동 속도를 보고 발소리를 낸다. 벽에 막혀 멈춰 있으면 소리가 나지 않는다.
 [RequireComponent(typeof(Rigidbody2D))]
 public class FootstepSound : MonoBehaviour
 {
-    public SoundSO footstepSFX;     // clips에 발소리 여러 개 + pitchRandom 0.1 정도 추천
+    public SoundSO footstepSFX;
     public SoundSO dashSFX;
 
     [Tooltip("기본 속도로 걸을 때 발소리 간격(초)")]
@@ -38,7 +36,7 @@ public class FootstepSound : MonoBehaviour
         float speed = _rb.linearVelocity.magnitude;
         if (speed < minSpeed)
         {
-            _timer = 0f;   // 다시 걷기 시작하면 바로 첫 발소리
+            _timer = 0f;
             return;
         }
 

@@ -7,9 +7,9 @@ public class TilePathfinder
     private class Node
     {
         public Vector3Int pos;
-        public Vector3Int dir;     // 이 칸에 들어올 때 향한 방향
-        public int g;          // 시작점에서 걸어온 칸 수
-        public int h;          // 목표까지 남은 거리 (맨해튼)
+        public Vector3Int dir;
+        public int g;
+        public int h;
         public Node parent;
         public int F { get { return g + h; } }
     }

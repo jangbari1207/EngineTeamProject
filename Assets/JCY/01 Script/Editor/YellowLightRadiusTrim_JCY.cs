@@ -4,10 +4,6 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// Tools > JCY > 노란 라이트 반경 3 줄이기
-// 지금 열린 씬에서 색이 노란 계열이고 Outer Radius 가 10 이상인 Spot(Point) Light2D 를 찾아
-// Outer Radius 를 3 줄인다. 실행 전에 바뀔 라이트 목록을 보여 주고 확인을 받는다.
-// Ctrl+Z 로 한 번에 되돌릴 수 있다. 실행할 때마다 다시 3 씩 줄어드니 한 번만 누를 것.
 public static class YellowLightRadiusTrim_JCY
 {
     private const float MinOuterRadius = 10f;
@@ -19,8 +15,8 @@ public static class YellowLightRadiusTrim_JCY
         var targets = new List<Light2D>();
         foreach (Light2D light in Object.FindObjectsByType<Light2D>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            if (EditorUtility.IsPersistent(light)) continue; // 프로젝트 에셋(프리팹 원본)은 제외
-            if (light.lightType != Light2D.LightType.Point) continue; // Inspector 의 "Spot"
+            if (EditorUtility.IsPersistent(light)) continue;
+            if (light.lightType != Light2D.LightType.Point) continue;
             if (light.pointLightOuterRadius < MinOuterRadius) continue;
             if (!IsYellow(light.color)) continue;
             targets.Add(light);
@@ -60,7 +56,6 @@ public static class YellowLightRadiusTrim_JCY
         Debug.Log($"[YellowLightRadiusTrim] {targets.Count}개 라이트의 Outer Radius 를 {TrimAmount} 줄였습니다. 씬을 저장하세요.\n{list}");
     }
 
-    // 노란 계열: 색상(Hue) 30°~75°, 채도 0.2 이상, 너무 어둡지 않은 색
     private static bool IsYellow(Color color)
     {
         Color.RGBToHSV(color, out float h, out float s, out float v);

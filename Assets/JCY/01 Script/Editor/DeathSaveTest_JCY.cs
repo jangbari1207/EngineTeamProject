@@ -7,19 +7,12 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// 사망 저장 점검 (임시 테스트 도구 — 다 쓰면 지워도 된다)
-// 플레이 중에 메뉴를 누르면 사망을 일으키고 → AutoSave 파일 내용을 읽고 → 이어하기(Load) 까지 해서 결과를 Console 에 요약한다.
-//  Tools > JCY > 사망 저장 점검 (기력 소진) : 기력을 0 으로 만들어 죽이고, 저장된 기력과 이어한 뒤 기력을 확인
-//  Tools > JCY > 사망 저장 점검 (앰플)      : 앰플을 그냥 열어 죽게 하고, 저장이 앰플을 열기 "전" 상태인지 확인
-// 주의: 저장 파일(save_0.json)을 실제로 덮어쓴다. 쓰기 전에 백업해 둘 것.
 [InitializeOnLoad]
 public static class DeathSaveTest_JCY
 {
     private static IEnumerator _routine;
     private static readonly StringBuilder Log = new StringBuilder();
 
-    // ── 자동 실행: 프로젝트 Temp 폴더에 신호 파일(death_test_trigger.txt, 내용 stamina 또는 ample)이 생기면
-    //    스스로 플레이 모드에 들어가 점검을 돌린다 (화면 조작 없이 돌릴 때 쓴다)
     private const string PendingKey = "DeathSaveTest_JCY.Pending";
     private static string TriggerPath => Path.Combine(Application.dataPath, "..", "Temp", "death_test_trigger.txt");
     private static double _pendingStart;
@@ -32,7 +25,6 @@ public static class DeathSaveTest_JCY
 
     private static void Poll()
     {
-        // 1) 신호 파일 → 플레이 시작 예약
         if (!EditorApplication.isPlaying && !EditorApplication.isPlayingOrWillChangePlaymode && File.Exists(TriggerPath))
         {
             string mode = File.ReadAllText(TriggerPath).Trim();
@@ -43,7 +35,6 @@ public static class DeathSaveTest_JCY
             return;
         }
 
-        // 2) 플레이가 시작되고 6초 지나면 예약된 점검을 시작
         string pending = SessionState.GetString(PendingKey, "");
         if (pending.Length == 0 || !EditorApplication.isPlaying || _routine != null)
             return;
@@ -98,7 +89,6 @@ public static class DeathSaveTest_JCY
         EditorApplication.update -= Tick;
         _routine = null;
         Debug.Log(Log.ToString());
-        // 결과를 Temp 폴더 파일로도 남기고, 자동 실행으로 시작한 경우를 위해 플레이를 끈다
         File.WriteAllText(Path.Combine(Application.dataPath, "..", "Temp", "death_test_result.txt"), Log.ToString());
         EditorApplication.isPlaying = false;
     }
@@ -112,7 +102,6 @@ public static class DeathSaveTest_JCY
 
     private static string SavePath => Path.Combine(Application.persistentDataPath, "save_0.json");
 
-    // 저장 파일에서 기력과 플레이어 위치, 저장 시각을 읽어 적는다
     private static void DescribeSave(string title)
     {
         if (!File.Exists(SavePath)) { Log.AppendLine($"  {title}: 저장 파일 없음"); return; }
@@ -139,12 +128,10 @@ public static class DeathSaveTest_JCY
         return $"씬={SceneManager.GetActiveScene().name}, 플레이어={(p != null ? p.transform.position.ToString("F2") : "없음")}";
     }
 
-    // ───────── 기력 소진 ─────────
-
     private static IEnumerator StaminaRoutine()
     {
-        SaveManager_JCY manager = SaveManager_JCY.Instance;   // 없으면 만들어진다
-        yield return Wait(3f);                                // 게임 시작 자동 저장이 끝나도록
+        SaveManager_JCY manager = SaveManager_JCY.Instance;
+        yield return Wait(3f);
 
         Log.AppendLine($"  시작: {Where()}, 기력 {IOrgansEffects_JCY.SharedStamina:0.0}");
         DescribeSave("죽기 전 저장");
@@ -163,8 +150,6 @@ public static class DeathSaveTest_JCY
 
         Log.AppendLine($"  이어한 뒤: {Where()}, 기력 {IOrgansEffects_JCY.SharedStamina:0.0}, 불러오는 중={manager.IsLoading}");
     }
-
-    // ───────── 앰플 ─────────
 
     private static IEnumerator AmpleRoutine()
     {
@@ -193,7 +178,6 @@ public static class DeathSaveTest_JCY
         yield return Wait(2f);
         DescribeSave("앰플을 연 직후 저장");
 
-        // 컷신이 끝나 사망 씬으로 넘어갈 때까지 기다린다 (최대 150초)
         double deadline = EditorApplication.timeSinceStartup + 150.0;
         while (SceneManager.GetActiveScene().name != PlayerHealth.DeathSceneName && EditorApplication.timeSinceStartup < deadline)
             yield return null;

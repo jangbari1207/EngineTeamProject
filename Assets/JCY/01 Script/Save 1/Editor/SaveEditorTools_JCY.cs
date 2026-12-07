@@ -6,11 +6,6 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// 세이브 관련 에디터 메뉴 (Tools > Save JCY)
-/// - SaveId 중복 정리 : 열린 씬에서 saveId 가 비었거나 겹치는 오브젝트에 새 ID 부여
-/// - 아이템 DB 갱신 : 프로젝트의 모든 ItemSO 를 ItemDatabase_JCY 에 등록 (플레이 / 빌드 직전에 자동 실행)
-/// </summary>
 [InitializeOnLoad]
 public static class SaveEditorTools_JCY
 {
@@ -40,7 +35,7 @@ public static class SaveEditorTools_JCY
             SerializedObject so = new SerializedObject(behaviour);
             SerializedProperty prop = so.FindProperty(SaveIdField);
             if (prop == null || prop.propertyType != SerializedPropertyType.String)
-                continue; // 매니저처럼 ID 가 고정인 스크립트
+                continue;
 
             string id = prop.stringValue;
             if (!string.IsNullOrEmpty(id) && !used.ContainsKey(id))
@@ -117,7 +112,6 @@ public static class SaveEditorTools_JCY
         AssetDatabase.CreateFolder(parent, System.IO.Path.GetFileName(folder));
     }
 
-    // 빌드 직전에도 DB 갱신
     private class BuildHook : IPreprocessBuildWithReport
     {
         public int callbackOrder => 0;

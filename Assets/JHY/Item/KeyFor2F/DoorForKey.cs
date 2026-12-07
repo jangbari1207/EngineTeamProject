@@ -26,7 +26,6 @@ public class DoorForKey : MonoBehaviour, ISaveable_JCY
     {
         if (Time.timeScale == 0 || ItemUseUI.IsOpen) return;
 
-        // 보유 여부와 상관없이 선택창을 띄우고, 플레이어가 인벤토리에서 직접 열쇠를 고른다
         if (isPlayerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
             ItemUseUI.instance.Open(requiredKey, OpenDoor);
     }
@@ -36,7 +35,6 @@ public class DoorForKey : MonoBehaviour, ISaveable_JCY
         gameObject.SetActive(false);
     }
 
-    // ───────── 세이브 ─────────
     public string SaveId => saveId;
     public int RestoreOrder => SaveOrder_JCY.WorldObject;
 
@@ -50,7 +48,6 @@ public class DoorForKey : MonoBehaviour, ISaveable_JCY
         FlagSaveData_JCY data = JsonUtility.FromJson<FlagSaveData_JCY>(json);
         opened = data.done;
 
-        // 연 문은 사라진 상태로
         if (opened)
             gameObject.SetActive(false);
     }

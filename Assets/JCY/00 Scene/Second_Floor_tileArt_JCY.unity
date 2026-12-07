@@ -2940,6 +2940,7 @@ MonoBehaviour:
   font: {fileID: 0}
   position: {x: 0, y: 0}
   labelWidth: 380
+  labelOffset: {x: 0, y: 0}
   barWidth: 460
   rowHeight: 60
   rowSpacing: 16
@@ -448409,7 +448410,7 @@ Transform:
   m_GameObject: {fileID: 1293211363}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -98, y: 33.8, z: 0}
+  m_LocalPosition: {x: -100.33, y: 14.69, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -450982,6 +450983,10 @@ MonoBehaviour:
   panel: {fileID: 134257366}
   on: 0
   canvasSortingOrder: 700
+  titleButton: {fileID: 0}
+  saveButton: {fileID: 0}
+  menuScenes:
+  - Intro
 --- !u!114 &1387438210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -451002,6 +451007,10 @@ MonoBehaviour:
   sfxPoolSize: 16
   defaultBgmFade: 1
   panStrength: 0.6
+  stopBgmScenes:
+  - Intro
+  - Death
+  stopBgmSceneFade: 1
 --- !u!114 &1387438211
 MonoBehaviour:
   m_ObjectHideFlags: 0

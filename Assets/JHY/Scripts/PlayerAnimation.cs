@@ -33,7 +33,6 @@ public class PlayerAnimation : MonoBehaviour
         _spriteRenderer.flipX = dir.x < 0f;
     }
 
-    // 서 있는 채로 바라보는 방향만 바꾼다 (컷신 등)
     public void Face(Vector2 dir)
     {
         _animator.SetBool(_hashIsMove, false);

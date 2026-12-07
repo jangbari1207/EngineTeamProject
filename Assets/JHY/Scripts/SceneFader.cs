@@ -6,8 +6,8 @@ using UnityEngine.UI;
 
 public class SceneFader : MonoBehaviour
 {
-    public static float fadeOutTime = 0.8f;   
-    public static float fadeInTime = 0.8f;  
+    public static float fadeOutTime = 0.8f;  
+    public static float fadeInTime = 0.8f;   
 
     static SceneFader _instance;
     Image _image;
@@ -52,7 +52,10 @@ public class SceneFader : MonoBehaviour
     IEnumerator FadeAndLoad(int buildIndex, Action beforeLoad)
     {
         _busy = true;
-        _image.raycastTarget = true;              
+        _image.raycastTarget = true;             
+
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.StopBGM(fadeOutTime);
 
         yield return Fade(0f, 1f, fadeOutTime);
 
@@ -72,7 +75,7 @@ public class SceneFader : MonoBehaviour
         float t = 0f;
         while (t < time)
         {
-            t += Time.unscaledDeltaTime;          
+            t += Time.unscaledDeltaTime;           
             float k = Mathf.Clamp01(t / time);
             k = k * k * (3f - 2f * k);             
             _image.color = new Color(0, 0, 0, Mathf.Lerp(from, to, k));

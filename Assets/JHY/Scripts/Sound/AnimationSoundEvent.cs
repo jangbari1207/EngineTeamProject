@@ -1,19 +1,5 @@
 using UnityEngine;
 
-// 애니메이션 이벤트에서 소리를 재생하는 스크립트.
-// 사용법:
-//  1) Animator 가 붙은 오브젝트에 이 컴포넌트를 붙인다 (애니메이션 이벤트는 같은 오브젝트의 함수만 부를 수 있음)
-//  2) Animation 창에서 소리가 날 프레임에 이벤트를 추가하고 함수를 고른다
-//     - PlayHeartbeat()        : 아래 heartbeat 칸에 넣은 심장 소리
-//     - PlaySound(AudioClip)   : 이벤트의 Object 칸에 넣은 소리
-//     - PlaySoundIndex(int)    : sounds 목록의 Int 번째 소리 (0부터)
-//     - PlaySoundVolume(float) : heartbeat 를 Float 크기(0~1)로 재생 (점점 커지는 심장 소리 등)
-//     - PlayHeartbeatSpeed(float): heartbeat 를 Float 배속으로 재생 (1 = 원래, 1.5 = 1.5배 빠르게)
-//     - PlayClip(AnimationEvent): Object 칸의 소리를 Float 크기(0~1)로, Int 칸이 있으면 Int% 배속으로 재생
-//                                (Float 0 이면 크기 1, Int 0 이면 기본 배속. 예: Float 0.4, Int 150 = 40% 크기 1.5배속)
-//     - PlayBGM()              : 아래 bgm 칸의 음악을 배경음악으로 재생 (반복, 씬이 바뀌어도 이어짐)
-//     - StopBGM()              : 지금 나오는 배경음악을 서서히 끔
-// 배속은 소리 높낮이(pitch)로 바꾸기 때문에, 빠르게 할수록 소리도 조금 높아진다.
 public class AnimationSoundEvent : MonoBehaviour
 {
     [Tooltip("PlayHeartbeat / PlaySoundVolume 이 재생할 기본 소리")]
@@ -35,7 +21,7 @@ public class AnimationSoundEvent : MonoBehaviour
     {
         _source = gameObject.AddComponent<AudioSource>();
         _source.playOnAwake = false;
-        _source.spatialBlend = 0f;              // 화면 어디서든 같은 크기
+        _source.spatialBlend = 0f;
         _source.ignoreListenerPause = true;
     }
 
@@ -64,7 +50,6 @@ public class AnimationSoundEvent : MonoBehaviour
         Play(heartbeat, Mathf.Clamp01(scale));
     }
 
-    // 이벤트 칸을 한 번에 여러 개 쓰는 버전: Object = 소리, Float = 크기, Int = 배속(%)
     public void PlayClip(AnimationEvent e)
     {
         AudioClip clip = e.objectReferenceParameter as AudioClip;
@@ -99,7 +84,7 @@ public class AnimationSoundEvent : MonoBehaviour
     private void Play(AudioClip clip, float scale, float playSpeed = -1f)
     {
         if (clip == null || _source == null) return;
-        _source.pitch = playSpeed > 0f ? playSpeed : speed;   // pitch = 재생 속도
+        _source.pitch = playSpeed > 0f ? playSpeed : speed;
         float v = volume * scale;
         if (SoundManager.Instance != null) v *= SoundManager.Instance.MasterVolume * SoundManager.Instance.SFXVolume;
         _source.PlayOneShot(clip, v);

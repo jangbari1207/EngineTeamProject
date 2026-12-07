@@ -1,10 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// 플레이어 주변으로 퍼지는 감지 파동. 파동마다 자기 센서(트리거)와 링을 따로 가져서
-/// 여러 파동이 동시에 퍼져도 서로 끊기지 않는다.
-/// </summary>
 public sealed class EyeWavePulse : MonoBehaviour
 {
     private float radius = 7f;
@@ -27,8 +23,6 @@ public sealed class EyeWavePulse : MonoBehaviour
 
     private readonly List<Pulse> pulses = new List<Pulse>();
 
-    /// <param name="ringThickness">파동 선 두께 (월드 단위)</param>
-    /// <param name="ringSortingLayer">비우면 가장 위 Sorting Layer 사용</param>
     public void Configure(float maxRadius, float pulseDuration, Color ringColor,
                           float ringThickness, string ringSortingLayer, int ringSortingOrder)
     {
@@ -50,7 +44,6 @@ public sealed class EyeWavePulse : MonoBehaviour
         if (found != null) player = found.transform;
     }
 
-    // 쉬고 있는 파동을 재사용하고, 없으면 새로 만든다
     private Pulse GetFreePulse()
     {
         foreach (Pulse pulse in pulses)
@@ -96,7 +89,6 @@ public sealed class EyeWavePulse : MonoBehaviour
         var visual = new GameObject(index == 0 ? "EyeWaveVisual" : $"EyeWaveVisual_{index}");
         visual.transform.SetParent(player, false);
         var ring = visual.AddComponent<LineRenderer>();
-        // 월드 좌표로 직접 원을 그린다 → 플레이어 스케일에 상관없이 두께가 항상 thickness 그대로
         ring.useWorldSpace = true;
         ring.loop = true;
         ring.positionCount = RingPoints;
@@ -111,7 +103,6 @@ public sealed class EyeWavePulse : MonoBehaviour
         return new Pulse { sensor = sensor, ring = ring };
     }
 
-    // 두께 / Sorting Layer 적용 (플레이 중 인스펙터 값 바꾸면 Eye_JCY 가 Configure 를 다시 호출)
     private void ApplyRingStyle(LineRenderer ring)
     {
         if (ring == null) return;
@@ -121,7 +112,6 @@ public sealed class EyeWavePulse : MonoBehaviour
         ring.sortingOrder = sortingOrder;
     }
 
-    // 이름이 비었거나 없는 레이어면 가장 위(마지막) Sorting Layer
     private static int ResolveSortingLayerId(string layerName)
     {
         if (!string.IsNullOrEmpty(layerName))
@@ -189,12 +179,10 @@ public sealed class EyeWavePulse : MonoBehaviour
         }
     }
 
-    // 감지 범위(센서)와 같은 크기의 원을 월드 좌표로 그린다
     private static void UpdateRingPositions(Pulse pulse, float localRadius)
     {
         Transform center = pulse.sensor.transform;
         Vector3 scale = center.lossyScale;
-        // CircleCollider2D 는 x/y 스케일 중 큰 값으로 반지름이 커지므로 똑같이 맞춘다
         float worldRadius = localRadius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.y));
         Vector3 origin = center.position;
 

@@ -2,12 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// 퀘스트 단계가 시작될 때 보여 줄 대사 표. 단계(QuestStepData) 하나에 대사(TalkTextSO) 배열 하나.
-/// Resources/QuestTalk/QuestStartTalkData 에 두면 자동으로 찾아 쓴다.
-///  · 단계에 QuestIntroTalk_JCY 가 붙어 있으면(미술관·끊긴 복도 같은 숨김 단계) 그 컴포넌트가 이 표의 대사를 보여 준다
-///  · 아니면 QuestStartTalkPlayer_JCY 가 단계가 시작되자마자 보여 준다
-/// </summary>
 [CreateAssetMenu(fileName = "QuestStartTalkData", menuName = "Quest/Quest Start Talk Data")]
 public class QuestStartTalkSO_JCY : ScriptableObject
 {
@@ -39,7 +33,6 @@ public class QuestStartTalkSO_JCY : ScriptableObject
     private static QuestStartTalkSO_JCY _default;
     private static bool _warnedMissing;
 
-    /// <summary>Resources 에 둔 기본 데이터</summary>
     public static QuestStartTalkSO_JCY Default
     {
         get
@@ -57,7 +50,6 @@ public class QuestStartTalkSO_JCY : ScriptableObject
         }
     }
 
-    /// <summary>step 의 시작 대사 (null 칸은 뺀다). 표에 없거나 비어 있으면 false</summary>
     public bool TryGetTalks(QuestStepData step, out List<TalkTextSO> talks)
     {
         talks = null;
@@ -81,7 +73,6 @@ public class QuestStartTalkSO_JCY : ScriptableObject
         return talks != null;
     }
 
-    /// <summary>표에 step 의 시작 대사가 있으면 true</summary>
     public bool HasTalks(QuestStepData step) => TryGetTalks(step, out _);
 
 #if UNITY_EDITOR
@@ -96,7 +87,6 @@ public class QuestStartTalkSO_JCY : ScriptableObject
         }
     }
 
-    // Inspector 오른쪽 위 ⋮ 메뉴 → 2층 단계 전부 넣기
     [ContextMenu("2층 단계 전부 넣기 (없는 단계만 추가)")]
     private void AddSecondFloorSteps()
     {

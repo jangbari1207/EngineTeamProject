@@ -26,7 +26,6 @@ public class ItemGiver : MonoBehaviour , IObject_JCY , ISaveable_JCY
         ItemGiverSaveData_JCY data = JsonUtility.FromJson<ItemGiverSaveData_JCY>(json);
         quantity = data.quantity;
 
-        // 이미 다 가져간 상태면 열린 모습으로
         if (quantity <= 0 && openedSprite != null && SpriteRenderer != null)
             SpriteRenderer.sprite = openedSprite;
     }

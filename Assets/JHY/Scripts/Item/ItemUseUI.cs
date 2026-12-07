@@ -43,7 +43,6 @@ public class ItemUseUI : MonoBehaviour
         _visual = visual;
         _busy = false;
 
-        // 어떤 아이템이 필요한지는 플레이어가 직접 찾아야 하므로 아이템 이름은 보여 주지 않는다
         messageText.text = askMessage;
         SetImage(visual != null ? visual.before : null);
 
@@ -51,7 +50,6 @@ public class ItemUseUI : MonoBehaviour
         panel.SetActive(true);
     }
 
-    // 버튼: "사용한다" → 인벤토리를 열고 플레이어가 직접 아이템을 고르게 한다
     public void Use()
     {
         if (_busy) return;
@@ -62,18 +60,16 @@ public class ItemUseUI : MonoBehaviour
             return;
         }
 
-        panel.SetActive(false);   // IsOpen 은 유지해서 오브젝트가 다시 열리지 않게 한다
+        panel.SetActive(false);
         InventoryManager.instance.BeginItemRequest(_item, OnCorrectItemUsed, Close);
     }
 
-    // 버튼: "사용하지 않는다"
     public void Cancel()
     {
         if (_busy) return;
         Close();
     }
 
-    // 인벤토리에서 맞는 아이템을 골라 [사용]을 눌렀을 때
     private void OnCorrectItemUsed()
     {
         if (_visual != null && _visual.afterUse != null && displayImage != null)

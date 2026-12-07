@@ -4,25 +4,14 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Tools > JCY > 이상한 벽·5745 선반 방으로 되돌리기
-// 브랜치를 합치면서 약품 벽(PhenolphthaleinWall_JCY)과 비밀번호 글자(5745)가 옛 위치(세로로 긴 방)로 돌아갔다.
-// 열린 2층 씬에서 둘을 선반 방(Boundery_Guest (1)) 왼쪽 벽으로 다시 옮기고 퀘스트(Q2_07)에 연결한다.
-//  1) 약품 벽을 선반 방 왼쪽 벽으로 옮긴다
-//  2) 5745 글자 오브젝트를 같은 자리로 옮기고, 세로 글자 모양·조사 콜라이더를 예전 값으로 맞춘다
-//  3) 약품 벽의 Reveal Targets 를 그 글자로 맞춘다 (뿌리면 눈 변형에 글자가 보임)
-//  4) 07_StrangeWall 완료 조건을 그 벽 + "눈 변형으로 글자 확인"(Wait For Text Reveal)으로 맞춘다
-// 값은 커밋 67f0f7a (합치기 전) 의 씬에서 가져왔다. 여러 번 눌러도 안전하고 Ctrl+Z 로 되돌릴 수 있다. 저장은 Ctrl+S.
 public static class StrangeWallRestore_JCY
 {
-    // 월드 좌표 (Obj 부모 (-88.57, -30.51) + 예전 로컬 좌표)
     private static readonly Vector3 WallWorld = new Vector3(14.25f, 37.01f, 0f);
     private static readonly Vector3 TextWorld = new Vector3(25.41f, 34.66f, 0f);
 
-    // 글자(TMP) 자식: 90도 돌린 세로 글자
     private static readonly Vector2 TextAnchored = new Vector2(-8.98f, 11.83f);
     private static readonly Vector2 TextSize = new Vector2(20f, 5f);
 
-    // 글자 오브젝트의 트리거 콜라이더 (눈 변형 파동이 닿는 자리 = 세로 글자 위)
     private static readonly Vector2 TextBoxOffset = new Vector2(-11.095362f, 2.6744614f);
     private static readonly Vector2 TextBoxSize = new Vector2(0.96300507f, 1.7884979f);
 
@@ -53,12 +42,10 @@ public static class StrangeWallRestore_JCY
         Undo.SetCurrentGroupName("이상한 벽·5745 되돌리기");
         int group = Undo.GetCurrentGroup();
 
-        // 1) 약품 벽
         Undo.RecordObject(wall.transform, "이상한 벽 되돌리기");
         wall.transform.position = WallWorld;
         report.AppendLine($"· 약품 벽 '{wall.name}' → {WallWorld}");
 
-        // 2) 5745 글자
         Undo.RecordObject(text.transform, "이상한 벽 되돌리기");
         text.transform.position = TextWorld;
 
@@ -91,7 +78,6 @@ public static class StrangeWallRestore_JCY
         }
         report.AppendLine($"· 글자 '{text.name}' → {TextWorld}");
 
-        // 3) 약품 벽 → 글자 연결
         SerializedObject wallSo = new SerializedObject(wall);
         SerializedProperty targets = wallSo.FindProperty("revealTargets");
         targets.arraySize = 1;
@@ -99,7 +85,6 @@ public static class StrangeWallRestore_JCY
         wallSo.ApplyModifiedProperties();
         report.AppendLine("· 약품 벽 Reveal Targets = 5745 글자");
 
-        // 4) 퀘스트 완료 조건
         int linked = 0;
         foreach (QuestStepCompleter_JCY completer in Object.FindObjectsByType<QuestStepCompleter_JCY>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
@@ -125,7 +110,6 @@ public static class StrangeWallRestore_JCY
         EditorUtility.DisplayDialog("이상한 벽 되돌리기", report + "\n확인 후 Ctrl+S 로 저장하세요.", "확인");
     }
 
-    // 약품 벽에 연결된 글자를 먼저 쓰고, 없으면 씬에서 글자가 5745 인 것을 찾는다
     private static EyeWaveRevealable FindPasswordText(PhenolphthaleinWall_JCY wall)
     {
         SerializedProperty targets = new SerializedObject(wall).FindProperty("revealTargets");

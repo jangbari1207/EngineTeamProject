@@ -2,12 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// 설정창 사운드 슬라이더 3개 (전체 / 배경음 / 효과음). 임시 배치용.
-/// 한 줄 = 왼쪽 이름 + 오른쪽 얇은 색 막대(채워진 만큼 볼륨) + 막대 위 가운데 "100%".
-/// 설정창 패널(SettingCanvas 의 Image)에 붙여두면 게임 시작 때 자식으로 UI를 만든다.
-/// 볼륨 조절/저장은 각 슬라이더의 SoundVolumeSlider 가 SoundManager 로 처리한다.
-/// </summary>
 [RequireComponent(typeof(RectTransform))]
 public class SoundSettingsPanel_JCY : MonoBehaviour
 {
@@ -43,7 +37,6 @@ public class SoundSettingsPanel_JCY : MonoBehaviour
         Build();
     }
 
-    // 슬라이더 값이 바뀌면 "NN%" 갱신 (SoundVolumeSlider 가 알림 없이 값을 넣는 경우도 있어서 매 프레임 확인)
     private void Update()
     {
         if (sliders == null)
@@ -65,7 +58,6 @@ public class SoundSettingsPanel_JCY : MonoBehaviour
 
     private void Build()
     {
-        // 예전에 에디터에서 만들어 둔 것이 있으면 지우고 새로 만든다
         Transform old = transform.Find(ContainerName);
         if (old != null)
             Destroy(old.gameObject);
@@ -102,27 +94,22 @@ public class SoundSettingsPanel_JCY : MonoBehaviour
         RectTransform row = CreateRect($"Row_{channel}", parent);
         SetTopLeft(row, new Vector2(0f, y), new Vector2(labelWidth + barWidth, rowHeight));
 
-        // 이름
         TMP_Text labelText = CreateText("Label", row, label, useFont, TextAlignmentOptions.MidlineLeft);
         SetTopLeft(labelText.rectTransform, labelOffset, new Vector2(labelWidth, rowHeight));
 
-        // 슬라이더 오브젝트는 다 만든 뒤에 켠다 (SoundVolumeSlider 의 Awake/OnEnable 이 채널 설정 후 실행되도록)
         RectTransform sliderRect = CreateRect("Slider", row);
         sliderRect.gameObject.SetActive(false);
         SetTopLeft(sliderRect, new Vector2(labelWidth, 0f), new Vector2(barWidth, rowHeight));
 
-        // 막대 영역 전체를 눌러서 조절할 수 있게 투명 이미지로 클릭 받음
         Image hitArea = sliderRect.gameObject.AddComponent<Image>();
         hitArea.color = new Color(0f, 0f, 0f, 0f);
 
-        // 빈 막대 (아래쪽 얇은 선)
         RectTransform background = CreateRect("Background", sliderRect);
         SetBottomLine(background);
         Image backgroundImage = background.gameObject.AddComponent<Image>();
         backgroundImage.color = emptyBarColor;
         backgroundImage.raycastTarget = false;
 
-        // 채워진 막대
         RectTransform fillArea = CreateRect("Fill Area", sliderRect);
         SetBottomLine(fillArea);
         RectTransform fill = CreateRect("Fill", fillArea);
@@ -133,7 +120,6 @@ public class SoundSettingsPanel_JCY : MonoBehaviour
         fillImage.color = barColor;
         fillImage.raycastTarget = false;
 
-        // 막대 위 가운데 퍼센트
         valueText = CreateText("Value", sliderRect, "100%", useFont, TextAlignmentOptions.Center);
         RectTransform valueRect = valueText.rectTransform;
         valueRect.anchorMin = Vector2.zero;
@@ -158,7 +144,6 @@ public class SoundSettingsPanel_JCY : MonoBehaviour
         sliderRect.gameObject.SetActive(true);
     }
 
-    // 패널에 이미 있는 글자와 같은 폰트를 쓴다 (한글 폰트)
     private TMP_FontAsset FindPanelFont()
     {
         foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>(true))
@@ -192,7 +177,6 @@ public class SoundSettingsPanel_JCY : MonoBehaviour
         return (RectTransform)go.transform;
     }
 
-    // 부모 왼쪽 위 기준으로 배치
     private static void SetTopLeft(RectTransform rect, Vector2 pos, Vector2 size)
     {
         rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
@@ -201,7 +185,6 @@ public class SoundSettingsPanel_JCY : MonoBehaviour
         rect.sizeDelta = size;
     }
 
-    // 부모 아래쪽에 가로로 꽉 찬 얇은 선
     private void SetBottomLine(RectTransform rect)
     {
         rect.anchorMin = new Vector2(0f, 0f);

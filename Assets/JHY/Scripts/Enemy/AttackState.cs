@@ -17,8 +17,8 @@ public class AttackState : EnemyState
 
         _invisible.StopMove();
         _invisible.StopFootstep();
-        _invisible.SetAttackVisible(true);   // 바로 모습 드러냄
-        _invisible.TryHit();                 // 바로 타격
+        _invisible.SetAttackVisible(true);
+        _invisible.TryHit();
     }
 
     public override void UpdateState()

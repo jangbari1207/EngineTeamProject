@@ -11,11 +11,8 @@ public class OrgansSo_JCY : ScriptableObject
     {
          A a = new A();
          a.itemName = "ddd";
-        
     }
-    
-        
-    
+
     public struct  A
     {
         public string itemName;

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Hart_JCY : IOrgansEffects_JCY
 {
-    public int currentDeformation; // 0(기본) / 1 / 2(최종)
+    public int currentDeformation;
 
     public override int CurrentDegree => currentDeformation;
 
@@ -14,17 +14,14 @@ public class Hart_JCY : IOrgansEffects_JCY
 
     public override void OragonDamage()
     {
-        
     }
 
     public override void OragonHealth()
     {
-        
     }
 
     public override void Deformation(int amount)
     {
-        // 이미 최고 단계에서 또 쓰면 기력 페널티
         if (currentDeformation >= MaxDegree)
         {
             ApplyOverusePenalty();
@@ -53,7 +50,6 @@ public class Hart_JCY : IOrgansEffects_JCY
 
     protected override void RestoreDegree(int degree)
     {
-        // 불러오기는 씬을 새로 로드한 뒤라 색은 처음 상태 → 변형 결과만 다시 적용
         currentDeformation = Mathf.Clamp(degree, 0, MaxDegree);
         if (RenderCompo != null && RenderCompo.AniCompo != null)
             ApplyVisual();

@@ -77,14 +77,12 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     public bool RequiresPhenolphthalein => requiresPhenolphthalein;
 
     private bool hasBeenRevealed;
-    /// <summary>눈 변형 파동으로 한 번이라도 완전히 드러났는지 (페놀프탈레인이 필요하면 사용 뒤에만 켜짐)</summary>
     public bool HasBeenRevealed => hasBeenRevealed;
 
     [Header("자식 텍스트 (TMP)")]
     [Tooltip("비워두면 자식에서 TextMeshPro를 자동으로 찾는다")]
     [SerializeField] private TMP_Text childText;
 
-    // 숨겨진 상호작용 오브젝트: 안 보일 때는 Default, 이만큼 드러난 동안에만 Object 레이어 (상호작용 가능)
     private const float InteractableRevealAmount = 0.1f;
     private readonly List<GameObject> interactTargets = new List<GameObject>();
     private int shownLayer;
@@ -112,13 +110,11 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     private const float GamePixelsPerUnit = 64f;
     private MaterialPropertyBlock outlineBlock;
 
-    // 글자만 있는 오브젝트용: 글자 자리에 까는 흐릿한 파란 덩어리
     private static Sprite s_hazeSprite;
     private SpriteRenderer hazeLayer;
     private Vector3 hazeCenter;
     private Vector2 hazeSize;
 
-    // 일렁임이 따라 그릴 모양: 스프라이트가 있으면 그것, 없으면 글자 자리의 흐릿한 덩어리
     private Sprite IdleSourceSprite =>
         spriteRenderer.sprite != null ? spriteRenderer.sprite : (hazeLayer != null ? hazeLayer.sprite : null);
 
@@ -146,11 +142,9 @@ public sealed class EyeWaveRevealable : MonoBehaviour
                 textRestingColor.a = 0f;
         }
 
-        // 투명 상태로 돌아다니는 적은 평소 테두리(실루엣)가 보이면 안 된다
         if (GetComponentInParent<Enemy>() != null)
             showIdleOutline = false;
 
-        // 글자만 있는 오브젝트는 글자가 바닥/벽 타일에 가려지지 않게 본체와 같은 정렬 레이어 맨 위로 올린다
         if (childText != null && spriteRenderer.sprite == null)
         {
             Renderer textRenderer = childText.GetComponent<Renderer>();
@@ -175,7 +169,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         ApplyReveal(revealAmount);
     }
 
-    // PlayerInterecttion_JCY 는 Object 레이어의 콜라이더만 찾으므로, 상호작용이 달린 콜라이더만 레이어를 바꾼다
     private void CollectInteractTargets()
     {
         shownLayer = LayerMask.NameToLayer("Object");
@@ -199,7 +192,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         }
     }
 
-    // 본체 위에 파란 흑백 그림을 덮고, 뒤에는 조금씩 크게 복사한 층을 깔아 흐릿하게 번지게 한다
     private void CreateGlowLayers()
     {
         if (s_tintMaterial == null)
@@ -250,7 +242,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         }
     }
 
-    // 감지 전에도 테두리만 희미하게 일렁이도록 맨 위에 테두리 전용 층을 하나 깐다
     private void CreateOutlineLayer()
     {
         if (s_outlineMaterial == null)
@@ -265,7 +256,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         }
 
         var outlineObject = new GameObject("NightVisionIdleOutline");
-        // 글자만 있으면 흐릿한 덩어리를 따라 같이 일렁이도록 그 밑에 둔다
         Transform parent = hazeLayer != null ? hazeLayer.transform : spriteRenderer.transform;
         outlineObject.transform.SetParent(parent, false);
         outlineLayer = outlineObject.AddComponent<SpriteRenderer>();
@@ -274,7 +264,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         outlineBlock = new MaterialPropertyBlock();
     }
 
-    // 스프라이트 없이 글자만 있는 오브젝트: 글자 자리에 흐릿한 파란 덩어리를 깔아 '뭔가 있다'는 느낌만 준다
     private void CreateTextHaze()
     {
         if (s_glowMaterial == null)
@@ -288,7 +277,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
             s_glowMaterial = new Material(shader);
         }
 
-        // 글자 색이 투명이어도 글자 영역 크기는 구할 수 있다
         childText.ForceMeshUpdate();
         Bounds bounds = childText.textBounds;
         if (bounds.size.x < 0.001f || bounds.size.y < 0.001f)
@@ -310,7 +298,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         hazeLayer.enabled = false;
     }
 
-    // 가운데는 차 있고 가장자리로 갈수록 흐려지는 둥근 그림 (1유닛 크기)
     private static Sprite GetHazeSprite()
     {
         if (s_hazeSprite != null) return s_hazeSprite;
@@ -342,15 +329,12 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         return s_hazeSprite;
     }
 
-    // 두께 / 흔들림을 셰이더에 넘긴다. 매 프레임 불러서 플레이 중 Inspector 값을 바꿔도 바로 반영된다
     private void UpdateOutlineProperties(Sprite sprite)
     {
-        // 게임 픽셀(1/64 유닛) → 그림 픽셀로 바꾼다. 큰 그림을 Scale 로 줄여 써도 같은 굵기가 되도록
         Vector3 scale = outlineLayer.transform.lossyScale;
         float worldScale = Mathf.Max(0.0001f, (Mathf.Abs(scale.x) + Mathf.Abs(scale.y)) * 0.5f);
         float texelsPerGamePixel = sprite.pixelsPerUnit / GamePixelsPerUnit / worldScale;
 
-        // 여러 그림이 든 시트에서 잘라 쓴 스프라이트면 그 칸 밖은 투명으로 보게 칸 범위를 넘긴다
         Vector4 uvRect = new Vector4(0f, 0f, 1f, 1f);
         Texture2D texture = sprite.texture;
         if (texture != null && !(sprite.packed && sprite.packingMode == SpritePackingMode.Tight))
@@ -372,7 +356,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
     public void Reveal()
     {
         if (spriteRenderer == null) return;
-        // 페놀프탈레인을 가지고만 있는 게 아니라, 벽에 실제로 사용해야 보인다
         if (requiresPhenolphthalein && !phenolphthaleinApplied)
             return;
 
@@ -386,7 +369,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
             });
     }
 
-    /// <summary>벽에 페놀프탈레인을 사용함 → 이후 눈 변형 파동에 텍스트가 드러난다</summary>
     public void ApplyPhenolphthalein() => phenolphthaleinApplied = true;
 
     public void ShowInstant()
@@ -410,16 +392,12 @@ public sealed class EyeWaveRevealable : MonoBehaviour
             {
                 revealAmount = value;
                 ApplyReveal(value);
-                // 거의 다 드러난 순간 = 플레이어가 글자를 확인함 (퀘스트 완료 조건에서 쓴다)
-                // 파동을 연달아 써서 트윈이 다시 시작돼도 걸리도록 끝(OnComplete)이 아니라 값으로 본다
                 if (value >= 0.9f)
                     hasBeenRevealed = true;
             }, target, duration)
             .SetLink(gameObject);
     }
 
-    // 보이는 동안에는 매 프레임 밝기를 흔들고 번짐을 반짝이게 한다.
-    // LateUpdate: Animator 가 스프라이트를 바꾼 뒤에 번짐 층도 같은 그림으로 맞추기 위해
     private void LateUpdate()
     {
         if (spriteRenderer == null) return;
@@ -447,18 +425,15 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         UpdateInteractLayer(amount);
     }
 
-    // 감지 전 테두리: 감지될수록(amount → 1) 사라지고 본래 형광 연출로 넘어간다
     private void ApplyIdleOutline(float amount, float time)
     {
         if (outlineLayer == null && hazeLayer == null) return;
 
-        // idleBeforePhenolphthalein 를 끄면 페놀프탈레인을 벽에 사용하기 전까지 일렁임도 안 보인다
         bool allowed = idleBeforePhenolphthalein || !requiresPhenolphthalein || phenolphthaleinApplied;
         float fade = 1f - amount;
         Sprite source = IdleSourceSprite;
         bool visible = allowed && fade > 0.001f && source != null;
 
-        // 천천히 숨쉬듯 밝아졌다 어두워짐
         float pulse = 1f - idlePulseAmount * Mathf.PerlinNoise(time * 1.5f, flickerSeed + 71f);
 
         if (hazeLayer != null)
@@ -467,7 +442,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
             hazeLayer.enabled = hazeVisible;
             if (hazeVisible)
             {
-                // 크기와 위치가 물결처럼 천천히 흔들린다
                 float speed = Mathf.Max(0.05f, idleWaveSpeed) * 2f;
                 float wobbleX = Mathf.PerlinNoise(time * speed, flickerSeed + 13f) - 0.5f;
                 float wobbleY = Mathf.PerlinNoise(time * speed, flickerSeed + 29f) - 0.5f;
@@ -522,7 +496,6 @@ public sealed class EyeWaveRevealable : MonoBehaviour
         if (glowLayers == null) return;
 
         bool visible = amount > 0.001f && glowStrength > 0f && spriteRenderer.sprite != null;
-        // 숨쉬듯 천천히 + 가끔 확 반짝
         float pulse = 1f - glowPulseAmount * (0.5f + 0.5f * Mathf.Sin(time * glowPulseSpeed + flickerSeed));
         float twinkle = Mathf.InverseLerp(0.62f, 0.9f, Mathf.PerlinNoise(time * sparkleSpeed, flickerSeed + 37f));
         float glowFactor = glowStrength * amount * (pulse * brightness + twinkle * sparkleFlash);
@@ -540,14 +513,12 @@ public sealed class EyeWaveRevealable : MonoBehaviour
             if (!visible) continue;
 
             float scale = glowLayerScales[i];
-            // 피벗이 가운데가 아니어도 번짐이 그림 중심에 맞도록 위치를 보정
             layer.transform.localScale = new Vector3(scale, scale, 1f);
             layer.transform.localPosition = center * (1f - scale);
             layer.sprite = sprite;
             layer.flipX = spriteRenderer.flipX;
             layer.flipY = spriteRenderer.flipY;
             layer.sortingLayerID = spriteRenderer.sortingLayerID;
-            // 본체 뒤에 깔아서 그림 디테일은 살리고 테두리 밖으로만 빛이 번지게
             layer.sortingOrder = spriteRenderer.sortingOrder - 1;
 
             float layerAlpha = glowLayerAlphas != null && i < glowLayerAlphas.Length ? glowLayerAlphas[i] : 0.3f;

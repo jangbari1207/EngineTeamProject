@@ -30,12 +30,10 @@ public class CutRoadForLadder : MonoBehaviour, IObject_JCY, ISaveable_JCY
         ApplyPlaced();
         InventoryManager.instance.UseItem(requiredKey);
 
-        // 직접 설치할 때만 소리 (불러오기 복원은 ApplyPlaced만 거치므로 소리 안 남)
         if (SoundManager.Instance != null)
             SoundManager.Instance.PlaySFX(SoundId.LadderPlace);
     }
 
-    // 사다리를 이 자리에 설치한 상태로 만든다 (아이템 소모는 하지 않음 → 불러오기에서도 사용)
     private void ApplyPlaced()
     {
         placed = true;
@@ -60,9 +58,7 @@ public class CutRoadForLadder : MonoBehaviour, IObject_JCY, ISaveable_JCY
         gameObject.SetActive(false);
     }
 
-    // ───────── 세이브 ─────────
     public string SaveId => saveId;
-    // 사다리를 주웠으면 Item 복원이 사다리를 숨기므로, 그 뒤에 다시 설치 상태로 덮어쓴다
     public int RestoreOrder => SaveOrder_JCY.AfterWorldObject;
 
     public string CaptureState()

@@ -11,7 +11,7 @@ public class TextTypewriter : MonoSingleton<TextTypewriter>
         float secondsPerCharacter = 0.06f,
         Func<float> speedMultiplier = null,
         Func<bool> skipTyping = null,
-        Func<float> deltaTime = null)   // 비우면 Time.deltaTime. 대사창은 timeScale 0 에서도 진행되게 따로 넘긴다
+        Func<float> deltaTime = null)
     {
         if (target == null)
             yield break;

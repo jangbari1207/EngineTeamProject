@@ -21,7 +21,6 @@ public abstract class EnemyState
 
     public virtual void UpdateState()
     {
-
     }
     public virtual void Exit()
     {

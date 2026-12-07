@@ -6,12 +6,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
-// Tools > JCY > 2층 맵 빈 칸 KHM 에서 채우기
-// 지금 열린 씬(Second_Floor_tileArt_JCY)의 타일맵 중 "비어 있는 칸만" KHM 의 Second_Floor_tileArt 타일로 채운다.
-//  - 이미 타일이 있는 칸은 절대 덮어쓰지 않고, 지우지도 않는다 (JCY 에서 고친 벽·통로는 그대로)
-//  - 기본으로 바닥(Back)과 장식(ObjTile)만 채운다. 벽(Wall, WallTile (1))은 JCY 에서 뚫어 둔 통로를 막을 수 있어 뺀다
-// 원본 씬은 잠깐 추가로 열었다가 저장하지 않고 닫는다. 대상 씬은 저장하지 않으니 확인 후 Ctrl+S.
-// Ctrl+Z 로 한 번에 되돌릴 수 있다.
 public static class TilemapFillEmptyFromScene_JCY
 {
     private const string SourcePath = "Assets/KHM/Scene/Second_Floor_tileArt.unity";
@@ -85,7 +79,6 @@ public static class TilemapFillEmptyFromScene_JCY
         }
     }
 
-    // 원본에는 타일이 있고 대상은 비어 있는 칸
     private static List<Vector3Int> EmptyCellsToFill(Tilemap src, Tilemap dst)
     {
         var cells = new List<Vector3Int>();

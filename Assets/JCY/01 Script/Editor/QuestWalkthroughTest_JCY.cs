@@ -5,18 +5,10 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 
-// 2층 퀘스트 자동 점검 (임시 테스트 도구 — 다 쓰면 지워도 된다)
-//
-// Tools > JCY > 2층 퀘스트 점검 (정적)      : 플레이 안 해도 된다. 열린 씬의 단계마다 "누가 완료시키는지", 빈 참조가 없는지 검사한다.
-// Tools > JCY > 2층 퀘스트 자동 진행 (플레이): 플레이 중에 누르면 0단계부터 마지막까지 각 단계의 완료 조건을 대신 채워 넘기고,
-//                                            단계마다 걸린 시간과 막힌 단계를 Console 에 요약한다. 실제 퍼즐 조작은 하지 않는다.
-//                                            (아이템 획득 / 문 잠금 해제 / 구역 진입 / 끊긴 길 비활성화를 흉내 낸다)
 public static class QuestWalkthroughTest_JCY
 {
     private const float StepTimeout = 12f;
     private const BindingFlags Any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
-
-    // ───────── 정적 점검 ─────────
 
     [MenuItem("Tools/JCY/2층 퀘스트 점검 (정적)")]
     private static void StaticCheck()
@@ -71,7 +63,6 @@ public static class QuestWalkthroughTest_JCY
                 if (!targetIds.Contains(id)) { sb.AppendLine($"   ✗ turnOff id '{id}' 인 QuestTarget 이 씬에 없음"); problems++; }
         }
 
-        // 어느 단계 목록에도 없는 단계를 가리키는 오브젝트
         foreach (QuestStepCompleter_JCY c in completers)
         {
             QuestStepData s = GetField<QuestStepData>(c, "step");
@@ -110,8 +101,6 @@ public static class QuestWalkthroughTest_JCY
             default: return "";
         }
     }
-
-    // ───────── 플레이 중 자동 진행 ─────────
 
     private static bool _running;
     private static int _lastStep;
@@ -188,7 +177,6 @@ public static class QuestWalkthroughTest_JCY
         QuestStepData step = qm.steps[qm.currentStep];
         if (step == null) { Stuck.Add($"[{qm.currentStep}] 에셋 비어 있음"); Stop("빈 단계"); return; }
 
-        // 마지막 단계(3층 사다리)는 씬 전환이라 자동으로 하지 않는다
         if (step.name.Contains("Ladder3F"))
         {
             Log.AppendLine($"  ▶ [{qm.currentStep}] {step.name} 도달 (여기서 멈춤: 사다리 상호작용은 직접 확인)");
@@ -205,10 +193,8 @@ public static class QuestWalkthroughTest_JCY
             return;
         }
 
-        // 투명 적에게 맞아 사망 장면으로 넘어가지 않게 기력을 계속 채운다 (이 도구가 도는 동안만)
         IOrgansEffects_JCY.ResetSharedStamina();
 
-        // 1초마다 조건을 대신 채워 준다. 독백이 도는 동안은 기다린다 (독백이 단계를 완료시킨다)
         if (now - _lastAction < 1.0) return;
         _lastAction = now;
 
@@ -218,14 +204,12 @@ public static class QuestWalkthroughTest_JCY
 
     private static void Satisfy(QuestStepData step)
     {
-        // 아이템 단계
         if (step.requiredItem != null && InventoryManager.instance != null && !InventoryManager.instance.HasItem(step.requiredItem))
         {
             InventoryManager.instance.AddItem(step.requiredItem, 1);
             return;
         }
 
-        // 판자 + 사다리 + 성냥을 모두 가져야 끝나는 단계
         PlayerInterecttion_JCY gather = FindGatherOwner(step);
         if (gather != null && InventoryManager.instance != null)
         {
@@ -258,7 +242,6 @@ public static class QuestWalkthroughTest_JCY
                     if (item != null && InventoryManager.instance != null) InventoryManager.instance.AddItem(item, 1);
                     break;
                 case "WallApplied":
-                    // 용액을 뿌린 것으로 흉내 낸다 (글자 확인은 Reveal 대상이 없으면 통과). 실제 용액 조작 / 눈 변형 확인은 따로 직접 확인해야 한다
                     PhenolphthaleinWall_JCY wallObj = GetField<PhenolphthaleinWall_JCY>(c, "wall");
                     if (wallObj != null) SetBool(wallObj, "applied", true);
                     SetBool(c, "waitForTextReveal", false);
@@ -266,13 +249,11 @@ public static class QuestWalkthroughTest_JCY
             }
         }
 
-        // 구역에 들어가야 시작되는 독백
         foreach (QuestIntroTalk_JCY intro in UnityEngine.Object.FindObjectsByType<QuestIntroTalk_JCY>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             if (intro.IntroStep == step && intro.TryGetComponent(out Collider2D col) && col.isTrigger)
                 MovePlayerTo(col.bounds.center);
     }
 
-    // 이 단계를 아이템 모으기로 완료시키는 PlayerInterecttion_JCY (없으면 null)
     private static PlayerInterecttion_JCY FindGatherOwner(QuestStepData step)
     {
         PlayerInterecttion_JCY player = UnityEngine.Object.FindFirstObjectByType<PlayerInterecttion_JCY>(FindObjectsInactive.Include);
@@ -295,8 +276,6 @@ public static class QuestWalkthroughTest_JCY
         if (player.TryGetComponent(out Rigidbody2D rb)) rb.position = pos;
         player.transform.position = pos;
     }
-
-    // ───────── 반사 도우미 ─────────
 
     private static T GetField<T>(object obj, string name)
     {

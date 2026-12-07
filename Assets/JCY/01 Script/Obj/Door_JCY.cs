@@ -75,22 +75,18 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
     [Tooltip("열쇠 아이템으로 잠금을 풀 때. 끝난 뒤에 문 열리는 소리가 이어서 난다")]
     [SerializeField] private SoundId _unlockSound = SoundId.DoorUnlock;
 
-    // 잠금 해제 소리가 끝나는 시각(unscaled). 그 전에 문이 열리면 열리는 소리를 이 시각까지 미룬다
     private float _openSoundDelayUntil;
 
     public static float _time;
 
-    // 문을 지난 뒤 다음 문을 쓸 수 있을 때까지 (초)
-    private const float ChaseDoorCooldown = 3f;   // 추격 중
-    private const float NormalDoorCooldown = 0.5f; // 평소
-    // 3층 씬(이름에 이 글자가 들어간 씬)에서는 추격 중 쿨타임을 이 값으로 나눈다
+    private const float ChaseDoorCooldown = 3f;
+    private const float NormalDoorCooldown = 0.5f;
     private const string ThirdFloorSceneKeyword = "Third_Floor";
     private const float ThirdFloorChaseCooldownDivisor = 3f;
 
     private bool hasPlayedUseDialogue;
     private bool isPlayingUnlockDialogue;
 
-    /// <summary>문에 정한 비밀번호 (비어 있으면 비밀번호 UI의 기본값 사용)</summary>
     public string Password => _password != null ? _password.Trim() : string.Empty;
 
     public void SetLocked(bool locked)
@@ -98,7 +94,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         _isKey = locked;
     }
 
-    /// <summary>아직 잠겨 있는지 (잠금 / 열쇠 아이템 / 비밀번호 중 하나라도 남았으면 true)</summary>
     public bool IsLocked =>
         _isKey ||
         (_keyItem != null && !_keyUnlocked) ||
@@ -149,12 +144,10 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
             {
                 PlayLockedSound();
 
-                // 손잡이 퍼즐은 잠금을 푸는 수단이라 그대로 열고, 그 외엔 설명을 우선 띄운다
                 if (_knob != null)
                     _knob.Open();
                 else if (TryShowLockedDescription())
                 {
-                    // 설명 출력으로 끝
                 }
                 else if (lockedTalkText != null && TalkManager.Instance != null)
                     TalkManager.Instance.ShowTalk(lockedTalkText);
@@ -169,11 +162,9 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
 
         PlayOpenSound();
 
-        // 일방통행 출발 문으로 지나갔으면 이제 반대쪽 문에서도 올 수 있다
         if (_oneWayStart)
             _oneWayPassed = true;
 
-        // 안쪽에서 열었으면 반대쪽 문도 열어 둔다
         if (_unlockEndDoorOnUse && _endDoor != null)
             _endDoor.UnlockFromOtherSide();
 
@@ -185,19 +176,17 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         if (two_Way)
         {
             Transform doorTfm = gameObject.transform;
-            Transform pivot = doorTfm.parent != null ? doorTfm.parent : doorTfm;   // 부모가 없으면 문 자신을 기준으로
+            Transform pivot = doorTfm.parent != null ? doorTfm.parent : doorTfm;
             Vector3 doorPos = pivot.position;
             Vector3 playerPos = player.transform.position;
 
             if (x)
             {
-                // 좌우: 플레이어가 기준의 오른쪽이면 왼쪽으로, 왼쪽이면 오른쪽으로
                 float side = playerPos.x > doorPos.x ? -1f : 1f;
                 player.transform.position = new Vector3(doorPos.x + side * _offset, doorPos.y, playerPos.z);
             }
             else
             {
-                // 상하: 플레이어가 기준의 위쪽이면 아래로, 아래쪽이면 위로
                 float side = playerPos.y > doorPos.y ? -1f : 1f;
                 player.transform.position = new Vector3(doorPos.x, doorPos.y + side * _offset, playerPos.z);
                 
@@ -226,10 +215,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
             ButlerTrailFollow_JCY.FindActive()?.WarpTo(exitTransform.position);
         }
 
-        
-       
-      
-
         if (questStepOnUse != null && QuestManager.instance != null)
             QuestManager.instance.ReportSignal(questStepOnUse);
         TryShowUseDialogue();
@@ -247,7 +232,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         }
     }
 
-    // 추격 중 문 쿨타임. 3층이면 3초 / 3 = 1초
     private float GetChaseDoorCooldown()
     {
         string sceneName = gameObject.scene.name;
@@ -262,7 +246,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         Interaction(player, fadePanelJcy);
     }
 
-    // 인벤토리에 열쇠가 있으면 1개 소모하고 잠금 해제. 없으면 false.
     private bool TryUnlockWithKeyItem()
     {
         InventoryManager inventory = InventoryManager.instance;
@@ -290,7 +273,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         UnlockByKey();
         PlayUnlockSound();
 
-        // 연결된 도착 문이 같은 열쇠를 쓰면 함께 열어서 열쇠가 두 번 소모되지 않게 한다
         if (_endDoor != null && _endDoor._keyItem == _keyItem)
             _endDoor.UnlockByKey();
 
@@ -303,7 +285,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         _isKey = false;
     }
 
-    /// <summary>반대쪽(연결된 문)에서 열었을 때 잠금·열쇠·비밀번호를 모두 푼다. 퀘스트 임시 잠금은 그대로 둔다</summary>
     public void UnlockFromOtherSide()
     {
         _isKey = false;
@@ -329,14 +310,11 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         talkManager.ShowTalk(talkTextOnUse);
     }
 
-    /// <summary>지금 퀘스트 때문에 임시로 잠겨 있는지 (이 문 또는 연결된 도착 문의 목록 기준)</summary>
     public bool IsTempLocked =>
         OwnTempLocked || (_endDoor != null && _endDoor.OwnTempLocked);
 
-    // 이 문 자신의 목록만 본 임시 잠금
     private bool OwnTempLocked => IsCurrentQuestIn(tempLockQuests) || IsNotDoneYet(lockUntilDoneQuests);
 
-    // 목록 중 하나라도 아직 끝나지 않았으면 true (퀘스트가 단계 목록에 없으면 무시)
     private static bool IsNotDoneYet(QuestStepData[] quests)
     {
         if (quests == null || quests.Length == 0)
@@ -378,7 +356,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         return false;
     }
 
-    // 임시 잠금 퀘스트 중이면 잠긴 문처럼 소리와 대사만 내고 열지 않는다
     private bool TryTempLockForCurrentQuest()
     {
         if (!IsTempLocked)
@@ -400,7 +377,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         return true;
     }
 
-    // 연결된 문이 일방통행 출발 문인데 아직 그쪽으로 지나가지 않았으면 막는다
     private bool TryBlockOneWay()
     {
         if (_endDoor == null || !_endDoor._oneWayStart || _endDoor._oneWayPassed)
@@ -463,7 +439,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
             TalkManager.Instance.ShowObjectInfo(objectInfo.objectName, objectInfo.description);
     }
 
-    // 잠긴 문을 상호작용했을 때 독백(ItemTalk_JCY)이나 설명(objectInfo)이 있으면 잠김 대사 대신 그것을 띄운다
     private bool TryShowLockedDescription()
     {
         if (TryGetComponent(out ItemTalk_JCY itemTalk) && itemTalk.TryShow())
@@ -476,7 +451,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         return true;
     }
 
-    // ───────── 사운드 ─────────
     private void PlayOpenSound()
     {
         float wait = _openSoundDelayUntil - Time.unscaledTime;
@@ -511,7 +485,6 @@ public class Door_JCY : MonoBehaviour , IObject_JCY , IObjectDescription_JCY , I
         return null;
     }
 
-    // ───────── 세이브 ─────────
     public string SaveId => saveId;
     public int RestoreOrder => SaveOrder_JCY.WorldObject;
 

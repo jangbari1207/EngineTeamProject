@@ -24,7 +24,6 @@ public abstract class IOrgansEffects_JCY : MonoBehaviour, ISaveable_JCY
     [Tooltip("변형 최고 단계에서 능력을 또 쓰면 깎이는 공용 기력")]
     [SerializeField, Min(0f)] private float overusePenalty = 10f;
 
-    // 변형 단계 : 0(기본) / 1 / 2(최종)
     public const int MaxDegree = 2;
 
     public float Stamina => s_stamina;
@@ -133,8 +132,6 @@ public abstract class IOrgansEffects_JCY : MonoBehaviour, ISaveable_JCY
     public abstract void OragonDamage();
     public abstract void OragonHealth();
 
-    // ───────── 세이브 (변형 단계 + 기력) ─────────
-    // 장기는 종류마다 하나씩이라 ID 를 타입 이름으로 고정 (예: Organ_Eye_JCY)
     public string SaveId => "Organ_" + GetType().Name;
     public int RestoreOrder => SaveOrder_JCY.WorldObject;
 
@@ -150,14 +147,10 @@ public abstract class IOrgansEffects_JCY : MonoBehaviour, ISaveable_JCY
     public void RestoreState(string json)
     {
         OrganSaveData_JCY data = JsonUtility.FromJson<OrganSaveData_JCY>(json);
-        // 기력은 모든 장기가 공유하는 static 값 → 장기마다 같은 값이 저장/복원됨
         s_stamina = Mathf.Clamp(data.stamina, 0f, SharedMaxStamina);
-        s_exhausted = false; // 기력 0 이면 다음 TickSharedStamina 에서 다시 판정
+        s_exhausted = false;
         RestoreDegree(Mathf.Max(0, data.degree));
     }
 
-    /// <summary>
-    /// 불러오기: 변형 단계를 바로 적용 (효과음 / 화면 번쩍임 같은 '변형되는 순간' 연출은 하지 않고 결과 상태만)
-    /// </summary>
     protected abstract void RestoreDegree(int degree);
 }

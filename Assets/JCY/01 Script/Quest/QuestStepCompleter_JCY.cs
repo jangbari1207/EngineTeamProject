@@ -1,10 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// 단계가 진행 중일 때 조건을 매 프레임 확인해서 만족하면 그 단계를 완료한다.
-/// 조건을 미리 만족해 둔 상태(예: 사다리를 먼저 놓음)여도 단계가 오는 순간 바로 완료되므로 진행이 막히지 않는다.
-/// 아이템 획득만으로 끝나는 단계는 QuestStepData 의 requiredItem 을 쓰면 되고, 이 컴포넌트는 필요 없다.
-/// </summary>
 public class QuestStepCompleter_JCY : MonoBehaviour
 {
     public enum Condition
@@ -81,7 +76,6 @@ public class QuestStepCompleter_JCY : MonoBehaviour
             playerInRange = false;
     }
 
-    /// <summary>UnityEvent 등에서 직접 완료시킬 때</summary>
     public void Complete()
     {
         QuestStepUtil_JCY.Complete(step);

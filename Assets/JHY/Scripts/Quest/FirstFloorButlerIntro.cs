@@ -44,7 +44,6 @@ public class FirstFloorButlerIntro : MonoBehaviour
         foreach (Collider2D butlerCollider in butler.GetComponentsInChildren<Collider2D>())
             butlerCollider.enabled = false;
 
-        // 대사가 끝날 때까지 출구 잠금은 유지한다.
         Transform butlerTransform = butler.transform;
         while (Vector2.Distance(butlerTransform.position, butlerDestination) > 0.05f)
         {

@@ -12,7 +12,6 @@ public class TalkTextSO : ScriptableObject
     [Tooltip("한 SO 안에서 다음 줄로 넘어가기까지 기다리는 시간(초). Space 로 바로 넘길 수 있다")]
     [Min(0f)] public float delayBetweenLines = 1.5f;
 
-    // 예전 한 줄짜리 데이터. 에디터에서 열면 dialogueLines 로 옮겨진다
     [SerializeField, HideInInspector] private string dialogueText;
 
     [Header("대사 직전 효과음 (선택)")]
@@ -21,7 +20,6 @@ public class TalkTextSO : ScriptableObject
     [Tooltip("소리를 내고 대사가 뜨기까지 기다리는 시간(초)")]
     [Min(0f)] public float delayAfterSound = 0f;
 
-    /// <summary>실제로 보여줄 줄들 (빈 줄 제외). 옮기기 전 예전 데이터면 그 한 줄</summary>
     public IReadOnlyList<string> Lines
     {
         get

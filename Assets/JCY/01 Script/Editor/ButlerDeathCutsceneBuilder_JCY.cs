@@ -11,24 +11,9 @@ using UnityEngine.Timeline;
 using Object = UnityEngine.Object;
 using TangentMode = UnityEditor.AnimationUtility.TangentMode;
 
-// Tools > JCY > 집사 사망 컷신 만들기
-// 1) 애니메이션 클립 7개를 만든다 (이미 있는 클립은 건드리지 않음 → 직접 고친 내용 보존)
-// 2) 타임라인 에셋을 만들고 클립을 순서대로 배치한다
-// 3) 열린 씬에 컷신 오브젝트(PlayableDirector, 컷신용 집사)를 만들고 트랙을 연결한다
-//
-// 컷신 순서
-//  2. 양초가 닳아 빛이 줄어든다 (반경 10 → 3)        BD_01_CandleDim
-//     줄어든 빛이 계속 흔들림                         BD_02_CandleLow (반복)
-//  3. 몸을 꺾는 소리                                  효과음 트랙 (비어 있음)
-//  4. 집사가 위에서 불규칙하게 걸어 내려옴             BD_05_ButlerWalk
-//  5. 대화                                           대사 마커 (타임라인 멈춤)
-//  6. 촛불이 순간 매우 어두워짐 (반경 1)               BD_03_CandleBlackout + BD_06_ButlerTwitch
-//  7. 변형되는 소리                                   효과음 트랙 (비어 있음)
-//  8. 촛불이 다시 밝아지고 집사는 변형체               BD_04_CandleRelight + BD_07_ButlerDeformed
 public static class ButlerDeathCutsceneBuilder_JCY
 {
     private const string TimelineFolder = "Assets/JCY/07TimeLine/1F Anim";
-    // 클립은 타임라인과 같은 폴더에 둔다 (BD_01 ~ BD_07)
     private const string ClipFolder = TimelineFolder;
     private const string TimelinePath = TimelineFolder + "/ButlerDeathCutscene.playable";
     private const string ButlerPrefabPath = "Assets/JCY/05 Prefab/Butler_JCY.prefab";
@@ -38,20 +23,16 @@ public static class ButlerDeathCutsceneBuilder_JCY
     private const string ButlerObjectName = "CutsceneButler";
     private const string TimelineParentName = "TimeLine";
 
-    // 컷신용 집사 안의 경로 (클립이 이 경로로 움직인다)
     private const string BodyPath = "Body";
     private const string NormalPath = "Body/Normal";
     private const string DeformedPath = "Body/Deformed";
 
-    // 빛 반경 (타일 = 1 유닛)
     private const float FullRadius = 10f;
     private const float LowRadius = 3f;
     private const float DarkRadius = 1f;
 
-    // 집사가 걸어 내려오는 거리 (도착점 = 기존 집사 생성 위치)
     private const float WalkDistance = 6f;
 
-    // 타임라인 배치 (초)
     private const double DimStart = 0.0, DimEnd = 2.5;
     private const double WalkStart = 3.5;
     private const double TalkTime = 7.8;
@@ -90,7 +71,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
 
         PlaceClips(timeline, candleTrack, butlerTrack, clips, lastWords);
 
-        // ── 씬 세팅 ──
         GameObject directorObject = FindOrCreateDirectorObject(scene);
         PlayableDirector director = GetOrAdd<PlayableDirector>(directorObject);
         ButlerDeathCutscene_JCY cutscene = GetOrAdd<ButlerDeathCutscene_JCY>(directorObject);
@@ -140,8 +120,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
         Debug.Log($"집사 사망 컷신 세팅 완료: {TimelinePath} (씬 저장은 직접 해주세요)", directorObject);
     }
 
-    // 집사 클립(BD_05~07)은 월드 좌표를 그대로 쓰므로, 선택한 오브젝트를 집사 트랙에 연결하고
-    // 트랙·클립의 위치 보정을 꺼서 클립에 적힌 좌표로 움직이게 한다.
     [MenuItem("Tools/JCY/집사 사망 컷신 - 선택한 오브젝트를 집사로 연결")]
     private static void BindSelectedAsButler()
     {
@@ -201,13 +179,10 @@ public static class ButlerDeathCutsceneBuilder_JCY
         Debug.Log($"'{target.name}' 을 집사 트랙에 연결했습니다. 클립에 적힌 월드 좌표대로 움직입니다.", target);
     }
 
-    // ───────────────────────── 애니메이션 클립 ─────────────────────────
-
     private static Dictionary<string, AnimationClip> BuildClips()
     {
         var clips = new Dictionary<string, AnimationClip>();
 
-        // 2. 양초가 닳아 빛이 줄어든다: 깜빡이며 10 → 3
         clips["dim"] = GetOrCreateClip("BD_01_CandleDim", false, clip =>
         {
             SetLight(clip,
@@ -218,7 +193,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
                     0f, 1f, 0.3f, 0.85f, 0.45f, 0.95f, 1.05f, 0.9f, 1.75f, 0.85f, 2.5f, 0.8f));
         });
 
-        // 줄어든 빛이 촛불처럼 흔들림 (반복 재생)
         clips["low"] = GetOrCreateClip("BD_02_CandleLow", true, clip =>
         {
             SetLight(clip,
@@ -228,7 +202,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
                     0f, 0.8f, 0.5f, 0.75f, 1.1f, 0.82f, 1.6f, 0.77f, 2f, 0.8f));
         });
 
-        // 6. 촛불이 순간 매우 어두워짐: 0.08초 만에 3 → 1, 그대로 버팀
         clips["blackout"] = GetOrCreateClip("BD_03_CandleBlackout", false, clip =>
         {
             SetLight(clip,
@@ -238,7 +211,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
                     0f, 0.8f, 0.08f, 0.5f, 1.5f, 0.5f));
         });
 
-        // 8. 촛불이 다시 밝아짐: 한 번 머뭇거린 뒤 1 → 3
         clips["relight"] = GetOrCreateClip("BD_04_CandleRelight", false, clip =>
         {
             SetLight(clip,
@@ -248,7 +220,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
                     0f, 0.5f, 0.6f, 0.9f, 1f, 0.8f));
         });
 
-        // 4. 집사가 위에서 불규칙한 속도로 걸어 내려옴 (걷다 멈칫, 휘청이며 쏠림)
         clips["walk"] = GetOrCreateClip("BD_05_ButlerWalk", false, clip =>
         {
             SetBody(clip,
@@ -260,7 +231,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
             SetForms(clip, 4f, normalActive: true);
         });
 
-        // 6~7. 어둠 속에서 몸이 비틀리고 경련함
         clips["twitch"] = GetOrCreateClip("BD_06_ButlerTwitch", false, clip =>
         {
             HoldBody(clip, 1.5f);
@@ -286,7 +256,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
                 return keys.ToArray();
             }
 
-            // 뒤로 갈수록 심해지도록 세기를 시간에 비례
             int index = 0;
             float Strength() => Mathf.Lerp(0.4f, 1f, (float)index++ / times.Count);
 
@@ -304,7 +273,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
                 Curve(TangentMode.Linear, scaleX), Curve(TangentMode.Linear, scaleY), Constant(1.5f, 1f));
         });
 
-        // 8. 완전한 변형체: 튀어나오듯 커졌다가 자리 잡고 천천히 숨 쉼
         clips["deformed"] = GetOrCreateClip("BD_07_ButlerDeformed", false, clip =>
         {
             HoldBody(clip, 2f);
@@ -335,7 +303,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
         return clip;
     }
 
-    // 빛 오브젝트 자신(경로 "")의 Light2D 반경·세기
     private static void SetLight(AnimationClip clip, AnimationCurve radius, AnimationCurve intensity)
     {
         SetCurve(clip, "", typeof(Light2D), "m_PointLightOuterRadius", radius);
@@ -348,13 +315,11 @@ public static class ButlerDeathCutsceneBuilder_JCY
         SetVector(clip, BodyPath, "m_LocalPosition", x, y, Constant(length, 0f));
     }
 
-    // 걷기가 끝난 자리(도착점)에 몸을 고정
     private static void HoldBody(AnimationClip clip, float length)
     {
         SetBody(clip, Constant(length, 0f), Constant(length, -WalkDistance));
     }
 
-    // 원래 모습 / 변형체 중 하나만 보이게
     private static void SetForms(AnimationClip clip, float length, bool normalActive)
     {
         SetCurve(clip, NormalPath, typeof(GameObject), "m_IsActive", Constant(length, normalActive ? 1f : 0f));
@@ -374,7 +339,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
         AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(path, type, property), curve);
     }
 
-    // 시간, 값, 시간, 값 ... 순서로 받는다
     private static AnimationCurve Curve(TangentMode mode, params float[] timeValues)
     {
         var curve = new AnimationCurve();
@@ -393,8 +357,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
     {
         return Curve(TangentMode.Constant, 0f, value, length, value);
     }
-
-    // ───────────────────────── 타임라인 ─────────────────────────
 
     private static TimelineAsset CreateTimeline(out AnimationTrack candleTrack, out AnimationTrack butlerTrack, out AudioTrack sfxTrack)
     {
@@ -435,7 +397,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
         EditorUtility.SetDirty(timeline);
     }
 
-    // 클립 길이보다 길게 놓으면 마지막 모습을 유지한다 (반복 클립은 반복)
     private static void AddClip(AnimationTrack track, AnimationClip clip, double start, double duration, string label)
     {
         TimelineClip timelineClip = track.CreateClip(clip);
@@ -443,8 +404,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
         timelineClip.duration = duration;
         timelineClip.displayName = label;
     }
-
-    // ───────────────────────── 씬 오브젝트 ─────────────────────────
 
     private static GameObject FindOrCreateDirectorObject(Scene scene)
     {
@@ -462,8 +421,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
         return directorObject;
     }
 
-    // 컷신용 집사: CutsceneButler(Animator) / Body(걷기) / Normal·Deformed(모습 전환) / Sprite
-    // 이미 있으면 위치 등 직접 고친 내용을 지키기 위해 그대로 쓴다
     private static GameObject FindOrCreateCutsceneButler(Transform parent, Vector3 arrivePosition)
     {
         Transform existing = parent.Find(ButlerObjectName);
@@ -479,7 +436,6 @@ public static class ButlerDeathCutsceneBuilder_JCY
         body.transform.SetParent(root.transform, false);
 
         CreateForm(body.transform, "Normal", ButlerPrefabPath, Color.white);
-        // 변형체 스프라이트를 못 찾으면 집사 스프라이트를 붉게 칠해서 임시로 씀
         if (!CreateForm(body.transform, "Deformed", MonsterPrefabPath, Color.white))
             CreateForm(body.transform, "Deformed", ButlerPrefabPath, new Color(0.6f, 0.1f, 0.1f));
 
@@ -502,7 +458,7 @@ public static class ButlerDeathCutsceneBuilder_JCY
 
         var form = new GameObject(name);
         form.transform.SetParent(body, false);
-        form.SetActive(false); // 타임라인 클립이 켜기 전까지는 안 보임
+        form.SetActive(false);
 
         var spriteObject = new GameObject("Sprite");
         spriteObject.transform.SetParent(form.transform, false);

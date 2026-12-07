@@ -54,7 +54,7 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
         }
 
         if (ViewObject.IsOpen || DoorKnob.IsOpen || ItemUseUI.IsOpen || Ample.IsOpen) return;
-        if (LetterUI_JCY.BlocksInput) return;   // 편지를 읽는 중에는 Tab 이 편지 닫기로 쓰인다
+        if (LetterUI_JCY.BlocksInput) return;
         if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
             menuActivated = !menuActivated;
@@ -160,7 +160,6 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
         useButton.gameObject.SetActive(false);
     }
 
-
     public int AddItem(ItemSO itemData, int quantity)
     {
         if (itemData == null || quantity <= 0 || itemSlot == null)
@@ -168,7 +167,6 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
 
         quantity = FillSlots(itemData, quantity);
 
-        // 들어온 아이템이 편지면 그 슬롯 버튼에 "편지 열기" 이벤트를 넣는다
         if (itemData is LetterItemSO_JCY)
             LetterSlotButton_JCY.SyncAll(itemSlot);
 
@@ -226,7 +224,6 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
         for (int i = 0; i < itemSlot.Length; i++)
             if (itemSlot[i] != null) itemSlot[i].RefreshVisual();
 
-        // 인벤토리를 열 때·불러오기 후 : 편지 슬롯에는 이벤트를 넣고, 편지가 빠진 슬롯은 이벤트를 뺀다
         LetterSlotButton_JCY.SyncAll(itemSlot);
     }
 
@@ -241,7 +238,6 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
         }
     }
 
-    // ───────── 세이브 ─────────
     public string SaveId => "Inventory";
     public int RestoreOrder => SaveOrder_JCY.Inventory;
 
@@ -253,7 +249,6 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
             droppedItems = new List<DroppedItemSaveData_JCY>()
         };
 
-        // 슬롯 아이템
         if (itemSlot != null)
         {
             for (int i = 0; i < itemSlot.Length; i++)
@@ -270,7 +265,6 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
             }
         }
 
-        // 인벤토리에서 버려서 바닥에 있는 아이템
         Item[] worldItems = FindObjectsByType<Item>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
         foreach (Item item in worldItems)
         {
@@ -305,7 +299,6 @@ public class InventoryManager : MonoBehaviour, ISaveable_JCY
                 if (item == null || stack.count <= 0) continue;
 
                 int left = stack.count;
-                // 저장했던 슬롯 자리에 그대로 넣고, 슬롯 수가 바뀌었으면 빈 칸에 채운다
                 if (itemSlot != null && stack.slotIndex >= 0 && stack.slotIndex < itemSlot.Length &&
                     itemSlot[stack.slotIndex] != null && itemSlot[stack.slotIndex].quantity == 0)
                     left = itemSlot[stack.slotIndex].AddItem(item, left);

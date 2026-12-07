@@ -5,15 +5,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Tools > JCY > 2층 격리 복도 연결
-// 열린 2층 씬(Second_Floor_tileArt_JCY)에 "미술관 → 격리 복도" 구간을 연결한다. 여러 번 눌러도 안전하다.
-//  1) QuestManager 단계: Q2_03_BridgeIntro(끊긴 복도 도착) 뒤에 Q2_04_CrossBridge(사다리로 건너기)를 끼워 넣는다
-//  2) 판자 + 사다리 + 성냥을 모두 챙기면 Q2_02_ArtStorage 가 끝나도록 PlayerInterecttion 에 성냥을 연결한다
-//  3) Q2_02_ArtStorage 동안 미술관 문(Art_Door*)은 임시 잠금 → "아직 더 챙길 게 남아있는 것 같아." 독백
-//  4) 격리 복도 끊긴 길 근처에 도착하면 독백("뛰어 넘어가기엔 거리가 너무 멀어..") 후 Q2_03_BridgeIntro 완료,
-//     사다리를 놓아 끊긴 길이 사라지면 Q2_04_CrossBridge 완료
-//  5) 사다리를 놓은 뒤에도 사다리 폭만큼만 지나갈 수 있게, 사다리 위아래에 막는 콜라이더를 만든다
-//  6) 아이템 독백(ItemTalk_JCY)을 판자 / 사다리 / 성냥 / 페놀프탈레인 / 약품 벽 / 빈 기록지에 붙인다
 public static class SecondFloorIsolationSetup_JCY
 {
     private const string StepFolder = "Assets/JCY/03 SO/QuestData_2floor_Flow";
@@ -21,8 +12,6 @@ public static class SecondFloorIsolationSetup_JCY
     private const string FlowName = "Q2_IsolationFlow";
     private const string BlockerName = "ChasmBlocker";
 
-    // 사다리를 놓은 뒤 플레이어가 지나갈 수 있는 길의 높이 범위 (끊긴 길 위치 기준 y).
-    // 캐릭터 콜라이더 높이(1)보다 넉넉하게 열고, 몸통이 사다리 위로 오도록 위쪽으로 조금 올려 둔다
     private const float WalkMinY = -0.3f;
     private const float WalkMaxY = 1.5f;
 
@@ -71,8 +60,6 @@ public static class SecondFloorIsolationSetup_JCY
         Debug.Log($"{title}\n{Report}씬을 저장해 주세요.");
     }
 
-    // ───────── 1) 퀘스트 단계 ─────────
-
     private static void SetupQuestSteps(QuestManager manager, QuestStepData q03, QuestStepData q031)
     {
         if (manager.steps == null)
@@ -97,8 +84,6 @@ public static class SecondFloorIsolationSetup_JCY
         Log($"단계 목록 {index + 1}번 자리에 Q2_04_CrossBridge 추가");
     }
 
-    // ───────── 2) 판자 + 사다리 + 성냥 ─────────
-
     private static void SetupMatchRequirement(QuestStepData q02)
     {
         PlayerInterecttion_JCY player = Object.FindFirstObjectByType<PlayerInterecttion_JCY>(FindObjectsInactive.Include);
@@ -111,15 +96,12 @@ public static class SecondFloorIsolationSetup_JCY
 
         SerializedObject so = new SerializedObject(player);
         so.FindProperty("matchItem").objectReferenceValue = match;
-        // 판자·사다리 신호가 Q2_02_ArtStorage 에서 오도록 (이미 그렇게 연결돼 있으면 그대로)
         SerializedProperty quest = so.FindProperty("panjaAndLadderQuest");
         if (quest.objectReferenceValue == null)
             quest.objectReferenceValue = q02;
         so.ApplyModifiedProperties();
         Log("판자 + 사다리 + 성냥을 모두 가지면 Q2_02_ArtStorage 완료");
     }
-
-    // ───────── 3) 미술관 문 임시 잠금 ─────────
 
     private static void SetupGalleryLock(QuestStepData q02)
     {
@@ -146,8 +128,6 @@ public static class SecondFloorIsolationSetup_JCY
         else Log($"미술관 문 {count}개: Q2_02_ArtStorage 동안 임시 잠금 + 독백");
     }
 
-    // ───────── 4) 격리 복도 도착 독백 / 단계 완료 ─────────
-
     private static void SetupArrival(CutRoadForLadder cutRoad, QuestStepData q03, QuestStepData q031)
     {
         GameObject old = GameObject.Find(FlowName);
@@ -158,7 +138,6 @@ public static class SecondFloorIsolationSetup_JCY
         Undo.RegisterCreatedObjectUndo(go, "2층 격리 복도 연결");
         go.transform.position = cutRoad.transform.position;
 
-        // 끊긴 복도 왼쪽에 도착해도 닿도록 넉넉하게
         BoxCollider2D box = go.AddComponent<BoxCollider2D>();
         box.isTrigger = true;
         box.size = new Vector2(10f, 10f);
@@ -191,12 +170,6 @@ public static class SecondFloorIsolationSetup_JCY
         Log($"{FlowName}: 도착하면 독백 후 Q2_03_BridgeIntro 완료, 사다리를 놓으면 Q2_04_CrossBridge 완료");
     }
 
-    // ───────── 5) 사다리 폭만큼만 지나가기 ─────────
-
-    // 끊긴 길 오브젝트는 사다리를 놓으면 통째로 꺼져서(자식 콜라이더 포함) 구덩이 전체가 걸어 다닐 수 있게 된다.
-    // 그래서 꺼지지 않는 별도 오브젝트에, 사다리 위·아래 구덩이를 막는 콜라이더를 둔다.
-    // 구덩이 범위(씬 값): 끊긴 길 위치 기준 x +0.7 ~ +5.7, y -2.7 ~ +2.4 / 사다리 그림 중심은 끊긴 길 위치
-    // 지나가는 길은 y WalkMinY ~ WalkMaxY (위아래 막이 그 바깥을 막는다)
     private static void SetupLadderWalkway(CutRoadForLadder cutRoad)
     {
         GameObject old = GameObject.Find(BlockerName);
@@ -225,8 +198,6 @@ public static class SecondFloorIsolationSetup_JCY
         box.offset = offset;
         box.size = size;
     }
-
-    // ───────── 6) 아이템 독백 ─────────
 
     private static void SetupItemTalks()
     {
@@ -279,8 +250,6 @@ public static class SecondFloorIsolationSetup_JCY
         Log($"{go.name} ← {key}");
         return true;
     }
-
-    // ───────── 도우미 ─────────
 
     private static QuestStepData LoadStep(string name)
     {

@@ -2,25 +2,17 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// 아이템·오브젝트 상호작용 독백 모음. Key 하나에 내용 하나 (노션 "대사 및 텍스트" 표 그대로).
-/// Resources/ItemTalk/ItemTalkData 에 두면 ItemTalk_JCY 와 아이템 획득 기본 문구가 자동으로 찾아 쓴다.
-/// </summary>
 [CreateAssetMenu(fileName = "ItemTalkData", menuName = "Talk/Item Talk Data")]
 public class ItemTalkSO_JCY : ScriptableObject
 {
     public const string ResourcesPath = "ItemTalk/ItemTalkData";
 
-    /// <summary>아이템을 얻으면 기본으로 나오는 독백의 Key</summary>
     public const string GetItemKey = "Get_Item";
 
-    /// <summary>아이템을 소모하면 기본으로 나오는 독백의 Key (데이터에 없으면 "{아이템명}{을/를} 소모했다.")</summary>
     public const string UseItemKey = "Use_Item";
 
-    /// <summary>내용 안에서 아이템 이름으로 바뀌는 자리</summary>
     public const string ItemNameToken = "{아이템명}";
 
-    /// <summary>내용 안에서 앞 글자 받침에 맞춰 "을" 또는 "를" 로 바뀌는 자리</summary>
     public const string ObjectJosaToken = "{을/를}";
 
     [Serializable]
@@ -54,7 +46,6 @@ public class ItemTalkSO_JCY : ScriptableObject
     private static ItemTalkSO_JCY _default;
     private static bool _warnedMissing;
 
-    /// <summary>Resources 에 둔 기본 데이터</summary>
     public static ItemTalkSO_JCY Default
     {
         get
@@ -84,13 +75,11 @@ public class ItemTalkSO_JCY : ScriptableObject
         return _lookup.TryGetValue(key.Trim(), out entry);
     }
 
-    /// <summary>Key 에 해당하는 내용. 없으면 null</summary>
     public string GetContent(string key)
     {
         return TryGet(key, out Entry entry) ? entry.content : null;
     }
 
-    /// <summary>"Get_Item" 내용에 아이템 이름과 조사를 채워 넣은 문장</summary>
     public string FormatGetItem(string itemName)
     {
         string template = GetContent(GetItemKey);
@@ -100,7 +89,6 @@ public class ItemTalkSO_JCY : ScriptableObject
         return FillItemName(template, itemName);
     }
 
-    /// <summary>"Use_Item" 내용에 아이템 이름과 조사를 채워 넣은 문장</summary>
     public string FormatUseItem(string itemName)
     {
         string template = GetContent(UseItemKey);
@@ -121,7 +109,6 @@ public class ItemTalkSO_JCY : ScriptableObject
             .Replace(ObjectJosaToken, ObjectJosa(itemName));
     }
 
-    /// <summary>마지막 글자에 받침이 있으면 "을", 없으면 "를". 한글이 아니면 "을(를)"</summary>
     public static string ObjectJosa(string word)
     {
         word = word?.TrimEnd();

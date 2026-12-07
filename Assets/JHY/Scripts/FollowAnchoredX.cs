@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// 다른 UI 의 가로 위치(anchoredPosition.x)를 매 프레임 따라간다.
-// Intro 의 Continue 버튼이 애니메이션으로 들어오는 Play 버튼과 같이 움직이게 하려고 사용.
 [ExecuteAlways]
 public class FollowAnchoredX : MonoBehaviour
 {

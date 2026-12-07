@@ -3,11 +3,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Unity 메뉴: Tools > Room Camera > Setup
-// - 카메라: Dead Zone 없이, 앵커(방/구역 중심)를 짧게 미끄러지듯 따라감
-// - 모든 Boundery_* 방에 RoomCameraZone 연결
-// - 화면보다 큰 방에는 CameraSection 구역을 격자로 자동 생성 (이미 구역이 있는 방은 건드리지 않음)
-// Ctrl+Z 한 번으로 전부 되돌릴 수 있다.
 public static class RoomCameraSetup
 {
     private const string RoomPrefix = "Boundery";
@@ -27,7 +22,6 @@ public static class RoomCameraSetup
         Undo.SetCurrentGroupName("Setup Room Camera");
         int group = Undo.GetCurrentGroup();
 
-        // 1) 이전 방식 컴포넌트 제거
         CinemachineFollow follow = cam.GetComponent<CinemachineFollow>();
         if (follow != null)
             Undo.DestroyObjectImmediate(follow);
@@ -35,7 +29,6 @@ public static class RoomCameraSetup
         if (confiner != null)
             Undo.DestroyObjectImmediate(confiner);
 
-        // 2) Position Composer: Dead Zone 끄고, 짧게 미끄러지는 Damping
         CinemachinePositionComposer composer = cam.GetComponent<CinemachinePositionComposer>();
         if (composer == null)
             composer = Undo.AddComponent<CinemachinePositionComposer>(cam.gameObject);
@@ -47,7 +40,6 @@ public static class RoomCameraSetup
         comp.DeadZone.Enabled = false;
         composer.Composition = comp;
 
-        // 3) 카메라 앵커 만들기 (카메라는 플레이어 대신 이걸 따라감)
         RoomCameraController controller = Object.FindFirstObjectByType<RoomCameraController>();
         if (controller == null)
         {
@@ -72,7 +64,6 @@ public static class RoomCameraSetup
         Undo.RecordObject(cam, "Set Camera Target");
         cam.Follow = controller.transform;
 
-        // 4) 방 연결 + 큰 방 구역 자동 생성
         float viewH = cam.Lens.OrthographicSize * 2f;
         float viewW = viewH * Aspect;
         int rooms = 0, made = 0;

@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-/// <summary>Displays the active quest content in the existing QuestCanvas.</summary>
 public class QuestTestUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text titleText;
@@ -47,7 +46,6 @@ public class QuestTestUI : MonoBehaviour
                 content = step.content;
         }
 
-        // 내용이 빈 단계는 숨김 단계: 독백이 끝나 다음 단계가 올 때까지 목표를 띄우지 않는다
         bool hasContent = !string.IsNullOrWhiteSpace(content);
         titleText.text = hasContent ? "현재 목표" : string.Empty;
         contentText.text = content;

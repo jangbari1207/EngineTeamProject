@@ -2,18 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// 오른쪽 위 눈 HUD (eye-hud-compact.aseprite 사용).
-/// 레이어: 눈 프레임 / 눈 사진 / 기력(빨간 십자가) / 덩굴
-/// - 눈 사진 자리에는 eye-only-20px.aseprite 를 넣는다. 태그(0 - Normal, 1 - Bloodshot, 2 - Blood-filled) 하나가
-///   변형 단계 하나이고, 눈이 변형될수록 다음 태그의 깜빡임 애니메이션으로 바뀐다 (마지막 태그 이후는 마지막 태그 유지)
-/// - 기력 : 현재 기력 비율만큼 십자가의 빨간색이 아래에서부터 차 있다 (줄어들면 위에서부터 빠지고, 수면이 살짝 출렁인다)
-///          평상시에도 진한 색 물결 무늬가 흘러가며 일렁이고, 기력이 줄어드는 중이거나 적을수록 더 심해진다 (HudLiquidFill_JCY 셰이더)
-///          '흔들림 방식' 을 물결로 바꾸면 통 속 물처럼 수면이 계속 출렁이고 가끔 첨벙 튄다
-///          (HudWaterSim_JCY 가 기둥별 수면 높이를 계산하고 HudLiquidWave_JCY 셰이더가 그린다)
-/// - 다이아 : 변형 단계만큼 채워짐 (0단계 = 모두 빈 칸)
-/// 캔버스 아래 빈 오브젝트에 붙이고 컴포넌트 ⋮ 메뉴의 "HUD 만들기 (다시 만들기)" 를 누르면 자식 UI를 만든다.
-/// </summary>
 [RequireComponent(typeof(RectTransform))]
 public class OrganHudPanel_JCY : MonoBehaviour
 {
@@ -24,7 +12,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
     private const string StaminaLayer = "기력";
     private const string VineLayer = "덩굴";
 
-    // 다이아 안쪽 빈칸(5x5)의 왼쪽 위 좌표 (aseprite 캔버스 기준, 원점 왼쪽 위, 단위 픽셀)
     private static readonly Vector2Int[] DiamondInnerPos = { new Vector2Int(64, 48), new Vector2Int(73, 48) };
     private const int DiamondInnerSize = 5;
 
@@ -79,7 +66,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
 
     public enum ShakeMode
     {
-        // 저장 값 0 = 물결 (예전 씬에 0 으로 저장돼 있던 HUD 도 물결 방식으로 바뀐다)
         [InspectorName("물결 (통 속 물이 좌우로 흔들리고 첨벙임)")] Wave = 0,
         [InspectorName("기존 (줄어들 때 위아래 출렁 + 일렁임)")] Classic = 1,
     }
@@ -108,18 +94,17 @@ public class OrganHudPanel_JCY : MonoBehaviour
     [SerializeField] private Image[] diamonds;
 
     private int shownDegree = -1;
-    private float shownStaminaLevel = -1f;   // 마지막으로 표시한 기력 높이 (출렁임 제외)
-    private float sloshTime = -1f;           // 출렁임 시작 후 지난 시간 (음수 = 출렁이지 않음)
+    private float shownStaminaLevel = -1f;
+    private float sloshTime = -1f;
 
     private Material shimmerMaterial;
     private float lastStamina = -1f;
-    private float drainAmount;               // 0~1, 기력이 줄어드는 중일수록 1
+    private float drainAmount;
     private float shimmerPhase;
     private float shimmerStepTimer;
 
-    // 물결 모드
-    private ShakeMode appliedMode = ShakeMode.Classic; // 지금 실제로 적용된 방식
-    private Material baseFillMaterial;       // 기존 모드로 돌아갈 때 쓸 원래 머티리얼
+    private ShakeMode appliedMode = ShakeMode.Classic;
+    private Material baseFillMaterial;
     private Material waveMaterial;
     private HudWaterSim_JCY waterSim;
     private readonly float[] waveHeights = new float[MaxWaveColumns];
@@ -141,7 +126,7 @@ public class OrganHudPanel_JCY : MonoBehaviour
     private static readonly int SnapId = Shader.PropertyToID("_Snap");
     private static readonly int SurfaceColorId = Shader.PropertyToID("_SurfaceColor");
     private static readonly int DropColorId = Shader.PropertyToID("_DropColor");
-    private const int MaxWaveColumns = 64; // 셰이더 _Heights 배열 크기와 같아야 함
+    private const int MaxWaveColumns = 64;
 
     private static readonly int IntensityId = Shader.PropertyToID("_Intensity");
     private static readonly int PhaseId = Shader.PropertyToID("_Phase");
@@ -194,7 +179,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
             Destroy(waveMaterial);
     }
 
-    // 기력 채움 이미지에 일렁임 셰이더 머티리얼을 씌운다 (런타임에만, 씬 데이터는 그대로)
     private void SetupShimmer()
     {
         if (!staminaShimmer || staminaFill == null)
@@ -222,7 +206,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
         float dt = Time.deltaTime;
         float stamina = organ.Stamina;
 
-        // 기력이 줄어드는 중이면 빠르게 세지고, 멈추면 천천히 잦아든다
         bool draining = lastStamina >= 0f && stamina < lastStamina - 0.0001f;
         lastStamina = stamina;
         drainAmount = draining
@@ -234,7 +217,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
 
         shimmerPhase += dt * shimmerSpeed * (1f + intensity * shimmerSpeedBoost);
 
-        // 도트 느낌: 정해진 간격으로만 무늬 갱신
         if (shimmerFps > 0f)
         {
             shimmerStepTimer += dt;
@@ -287,14 +269,10 @@ public class OrganHudPanel_JCY : MonoBehaviour
         }
     }
 
-    // ───────────────────────── 물결 모드 ─────────────────────────
-
-    // 흔들림 방식을 바꾼다. 기존 모드로 돌아가면 기존 머티리얼 / 위치를 그대로 되돌린다.
     private void ApplyShakeMode()
     {
         appliedMode = shakeMode;
 
-        // 두 모드가 서로의 상태를 이어받지 않도록 초기화
         shownStaminaLevel = -1f;
         sloshTime = -1f;
         waveShownRatio = -1f;
@@ -342,14 +320,12 @@ public class OrganHudPanel_JCY : MonoBehaviour
 
         float ratio = Mathf.Clamp01(organ.Stamina / organ.MaxStamina);
         if (snap)
-            ratio = Mathf.Ceil(ratio * rows) / rows; // 조금이라도 남아 있으면 한 줄은 보이게
+            ratio = Mathf.Ceil(ratio * rows) / rows;
 
-        // 픽셀 칸 하나 = 물 기둥 하나 (너무 넓으면 셰이더 배열 크기까지만)
         int columns = Mathf.Clamp(width, 2, MaxWaveColumns);
         if (waterSim == null || waterSim.Columns != columns)
             waterSim = new HudWaterSim_JCY(columns);
 
-        // 보이는 높이가 줄어든 순간 바로 첨벙하고 잠깐 더 세게 출렁인다
         if (waveShownRatio >= 0f && ratio < waveShownRatio - 0.0001f)
             waterSim.Excite();
         waveShownRatio = ratio;
@@ -357,7 +333,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
         float level = ratio * rows;
         waterSim.Tick(dt, water, level);
 
-        // 일렁임 무늬는 기존과 같은 계산을 쓴다 (staminaShimmer 가 꺼져 있으면 무늬 없음)
         if (staminaShimmer)
             UpdateShimmer(waveMaterial);
 
@@ -369,13 +344,12 @@ public class OrganHudPanel_JCY : MonoBehaviour
             waveStepTimer %= 1f / waveFps;
         }
 
-        staminaFill.fillAmount = 1f; // 자르는 건 셰이더가 한다
+        staminaFill.fillAmount = 1f;
 
         bool empty = ratio <= 0f;
         System.Array.Clear(waveHeights, 0, waveHeights.Length);
         System.Array.Copy(waterSim.Heights, waveHeights, columns);
 
-        // 물방울 위치 : 기둥 → 스프라이트 픽셀
         float columnToPixel = sprite != null ? sprite.rect.width / columns : 1f;
         for (int i = 0; i < waveDrops.Length; i++)
         {
@@ -392,7 +366,7 @@ public class OrganHudPanel_JCY : MonoBehaviour
             m.SetVector(SpriteSizeId, new Vector4(sprite.rect.width, sprite.rect.height, 0f, 0f));
         }
         m.SetFloat(FillLevelId, empty ? -10000f : level);
-        m.SetFloat(MinRowsId, empty ? -10000f : 1f);          // 출렁여도 남은 기력이 사라져 보이지 않게
+        m.SetFloat(MinRowsId, empty ? -10000f : 1f);
         m.SetFloat(BobId, waterSim.Bob);
         m.SetFloat(ColumnCountId, columns);
         m.SetFloatArray(HeightsId, waveHeights);
@@ -407,7 +381,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
             RestoreHudTransform();
     }
 
-    // HUD 전체를 가운데 기준으로 살짝 띄우고, 물이 기우는 방향에 맞춰 기울인다
     private void MoveHud(float slosh, float bobWave, float energy)
     {
         RectTransform rect = (RectTransform)transform;
@@ -421,7 +394,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
         float bob = bobWave * waveHudBobPixels * pixelScale * energy;
         float angle = -slosh * waveHudTiltDegrees * energy;
 
-        // pivot(오른쪽 위)이 아니라 HUD 가운데를 기준으로 돌도록 위치를 보정
         Quaternion spin = Quaternion.Euler(0f, 0f, angle);
         Vector2 center = (new Vector2(0.5f, 0.5f) - rect.pivot) * rect.rect.size;
         Vector3 shift = Vector3.Scale(rect.localScale, (Vector3)center - spin * (Vector3)center);
@@ -448,9 +420,8 @@ public class OrganHudPanel_JCY : MonoBehaviour
         bool snap = snapStaminaToPixels && staminaFill.sprite != null;
         float rows = staminaFill.sprite != null ? staminaFill.sprite.rect.height : 100f;
         if (snap)
-            ratio = Mathf.Ceil(ratio * rows) / rows; // 조금이라도 남아 있으면 한 줄은 보이게
+            ratio = Mathf.Ceil(ratio * rows) / rows;
 
-        // 보이는 높이가 줄어든 순간 출렁임 시작 (처음 표시 / 늘어날 때는 출렁이지 않음)
         if (staminaSlosh && shownStaminaLevel >= 0f && ratio < shownStaminaLevel - 0.0001f)
             sloshTime = 0f;
         shownStaminaLevel = ratio;
@@ -462,17 +433,16 @@ public class OrganHudPanel_JCY : MonoBehaviour
             float envelope = Mathf.Exp(-sloshDamping * sloshTime);
             if (envelope < 0.05f)
             {
-                sloshTime = -1f; // 충분히 잦아들면 종료
+                sloshTime = -1f;
             }
             else
             {
-                // 먼저 아래로 출렁였다가 위아래로 점점 작게 흔들리며 원래 높이로 돌아온다
                 float offsetRows = -sloshAmplitude * envelope * Mathf.Sin(2f * Mathf.PI * sloshFrequency * sloshTime);
                 if (snap)
                     offsetRows = Mathf.Round(offsetRows);
                 level = Mathf.Clamp01(ratio + offsetRows / rows);
                 if (level <= 0f)
-                    level = 1f / rows; // 출렁여도 남은 기력이 사라져 보이지 않게
+                    level = 1f / rows;
             }
         }
         else if (ratio <= 0f)
@@ -495,7 +465,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
         }
     }
 
-    // 다이아 안쪽 채우기용 5x5 마름모 스프라이트 (런타임 생성)
     private static Sprite GetDiamondSprite()
     {
         if (diamondSprite != null)
@@ -519,7 +488,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    // 컴포넌트를 처음 붙이면 HUD를 만든다
     private void Reset()
     {
         UnityEditor.EditorApplication.delayCall += () =>
@@ -557,11 +525,9 @@ public class OrganHudPanel_JCY : MonoBehaviour
 
         UnityEditor.Undo.RegisterFullObjectHierarchyUndo(gameObject, "Build Organ HUD");
 
-        // 이전에 만든 자식 정리
         for (int i = transform.childCount - 1; i >= 0; i--)
             UnityEditor.Undo.DestroyObjectImmediate(transform.GetChild(i).gameObject);
 
-        // 루트: 화면 오른쪽 위 고정
         RectTransform root = (RectTransform)transform;
         root.anchorMin = root.anchorMax = new Vector2(1f, 1f);
         root.pivot = new Vector2(1f, 1f);
@@ -569,10 +535,8 @@ public class OrganHudPanel_JCY : MonoBehaviour
         root.sizeDelta = canvasSize * pixelScale;
         root.localScale = Vector3.one;
 
-        // aseprite 레이어 순서 그대로 (아래 → 위)
         CreateLayerImage("Frame", frameSprite, canvasSize);
 
-        // 기존 눈 사진 자리(위치/크기)에 eye-only-20px 눈을 맞춰 넣는다
         Image eyeImage = CreateLayerImage("Eye", eyeFrames[0], canvasSize);
         eyeImage.preserveAspect = true;
         eyeIcon = eyeImage.gameObject.AddComponent<OrganHudIcon_JCY>();
@@ -595,14 +559,13 @@ public class OrganHudPanel_JCY : MonoBehaviour
         {
             diamonds[i] = CreateImage($"Diamond_{i}", null, DiamondInnerPos[i], new Vector2(DiamondInnerSize, DiamondInnerSize));
             diamonds[i].color = diamondFilledColor;
-            diamonds[i].enabled = false; // 플레이 중 변형 단계만큼 켜짐
+            diamonds[i].enabled = false;
         }
 
         UnityEditor.EditorUtility.SetDirty(this);
         Debug.Log($"[OrganHudPanel_JCY] HUD 생성 완료 (캔버스 {canvasSize.x}x{canvasSize.y}, 배율 {pixelScale})", this);
     }
 
-    // 레이어를 따로 쓰려면 aseprite 를 '레이어별' 로 임포트해야 한다. 아니면 설정을 바꾸고 다시 임포트.
     private bool PrepareAsepriteImport()
     {
         var importer = UnityEditor.AssetImporter.GetAtPath(AsepritePath) as UnityEditor.U2D.Aseprite.AsepriteImporter;
@@ -618,7 +581,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
             importer.layerImportMode = UnityEditor.U2D.Aseprite.LayerImportModes.IndividualLayers;
             changed = true;
         }
-        // 스프라이트 pivot 으로 캔버스 위치를 계산하므로 캔버스 기준 / 아래 가운데로 고정
         if (importer.pivotSpace != UnityEditor.U2D.Aseprite.PivotSpaces.Canvas)
         {
             importer.pivotSpace = UnityEditor.U2D.Aseprite.PivotSpaces.Canvas;
@@ -633,7 +595,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
         if (changed)
         {
             Debug.Log($"[OrganHudPanel_JCY] {AsepritePath} 를 레이어별(Individual Layers) 임포트로 변경합니다.", this);
-            // 이 세 설정은 임포터가 스스로 Dirty 표시를 안 해서, 직접 해줘야 meta 에 저장되고 다시 임포트된다
             UnityEditor.EditorUtility.SetDirty(importer);
             importer.SaveAndReimport();
         }
@@ -647,7 +608,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
         return true;
     }
 
-    // eye-only-20px.aseprite 를 태그별 단계로 나눈다. 태그가 없으면 전체 프레임을 단계 하나로 쓴다.
     private bool LoadEyeStages(out OrganHudIcon_JCY.Stage[] stages)
     {
         stages = null;
@@ -679,7 +639,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
         return true;
     }
 
-    // "기력_Frame_2" → 레이어 "기력" 의 2번 프레임. 프레임이 1개뿐이면 이름이 레이어 이름 그대로.
     private static Dictionary<string, List<Sprite>> LoadLayerSprites()
     {
         var sorted = new SortedDictionary<string, SortedList<int, Sprite>>();
@@ -714,8 +673,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
         return frames != null && frames.Count > 0 ? frames[0] : null;
     }
 
-    // aseprite 임포터가 한글 레이어 이름(UTF-8)을 바이트 그대로 글자로 읽어서 "기력" → "ê¸°ë ¥" 처럼 깨진 이름이 된다.
-    // 원래 이름과 깨진 이름 둘 다로 찾는다.
     private static List<Sprite> GetLayer(Dictionary<string, List<Sprite>> layers, string layerName)
     {
         if (layers.TryGetValue(layerName, out List<Sprite> frames))
@@ -734,8 +691,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
         return new string(chars);
     }
 
-    // 레이어 스프라이트를 aseprite 캔버스의 원래 위치에 배치
-    // (캔버스 기준 pivot = 캔버스 아래 가운데 - 스프라이트 왼쪽 아래 위치)
     private Image CreateLayerImage(string objectName, Sprite sprite, Vector2 canvasSize)
     {
         Vector2 bottomLeft = new Vector2(canvasSize.x * 0.5f, 0f) - sprite.pivot;
@@ -744,7 +699,6 @@ public class OrganHudPanel_JCY : MonoBehaviour
         return CreateImage(objectName, sprite, topLeft, size);
     }
 
-    // pos: aseprite 캔버스 기준 왼쪽 위 좌표(픽셀)
     private Image CreateImage(string objectName, Sprite sprite, Vector2 pos, Vector2 size)
     {
         GameObject go = new GameObject(objectName, typeof(RectTransform), typeof(Image));

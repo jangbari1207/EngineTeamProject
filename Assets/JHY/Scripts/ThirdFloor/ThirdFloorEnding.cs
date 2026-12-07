@@ -3,9 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 3층 엔딩 (Boundery_Hoal (14)):
-// 방에 들어오면 관중 환호 소리 재생 → 끝 지점(endPoint)으로 걸어갈수록 화면이 비례해서 어두워지고 소리가 먹먹해짐
-// → 끝 지점에 닿으면 완전히 암전 → 위에서 타이틀(化け物)이 내려옴 → 게임 종료.
 public class ThirdFloorEnding : MonoBehaviour
 {
     [Header("참조")]
@@ -73,7 +70,6 @@ public class ThirdFloorEnding : MonoBehaviour
         }
     }
 
-    // 방에 들어온 지점 = 0, 끝 지점 = 1 (뒤로 가면 다시 밝아짐)
     private float Progress()
     {
         float x = player.transform.position.x;
@@ -104,13 +100,11 @@ public class ThirdFloorEnding : MonoBehaviour
 
     private void ApplyProgress(float p)
     {
-        // 걸어간 만큼 어두워짐 (끝 지점에서 maxDarkWhileWalking 에 도달)
         if (_black != null) SetAlpha(_black, Mathf.Pow(p, darkCurve) * maxDarkWhileWalking);
         if (_lowPass != null) _lowPass.cutoffFrequency = CutoffAt(p);
         if (_cheer != null) _cheer.volume = cheerVolume * Mathf.Lerp(1f, cheerVolumeAtEnd, p) * MasterSfxScale();
     }
 
-    // 사람 귀에 자연스럽게: 주파수는 로그 스케일로 내림
     private float CutoffAt(float p)
     {
         return Mathf.Exp(Mathf.Lerp(Mathf.Log(cutoffAtStart), Mathf.Log(cutoffAtEnd), p));
@@ -121,7 +115,6 @@ public class ThirdFloorEnding : MonoBehaviour
         _phase = Phase.Ending;
         FreezeWorld();
 
-        // 1) 완전 암전 + 소리 더 먹먹하게, 환호는 사그라듦
         float startAlpha = _black != null ? _black.color.a : 0f;
         float startVol = _cheer != null ? _cheer.volume : 0f;
         float startCut = _lowPass != null ? _lowPass.cutoffFrequency : cutoffAtEnd;
@@ -136,7 +129,6 @@ public class ThirdFloorEnding : MonoBehaviour
         if (_black != null) SetAlpha(_black, 1f);
         if (SoundManager.Instance != null) SoundManager.Instance.StopBGM(1f);
 
-        // 2) 타이틀이 위에서 내려옴
         if (_title != null)
         {
             RectTransform rt = _title.rectTransform;
@@ -146,7 +138,7 @@ public class ThirdFloorEnding : MonoBehaviour
             for (float t = 0f; t < titleDropTime; t += Time.deltaTime)
             {
                 float k = t / titleDropTime;
-                float e = 1f - Mathf.Pow(1f - k, 3f);   // 끝에서 천천히 멈춤
+                float e = 1f - Mathf.Pow(1f - k, 3f);
                 rt.anchoredPosition = Vector2.Lerp(from, to, e);
                 SetAlpha(_title, Mathf.Clamp01(k * 2f));
                 yield return null;
@@ -155,7 +147,6 @@ public class ThirdFloorEnding : MonoBehaviour
             SetAlpha(_title, 1f);
         }
 
-        // 3) 환호 소리 마저 줄이고 게임 종료
         for (float t = 0f; t < titleHoldTime; t += Time.deltaTime)
         {
             if (_cheer != null) _cheer.volume = Mathf.Lerp(startVol * 0.4f, 0f, t / titleHoldTime);
@@ -174,7 +165,6 @@ public class ThirdFloorEnding : MonoBehaviour
 #endif
     }
 
-    // 게임 전체 소리(BGM·효과음·환호)를 먹먹하게: AudioListener 에 로우패스 필터를 건다
     private void SetupLowPass()
     {
         AudioListener listener = FindFirstObjectByType<AudioListener>();
@@ -247,7 +237,7 @@ public class ThirdFloorEnding : MonoBehaviour
         RectTransform trt = _title.rectTransform;
         trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 0.5f);
         trt.sizeDelta = new Vector2(1600f, 400f);
-        trt.anchoredPosition = new Vector2(0f, 2000f);   // 화면 밖에서 대기
+        trt.anchoredPosition = new Vector2(0f, 2000f);
     }
 
     private static void SetAlpha(Graphic g, float a)
@@ -257,7 +247,6 @@ public class ThirdFloorEnding : MonoBehaviour
 
     private void OnDisable()
     {
-        // 엔딩 도중 씬이 바뀌거나 꺼져도 소리 필터가 남지 않게
         if (_lowPass != null) _lowPass.enabled = false;
     }
 

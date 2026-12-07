@@ -72,14 +72,13 @@ public class Ample : MonoBehaviour, ISaveable_JCY
     {
         if (busy) return;
 
-        choicePanel.SetActive(false);   // IsOpen 은 유지
+        choicePanel.SetActive(false);
         InventoryManager.instance.BeginItemRequest(match, OnMatchSelected, OnMatchRequestCanceled);
     }
 
-    // 그림을 바꾸지 않고 화면 페이드를 한 번 재생한다. 아이템 교환은 화면이 어두워진 순간에 한다
     private void OnMatchSelected()
     {
-        busy = true;   // 페이드 중에는 Esc 로 닫거나 다시 열 수 없다
+        busy = true;
         SetNotice("");
         SoundManager.Instance.PlaySFX(SoundId.MatchBurn);
 
@@ -109,7 +108,6 @@ public class Ample : MonoBehaviour, ISaveable_JCY
     {
         if (busy) return;
 
-        // 그냥 열면 몬스터에게 죽으므로, 열기 직전 상태를 저장해 둔다 (죽은 뒤 이어하면 앰플을 열기 전으로 돌아감)
         SaveManager_JCY saveManager = SaveManager_JCY.Instance;
         if (saveManager != null)
             saveManager.SaveBeforeDeathTrap("앰플 열기 전");

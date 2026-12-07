@@ -47,7 +47,6 @@ public class Eye_JCY : IOrgansEffects_JCY
     private float normalLightRadius;
     private Color normalLightColor;
     public override int CurrentDegree => degree;
-    /// <summary>플레이어 시야 빛 (암전 연출에서 이 빛만 남길 때 사용)</summary>
     public Light2D StoryLight => light;
 
     private void Update()
@@ -128,7 +127,6 @@ public class Eye_JCY : IOrgansEffects_JCY
         }
     }
 
-    /// <summary>파동을 waveBurstInterval 간격으로 waveBurstCount 번 연속 발사</summary>
     public void EmitWave()
     {
         if (wavePulse == null)
@@ -225,7 +223,6 @@ public class Eye_JCY : IOrgansEffects_JCY
 
     private float GetVisionMultiplier()
     {
-        // 0, 1단계 = 그대로 / 2단계(최종) = 절반
         if (degree >= MaxDegree) return 0.5f;
         return 1f;
     }

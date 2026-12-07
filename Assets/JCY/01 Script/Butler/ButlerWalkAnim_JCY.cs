@@ -1,13 +1,8 @@
 using UnityEngine;
 
-// 집사 걷기 애니메이션.
-// 위치가 바뀌는 방향을 보고 가만히 / 아래 / 옆 / 위 걷기를 고른다.
-// 문에서 걸어 나올 때, Helper 로 플레이어를 따라올 때, 사망 컷신에서 걸어 내려올 때 모두 알아서 바뀐다.
-// 옆 걷기 그림은 오른쪽을 보고 있어서 왼쪽으로 갈 때는 좌우를 뒤집는다.
 [RequireComponent(typeof(Animator))]
 public class ButlerWalkAnim_JCY : MonoBehaviour
 {
-    // Resources 폴더 안의 컨트롤러 (Animator 에 컨트롤러가 비어 있으면 이걸 넣는다)
     private const string ControllerResourcePath = "ButlerWalk";
 
     private static readonly int IdleState = Animator.StringToHash("Butler_Idle");
@@ -31,7 +26,6 @@ public class ButlerWalkAnim_JCY : MonoBehaviour
     private float stillTime;
     private int currentState;
 
-    /// <summary>실행 중에 오브젝트에 걷기 애니메이션을 붙인다 (컷신용 집사처럼 씬에 미리 안 붙어 있는 경우)</summary>
     public static ButlerWalkAnim_JCY AttachTo(GameObject target, Transform source = null)
     {
         if (target == null)
@@ -88,7 +82,6 @@ public class ButlerWalkAnim_JCY : MonoBehaviour
 
         if (moved.sqrMagnitude > teleportDistance * teleportDistance)
         {
-            // 문을 지나 순간이동한 경우: 걸은 걸로 치지 않는다
             smoothedVelocity = Vector2.zero;
             return;
         }
@@ -113,7 +106,6 @@ public class ButlerWalkAnim_JCY : MonoBehaviour
         float absX = Mathf.Abs(velocity.x);
         float absY = Mathf.Abs(velocity.y);
 
-        // 대각선으로 갈 때 옆/위아래가 계속 바뀌지 않게, 지금 방향을 조금 더 유지한다
         bool side = currentState == WalkSideState ? absX * 1.2f >= absY : absX > absY * 1.2f;
 
         if (side)

@@ -38,12 +38,11 @@ public class LockedFloor : MonoBehaviour, ISaveable_JCY
             }
             else
             {
-                Debug.Log("열쇠가 필요하다.");   // 나중에 대사창으로 바꾸면 됨
+                Debug.Log("열쇠가 필요하다.");
             }
         }
     }
 
-    // ───────── 세이브 ─────────
     public string SaveId => saveId;
     public int RestoreOrder => SaveOrder_JCY.WorldObject;
 
@@ -57,7 +56,6 @@ public class LockedFloor : MonoBehaviour, ISaveable_JCY
         FlagSaveData_JCY data = JsonUtility.FromJson<FlagSaveData_JCY>(json);
         unlocked = data.done;
 
-        // 열쇠를 이미 써서 열었으면 사라진 상태로 (퀘스트가 다시 켜도 그 뒤에 복원되므로 이 값이 이김)
         if (unlocked)
             gameObject.SetActive(false);
     }

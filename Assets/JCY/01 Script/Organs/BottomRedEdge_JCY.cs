@@ -1,14 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// 화면 아래쪽에서 위로 올라오는 붉은 영역
 public class BottomRedEdge_JCY : MonoBehaviour
 {
     private static BottomRedEdge_JCY _instance;
 
     private RawImage _image;
-    private float _alpha, _targetAlpha;     // 진하기
-    private float _height, _targetHeight;   // 화면 높이 대비 비율 (0~1)
+    private float _alpha, _targetAlpha;
+    private float _height, _targetHeight;
     private float _speed = 0.5f;
 
     public static void Set(Color color, float intensity, float height, float speed)
@@ -45,7 +44,6 @@ public class BottomRedEdge_JCY : MonoBehaviour
         _instance._image.color = Color.clear;
     }
 
-    // 아래는 진하고 위로 갈수록 투명해지는 세로 그라데이션
     private static Texture2D MakeGradientTexture()
     {
         const int height = 64;
@@ -53,7 +51,7 @@ public class BottomRedEdge_JCY : MonoBehaviour
         tex.wrapMode = TextureWrapMode.Clamp;
         for (int y = 0; y < height; y++)
         {
-            float t = (float)y / (height - 1);              // 0 = 아래, 1 = 위
+            float t = (float)y / (height - 1);
             float a = 1f - Mathf.SmoothStep(0f, 1f, t);
             tex.SetPixel(0, y, new Color(1f, 1f, 1f, a));
         }

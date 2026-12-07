@@ -2,12 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// 다리 HUD (legs-only-20px.aseprite 사용). UI Image 에 붙인다.
-/// - 변형 단계(Leg_JCY.CurrentDegree) 0,1,2 → aseprite 태그 "0 - …", "1 - …", "2 - …" (3단계는 마지막 단계 유지)
-/// - 가만히 있으면 Idle, 움직이면 Walk, 달리기(Shift 가속 / 대시) 중 움직이면 Sprint
-/// 컴포넌트를 처음 붙이거나 ⋮ 메뉴의 "다리 스프라이트 불러오기" 를 누르면 aseprite 에서 프레임을 채운다.
-/// </summary>
 [RequireComponent(typeof(Image))]
 public class LegHudIcon_JCY : MonoBehaviour
 {
@@ -86,7 +80,6 @@ public class LegHudIcon_JCY : MonoBehaviour
         }
     }
 
-    // 변형 단계나 이동 상태가 바뀌면 해당 애니메이션의 첫 프레임부터 다시 재생
     private void Refresh(bool force)
     {
         int stage = GetStageIndex();
@@ -126,7 +119,6 @@ public class LegHudIcon_JCY : MonoBehaviour
         return running ? MoveState.Sprint : MoveState.Walk;
     }
 
-    // 원하는 상태 애니메이션이 비어 있으면 Walk → Idle 순서로 대신 쓴다
     private OrganHudIcon_JCY.Stage GetAnim(int stage, MoveState state)
     {
         if (stages == null || stage < 0 || stage >= stages.Length || stages[stage] == null)
@@ -155,7 +147,6 @@ public class LegHudIcon_JCY : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    // 컴포넌트를 처음 붙이면 스프라이트를 불러온다
     private void Reset()
     {
         UnityEditor.EditorApplication.delayCall += () =>
@@ -165,7 +156,6 @@ public class LegHudIcon_JCY : MonoBehaviour
         };
     }
 
-    // 태그 이름 "1 - Walk" → 1단계의 Walk 애니메이션
     [ContextMenu("다리 스프라이트 불러오기")]
     private void LoadFromAseprite()
     {
@@ -217,7 +207,6 @@ public class LegHudIcon_JCY : MonoBehaviour
         img.raycastTarget = false;
         UnityEditor.EditorUtility.SetDirty(img);
 
-        // aseprite 캔버스 크기 × 배율로 크기 맞추기
         RectTransform rect = (RectTransform)transform;
         UnityEditor.Undo.RecordObject(rect, "Resize Leg HUD");
         rect.sizeDelta = canvasSize * pixelScale;

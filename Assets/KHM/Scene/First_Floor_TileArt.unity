@@ -15507,7 +15507,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &686800227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93572,9 +93572,9 @@ CompositeCollider2D:
         Y: 840000000
     - - X: 730000000
         Y: 820000000
-      - X: 710000000
+      - X: 690000000
         Y: 820000000
-      - X: 710000000
+      - X: 690000000
         Y: 810000000
       - X: 730000000
         Y: 810000000
@@ -93674,8 +93674,8 @@ CompositeCollider2D:
       - {x: 62.000034, y: 83}
     - - {x: 72.99997, y: 81}
       - {x: 72.99997, y: 82}
-      - {x: 71, y: 81.99997}
-      - {x: 71.00003, y: 81}
+      - {x: 69, y: 81.99997}
+      - {x: 69.00003, y: 81}
     - - {x: 62.99997, y: 76}
       - {x: 63.000034, y: 77}
       - {x: 64, y: 77.00003}
@@ -94468,6 +94468,26 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741826
+  - first: {x: 69, y: 81, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 16
+      m_TileSpriteIndex: 18
+      m_TileMatrixIndex: 3
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
+  - first: {x: 70, y: 81, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 16
+      m_TileSpriteIndex: 18
+      m_TileMatrixIndex: 3
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
   - first: {x: 71, y: 81, z: 0}
     second:
       serializedVersion: 2
@@ -94702,7 +94722,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: e409704ce2f06b445ae23057df5f1dac, type: 2}
   - m_RefCount: 3
     m_Data: {fileID: 11400000, guid: da2477bb0516e6f44aa5fa33006bf0a4, type: 2}
-  - m_RefCount: 64
+  - m_RefCount: 66
     m_Data: {fileID: 11400000, guid: 18df64734d0afb7469da2dfd24544399, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 0
@@ -94741,7 +94761,7 @@ Tilemap:
     m_Data: {fileID: 610837615, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -1118235624, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
-  - m_RefCount: 34
+  - m_RefCount: 36
     m_Data: {fileID: 621846170, guid: c0a792c73776b604c90dc4717bef2cf0, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: -732517300, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
@@ -94800,7 +94820,7 @@ Tilemap:
       e31: 0
       e32: 7.48e-43
       e33: 7.43e-43
-  - m_RefCount: 86
+  - m_RefCount: 88
     m_Data:
       e00: 1
       e01: 0
@@ -94819,7 +94839,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 86
+  - m_RefCount: 88
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -105426,6 +105446,10 @@ MonoBehaviour:
   sfxPoolSize: 16
   defaultBgmFade: 1
   panStrength: 0.6
+  stopBgmScenes:
+  - Intro
+  - Death
+  stopBgmSceneFade: 1
 --- !u!114 &2100000091
 MonoBehaviour:
   m_ObjectHideFlags: 0

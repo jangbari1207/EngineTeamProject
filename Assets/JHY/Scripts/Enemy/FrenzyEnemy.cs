@@ -52,13 +52,11 @@ public class FrenzyEnemy : Enemy
         stateMachine.ChangeState(EnemyType.Patrol);
     }
 
-    
     public void SetHome(Vector2 pos)
     {
         _home = pos;
         _lostTrack = false;           
     }
-    // startIndex: 처음 향할 점 (소환된 점의 다음 번호부터 순환하도록 RoomAppear가 넘겨 준다)
     public void SetPatrolPoints(Transform[] points, int startIndex = 0)
     {
         patrolPoints = points != null ? points : new Transform[0];
@@ -79,7 +77,7 @@ public class FrenzyEnemy : Enemy
         if (patrolPoints.Length > 0)
         {
             Transform target = patrolPoints[_patrolIndex];
-            if (target == null)   // 빈 점은 건너뛴다
+            if (target == null)
             {
                 _patrolIndex = (_patrolIndex + 1) % patrolPoints.Length;
                 return;
@@ -87,7 +85,6 @@ public class FrenzyEnemy : Enemy
             dest = target.position;
         }
 
-        // 칸 중앙이 아니라 찍은 좌표 그대로 직선으로 이동한다
         Vector3 exact = new Vector3(dest.x, dest.y, transform.position.z);
         transform.position = Vector3.MoveTowards(transform.position, exact, patrolSpeed * Time.deltaTime);
 
@@ -95,7 +92,6 @@ public class FrenzyEnemy : Enemy
             _patrolIndex = (_patrolIndex + 1) % Mathf.Max(patrolPoints.Length, 1);
     }
 
-   
     public void StartCharge()
     {
         Teleport(transform.position);   
@@ -127,7 +123,6 @@ public class FrenzyEnemy : Enemy
     {
         if (KeepsSight()) _lastSeenPos = tracker.PPosition;
 
-       
         if (_burstTimer > 0f)
         {
             _burstTimer -= Time.deltaTime;
@@ -191,7 +186,6 @@ public class FrenzyEnemy : Enemy
         }
     }
 
-    // isTrigger 이므로 플레이어와 닿으면 즉사 (밀어내지 않음)
     private void OnTriggerStay2D(Collider2D other)
     {
         if (_caught || tracker.IsSafe) return;

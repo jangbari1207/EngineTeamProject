@@ -26,12 +26,15 @@ public class SoundManager : MonoSingleton<SoundManager>
     [SerializeField] private float defaultBgmFade = 1f;
     [Tooltip("위치 사운드의 좌우 패닝 세기 (0이면 패닝 없음)")]
     [Range(0f, 1f)] [SerializeField] private float panStrength = 0.6f;
+    [Tooltip("이 씬들이 열리면 이전 씬에서 나오던 BGM을 서서히 끈다 (타이틀·사망 화면에 게임 BGM이 남지 않게)")]
+    [SerializeField] private string[] stopBgmScenes = { "Intro", "Death" };
+    [Tooltip("위 씬들에서 BGM이 줄어드는 시간 (초)")]
+    [SerializeField] private float stopBgmSceneFade = 1f;
 
     private const string KeyMaster = "Sound_Master";
     private const string KeyBgm = "Sound_BGM";
     private const string KeySfx = "Sound_SFX";
 
-    // 다른 스크립트(SoundVolumeLink 등)가 볼륨 변경을 알 수 있게
     public static event System.Action VolumeChanged;
 
     public SoundSO CurrentBGM { get; private set; }
@@ -39,18 +42,15 @@ public class SoundManager : MonoSingleton<SoundManager>
     public float BGMVolume => bgmVolume;
     public float SFXVolume => sfxVolume;
 
-    // BGM
     private readonly AudioSource[] _bgmSources = new AudioSource[2];
     private readonly SoundSO[] _bgmSounds = new SoundSO[2];
-    private readonly float[] _bgmFade = new float[2];   // 0~1 페이드 배율
+    private readonly float[] _bgmFade = new float[2];
     private int _activeBgm;
     private Coroutine _bgmRoutine;
 
-    // SFX
     private readonly List<AudioSource> _sfxPool = new List<AudioSource>();
     private readonly Dictionary<SoundSO, float> _lastPlayTime = new Dictionary<SoundSO, float>();
 
-    // Loop
     private class LoopInfo
     {
         public AudioSource source;
@@ -65,9 +65,9 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     protected override void Awake()
     {
-        isDontDestroy = true;   // 씬이 바뀌어도 BGM이 끊기지 않게
+        isDontDestroy = true;
         base.Awake();
-        if (Instance != this) return;   // 중복이면 base.Awake에서 파괴됨
+        if (Instance != this) return;
 
         Init();
     }
@@ -105,20 +105,30 @@ public class SoundManager : MonoSingleton<SoundManager>
         child.transform.SetParent(transform);
         AudioSource source = child.AddComponent<AudioSource>();
         source.playOnAwake = false;
-        source.spatialBlend = 0f;   // 2D 게임이므로 거리 감쇠는 직접 계산
+        source.spatialBlend = 0f;
         return source;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // 반복 소리는 씬에 묶인 소리라고 보고 씬이 바뀌면 끈다. BGM은 SceneBGM이 관리.
         StopAllLoops(0f);
         _listener = null;
+
+        if (mode == LoadSceneMode.Single && CurrentBGM != null && stopBgmScenes != null)
+        {
+            foreach (string s in stopBgmScenes)
+            {
+                if (s == scene.name)
+                {
+                    StopBGM(stopBgmSceneFade);
+                    break;
+                }
+            }
+        }
     }
 
     private void Update()
     {
-        // 볼륨 설정이 바뀌거나 페이드 중일 때 BGM 볼륨을 계속 맞춰준다
         for (int i = 0; i < 2; i++)
         {
             if (_bgmSounds[i] == null) continue;
@@ -132,12 +142,6 @@ public class SoundManager : MonoSingleton<SoundManager>
             info.source.volume = info.sound.volume * info.fade * GetChannelVolume(info.sound.type) * masterVolume;
         }
     }
-
-    // ───────────────────── 사운드 목록에서 찾기 ─────────────────────
-    // 다른 스크립트는 SoundSO 없이 SoundId나 이름으로 부른다.
-    //   SoundManager.Instance.PlaySFX(SoundId.DoorOpen);
-    //   SoundManager.Instance.PlaySFX("SFX_DoorOpen", transform.position);
-    //   SoundManager.Instance.PlayLoop(SoundId.HeartbeatB, 0.5f);  → StopLoop(SoundId.HeartbeatB)
 
     public SoundLibrarySO Library
     {
@@ -172,16 +176,12 @@ public class SoundManager : MonoSingleton<SoundManager>
     public void PlayBGM(SoundId id, float fade = -1f) { PlayBGM(GetSound(id), fade); }
     public void PlayBGM(string soundName, float fade = -1f) { PlayBGM(GetSound(soundName), fade); }
 
-    // 반복 소리. key를 따로 안 주면 SoundId 이름을 key로 쓴다.
     public void PlayLoop(SoundId id, float fadeIn = 0f) { PlayLoop(id.ToString(), GetSound(id), fadeIn); }
     public void PlayLoop(string key, SoundId id, float fadeIn = 0f) { PlayLoop(key, GetSound(id), fadeIn); }
     public void PlayLoop(string key, string soundName, float fadeIn = 0f) { PlayLoop(key, GetSound(soundName), fadeIn); }
     public void StopLoop(SoundId id, float fadeOut = 0f) { StopLoop(id.ToString(), fadeOut); }
     public bool IsLoopPlaying(SoundId id) { return IsLoopPlaying(id.ToString()); }
 
-    // ───────────────────────── BGM ─────────────────────────
-
-    // 같은 BGM이 이미 나오고 있으면 아무 것도 안 한다. fade < 0 이면 기본값 사용.
     public void PlayBGM(SoundSO sound, float fade = -1f)
     {
         if (sound == null)
@@ -226,7 +226,6 @@ public class SoundManager : MonoSingleton<SoundManager>
         _bgmRoutine = StartCoroutine(FadeBGM(-1, fade));
     }
 
-    // target 소스는 1로 키우고 나머지는 0으로 줄인다. target = -1 이면 전부 줄인다.
     private IEnumerator FadeBGM(int target, float duration)
     {
         float[] start = { _bgmFade[0], _bgmFade[1] };
@@ -258,15 +257,11 @@ public class SoundManager : MonoSingleton<SoundManager>
         _bgmSounds[index] = null;
     }
 
-    // ───────────────────────── SFX ─────────────────────────
-
-    // 거리와 상관없이 그대로 재생 (UI 클릭, 아이템 획득 등)
     public AudioSource PlaySFX(SoundSO sound)
     {
         return PlaySFXInternal(sound, false, Vector2.zero);
     }
 
-    // 해당 위치에서 나는 소리. 플레이어(AudioListener)와의 거리에 따라 작아지고 좌우로 패닝된다.
     public AudioSource PlaySFX(SoundSO sound, Vector2 position)
     {
         return PlaySFXInternal(sound, true, position);
@@ -295,7 +290,7 @@ public class SoundManager : MonoSingleton<SoundManager>
             Vector2 listenerPos = GetListenerPosition();
             float dist = Vector2.Distance(listenerPos, position);
             float atten = 1f - Mathf.InverseLerp(sound.minDistance, sound.maxDistance, dist);
-            if (atten <= 0f) return null;   // 너무 멀어서 안 들림
+            if (atten <= 0f) return null;
             volume *= atten;
 
             float range = Mathf.Max(0.01f, sound.maxDistance);
@@ -319,7 +314,6 @@ public class SoundManager : MonoSingleton<SoundManager>
             if (!_sfxPool[i].isPlaying) return _sfxPool[i];
         }
 
-        // 다 쓰고 있으면 하나 더 만든다
         AudioSource extra = CreateSource("SFX_" + _sfxPool.Count);
         _sfxPool.Add(extra);
         return extra;
@@ -332,10 +326,6 @@ public class SoundManager : MonoSingleton<SoundManager>
         if (Camera.main != null) return Camera.main.transform.position;
         return Vector2.zero;
     }
-
-    // ───────────────────── AudioClip 바로 재생 ─────────────────────
-    // SoundSO를 만들지 않고 AudioClip만 넣어서 쓰고 싶을 때.
-    // 내부에서 임시 SoundSO를 만들어 같은 기능(볼륨 설정, 페이드 등)을 그대로 쓴다.
 
     private readonly Dictionary<AudioClip, SoundSO> _clipSfx = new Dictionary<AudioClip, SoundSO>();
     private readonly Dictionary<AudioClip, SoundSO> _clipBgm = new Dictionary<AudioClip, SoundSO>();
@@ -384,9 +374,6 @@ public class SoundManager : MonoSingleton<SoundManager>
         PlayLoop(key, GetClipSound(clip, SoundType.SFX, volume), fadeIn);
     }
 
-    // ───────────────────────── Loop ─────────────────────────
-
-    // key 이름으로 반복 소리를 켠다. 같은 key가 이미 켜져 있으면 소리만 교체.
     public void PlayLoop(string key, SoundSO sound, float fadeIn = 0f)
     {
         if (string.IsNullOrEmpty(key) || sound == null) return;
@@ -401,7 +388,7 @@ public class SoundManager : MonoSingleton<SoundManager>
         }
         else if (info.sound == sound && info.source.isPlaying && info.routine == null)
         {
-            return;   // 이미 같은 소리가 켜져 있음 (페이드아웃 중이면 다시 살린다)
+            return;
         }
 
         if (info.routine != null) StopCoroutine(info.routine);
@@ -472,8 +459,6 @@ public class SoundManager : MonoSingleton<SoundManager>
         if (info.source != null) Destroy(info.source.gameObject);
         _loops.Remove(key);
     }
-
-    // ───────────────────────── 볼륨 ─────────────────────────
 
     public float GetChannelVolume(SoundType type)
     {

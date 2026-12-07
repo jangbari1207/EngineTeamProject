@@ -5,12 +5,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Tools > JCY > 2층 퀘스트 씬 연결
-// 열린 2층 씬(Second_Floor_tileArt_JCY)에 QuestData_2floor_Flow 단계들을 실제로 연결한다.
-//  1) QuestManager.steps 를 단계 에셋으로 채운다
-//  2) "Quest2F_Flow" 오브젝트 아래에 독백 트리거 / 완료 조건 오브젝트를 만든다 (다시 누르면 지우고 새로 만든다)
-//  3) 퀘스트 창 숨김 패널, 문고리 퍼즐의 문을 연결한다
-// 씬에서 찾지 못한 대상은 Console 에 경고로 알려 준다.
 public static class SecondFloorQuestSceneSetup_JCY
 {
     private const string StepFolder = "Assets/JCY/03 SO/QuestData_2floor_Flow";
@@ -40,14 +34,12 @@ public static class SecondFloorQuestSceneSetup_JCY
             return;
         }
 
-        // 1) QuestManager 단계 목록
         Undo.RecordObject(manager, "2층 퀘스트 씬 연결");
         manager.steps = ordered;
         manager.currentStep = 0;
         EditorUtility.SetDirty(manager);
         Log($"QuestManager 단계 {ordered.Count}개 적용");
 
-        // 2) 연결 오브젝트 새로 만들기
         GameObject old = GameObject.Find(RootName);
         if (old != null)
             Undo.DestroyObjectImmediate(old);
@@ -56,11 +48,9 @@ public static class SecondFloorQuestSceneSetup_JCY
         Undo.RegisterCreatedObjectUndo(root, "2층 퀘스트 씬 연결");
         SceneManager_MoveToActive(root);
 
-        // Q2_00 미술관: 2층 시작 위치가 미술관이라 시작하자마자 독백
         AddIntro(root, "00_ArtIntro", Step(steps, "Q2_00"), QuestIntroTalk_JCY.StartMode.OnStepActive,
             Talks("Talk_2F_ArtIntro_1", "Talk_2F_ArtIntro_2"));
 
-        // Q2_03 / Q2_04 끊긴 복도
         CutRoadForLadder cutRoad = Find<CutRoadForLadder>();
         if (cutRoad != null)
         {
@@ -73,7 +63,6 @@ public static class SecondFloorQuestSceneSetup_JCY
         }
         else Warn("CutRoadForLadder(끊긴 복도) 가 없어 Q2_03, Q2_04 를 연결하지 못했습니다.");
 
-        // Q2_05 앰플 발견
         Ample ample = Find<Ample>();
         if (ample != null)
             AddIntro(root, "05_AmpouleIntro", Step(steps, "Q2_05"), QuestIntroTalk_JCY.StartMode.TriggerEnter,
@@ -81,21 +70,18 @@ public static class SecondFloorQuestSceneSetup_JCY
                 ample.transform.position, new Vector2(7f, 7f));
         else Warn("Ample 이 없어 Q2_05 를 연결하지 못했습니다.");
 
-        // Q2_07 이상한 벽 (페놀프탈레인): 벽에 뿌린 뒤 눈 변형으로 글자까지 확인해야 완료 (Wait For Text Reveal 기본 켜짐)
         PhenolphthaleinWall_JCY wall = Find<PhenolphthaleinWall_JCY>();
         if (wall != null)
             AddCompleter(root, "07_StrangeWall", Step(steps, "Q2_07"), QuestStepCompleter_JCY.Condition.WallApplied,
                 wall: wall);
         else Warn("PhenolphthaleinWall_JCY 가 없어 Q2_07 을 연결하지 못했습니다.");
 
-        // Q2_08 관리실 비밀번호 문
         Door_JCY passwordDoor = FindDoor(so => so.FindProperty("_isPassword").boolValue);
         if (passwordDoor != null)
             AddCompleter(root, "08_ControlRoomDoor", Step(steps, "Q2_08"), QuestStepCompleter_JCY.Condition.DoorUnlocked,
                 door: passwordDoor);
         else Warn("비밀번호 문(_isPassword)이 없어 Q2_08 을 연결하지 못했습니다.");
 
-        // Q2_09 / Q2_10 기록 보관소: 빈 기록지가 숨겨진 문을 연다
         DoorUnlockInteraction_JCY record = Find<DoorUnlockInteraction_JCY>();
         if (record != null)
         {
@@ -118,7 +104,6 @@ public static class SecondFloorQuestSceneSetup_JCY
         }
         else Warn("빈 기록지(DoorUnlockInteraction_JCY)가 없어 Q2_09, Q2_10 을 연결하지 못했습니다.");
 
-        // Q2_12 펜던트 / Q2_13 숙소 열쇠: 단계 에셋의 requiredItem 으로 자동 완료
         PendantBox pendantBox = Find<PendantBox>();
         ItemSO quartersKey = pendantBox != null
             ? new SerializedObject(pendantBox).FindProperty("rewardKey").objectReferenceValue as ItemSO
@@ -132,7 +117,6 @@ public static class SecondFloorQuestSceneSetup_JCY
             Log($"Q2_13 완료 아이템을 목함 보상({quartersKey.name})으로 맞춤");
         }
 
-        // Q2_14 / Q2_15 숙소로 도주: 숙소 열쇠를 얻자마자 독백, 숙소 문을 열면 완료
         AddIntro(root, "14_ChaseIntro", Step(steps, "Q2_14"), QuestIntroTalk_JCY.StartMode.OnStepActive,
             Talks("Talk_2F_ChaseIntro_1", "Talk_2F_ChaseIntro_2"));
 
@@ -144,7 +128,6 @@ public static class SecondFloorQuestSceneSetup_JCY
                 door: quartersDoor);
         else Warn("숙소 열쇠를 쓰는 문이 없어 Q2_15 를 연결하지 못했습니다.");
 
-        // Q2_17 호실 문손잡이 퍼즐
         DoorKnob knob = Find<DoorKnob>();
         Door_JCY knobDoor = knob != null
             ? new SerializedObject(knob).FindProperty("door").objectReferenceValue as Door_JCY
@@ -160,7 +143,6 @@ public static class SecondFloorQuestSceneSetup_JCY
         }
         else Warn("DoorKnob(문손잡이 퍼즐)이나 그 문이 없어 Q2_17 을 연결하지 못했습니다.");
 
-        // Q2_18 / Q2_19 비밀 통로 입구와 끝
         SecretPassageAmbush secret = Find<SecretPassageAmbush>();
         if (secret != null && secret.TryGetComponent(out BoxCollider2D secretBox))
             AddCompleter(root, "18_FindPassage", Step(steps, "Q2_18"), QuestStepCompleter_JCY.Condition.PlayerEnter,
@@ -173,11 +155,9 @@ public static class SecondFloorQuestSceneSetup_JCY
                 zoneCenter: BoxCenter(endBox), zoneSize: BoxSize(endBox));
         else Warn("SecretPassageAmbushEnd(비밀 통로 끝)가 없어 Q2_19 를 연결하지 못했습니다.");
 
-        // Q2_20 통로 끝 독백 → Q2_21 사다리로 3층 (LadderFor3F 가 씬을 넘긴다)
         AddIntro(root, "20_CollapseIntro", Step(steps, "Q2_20"), QuestIntroTalk_JCY.StartMode.OnStepActive,
             Talks("Talk_2F_CollapseIntro_1", "Talk_2F_CollapseIntro_2"));
 
-        // 3) 퀘스트 창: 숨김 단계에서 배경 패널 끄기
         QuestTestUI questUI = Find<QuestTestUI>();
         if (questUI != null)
         {
@@ -193,8 +173,6 @@ public static class SecondFloorQuestSceneSetup_JCY
         string title = _warnings == 0 ? "[2층 퀘스트] 씬 연결 완료" : $"[2층 퀘스트] 씬 연결 완료 (경고 {_warnings}개)";
         Debug.Log($"{title}\n{Report}", root);
     }
-
-    // ───────── 만들기 ─────────
 
     private static void AddIntro(GameObject root, string name, QuestStepData step,
         QuestIntroTalk_JCY.StartMode mode, TalkTextSO[] lines,
@@ -236,7 +214,6 @@ public static class SecondFloorQuestSceneSetup_JCY
         Log($"{name}: {step.name} 완료 조건 {condition} ({what})");
     }
 
-    // 구역이 있으면 그 자리에 트리거 콜라이더를 단 오브젝트, 없으면 빈 오브젝트
     private static GameObject NewChild(GameObject root, string name, Vector2? center, Vector2? size)
     {
         GameObject go = new GameObject(name);
@@ -265,8 +242,6 @@ public static class SecondFloorQuestSceneSetup_JCY
         Log($"{target.name} ({target.GetType().Name}) 연결: {string.Join(", ", refs.Select(r => r.prop))}");
     }
 
-    // ───────── 찾기 ─────────
-
     private static Dictionary<string, QuestStepData> LoadSteps(out List<QuestStepData> ordered)
     {
         ordered = AssetDatabase.FindAssets("t:QuestStepData", new[] { StepFolder })
@@ -279,7 +254,7 @@ public static class SecondFloorQuestSceneSetup_JCY
         var byPrefix = new Dictionary<string, QuestStepData>();
         foreach (QuestStepData step in ordered)
             if (step.name.Length >= 5)
-                byPrefix[step.name.Substring(0, 5)] = step;   // "Q2_07"
+                byPrefix[step.name.Substring(0, 5)] = step;
         return byPrefix;
     }
 
@@ -316,7 +291,6 @@ public static class SecondFloorQuestSceneSetup_JCY
         return null;
     }
 
-    // 점을 품은 방 카메라 구역(BoxCollider2D)의 범위
     private static bool TryGetRoomBounds(Vector2 point, out Bounds bounds)
     {
         bounds = default;

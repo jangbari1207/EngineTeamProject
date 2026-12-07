@@ -4,10 +4,10 @@ public class DoorKnob : MonoBehaviour
 {
     public static bool IsOpen { get; private set; }
 
-    [SerializeField] private GameObject panel;  // 선택지 창
-    [SerializeField] private Door_JCY door;     // 잠금을 풀 문
+    [SerializeField] private GameObject panel;
+    [SerializeField] private Door_JCY door;
 
-    private const string Answer = "RRRLL";      // 오른쪽 3번, 왼쪽 2번
+    private const string Answer = "RRRLL";
     private string _input = "";
 
     private void Awake()

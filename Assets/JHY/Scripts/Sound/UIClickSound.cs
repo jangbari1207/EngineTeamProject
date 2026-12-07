@@ -3,10 +3,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-// 층 씬의 UI 클릭음.
-// - 버튼, 인벤토리 칸 등 클릭할 수 있는 UI 를 마우스로 누르면 클릭음을 낸다 (버튼마다 따로 연결할 필요 없음)
-// - 인벤토리(Tab)나 설정창(Esc)이 열리거나 닫힐 때도 클릭음을 낸다
-// 씬에 하나만 두면 된다.
 public class UIClickSound : MonoBehaviour
 {
     public AudioClip clickSound;
@@ -50,7 +46,6 @@ public class UIClickSound : MonoBehaviour
         _lastSettingOpen = setOpen;
     }
 
-    // 마우스 아래에 클릭 가능한 UI(버튼, 슬롯 등)가 있는지
     private bool IsOverClickableUI()
     {
         EventSystem es = EventSystem.current;
@@ -72,7 +67,6 @@ public class UIClickSound : MonoBehaviour
     private void Play()
     {
         if (clickSound == null) return;
-        // 버튼 클릭으로 창이 열리면 같은 순간 두 번 울리지 않게
         if (Time.unscaledTime - _lastPlayTime < 0.08f) return;
         _lastPlayTime = Time.unscaledTime;
         float v = volume;

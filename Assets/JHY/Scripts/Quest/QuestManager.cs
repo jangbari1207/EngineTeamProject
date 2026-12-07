@@ -61,7 +61,6 @@ public class QuestManager : MonoBehaviour, ISaveable_JCY
         if (string.IsNullOrWhiteSpace(questCode)) return;
         if (steps == null || currentStep >= steps.Count) return;
 
-        // Compatibility path for existing QuestZone / LockedFloor components.
         if (steps[currentStep].questCode == questCode)
             CompleteStep();
     }
@@ -71,7 +70,6 @@ public class QuestManager : MonoBehaviour, ISaveable_JCY
         if (stepData == null) return false;
         if (steps == null || currentStep >= steps.Count) return false;
 
-        // The SO reference assigned to the source must be the active step.
         if (steps[currentStep] != stepData) return false;
 
         CompleteStep();
@@ -89,8 +87,7 @@ public class QuestManager : MonoBehaviour, ISaveable_JCY
         return steps[currentStep].npcDialogue;
     }
 
-    // ───────── 세이브 ─────────
-    public string SaveId => "Quest";
+    public string SaveId => "Quest_" + gameObject.scene.name;
     public int RestoreOrder => SaveOrder_JCY.Quest;
 
     public string CaptureState()
@@ -104,8 +101,6 @@ public class QuestManager : MonoBehaviour, ISaveable_JCY
         int stepCount = steps != null ? steps.Count : 0;
         int target = Mathf.Clamp(data.currentStep, 0, stepCount);
 
-        // 단계마다 켜고 끈 오브젝트는 누적되므로, 0단계부터 저장된 단계까지 순서대로 다시 적용한다
-        // (대사 출력 같은 연출은 하지 않음)
         for (int i = 0; i <= target && i < stepCount; i++)
         {
             QuestStepData step = steps[i];

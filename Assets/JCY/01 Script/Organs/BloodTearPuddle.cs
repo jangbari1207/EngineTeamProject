@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Turns blood tear particles into small ground splashes that fade after resting.</summary>
 [RequireComponent(typeof(ParticleSystem))]
 public sealed class BloodTearPuddle : MonoBehaviour
 {
@@ -43,7 +42,6 @@ public sealed class BloodTearPuddle : MonoBehaviour
             previousPlayerPosition = player.position;
         }
 
-        // World simulation keeps settled droplets on the floor while the emitter/player moves.
         var main = particles.main;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
         main.gravityModifier = fallGravity;
@@ -146,7 +144,6 @@ public sealed class BloodTearPuddle : MonoBehaviour
 
         particles.SetParticles(buffer, count);
 
-        // Remove saved colors for particles that have already expired.
         activeSeeds.Clear();
         for (int i = 0; i < count; i++)
         {

@@ -1,11 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// 집사가 플레이어가 지나간 길을 그대로 밟으며 따라온다 (기존 Helper 의 대각선 Lerp 따라오기 대신).
-/// 플레이어 위치를 일정 간격으로 발자국처럼 남기고, 집사는 그 점들을 순서대로 지나간다.
-/// 플레이어가 문으로 순간이동하면 길을 지우고 집사도 같이 옮긴다.
-/// </summary>
 public class ButlerTrailFollow_JCY : MonoBehaviour
 {
     [SerializeField] private Transform target;
@@ -26,14 +21,12 @@ public class ButlerTrailFollow_JCY : MonoBehaviour
 
     public Transform Target => target;
 
-    /// <summary>켜져 있는 따라오기 집사를 찾는다 (없으면 null)</summary>
     public static ButlerTrailFollow_JCY FindActive()
     {
         ButlerTrailFollow_JCY follow = FindFirstObjectByType<ButlerTrailFollow_JCY>();
         return follow != null && follow.enabled ? follow : null;
     }
 
-    /// <summary>이 대상을 따라가기 시작한다</summary>
     public void Begin(Transform followTarget)
     {
         target = followTarget;
@@ -43,7 +36,6 @@ public class ButlerTrailFollow_JCY : MonoBehaviour
         enabled = true;
     }
 
-    /// <summary>집사를 이 위치로 바로 옮기고 지나온 길을 지운다 (문 이동, 불러오기)</summary>
     public void WarpTo(Vector3 position)
     {
         trail.Clear();
@@ -71,7 +63,6 @@ public class ButlerTrailFollow_JCY : MonoBehaviour
 
         Vector2 targetPosition = target.position;
 
-        // 문 등으로 순간이동: 길을 지우고 집사도 플레이어 자리로
         if ((targetPosition - lastTargetPosition).sqrMagnitude > teleportDistance * teleportDistance)
         {
             WarpTo(targetPosition);
@@ -79,11 +70,9 @@ public class ButlerTrailFollow_JCY : MonoBehaviour
         }
         lastTargetPosition = targetPosition;
 
-        // 발자국 남기기
         if (trail.Count == 0 || (targetPosition - trail[trail.Count - 1]).sqrMagnitude >= recordSpacing * recordSpacing)
             trail.Add(targetPosition);
 
-        // 집사 → 발자국들 → 플레이어 까지 길 따라 잰 거리
         Vector2 position = transform.position;
         float pathLength = PathLength(position, targetPosition);
         float excess = pathLength - followDistance;
@@ -93,12 +82,10 @@ public class ButlerTrailFollow_JCY : MonoBehaviour
             return;
         }
 
-        // 많이 뒤처질수록 빨리 걷는다
         float catchUp = Mathf.InverseLerp(followDistance, followDistance * 4f, pathLength);
         float step = moveSpeed * Mathf.Lerp(1f, maxCatchUpMultiplier, catchUp) * Time.deltaTime;
         step = Mathf.Min(step, excess);
 
-        // 발자국을 순서대로 밟으며 이동
         while (step > 0f && trail.Count > 0)
         {
             Vector2 next = trail[0];

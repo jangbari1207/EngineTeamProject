@@ -4,9 +4,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Tools > JCY > 2층 퀘스트 목록 적용
-// 열린 씬의 QuestManager.steps 를 QuestData_2floor_Flow 폴더의 단계들(Q2_00 ~ Q2_21)로 이름순으로 채운다.
-// 단계를 추가·삭제·순서 변경할 때는 파일 이름 앞 번호만 맞추고 이 메뉴를 다시 누르면 된다.
 public static class SecondFloorQuestSetup_JCY
 {
     private const string StepFolder = "Assets/JCY/03 SO/QuestData_2floor_Flow";

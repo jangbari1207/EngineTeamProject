@@ -61,7 +61,6 @@ public class MonoSingleton<T> : MonoBehaviour where T : MonoBehaviour
         }
     }
 
-    // 자식 클래스에서 종료 처리를 추가할 수 있도록 virtual (override 할 때 base 호출 필수)
     protected virtual void OnApplicationQuit()
     {
         _isApplicationQuitting = true;

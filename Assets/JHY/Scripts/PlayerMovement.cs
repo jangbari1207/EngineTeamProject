@@ -7,11 +7,11 @@ public class PlayerMovement : MonoBehaviour
 
     public float BaseSpeed => _speed;
     public bool IsDashing => _dashTimer > 0f;
-    public Vector2 FacingDir { get; private set; } = Vector2.down;   // 마지막으로 움직인 방향
+    public Vector2 FacingDir { get; private set; } = Vector2.down;
 
     private Vector2 _moveDir;
-    private float _organSpeedMultiplier = 1f;   // 다리 변형에 따른 속도
-    private float _chargeMultiplier = 1f;       // 대시 차지 중 감속
+    private float _organSpeedMultiplier = 1f;
+    private float _chargeMultiplier = 1f;
 
     private Vector2 _dashVelocity;
     private float _dashTimer;
@@ -50,7 +50,6 @@ public class PlayerMovement : MonoBehaviour
             FacingDir = inputVector.normalized;
     }
 
-    // dir 방향으로 distance만큼 duration초 동안 이동 (벽에 막히면 멈춤)
     public void Dash(Vector2 dir, float distance, float duration)
     {
         duration = Mathf.Max(0.01f, duration);

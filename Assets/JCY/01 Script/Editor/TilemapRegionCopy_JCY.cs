@@ -7,19 +7,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
-// Tools > JCY > 다른 씬 타일 영역 복사
-// 다른 씬(기본: KHM 의 Second_Floor_tileArt)에 찍힌 타일 중 지정한 사각 영역만
-// 지금 열린 씬의 같은 이름 타일맵(Back, Wall, WallTile (1), ObjTile 등)에 그대로 덮어쓴다.
-// 영역은 Tile Palette 의 Select 도구로 씬에서 드래그한 범위를 가져오거나 숫자로 직접 넣는다.
-// 원본 씬은 잠깐 추가로 열었다가 저장하지 않고 닫는다. 대상 씬은 저장하지 않으니 확인 후 Ctrl+S.
-// Ctrl+Z 로 한 번에 되돌릴 수 있다.
 public class TilemapRegionCopy_JCY : EditorWindow
 {
     private const string DefaultSourcePath = "Assets/KHM/Scene/Second_Floor_tileArt.unity";
 
     [SerializeField] private SceneAsset sourceScene;
-    // 칸 좌표, 양 끝 포함. 기본값은 2층 서재·파란 복도·중앙 홀 묶음
-    // (아래쪽 x 68~83, y -25~-13 의 JCY 방과 위쪽 좁은 방은 건드리지 않는 범위)
     [SerializeField] private Vector2Int min = new Vector2Int(22, -12);
     [SerializeField] private Vector2Int max = new Vector2Int(81, 18);
     [SerializeField] private bool clearEmptyCells = true;

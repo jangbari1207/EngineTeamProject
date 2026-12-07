@@ -20,7 +20,6 @@ public class ChargeState : EnemyState
         _frenzy.ChargeTarget();
         _frenzy.CheckCatch();
 
-        // 시야가 끊긴 채 마지막으로 본 곳에 도착하면 두리번거린다
         if (_frenzy.LostPlayer())
             _stateMachine.ChangeState(EnemyType.Search);
     }

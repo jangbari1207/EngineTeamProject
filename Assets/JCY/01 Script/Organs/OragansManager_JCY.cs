@@ -29,7 +29,6 @@ public class OragansManager_JCY : MonoBehaviour
     public bool LegUnlocked => legUnlocked;
     public Leg_JCY Leg => _leg;
 
-    // 3스테이지 진입 시 호출 (LegUnlockTrigger, UnityEvent, 다른 스크립트 어디서든)
     public void UnlockLeg()
     {
         if (legUnlocked)
@@ -129,7 +128,7 @@ public class OragansManager_JCY : MonoBehaviour
         }
     }
 
-    private void OnGUI() //테스트용 UI
+    private void OnGUI()
     {
         if (!showStaminaDebug)
             return;

@@ -10,7 +10,6 @@ public class Item : MonoBehaviour , IObject_JCY , ISaveable_JCY
     [Tooltip("아이템마다 다른 ID (비어 있으면 자동 생성)")]
     [SerializeField] private string saveId;
 
-    // 인벤토리에서 버려서 생긴 아이템 → 개별 저장 대신 InventoryManager 가 '떨어진 아이템' 으로 저장
     private bool isRuntimeSpawned;
 
     public ItemSO ItemData => itemData;
@@ -24,7 +23,6 @@ public class Item : MonoBehaviour , IObject_JCY , ISaveable_JCY
         isRuntimeSpawned = true;
     }
 
-    /// <summary>인벤토리에서 버린 아이템을 바닥에 생성 (ItemSlot 우클릭 / 세이브 불러오기에서 사용)</summary>
     public static Item SpawnDropped(ItemSO data, int amount, Vector3 position)
     {
         GameObject itemToDrop = new GameObject(data.itemName);
@@ -46,7 +44,6 @@ public class Item : MonoBehaviour , IObject_JCY , ISaveable_JCY
         quantity = InventoryManager.instance.AddItem(itemData, quantity);
         if (quantity <= 0)
         {
-            // 맵에 원래 있던 아이템은 Destroy 대신 숨김 → 세이브할 때 '주웠음' 을 기록할 수 있다
             if (isRuntimeSpawned)
                 Destroy(gameObject);
             else
@@ -54,7 +51,6 @@ public class Item : MonoBehaviour , IObject_JCY , ISaveable_JCY
         }
     }
 
-    // ───────── 세이브 ─────────
     public string SaveId => isRuntimeSpawned ? null : saveId;
     public int RestoreOrder => SaveOrder_JCY.WorldObject;
 
@@ -72,7 +68,6 @@ public class Item : MonoBehaviour , IObject_JCY , ISaveable_JCY
         ItemPickupSaveData_JCY data = JsonUtility.FromJson<ItemPickupSaveData_JCY>(json);
         quantity = data.quantity;
 
-        // 주운 것만 숨긴다. 안 주운 아이템의 켜짐/꺼짐은 퀘스트(turnOnIds)가 정한 상태를 그대로 둔다.
         if (data.picked)
             gameObject.SetActive(false);
     }

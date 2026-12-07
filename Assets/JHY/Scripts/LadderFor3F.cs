@@ -20,7 +20,6 @@ public class LadderFor3F : MonoBehaviour
     {
         if (_playerInRange && Keyboard.current.eKey.wasPressedThisFrame)
         {
-            // 떠나기 전 인벤토리를 기억해 두면 3층에서 SaveManager 가 그대로 넣어 준다
             SaveManager_JCY save = SaveManager_JCY.Instance;
             if (save != null)
                 save.PrepareSceneChange();

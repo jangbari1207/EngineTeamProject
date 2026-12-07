@@ -9,16 +9,16 @@ public class Leg_JCY : IOrgansEffects_JCY
     [SerializeField] private OragansManager_JCY organsManager;
 
     [Header("속도 증가 (Shift 누르면 잠깐 빨라짐)")]
-    [SerializeField] private float boostMultiplier = 1.8f;  // 몇 배 빨라질지
-    [SerializeField] private float boostDuration = 4f;      // 몇 초 동안 빨라질지
-    [SerializeField] private int usesPerStage = 2;          // 몇 번 쓰면 변형 1단계 올라갈지
+    [SerializeField] private float boostMultiplier = 1.8f;
+    [SerializeField] private float boostDuration = 4f;
+    [SerializeField] private int usesPerStage = 2;
 
     [Header("변형 발현 효과음")]
     [SerializeField] private AudioClip boneBreakSound;
     [SerializeField, Range(0f, 1f)] private float boneBreakVolume = 1f;
 
-    private float _boostTimer;   // 남은 속도 증가 시간
-    private int _useCount;       // 지금까지 쓴 횟수
+    private float _boostTimer;
+    private int _useCount;
     private AudioSource _audio;
 
     public bool IsBoosting => _boostTimer > 0f;
@@ -42,7 +42,6 @@ public class Leg_JCY : IOrgansEffects_JCY
         ApplyBottomBorder(false);
     }
 
-    // 씬에 매니저가 여러 개여도, 이 다리를 _leg 로 가진 매니저를 우선으로 쓴다
     private OragansManager_JCY FindMyManager()
     {
         OragansManager_JCY[] all = FindObjectsByType<OragansManager_JCY>(FindObjectsSortMode.None);
@@ -52,7 +51,6 @@ public class Leg_JCY : IOrgansEffects_JCY
         return all.Length > 0 ? all[0] : null;
     }
 
-    // 3스테이지에서 해금되기 전에는 다리 능력을 못 쓴다 (매니저가 없으면 막지 않음)
     private bool CanUseAbility => organsManager == null || organsManager.LegUnlocked;
 
     protected override void OnEnable()
@@ -72,20 +70,18 @@ public class Leg_JCY : IOrgansEffects_JCY
         if (movement == null || Keyboard.current == null)
             return;
 
-        // Shift를 누른 순간 + 이미 사용 중이 아닐 때만 사용 (사용 중엔 다시 못 씀)
         bool shiftDown = Keyboard.current.leftShiftKey.wasPressedThisFrame || Keyboard.current.rightShiftKey.wasPressedThisFrame;
         if (shiftDown && IsBoosting == false && CanUseAbility)
         {
             StartBoost();
         }
 
-        // 속도 증가 시간 줄이기
         if (IsBoosting)
         {
             _boostTimer -= Time.deltaTime;
             if (_boostTimer <= 0f)
             {
-                movement.SetChargeMultiplier(1f);   // 원래 속도로
+                movement.SetChargeMultiplier(1f);
             }
         }
     }
@@ -95,7 +91,6 @@ public class Leg_JCY : IOrgansEffects_JCY
         _boostTimer = boostDuration;
         movement.SetChargeMultiplier(boostMultiplier);
 
-        // 이미 최고 단계에서 또 쓰면 기력 페널티 (단계는 더 안 오름)
         if (degree >= MaxDegree)
         {
             ApplyOverusePenalty();
@@ -169,7 +164,7 @@ public class Leg_JCY : IOrgansEffects_JCY
         {
             case 0: return 1f;
             case 1: return 0.8f;
-            default: return 0.4f; // 2단계(최종)
+            default: return 0.4f;
         }
     }
 }

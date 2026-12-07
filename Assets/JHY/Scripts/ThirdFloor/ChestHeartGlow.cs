@@ -2,9 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// 3층 연출 2: 지정한 방(Boundery_Hoal (12), (13))을 걷는 동안 가끔 플레이어 가슴에서 붉은 '하트'가 두근 하고 뛴다.
-// (주인공도 집사처럼 괴물이 될 것을 암시하는 심장 변화)
-// 하트 그림은 코드에서 직접 만들어서 따로 이미지 파일이 필요 없다.
 public class ChestHeartGlow : MonoBehaviour
 {
     [Header("참조")]
@@ -59,7 +56,6 @@ public class ChestHeartGlow : MonoBehaviour
         }
         if (chestLight != null) chestLight.intensity = 0f;
 
-        // 화면 어디서든 똑같이 들리는 2D 소리
         _audio = gameObject.AddComponent<AudioSource>();
         _audio.playOnAwake = false;
         _audio.spatialBlend = 0f;
@@ -73,7 +69,7 @@ public class ChestHeartGlow : MonoBehaviour
         if (!Active || _beating || tracker == null) return;
         if (!InGlowRoom(Room.Find(tracker.PPosition)))
         {
-            ScheduleNext();   // 방 밖에서는 시간을 세지 않음 → 방에 들어오고 잠시 뒤 첫 박동
+            ScheduleNext();
             return;
         }
         if (Time.time < _nextBeat) return;
@@ -97,7 +93,6 @@ public class ChestHeartGlow : MonoBehaviour
         _nextBeat = Time.time + Random.Range(minInterval, maxInterval);
     }
 
-    // '두근-두근' 두 번. strength 로 세기 조절
     public IEnumerator Beat(float strength)
     {
         _beating = true;
@@ -123,7 +118,6 @@ public class ChestHeartGlow : MonoBehaviour
         for (float t = 0f; t < pulseTime; t += Time.deltaTime)
         {
             float x = Mathf.Clamp01(t / pulseTime);
-            // 빠르게 커졌다가 천천히 줄어드는 심장 박동 모양
             float k = (x < 0.3f ? x / 0.3f : 1f - (x - 0.3f) / 0.7f) * strength;
             Apply(k);
             yield return null;
@@ -131,7 +125,6 @@ public class ChestHeartGlow : MonoBehaviour
         Apply(0f);
     }
 
-    // k: 0(평소, 하트 안 보임) ~ 1(최대)
     public void Apply(float k)
     {
         k = Mathf.Max(0f, k);
@@ -148,7 +141,6 @@ public class ChestHeartGlow : MonoBehaviour
             playerVisual.color = Color.Lerp(_baseColor, tintColor, Mathf.Clamp01(tintAmount * k));
     }
 
-    // ── 하트 도트 (9x8) ──
     private static readonly string[] HeartPixels =
     {
         "..##.##..",
@@ -169,19 +161,18 @@ public class ChestHeartGlow : MonoBehaviour
         tex.wrapMode = TextureWrapMode.Clamp;
         for (int y = 0; y < h; y++)
         {
-            string row = HeartPixels[h - 1 - y];   // 텍스처는 아래쪽부터
+            string row = HeartPixels[h - 1 - y];
             for (int x = 0; x < w; x++)
             {
                 char ch = row[x];
                 Color c = ch == '#' ? Color.white
-                        : ch == 'o' ? new Color(1f, 0.8f, 0.8f, 1f)   // 반짝이는 하이라이트
+                        : ch == 'o' ? new Color(1f, 0.8f, 0.8f, 1f)
                         : new Color(0f, 0f, 0f, 0f);
                 tex.SetPixel(x, y, c);
             }
         }
         tex.Apply();
 
-        // 주인공 도트와 같은 픽셀 크기 (Pixels Per Unit 맞춤)
         float ppu = playerVisual.sprite != null ? playerVisual.sprite.pixelsPerUnit : 24f;
         Sprite sprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), ppu);
         sprite.name = "ChestHeart";
@@ -192,7 +183,7 @@ public class ChestHeartGlow : MonoBehaviour
         _heart = go.AddComponent<SpriteRenderer>();
         _heart.sprite = sprite;
         _heart.sortingLayerID = playerVisual.sortingLayerID;
-        _heart.sortingOrder = playerVisual.sortingOrder + 1;   // 주인공 몸 위에 그림
+        _heart.sortingOrder = playerVisual.sortingOrder + 1;
         _heart.color = new Color(1f, 1f, 1f, 0f);
     }
 }
