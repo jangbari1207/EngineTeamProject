@@ -13,6 +13,21 @@ public class SettingOnoff : MonoBehaviour
     [Tooltip("설정창 캔버스의 Sorting Order (설정창 700 < 세이브창 800 < 대사창 900)")]
     [SerializeField] private int canvasSortingOrder = 700;
 
+    [Tooltip("메뉴 씬들(타이틀 등): 여기서는 Esc 로 설정창이 열리지 않고, 설정창을 열어도 게임 시간을 멈추지 않는다")]
+    [SerializeField] private string[] menuScenes = { "Intro" };
+
+    // 지금 씬이 타이틀 같은 메뉴 씬인지
+    private bool InMenuScene
+    {
+        get
+        {
+            string current = SceneManager.GetActiveScene().name;
+            foreach (string s in menuScenes)
+                if (s == current) return true;
+            return false;
+        }
+    }
+
     void Start()
     {
         Canvas canvas = GetComponentInParent<Canvas>(true);
@@ -67,6 +82,10 @@ public class SettingOnoff : MonoBehaviour
     void Update()
     {
         // 세이브창이 열려 있으면 Esc 는 세이브창 닫기에 쓴다
+        // 타이틀 같은 메뉴 씬에서는 Esc 로 열지 않는다 (Setting 버튼으로만 연다)
+        if (InMenuScene && !on)
+            return;
+
         if (Keyboard.current.escapeKey.wasPressedThisFrame && !SaveMenuUI_JCY.BlocksEscape)
         {
             Set();
@@ -77,7 +96,8 @@ public class SettingOnoff : MonoBehaviour
     {
         on = !on;
         AnyOn = on;
-        Time.timeScale = on ? 0 : 1;
+        // 인게임에서만 게임을 멈춘다 (타이틀에서는 인트로 애니메이션·BGM 이 계속 흐르게)
+        Time.timeScale = (on && !InMenuScene) ? 0 : 1;
         panel.SetActive(on);
     }
 
