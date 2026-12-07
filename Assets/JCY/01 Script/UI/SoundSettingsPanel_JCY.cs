@@ -20,6 +20,8 @@ public class SoundSettingsPanel_JCY : MonoBehaviour
     [Tooltip("패널 가운데 기준 위치")]
     [SerializeField] private Vector2 position = new Vector2(0f, 0f);
     [SerializeField] private float labelWidth = 380f;
+    [Tooltip("이름 글씨(전체 볼륨 등)를 줄 왼쪽에서 얼마나 띄울지 (x, y)")]
+    [SerializeField] private Vector2 labelOffset = Vector2.zero;
     [SerializeField] private float barWidth = 460f;
     [SerializeField] private float rowHeight = 60f;
     [SerializeField] private float rowSpacing = 16f;
@@ -102,7 +104,7 @@ public class SoundSettingsPanel_JCY : MonoBehaviour
 
         // 이름
         TMP_Text labelText = CreateText("Label", row, label, useFont, TextAlignmentOptions.MidlineLeft);
-        SetTopLeft(labelText.rectTransform, Vector2.zero, new Vector2(labelWidth, rowHeight));
+        SetTopLeft(labelText.rectTransform, labelOffset, new Vector2(labelWidth, rowHeight));
 
         // 슬라이더 오브젝트는 다 만든 뒤에 켠다 (SoundVolumeSlider 의 Awake/OnEnable 이 채널 설정 후 실행되도록)
         RectTransform sliderRect = CreateRect("Slider", row);

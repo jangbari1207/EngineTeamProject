@@ -13,6 +13,11 @@ public class SettingOnoff : MonoBehaviour
     [Tooltip("설정창 캔버스의 Sorting Order (설정창 700 < 세이브창 800 < 대사창 900)")]
     [SerializeField] private int canvasSortingOrder = 700;
 
+    [Tooltip("설정창의 '타이틀' 버튼 (메뉴 씬에서는 숨김)")]
+    [SerializeField] private GameObject titleButton;
+    [Tooltip("설정창의 Save 버튼 (타이틀 버튼이 숨으면 가운데로 옮김)")]
+    [SerializeField] private RectTransform saveButton;
+
     [Tooltip("메뉴 씬들(타이틀 등): 여기서는 Esc 로 설정창이 열리지 않고, 설정창을 열어도 게임 시간을 멈추지 않는다")]
     [SerializeField] private string[] menuScenes = { "Intro" };
 
@@ -98,7 +103,21 @@ public class SettingOnoff : MonoBehaviour
         AnyOn = on;
         // 인게임에서만 게임을 멈춘다 (타이틀에서는 인트로 애니메이션·BGM 이 계속 흐르게)
         Time.timeScale = (on && !InMenuScene) ? 0 : 1;
+        if (on) RefreshButtons();
         panel.SetActive(on);
+    }
+
+    // 메뉴 씬(Intro)에서는 타이틀 버튼을 숨기고 Save 를 가운데로, 인게임에서는 둘을 나란히
+    private void RefreshButtons()
+    {
+        bool menu = InMenuScene;
+        if (titleButton != null) titleButton.SetActive(!menu);
+        if (saveButton != null)
+        {
+            Vector2 p = saveButton.anchoredPosition;
+            p.x = (menu || titleButton == null) ? 0f : -180f;
+            saveButton.anchoredPosition = p;
+        }
     }
 
     void OnDestroy()
