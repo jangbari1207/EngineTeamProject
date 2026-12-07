@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class SettingOnoff : MonoBehaviour
 {
@@ -23,6 +24,44 @@ public class SettingOnoff : MonoBehaviour
         panel.SetActive(false);
         on = false;
         AnyOn = false;
+    }
+
+    void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    // 이 캔버스는 SoundManager 와 같은 오브젝트라 씬이 바뀌어도 파괴되지 않고 따라간다.
+    // 설정창을 연 채로 씬을 옮기면(타이틀로 버튼 등) 다음 씬에서도 열린 채 + 시간이 멈춘 채로 남으므로, 씬이 바뀔 때마다 닫는다.
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (mode == LoadSceneMode.Single)
+            Close();
+    }
+
+    // 설정창을 닫고 시간을 되돌린다
+    public void Close()
+    {
+        on = false;
+        AnyOn = false;
+        Time.timeScale = 1;
+        if (panel != null)
+            panel.SetActive(false);
+    }
+
+    // 설정창의 '타이틀' 버튼용: 설정창을 닫고 타이틀(Intro) 씬으로 이동
+    public void GoTitle()
+    {
+        Close();
+        if (SceneMoveManager.Instance != null)
+            SceneMoveManager.Instance.MoveScene(0);   // Build Settings 0번 = Intro
+        else
+            SceneManager.LoadScene(0);
     }
 
     void Update()
