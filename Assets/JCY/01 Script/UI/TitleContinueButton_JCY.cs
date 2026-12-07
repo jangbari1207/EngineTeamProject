@@ -3,7 +3,7 @@ using UnityEngine.Events;
 using UnityEngine.UI;
 
 /// <summary>
-/// 타이틀의 [Continue] 버튼에 붙인다.
+/// 타이틀의 [이어하기] 버튼에 붙는다 (TitlePlayMenu_JCY 가 자동으로 붙임).
 /// 누르면 이어서 할 세이브 파일을 고르는 창(SaveMenuUI_JCY 타이틀 모드)이 열리고,
 /// 파일을 고르면 저장된 층으로 이동해 플레이어 위치·아이템·문 상태 등을 그대로 복원한다.
 /// - Inspector 의 OnClick 에 이미 연결된 것(예: MoveScene)은 플레이할 때 꺼 둔다 → OnClick 은 손대지 않아도 된다.

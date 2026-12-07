@@ -3839,6 +3839,7 @@ MonoBehaviour:
   rewardItem: {fileID: 0}
   knocksToFall: 3
   fallDuration: 0.4
+  rewardSparkle: {fileID: 0}
   spawnMonsterOnTouch: 0
   enemyDirector: {fileID: 0}
   spawnRoom: {fileID: 0}
@@ -5293,6 +5294,7 @@ MonoBehaviour:
   rewardItem: {fileID: 11400000, guid: 7be25ac71f8178b479f3c71aecca3118, type: 2}
   knocksToFall: 3
   fallDuration: 0.4
+  rewardSparkle: {fileID: 0}
   spawnMonsterOnTouch: 0
   enemyDirector: {fileID: 0}
   spawnRoom: {fileID: 0}
@@ -250352,6 +250354,7 @@ MonoBehaviour:
   rewardItem: {fileID: 0}
   knocksToFall: 3
   fallDuration: 0.4
+  rewardSparkle: {fileID: 0}
   spawnMonsterOnTouch: 0
   enemyDirector: {fileID: 0}
   spawnRoom: {fileID: 0}
@@ -264085,7 +264088,7 @@ Transform:
   m_GameObject: {fileID: 1293211363}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 49.3, y: 14.1, z: 0}
+  m_LocalPosition: {x: -98, y: 33.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -271365,6 +271368,7 @@ MonoBehaviour:
   rewardItem: {fileID: 11400000, guid: 7be25ac71f8178b479f3c71aecca3118, type: 2}
   knocksToFall: 3
   fallDuration: 0.4
+  rewardSparkle: {fileID: 0}
   spawnMonsterOnTouch: 1
   enemyDirector: {fileID: 0}
   spawnRoom: {fileID: 0}
@@ -291064,6 +291068,7 @@ MonoBehaviour:
   _leg: {fileID: 0}
   eyeUnlockNote: {fileID: 0}
   showOnEyeUnlock: []
+  eyeDisabled: 0
   showOnLegUnlock: []
   legUnlockedAtStart: 0
   showStaminaDebug: 1
