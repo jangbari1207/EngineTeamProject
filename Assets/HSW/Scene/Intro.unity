@@ -5119,7 +5119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationSoundEvent
   heartbeat: {fileID: 8300000, guid: 9fe71834f94dc734e8c6b4ed6b3220f5, type: 3}
-  bgm: {fileID: 8300000, guid: cc095c399d334908b61fbd13bbaf1efd, type: 3}
+  bgm: {fileID: 8300000, guid: 5daa0f8e791831742a787e30885fa391, type: 3}
   bgmVolume: 1
   bgmFade: 5
   sounds: []
