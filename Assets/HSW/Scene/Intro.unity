@@ -2566,6 +2566,7 @@ GameObject:
   - component: {fileID: 889480477}
   - component: {fileID: 889480476}
   - component: {fileID: 889480475}
+  - component: {fileID: 1746390001}
   m_Layer: 5
   m_Name: PlayBtn (1)
   m_TagString: Untagged
@@ -7665,3 +7666,17 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1746390001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889480473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e9a41f05b4d2e8a6b1c9d2e4f6a81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FollowAnchoredX
+  target: {fileID: 955466269}
+  offsetX: 0
