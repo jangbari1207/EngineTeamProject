@@ -13706,7 +13706,7 @@ MonoBehaviour:
   - {fileID: 1339585585}
   frenzyPoints: []
   invisiblePoints: []
-  isSafeRoom: 0
+  isSafeRoom: 1
   frenzyChance: 50
   encountChance: 10
   chaseTime: 13
@@ -26544,8 +26544,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -304}
-  m_SizeDelta: {x: 1800, y: 338}
+  m_AnchoredPosition: {x: 0, y: -358.63}
+  m_SizeDelta: {x: 1800, y: 483.67}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1144058076
 MonoBehaviour:
@@ -82249,7 +82249,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 32767
   m_TargetDisplay: 0
 --- !u!224 &1323950313
 RectTransform:
@@ -83059,7 +83059,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -75, y: 79}
+  m_AnchoredPosition: {x: -75, y: 91}
   m_SizeDelta: {x: 1465.2004, y: 86.9984}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &1339042914
@@ -84125,7 +84125,7 @@ MonoBehaviour:
   passwordDoorUI: {fileID: 0}
   questStepOnUse: {fileID: 0}
   minimumQuestForTalk: {fileID: 11400000, guid: b297536df8f6485ab1ffa0f2467de271, type: 2}
-  talkTextOnUse: {fileID: 11400000, guid: 61c2accc23024bf5ab80ef919c8414dd, type: 2}
+  talkTextOnUse: {fileID: 0}
   followupTalkTextOnUse: {fileID: 0}
   lockedTalkText: {fileID: 0}
   tempLockQuests: []
@@ -249054,26 +249054,6 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741826
-  - first: {x: 9, y: 72, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 4
-      m_TileSpriteIndex: 9
-      m_TileMatrixIndex: 3
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 10, y: 72, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 4
-      m_TileSpriteIndex: 9
-      m_TileMatrixIndex: 3
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
   - first: {x: 20, y: 72, z: 0}
     second:
       serializedVersion: 2
@@ -250624,46 +250604,6 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741826
-  - first: {x: 11, y: 73, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 4
-      m_TileSpriteIndex: 9
-      m_TileMatrixIndex: 3
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 12, y: 73, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 4
-      m_TileSpriteIndex: 9
-      m_TileMatrixIndex: 3
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 13, y: 73, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 4
-      m_TileSpriteIndex: 9
-      m_TileMatrixIndex: 3
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 14, y: 73, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 4
-      m_TileSpriteIndex: 9
-      m_TileMatrixIndex: 3
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
   - first: {x: 20, y: 73, z: 0}
     second:
       serializedVersion: 2
@@ -284174,7 +284114,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: e409704ce2f06b445ae23057df5f1dac, type: 2}
   - m_RefCount: 3
     m_Data: {fileID: 11400000, guid: a14aacaac896ed84db279c3b5e5a05ac, type: 2}
-  - m_RefCount: 57
+  - m_RefCount: 51
     m_Data: {fileID: 11400000, guid: 8926611d21381f04c94c304f4ce06357, type: 2}
   - m_RefCount: 14
     m_Data: {fileID: 11400000, guid: 5486bf70ac95eea4d806e7c2bbb7d303, type: 2}
@@ -284243,7 +284183,7 @@ Tilemap:
     m_Data: {fileID: -1465984770, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 27
     m_Data: {fileID: 621846170, guid: c0a792c73776b604c90dc4717bef2cf0, type: 3}
-  - m_RefCount: 57
+  - m_RefCount: 51
     m_Data: {fileID: 4938342473259674171, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
   - m_RefCount: 15572
     m_Data: {fileID: -634874191, guid: c7a241ed2c170944ca160cbe9da60a62, type: 3}
@@ -284344,7 +284284,7 @@ Tilemap:
       e31: 0
       e32: 0
       e33: 1
-  - m_RefCount: 17429
+  - m_RefCount: 17423
     m_Data:
       e00: 1
       e01: 0
@@ -284363,7 +284303,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 17457
+  - m_RefCount: 17451
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -284611,14 +284551,10 @@ CompositeCollider2D:
       - X: 90000000
         Y: 690000000
       - X: 90000000
-        Y: 720000000
-      - X: 110000000
-        Y: 720000000
+        Y: 730000000
       - X: 110000000
         Y: 730000000
-      - X: 150000000
-        Y: 730000000
-      - X: 150000000
+      - X: 110000000
         Y: 740000000
       - X: 200000000
         Y: 740000000
@@ -285006,22 +284942,20 @@ CompositeCollider2D:
       - {x: 66, y: 75.99997}
       - {x: 66.00003, y: 71}
       - {x: 68, y: 70.99997}
-    - - {x: 19, y: 67.00003}
-      - {x: 14, y: 67.00003}
-      - {x: 13.999971, y: 68}
-      - {x: 13, y: 67.99997}
-      - {x: 12.99997, y: 67}
+    - - {x: 13, y: 67.00003}
       - {x: 11, y: 67.00003}
       - {x: 10.99997, y: 69}
       - {x: 9, y: 69.00003}
-      - {x: 9.00003, y: 72}
-      - {x: 11, y: 72.00003}
-      - {x: 11.00003, y: 73}
-      - {x: 15, y: 73.00003}
-      - {x: 15.000029, y: 74}
+      - {x: 9.00003, y: 73}
+      - {x: 11, y: 73.00003}
+      - {x: 11.00003, y: 74}
       - {x: 20, y: 73.99997}
       - {x: 19.999971, y: 68}
       - {x: 19, y: 67.99997}
+      - {x: 18.999971, y: 67}
+      - {x: 14, y: 67.00003}
+      - {x: 13.999971, y: 68}
+      - {x: 13, y: 67.99997}
     - - {x: -6, y: 66.00003}
       - {x: -9, y: 66.00003}
       - {x: -9.00003, y: 67}
